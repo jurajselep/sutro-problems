@@ -23,21 +23,21 @@ theorem find_filter_ne_addr (mem : Mem) (dst a : Nat) (hda : (dst == a) = false)
     | true =>
       have hfilt : ((kv :: rest).filter (fun x => x.1 != dst)) =
           kv :: rest.filter (fun x => x.1 != dst) := by
-        unfold List.filter
+        dsimp only [List.filter]
         rw [hne]
       rw [hfilt]
       cases hka : (kv.1 == a) with
       | true =>
-        unfold List.find?
+        dsimp only [List.find?]
         rw [hka]
       | false =>
-        unfold List.find?
+        dsimp only [List.find?]
         rw [hka]
         exact ih
     | false =>
       have hfilt : ((kv :: rest).filter (fun x => x.1 != dst)) =
           rest.filter (fun x => x.1 != dst) := by
-        unfold List.filter
+        dsimp only [List.filter]
         rw [hne]
       rw [hfilt]
       have hkd_true : (kv.1 == dst) = true := bool_not_eq_false hne
@@ -45,7 +45,7 @@ theorem find_filter_ne_addr (mem : Mem) (dst a : Nat) (hda : (dst == a) = false)
       have hka : (kv.1 == a) = false := by rw [hkd]; exact hda
       have hrhs : List.find? (fun x => x.1 == a) (kv :: rest) =
           List.find? (fun x => x.1 == a) rest := by
-        unfold List.find?
+        dsimp only [List.find?]
         rw [hka]
       rw [hrhs]
       exact ih
@@ -57,16 +57,14 @@ theorem memGet_memSet (mem : Mem) (dst : Nat) (v : Poly) (a : Nat) :
   | true =>
     have hf : List.find? (fun kv => kv.1 == a) ((dst, v) :: mem.filter (fun kv => kv.1 != dst)) =
         some (dst, v) := by
-      unfold List.find?
-      change (match (dst == a) with | true => some (dst, v) | false => _) = some (dst, v)
+      dsimp only [List.find?]
       rw [hda]
     rw [hf]
     rfl
   | false =>
     have hf : List.find? (fun kv => kv.1 == a) ((dst, v) :: mem.filter (fun kv => kv.1 != dst)) =
         List.find? (fun kv => kv.1 == a) (mem.filter (fun kv => kv.1 != dst)) := by
-      unfold List.find?
-      change (match (dst == a) with | true => some (dst, v) | false => _) = _
+      dsimp only [List.find?]
       rw [hda]
     rw [hf, find_filter_ne_addr mem dst a hda]
     rfl
@@ -100,13 +98,13 @@ theorem validPoly_polyInsert {m : Monom} {c : Int} {p : Poly}
     ValidPoly (polyInsert m c p) := by
   induction p with
   | nil =>
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hc : (c == (0 : Int)) with
     | true =>
-      rw [ite_true_bool hc]
+      rw [if_true_eq]
       exact validPoly_nil
     | false =>
-      rw [ite_false_bool hc]
+      rw [if_false_eq]
       have hcnz : c ≠ 0 := int_ne_zero_of_beq_false hc
       have hml : m.length = 1 ∨ m.length = 2 := by
         cases hm with
@@ -120,17 +118,16 @@ theorem validPoly_polyInsert {m : Monom} {c : Int} {p : Poly}
     obtain ⟨m', c'⟩ := head
     have hhead := hp (m', c') (Or.inl rfl)
     have hrest : ValidPoly rest := fun mc hmc => hp mc (Or.inr hmc)
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hmm : (m == m') with
     | true =>
-      rw [ite_true_bool hmm]
-      dsimp only []
+      rw [if_true_eq]
       cases hcc : (c' + c == (0 : Int)) with
       | true =>
-        rw [ite_true_bool hcc]
+        rw [if_true_eq]
         exact hrest
       | false =>
-        rw [ite_false_bool hcc]
+        rw [if_false_eq]
         intro mc hmc
         cases hmc with
         | inl heq =>
@@ -138,16 +135,16 @@ theorem validPoly_polyInsert {m : Monom} {c : Int} {p : Poly}
           exact ⟨int_ne_zero_of_beq_false hcc, hhead.2⟩
         | inr hr => exact hrest mc hr
     | false =>
-      rw [ite_false_bool hmm]
+      rw [if_false_eq]
       cases hlt : monomLt m m' with
       | true =>
-        rw [ite_true_bool hlt]
+        rw [if_true_eq]
         cases hc : (c == (0 : Int)) with
         | true =>
-          rw [ite_true_bool hc]
+          rw [if_true_eq]
           exact hp
         | false =>
-          rw [ite_false_bool hc]
+          rw [if_false_eq]
           have hcnz : c ≠ 0 := int_ne_zero_of_beq_false hc
           have hml : m.length = 1 ∨ m.length = 2 := by
             cases hm with
@@ -158,7 +155,7 @@ theorem validPoly_polyInsert {m : Monom} {c : Int} {p : Poly}
           | inl heq => rw [heq]; exact ⟨hcnz, hml⟩
           | inr hr => exact hp mc hr
       | false =>
-        rw [ite_false_bool hlt]
+        rw [if_false_eq]
         intro mc hmc
         cases hmc with
         | inl heq => rw [heq]; exact hhead
@@ -299,10 +296,11 @@ theorem validPoly_polyMulChecked {v1 v2 prod : Poly}
   | false =>
     rw [ite_false_bool hempty] at hmul
     have hne1 : v1 ≠ [] := by
-      intro h; rw [h] at hempty; cases hempty
+      have he1 := bool_or_false_left hempty
+      intro h; rw [h] at he1; cases he1
     have hne2 : v2 ≠ [] := by
-      intro h; rw [h] at hempty
-      cases v1.isEmpty <;> cases hempty
+      have he2 := bool_or_false_right hempty
+      intro h; rw [h] at he2; cases he2
     by_cases hdeg : maxDeg v1 + maxDeg v2 > 2
     · rw [if_pos hdeg] at hmul; cases hmul
     · rw [if_neg hdeg] at hmul
@@ -320,7 +318,7 @@ theorem validPoly_polyMulChecked {v1 v2 prod : Poly}
           intro acc hm1 hdq hacc
           have hm2 : m2.length = 1 := hdq (m2, c2) (Or.inl rfl)
           have hmul_len : (monomMul m1 m2).length = 2 := by rw [monomMul_length, hm1, hm2]
-          have hacc' := validPoly_polyInsert hacc (Or.inr (Or.inr hmul_len))
+          have hacc' := validPoly_polyInsert (c := c1 * c2) hacc (Or.inr (Or.inr hmul_len))
           exact ihq _ hm1 (fun mc hmc => hdq mc (Or.inr hmc)) hacc'
       have outer : ∀ (p : Poly) (acc : Poly),
           Deg1Poly p → ValidPoly acc →
@@ -352,42 +350,41 @@ theorem hasVar_polyInsert_false {u : Nat} {m : Monom} {c : Int} {p : Poly}
     hasVar u (polyInsert m c p) = false := by
   induction p with
   | nil =>
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hc : (c == (0 : Int)) with
-    | true => rw [ite_true_bool hc]; rfl
+    | true => rw [if_true_eq]; rfl
     | false =>
-      rw [ite_false_bool hc]
-      unfold hasVar
+      rw [if_false_eq]
+      dsimp only [hasVar]
       rw [hm]; rfl
   | cons head rest ih =>
     obtain ⟨m', c'⟩ := head
     have hm' : monomHasVar u m' = false := bool_or_false_left hp
     have hrest : hasVar u rest = false := bool_or_false_right hp
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hmm : (m == m') with
     | true =>
-      rw [ite_true_bool hmm]
-      dsimp only []
+      rw [if_true_eq]
       cases hcc : (c' + c == (0 : Int)) with
-      | true => rw [ite_true_bool hcc]; exact hrest
+      | true => rw [if_true_eq]; exact hrest
       | false =>
-        rw [ite_false_bool hcc]
-        unfold hasVar
+        rw [if_false_eq]
+        dsimp only [hasVar]
         rw [hm', hrest]; rfl
     | false =>
-      rw [ite_false_bool hmm]
+      rw [if_false_eq]
       cases hlt : monomLt m m' with
       | true =>
-        rw [ite_true_bool hlt]
+        rw [if_true_eq]
         cases hc : (c == (0 : Int)) with
-        | true => rw [ite_true_bool hc]; exact hp
+        | true => rw [if_true_eq]; exact hp
         | false =>
-          rw [ite_false_bool hc]
-          unfold hasVar
+          rw [if_false_eq]
+          dsimp only [hasVar]
           rw [hm, hm', hrest]; rfl
       | false =>
-        rw [ite_false_bool hlt]
-        unfold hasVar
+        rw [if_false_eq]
+        dsimp only [hasVar]
         rw [hm', ih hrest]; rfl
 
 theorem hasVar_polyAddSign_false {u : Nat} {p q : Poly} (sign : Int)
@@ -400,25 +397,25 @@ theorem hasVar_polyAddSign_false {u : Nat} {p q : Poly} (sign : Int)
     obtain ⟨m, c⟩ := head
     have hm : monomHasVar u m = false := bool_or_false_left hq
     have hrest : hasVar u rest = false := bool_or_false_right hq
-    exact ih (hasVar_polyInsert_false hm hp) hrest
+    exact ih (hasVar_polyInsert_false (c := sign * c) hm hp) hrest
 
 theorem monomHasVar_insertSorted_false {u x : Nat} {m : Monom}
     (hx : (x == u) = false) (hm : monomHasVar u m = false) :
     monomHasVar u (insertSorted x m) = false := by
   induction m with
   | nil =>
-    unfold insertSorted monomHasVar
+    dsimp only [insertSorted, monomHasVar]
     rw [hx]; rfl
   | cons y ys ih =>
     have hy : (y == u) = false := bool_or_false_left hm
     have hys : monomHasVar u ys = false := bool_or_false_right hm
-    unfold insertSorted
+    dsimp only [insertSorted]
     by_cases hle : x ≤ y
     · rw [if_pos hle]
-      unfold monomHasVar
+      dsimp only [monomHasVar]
       rw [hx, hy, hys]; rfl
     · rw [if_neg hle]
-      unfold monomHasVar
+      dsimp only [monomHasVar]
       rw [hy, ih hys]; rfl
 
 theorem monomHasVar_monomMul_false {u : Nat} {m1 m2 : Monom}
@@ -460,7 +457,7 @@ theorem hasVar_polyMulChecked_false {u : Nat} {v1 v2 prod : Poly}
           intro acc hm1 hqu hacc
           have hm2 : monomHasVar u m2 = false := bool_or_false_left hqu
           have hrq : hasVar u rq = false := bool_or_false_right hqu
-          have hacc' := hasVar_polyInsert_false (monomHasVar_monomMul_false hm1 hm2) hacc
+          have hacc' := hasVar_polyInsert_false (c := c1 * c2) (monomHasVar_monomMul_false hm1 hm2) hacc
           exact ihq _ hm1 hrq hacc'
       have outer : ∀ (p : Poly) (acc : Poly),
           hasVar u p = false → hasVar u acc = false →
@@ -488,57 +485,56 @@ theorem polyHom_polyInsert (f : Monom → Bool) (m0 : Monom) (c0 : Int) (p : Pol
       bxor (if intOdd c0 then f m0 else false) (polyHom f p) := by
   induction p with
   | nil =>
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hc0 : (c0 == (0 : Int)) with
     | true =>
-      rw [ite_true_bool hc0]
+      rw [if_true_eq]
       have h0 : c0 = 0 := int_eq_zero_of_beq hc0
       rw [h0]
       rfl
     | false =>
-      rw [ite_false_bool hc0]
+      rw [if_false_eq]
       rfl
   | cons head rest ih =>
     obtain ⟨m', c'⟩ := head
-    unfold polyInsert
+    dsimp only [polyInsert]
     cases hmm : (m0 == m') with
     | true =>
-      rw [ite_true_bool hmm]
+      rw [if_true_eq]
       have hmeq : m0 = m' := monom_eq_of_beq hmm
       rw [← hmeq]
-      dsimp only []
       cases hcc : (c' + c0 == (0 : Int)) with
       | true =>
-        rw [ite_true_bool hcc]
+        rw [if_true_eq]
         have hsum0 : c' + c0 = 0 := int_eq_zero_of_beq hcc
         have hodd0 : intOdd (c' + c0) = false := by rw [hsum0]; rfl
         rw [intOdd_add] at hodd0
         have hoddeq : intOdd c' = intOdd c0 := (bxor_eq_false_iff _ _).mp hodd0
-        unfold polyHom
+        dsimp only [polyHom]
         rw [hoddeq]
         cases intOdd c0 <;> cases f m0 <;> cases polyHom f rest <;> rfl
       | false =>
-        rw [ite_false_bool hcc]
-        unfold polyHom
+        rw [if_false_eq]
+        dsimp only [polyHom]
         rw [intOdd_add]
         cases intOdd c' <;> cases intOdd c0 <;> cases f m0 <;> cases polyHom f rest <;> rfl
     | false =>
-      rw [ite_false_bool hmm]
+      rw [if_false_eq]
       cases hlt : monomLt m0 m' with
       | true =>
-        rw [ite_true_bool hlt]
+        rw [if_true_eq]
         cases hc0 : (c0 == (0 : Int)) with
         | true =>
-          rw [ite_true_bool hc0]
+          rw [if_true_eq]
           have h0 : c0 = 0 := int_eq_zero_of_beq hc0
           rw [h0]
           rfl
         | false =>
-          rw [ite_false_bool hc0]
+          rw [if_false_eq]
           rfl
       | false =>
-        rw [ite_false_bool hlt]
-        unfold polyHom
+        rw [if_false_eq]
+        dsimp only [polyHom]
         rw [ih, bxor_left_comm]
 
 theorem polyHom_polyAddSign (f : Monom → Bool) (p q : Poly) (sign : Int)
@@ -631,10 +627,10 @@ theorem linEval_zero_z (p : Poly) : linEval (fun _ => false) p = false := by
 
 theorem omegaTerm_monomMul_single (z z' : Nat → Bool) (x y : Nat) :
     omegaTerm z z' (monomMul [x] [y]) = bxor (z x && z' y) (z y && z' x) := by
-  change omegaTerm z z' (if x ≤ y then [x, y] else [y, x]) = bxor (z x && z' y) (z y && z' x)
+  dsimp only [monomMul, insertSorted]
   by_cases hle : x ≤ y
   · rw [if_pos hle]
-    unfold omegaTerm
+    dsimp only [omegaTerm]
     by_cases hlt : x < y
     · rw [if_pos hlt]
     · rw [if_neg hlt]
@@ -642,7 +638,7 @@ theorem omegaTerm_monomMul_single (z z' : Nat → Bool) (x y : Nat) :
       rw [hxy, bxor_self]
   · rw [if_neg hle]
     have hlt : y < x := by omega
-    unfold omegaTerm
+    dsimp only [omegaTerm]
     rw [if_pos hlt, bxor_comm]
 
 theorem deg1_monom_singleton {m : Monom} (h : m.length = 1) : ∃ x, m = [x] := by
@@ -680,9 +676,11 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
   | false =>
     rw [ite_false_bool hempty] at hmul
     have hne1 : v1 ≠ [] := by
-      intro h; rw [h] at hempty; cases hempty
+      have he1 := bool_or_false_left hempty
+      intro h; rw [h] at he1; cases he1
     have hne2 : v2 ≠ [] := by
-      intro h; rw [h] at hempty; cases v1.isEmpty <;> cases hempty
+      have he2 := bool_or_false_right hempty
+      intro h; rw [h] at he2; cases he2
     by_cases hdeg : maxDeg v1 + maxDeg v2 > 2
     · rw [if_pos hdeg] at hmul; cases hmul
     · rw [if_neg hdeg] at hmul
@@ -701,15 +699,16 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
           | cons hq rq ihq =>
             obtain ⟨m2, c2⟩ := hq
             intro acc hm1 hdq
+            have hm2 : m2.length = 1 := hdq (m2, c2) (Or.inl rfl)
             obtain ⟨x, hx⟩ := deg1_monom_singleton hm1
-            obtain ⟨y, hy⟩ := deg1_monom_singleton (hdq (m2, c2) (Or.inl rfl))
+            obtain ⟨y, hy⟩ := deg1_monom_singleton hm2
             have hlt0 : linTerm z (monomMul m1 m2) = false := by
               rw [hx, hy]
-              change linTerm z (if x ≤ y then [x, y] else [y, x]) = false
+              dsimp only [monomMul, insertSorted]
               by_cases hxy : x ≤ y
               · rw [if_pos hxy]; rfl
               · rw [if_neg hxy]; rfl
-            change linEval z (rq.foldl _ (polyInsert (monomMul m1 m2) (c1 * c2) acc)) = linEval z acc
+            dsimp only [List.foldl]
             rw [ihq _ hm1 (fun mc hmc => hdq mc (Or.inr hmc))]
             unfold linEval
             rw [polyHom_polyInsert, hlt0]
@@ -727,9 +726,10 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
           | cons hp1 rp1 ihp =>
             obtain ⟨m1, c1⟩ := hp1
             intro acc hdp
-            change linEval z (rp1.foldl _ (v2.foldl _ acc)) = linEval z acc
+            have hm1 : m1.length = 1 := hdp (m1, c1) (Or.inl rfl)
+            dsimp only [List.foldl]
             rw [ihp _ (fun mc hmc => hdp mc (Or.inr hmc)),
-              innerL m1 c1 v2 acc (hdp (m1, c1) (Or.inl rfl)) hd2]
+              innerL m1 c1 v2 acc hm1 hd2]
         exact outerL v1 [] hd1
       · intro z z'
         have innerQ : ∀ (m1 : Monom) (c1 : Int) (q : Poly) (acc : Poly),
@@ -746,16 +746,15 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
               cases (if intOdd c1 then linTerm z m1 else false) <;> rfl
             have h2 : ((if intOdd c1 then linTerm z' m1 else false) && false) = false := by
               cases (if intOdd c1 then linTerm z' m1 else false) <;> rfl
-            change omegaPoly z z' acc = bxor (omegaPoly z z' acc)
-              (bxor ((if intOdd c1 then linTerm z m1 else false) && false)
-                    ((if intOdd c1 then linTerm z' m1 else false) && false))
+            dsimp only [List.foldl, linEval, polyHom]
             rw [h1, h2, bxor_false_left, bxor_false_right]
           | cons hq rq ihq =>
             obtain ⟨m2, c2⟩ := hq
             intro acc hm1 hdq
+            have hm2 : m2.length = 1 := hdq (m2, c2) (Or.inl rfl)
             obtain ⟨x, hx⟩ := deg1_monom_singleton hm1
-            obtain ⟨y, hy⟩ := deg1_monom_singleton (hdq (m2, c2) (Or.inl rfl))
-            change omegaPoly z z' (rq.foldl _ (polyInsert (monomMul m1 m2) (c1 * c2) acc)) = _
+            obtain ⟨y, hy⟩ := deg1_monom_singleton hm2
+            dsimp only [List.foldl]
             rw [ihq _ hm1 (fun mc hmc => hdq mc (Or.inr hmc))]
             unfold omegaPoly at *
             rw [polyHom_polyInsert, intOdd_mul]
@@ -763,16 +762,16 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
                 bxor ((if intOdd c1 then linTerm z m1 else false) && (if intOdd c2 then linTerm z' m2 else false))
                      ((if intOdd c1 then linTerm z' m1 else false) && (if intOdd c2 then linTerm z m2 else false)) := by
               rw [hx, hy, omegaTerm_monomMul_single]
-              unfold linTerm
+              dsimp only [linTerm]
               cases intOdd c1 <;> cases intOdd c2 <;> cases z x <;> cases z' y <;> cases z y <;> cases z' x <;> rfl
             rw [hsingle]
-            unfold linEval polyHom
+            dsimp only [linEval, polyHom]
             rw [and_bxor_distrib_left, and_bxor_distrib_left]
-            generalize (if intOdd c1 then linTerm z m1 else false) && (if intOdd c2 then linTerm z' m2 else false) = t1
-            generalize (if intOdd c1 then linTerm z' m1 else false) && (if intOdd c2 then linTerm z m2 else false) = t2
+            generalize ((if intOdd c1 then linTerm z m1 else false) && (if intOdd c2 then linTerm z' m2 else false)) = t1
+            generalize ((if intOdd c1 then linTerm z' m1 else false) && (if intOdd c2 then linTerm z m2 else false)) = t2
             generalize polyHom (omegaTerm z z') acc = a0
-            generalize (if intOdd c1 then linTerm z m1 else false) && polyHom (linTerm z') rq = r1
-            generalize (if intOdd c1 then linTerm z' m1 else false) && polyHom (linTerm z) rq = r2
+            generalize ((if intOdd c1 then linTerm z m1 else false) && polyHom (linTerm z') rq) = r1
+            generalize ((if intOdd c1 then linTerm z' m1 else false) && polyHom (linTerm z) rq) = r2
             cases t1 <;> cases t2 <;> cases a0 <;> cases r1 <;> cases r2 <;> rfl
         have outerQ : ∀ (p : Poly) (acc : Poly),
             Deg1Poly p →
@@ -784,24 +783,24 @@ theorem polyMulChecked_hom {v1 v2 prod : Poly}
           induction p with
           | nil =>
             intro acc _
-            change omegaPoly z z' acc = bxor (omegaPoly z z' acc) (bxor false false)
+            simp only [List.foldl, linEval, polyHom, Bool.false_and]
             rw [bxor_false_left, bxor_false_right]
           | cons hp1 rp1 ihp =>
             obtain ⟨m1, c1⟩ := hp1
             intro acc hdp
-            change omegaPoly z z' (rp1.foldl _ (v2.foldl _ acc)) = _
+            have hm1 : m1.length = 1 := hdp (m1, c1) (Or.inl rfl)
+            dsimp only [List.foldl]
             rw [ihp _ (fun mc hmc => hdp mc (Or.inr hmc)),
-              innerQ m1 c1 v2 acc (hdp (m1, c1) (Or.inl rfl)) hd2]
-            unfold linEval polyHom
+              innerQ m1 c1 v2 acc hm1 hd2]
+            dsimp only [linEval, polyHom]
             rw [and_bxor_distrib_right, and_bxor_distrib_right]
             generalize omegaPoly z z' acc = a0
-            generalize (if intOdd c1 then linTerm z m1 else false) && polyHom (linTerm z') v2 = t1
-            generalize (if intOdd c1 then linTerm z' m1 else false) && polyHom (linTerm z) v2 = t2
-            generalize polyHom (linTerm z) rp1 && polyHom (linTerm z') v2 = r1
-            generalize polyHom (linTerm z') rp1 && polyHom (linTerm z) v2 = r2
+            generalize ((if intOdd c1 then linTerm z m1 else false) && polyHom (linTerm z') v2) = t1
+            generalize ((if intOdd c1 then linTerm z' m1 else false) && polyHom (linTerm z) v2) = t2
+            generalize (polyHom (linTerm z) rp1 && polyHom (linTerm z') v2) = r1
+            generalize (polyHom (linTerm z') rp1 && polyHom (linTerm z) v2) = r2
             cases a0 <;> cases t1 <;> cases t2 <;> cases r1 <;> cases r2 <;> rfl
         have hres := outerQ v1 [] hd1
-        change omegaPoly z z' (v1.foldl _ []) = _
         rw [hres]
         exact bxor_false_left _
 
@@ -908,13 +907,11 @@ theorem collectOutputs_extract {mem : Mem} {cost : Nat} {outs : List Nat}
     rw [← hact]
     exact ⟨rfl, (fun _ h => by cases h), rfl, (fun _ h => by cases h)⟩
   | cons a rest ih =>
-    unfold collectOutputs at hcol
-    cases ha1 : decide (a < 1) with
-    | true =>
-      rw [ite_true_bool ha1] at hcol; cases hcol
-    | false =>
-      rw [ite_false_bool ha1] at hcol
-      have hpos_a : 1 ≤ a := pos_of_lt_one_false ha1
+    dsimp only [collectOutputs] at hcol
+    by_cases ha1 : a < 1
+    · rw [if_pos ha1] at hcol; cases hcol
+    · rw [if_neg ha1] at hcol
+      have hpos_a : 1 ≤ a := by omega
       cases hget : memGet mem a with
       | none => rw [hget] at hcol; cases hcol
       | some v =>
@@ -924,6 +921,7 @@ theorem collectOutputs_extract {mem : Mem} {cost : Nat} {outs : List Nat}
         | some pair =>
           obtain ⟨vs, fc⟩ := pair
           rw [hrec] at hcol
+          dsimp only [] at hcol
           injection hcol with hpair
           injection hpair with hact _
           rw [← hact]
@@ -1048,11 +1046,14 @@ def mulProdsAll (acc : List Poly) : List OtherStep → List Poly
   | .prodMul _ _ _ _ prod :: rest => mulProdsAll (prod :: acc) rest
 
 def isInputPoly (u : Nat) : Poly → Bool
-  | [([w], c)] => (w == u) && (c == (1 : Int))
+  | [(m, c)] =>
+    match m with
+    | [w] => (w == u) && (c == (1 : Int))
+    | _ => false
   | _ => false
 
 theorem isInputPoly_self (u : Nat) : isInputPoly u [([u], 1)] = true := by
-  unfold isInputPoly
+  dsimp only [isInputPoly]
   rw [nat_beq_refl u]
   rfl
 
@@ -1061,17 +1062,17 @@ theorem eq_inputPoly_of_true {u : Nat} {q : Poly} (h : isInputPoly u q = true) :
   cases q with
   | nil => cases h
   | cons head rest =>
+    obtain ⟨m, c⟩ := head
     cases rest with
     | cons _ _ => cases h
     | nil =>
-      obtain ⟨m, c⟩ := head
       cases m with
       | nil => cases h
       | cons w ws =>
         cases ws with
         | cons _ _ => cases h
         | nil =>
-          unfold isInputPoly at h
+          dsimp only [isInputPoly] at h
           have hw : w = u := nat_eq_of_beq (bool_and_left h)
           have hc : c = 1 := int_eq_one_of_beq (bool_and_right h)
           rw [hw, hc]
@@ -1121,7 +1122,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
     injection hrun with hpair
     injection hpair with hm _
     rw [← hm]
-    refine ⟨0, quadStack0, [], (by omega), (by decide), (fun _ h => by cases h), hstack0, ?_, ?_⟩
+    refine ⟨0, quadStack0, [], (by omega), (by dsimp only [allOtherReads, List.foldl]; omega), (fun _ h => by cases h), hstack0, ?_, ?_⟩
     · intro a q hq
       exact ⟨hmem_valid a q hq, hmem_pool a q hq⟩
     · intro u a_u hinv
@@ -1168,7 +1169,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
           omega
       cases inst with
       | copy dst src =>
-        unfold stepInst at hstep
+        dsimp only [stepInst] at hstep
         cases hds : (decide (dst < 1) || decide (src < 1)) with
         | true => rw [ite_true_bool hds] at hstep; cases hstep
         | false =>
@@ -1177,6 +1178,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
           | none => rw [hsrc] at hstep; cases hstep
           | some v =>
             rw [hsrc] at hstep
+            dsimp only [] at hstep
             injection hstep with hmp
             injection hmp with hmem' _
             rw [← hmem'] at hrun
@@ -1195,7 +1197,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
             obtain ⟨qa, qsf, osts, hlen, hcost, hval_st, hgs, hfmem, hinv_rec⟩ :=
               ih (memSet mem dst v) cost' mulProds0 quadStack0 hmem'_val hmem'_pool hstack0 hrun
             refine ⟨qa, qsf, .nonMul [src] :: osts, hlen, ?_, ?_, hgs, hfmem, ?_⟩
-            · dsimp only [allOtherReads, stepReads, List.foldl, instReadCost]
+            · change 3 * qa + ([src] ++ allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                rest.foldl (fun acc i => acc + instReadCost i) (0 + addrCost src)
               rw [fold_reads_app, fold_cons]
               dsimp only [List.foldl]
               omega
@@ -1216,7 +1219,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                 refine ⟨.nonMul [src], Or.inl rfl, ?_⟩
                 unfold stepMatchesInput
                 rw [hsrc_eq]
-                simp
+                exact contains_self_head a_u []
               | false =>
                 have hinv' : ∀ a q, memGet (memSet mem dst v) a = some q → hasVar u q = true →
                     (a = a_u ∧ q = [([u], 1)]) := by
@@ -1230,7 +1233,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                   exact Or.inl ⟨st, Or.inr hst, hm⟩
                 | inr hall => exact Or.inr hall
       | add dst s1 s2 =>
-        unfold stepInst at hstep
+        dsimp only [stepInst] at hstep
         cases hds : (decide (dst < 1) || decide (s1 < 1) || decide (s2 < 1)) with
         | true => rw [ite_true_bool hds] at hstep; cases hstep
         | false =>
@@ -1246,6 +1249,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
             | none => rw [hg2] at hstep; cases hstep
             | some v2 =>
               rw [hg2] at hstep
+              dsimp only [] at hstep
               injection hstep with hmp
               injection hmp with hmem' _
               rw [← hmem'] at hrun
@@ -1277,7 +1281,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                 refine ⟨qa + 1, qsf, osts, ?_, ?_, hval_st, hgs, hfmem, ?_⟩
                 · simp only [List.length_cons] at hlen
                   omega
-                · dsimp only [List.foldl, instReadCost]
+                · change 3 * (qa + 1) + (allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                    rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                   rw [fold_cons]
                   omega
                 · intro u a_u hinv0
@@ -1328,7 +1333,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                 obtain ⟨qa, qsf, osts, hlen, hcost, hval_st, hgs, hfmem, hinv_rec⟩ :=
                   ih (memSet mem dst res) cost' mulProds0 quadStack0 hmem'_val hmem'_pool hstack0 hrun
                 refine ⟨qa, qsf, .nonMul [s1, s2] :: osts, hlen, ?_, ?_, hgs, hfmem, ?_⟩
-                · dsimp only [allOtherReads, stepReads, List.foldl, instReadCost]
+                · change 3 * qa + ([s1, s2] ++ allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                    rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                   rw [fold_reads_app, fold_cons]
                   dsimp only [List.foldl]
                   omega
@@ -1351,7 +1357,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                     left
                     refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
                     unfold stepMatchesInput
-                    rw [hs1_eq]; simp
+                    rw [hs1_eq]
+                    exact contains_self_head a_u [s2]
                   | false =>
                     cases h2 : hasVar u v2 with
                     | true =>
@@ -1359,7 +1366,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                       left
                       refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
                       unfold stepMatchesInput
-                      rw [hs2_eq]; simp
+                      rw [hs2_eq]
+                      exact contains_cons_of_true (contains_self_head a_u [])
                     | false =>
                       have hres_u : hasVar u res = false := hasVar_polyAddSign_false 1 h1 h2
                       have hinv' : ∀ a q, memGet (memSet mem dst res) a = some q → hasVar u q = true →
@@ -1374,7 +1382,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                         exact Or.inl ⟨st, Or.inr hst, hm⟩
                       | inr hall => exact Or.inr hall
       | sub dst s1 s2 =>
-        unfold stepInst at hstep
+        dsimp only [stepInst] at hstep
         cases hds : (decide (dst < 1) || decide (s1 < 1) || decide (s2 < 1)) with
         | true => rw [ite_true_bool hds] at hstep; cases hstep
         | false =>
@@ -1390,6 +1398,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
             | none => rw [hg2] at hstep; cases hstep
             | some v2 =>
               rw [hg2] at hstep
+              dsimp only [] at hstep
               injection hstep with hmp
               injection hmp with hmem' _
               rw [← hmem'] at hrun
@@ -1421,7 +1430,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                 refine ⟨qa + 1, qsf, osts, ?_, ?_, hval_st, hgs, hfmem, ?_⟩
                 · simp only [List.length_cons] at hlen
                   omega
-                · dsimp only [List.foldl, instReadCost]
+                · change 3 * (qa + 1) + (allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                    rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                   rw [fold_cons]
                   omega
                 · intro u a_u hinv0
@@ -1472,7 +1482,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                 obtain ⟨qa, qsf, osts, hlen, hcost, hval_st, hgs, hfmem, hinv_rec⟩ :=
                   ih (memSet mem dst res) cost' mulProds0 quadStack0 hmem'_val hmem'_pool hstack0 hrun
                 refine ⟨qa, qsf, .nonMul [s1, s2] :: osts, hlen, ?_, ?_, hgs, hfmem, ?_⟩
-                · dsimp only [allOtherReads, stepReads, List.foldl, instReadCost]
+                · change 3 * qa + ([s1, s2] ++ allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                    rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                   rw [fold_reads_app, fold_cons]
                   dsimp only [List.foldl]
                   omega
@@ -1495,7 +1506,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                     left
                     refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
                     unfold stepMatchesInput
-                    rw [hs1_eq]; simp
+                    rw [hs1_eq]
+                    exact contains_self_head a_u [s2]
                   | false =>
                     cases h2 : hasVar u v2 with
                     | true =>
@@ -1503,7 +1515,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                       left
                       refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
                       unfold stepMatchesInput
-                      rw [hs2_eq]; simp
+                      rw [hs2_eq]
+                      exact contains_cons_of_true (contains_self_head a_u [])
                     | false =>
                       have hres_u : hasVar u res = false := hasVar_polyAddSign_false (-1) h1 h2
                       have hinv' : ∀ a q, memGet (memSet mem dst res) a = some q → hasVar u q = true →
@@ -1518,7 +1531,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                         exact Or.inl ⟨st, Or.inr hst, hm⟩
                       | inr hall => exact Or.inr hall
       | mul dst s1 s2 =>
-        unfold stepInst at hstep
+        dsimp only [stepInst] at hstep
         cases hds : (decide (dst < 1) || decide (s1 < 1) || decide (s2 < 1)) with
         | true => rw [ite_true_bool hds] at hstep; cases hstep
         | false =>
@@ -1534,10 +1547,12 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
             | none => rw [hg2] at hstep; cases hstep
             | some v2 =>
               rw [hg2] at hstep
+              dsimp only [] at hstep
               cases hmul : polyMulChecked v1 v2 with
               | none => rw [hmul] at hstep; cases hstep
               | some prod =>
                 rw [hmul] at hstep
+                dsimp only [] at hstep
                 injection hstep with hmp
                 injection hmp with hmem' _
                 rw [← hmem'] at hrun
@@ -1563,7 +1578,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                   obtain ⟨qa, qsf, osts, hlen, hcost, hval_st, hgs, hfmem, hinv_rec⟩ :=
                     ih (memSet mem dst prod) cost' (prod :: mulProds0) quadStack0 hmem'_val hmem'_pool hgs1 hrun
                   refine ⟨qa, qsf, .prodMul s1 s2 v1 v2 prod :: osts, hlen, ?_, ?_, hgs, hfmem, ?_⟩
-                  · dsimp only [allOtherReads, stepReads, List.foldl, instReadCost]
+                  · change 3 * qa + ([s1, s2] ++ allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                      rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                     rw [fold_reads_app, fold_cons]
                     dsimp only [List.foldl]
                     omega
@@ -1579,7 +1595,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                       obtain ⟨hs1_eq, hv1_eq⟩ := hinv0 s1 v1 hg1 h1
                       left
                       refine ⟨.prodMul s1 s2 v1 v2 prod, Or.inl rfl, ?_⟩
-                      unfold stepMatchesInput
+                      dsimp only [stepMatchesInput]
                       rw [hs1_eq, hv1_eq, nat_beq_refl a_u, isInputPoly_self u]
                       rfl
                     | false =>
@@ -1588,7 +1604,7 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                         obtain ⟨hs2_eq, hv2_eq⟩ := hinv0 s2 v2 hg2 h2
                         left
                         refine ⟨.prodMul s1 s2 v1 v2 prod, Or.inl rfl, ?_⟩
-                        unfold stepMatchesInput
+                        dsimp only [stepMatchesInput]
                         rw [hs2_eq, hv2_eq, nat_beq_refl a_u, isInputPoly_self u]
                         cases ((s1 == a_u) && isInputPoly u v1) <;> rfl
                       | false =>
@@ -1622,7 +1638,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                   obtain ⟨qa, qsf, osts, hlen, hcost, hval_st, hgs, hfmem, hinv_rec⟩ :=
                     ih (memSet mem dst prod) cost' mulProds0 quadStack0 hmem'_val hmem'_pool hstack0 hrun
                   refine ⟨qa, qsf, .nonMul [s1, s2] :: osts, hlen, ?_, ?_, hgs, hfmem, ?_⟩
-                  · dsimp only [allOtherReads, stepReads, List.foldl, instReadCost]
+                  · change 3 * qa + ([s1, s2] ++ allOtherReads osts).foldl (fun acc a => acc + addrCost a) 0 ≤
+                      rest.foldl (fun acc i => acc + instReadCost i) (0 + (addrCost s1 + addrCost s2))
                     rw [fold_reads_app, fold_cons]
                     dsimp only [List.foldl]
                     omega
@@ -1641,11 +1658,12 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                   · intro u a_u hinv0
                     cases h1 : hasVar u v1 with
                     | true =>
-                      obtain ⟨hs1_eq, _⟩ := hinv0 s1 v1 hg1 h1
+                      obtain ⟨hs2_eq, _⟩ := hinv0 s2 v1 hg1 h1
                       left
                       refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
-                      unfold stepMatchesInput
-                      rw [hs1_eq]; simp
+                      dsimp only [stepMatchesInput]
+                      rw [hs12, hs2_eq]
+                      exact contains_self_head a_u [a_u]
                     | false =>
                       cases h2 : hasVar u v2 with
                       | true =>
@@ -1653,7 +1671,8 @@ theorem runOps_decompose (ops : List Inst) (mem : Mem) (cost : Nat)
                         left
                         refine ⟨.nonMul [s1, s2], Or.inl rfl, ?_⟩
                         unfold stepMatchesInput
-                        rw [hs2_eq]; simp
+                        rw [hs2_eq]
+                        exact contains_cons_of_true (contains_self_head a_u [])
                       | false =>
                         have hprod_u : hasVar u prod = false := hasVar_polyMulChecked_false h1 h2 hmul
                         have hinv' : ∀ a q, memGet (memSet mem dst prod) a = some q → hasVar u q = true →
@@ -1683,46 +1702,34 @@ theorem initMem_valid_and_pool (ins vs : List Nat) (a : Nat) (q : Poly)
       unfold memGet at h
       cases h
     | cons v0 vs' =>
-      unfold memGet at h
+      dsimp only [List.map, List.zip, List.zipWith, memGet, List.find?] at h
       cases ha : (a0 == a) with
       | true =>
-        have hf : List.find? (fun kv => kv.1 == a)
-            ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-            some (a0, [([v0], 1)]) := by
-          unfold List.find?
-          change (match (a0 == a) with | true => some (a0, [([v0], 1)]) | false => _) = _
-          rw [ha]
-        rw [hf] at h
+        rw [ha] at h
+        dsimp only [] at h
         injection h with hq
         rw [← hq]
         refine ⟨?_, Or.inl (fun _ _ => rfl), v0, Or.inl rfl, rfl⟩
         intro mc hmc
         cases hmc with
-        | inl heq => rw [heq]; exact ⟨(by decide), Or.inl rfl⟩
+        | inl heq => rw [heq]; exact ⟨(fun h => by cases h), Or.inl rfl⟩
         | inr hf0 => cases hf0
       | false =>
-        have hf : List.find? (fun kv => kv.1 == a)
-            ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-            List.find? (fun kv => kv.1 == a) (List.zip ins' (vs'.map (fun u => [([u], 1)]))) := by
-          unfold List.find?
-          change (match (a0 == a) with | true => some (a0, [([v0], 1)]) | false => _) = _
-          rw [ha]
-        rw [hf] at h
+        rw [ha] at h
+        dsimp only [] at h
         obtain ⟨hv, hp, u, hu, hqu⟩ := ih vs' h
         exact ⟨hv, hp, u, Or.inr hu, hqu⟩
 
 theorem hasVar_singleton_iff (u v : Nat) :
     hasVar u [([v], (1 : Int))] = (v == u) := by
-  unfold hasVar monomHasVar
+  dsimp only [hasVar, monomHasVar]
   cases (v == u) <;> rfl
 
 theorem initMem_var_unique (ins vs : List Nat)
     (hlen : ins.length = vs.length) (hnd_v : NoDupN vs)
     (k : Nat) (hk : k < ins.length) :
-    let a_k := nthDef 0 ins k
-    let u_k := nthDef 0 vs k
     ∀ a q, memGet (List.zip ins (vs.map (fun u => [([u], (1 : Int))]))) a = some q →
-      hasVar u_k q = true → (a = a_k ∧ q = [([u_k], 1)]) := by
+      hasVar (nthDef 0 vs k) q = true → (a = nthDef 0 ins k ∧ q = [([nthDef 0 vs k], 1)]) := by
   induction ins generalizing vs k with
   | nil => cases hk
   | cons a0 ins' ih =>
@@ -1735,26 +1742,17 @@ theorem initMem_var_unique (ins vs : List Nat)
       cases k with
       | zero =>
         intro a q hget hvu
-        unfold memGet at hget
+        dsimp only [nthDef] at hvu ⊢
+        dsimp only [List.map, List.zip, List.zipWith, memGet, List.find?] at hget
         cases ha : (a0 == a) with
         | true =>
-          have hf : List.find? (fun kv => kv.1 == a)
-              ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-              some (a0, [([v0], 1)]) := by
-            unfold List.find?
-            change (match (a0 == a) with | true => _ | false => _) = _
-            rw [ha]
-          rw [hf] at hget
+          rw [ha] at hget
+          dsimp only [] at hget
           injection hget with hq
           exact ⟨(nat_eq_of_beq ha).symm, hq.symm⟩
         | false =>
-          have hf : List.find? (fun kv => kv.1 == a)
-              ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-              List.find? (fun kv => kv.1 == a) (List.zip ins' (vs'.map (fun u => [([u], 1)]))) := by
-            unfold List.find?
-            change (match (a0 == a) with | true => _ | false => _) = _
-            rw [ha]
-          rw [hf] at hget
+          rw [ha] at hget
+          dsimp only [] at hget
           obtain ⟨_, _, u', hu', hqu'⟩ := initMem_valid_and_pool ins' vs' a q hget
           rw [hqu', hasVar_singleton_iff] at hvu
           have huv : u' = v0 := nat_eq_of_beq hvu
@@ -1766,28 +1764,18 @@ theorem initMem_var_unique (ins vs : List Nat)
         have huk_in : InList (nthDef 0 vs' k') vs' := nthDef_inList 0 vs' k' hk'_vs
         have huk_ne : nthDef 0 vs' k' ≠ v0 := hne_v0 _ huk_in
         intro a q hget hvu
-        unfold memGet at hget
+        dsimp only [nthDef] at hvu ⊢
+        dsimp only [List.map, List.zip, List.zipWith, memGet, List.find?] at hget
         cases ha : (a0 == a) with
         | true =>
-          have hf : List.find? (fun kv => kv.1 == a)
-              ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-              some (a0, [([v0], 1)]) := by
-            unfold List.find?
-            change (match (a0 == a) with | true => _ | false => _) = _
-            rw [ha]
-          rw [hf] at hget
+          rw [ha] at hget
+          dsimp only [] at hget
           injection hget with hq
-          change hasVar (nthDef 0 vs' k') q = true at hvu
           rw [← hq, hasVar_singleton_iff] at hvu
           exact False.elim (huk_ne (nat_eq_of_beq hvu).symm)
         | false =>
-          have hf : List.find? (fun kv => kv.1 == a)
-              ((a0, [([v0], (1 : Int))]) :: List.zip ins' (vs'.map (fun u => [([u], 1)]))) =
-              List.find? (fun kv => kv.1 == a) (List.zip ins' (vs'.map (fun u => [([u], 1)]))) := by
-            unfold List.find?
-            change (match (a0 == a) with | true => _ | false => _) = _
-            rw [ha]
-          rw [hf] at hget
+          rw [ha] at hget
+          dsimp only [] at hget
           exact ih vs' hlen' hnd_vs' k' hk' a q hget hvu
 
 def witnessOutIdx (u : Nat) : Nat :=
@@ -1824,27 +1812,11 @@ theorem witnessOut_props (u : Nat) (hu : u < 32) :
     InList (witnessOutForVar u) expectedList4 ∧
     hasVar u (witnessOutForVar u) = true ∧
     witnessOutForVar u ≠ [([u], 1)] := by
-  have hall_prop : ∀ v, InList v symVars32 →
-      (decide (witnessOutIdx v < 16) &&
-       hasVar v (witnessOutForVar v) &&
-       !(isInputPoly v (witnessOutForVar v))) = true := by
-    have hc := checkWitnessOutAll32_true
-    unfold checkWitnessOutAll32 at hc
-    clear hu u
-    induction symVars32 with
-    | nil => intro _ h; cases h
-    | cons x rest ih =>
-      have hx := bool_and_left hc
-      have hr := bool_and_right hc
-      intro v hv
-      cases hv with
-      | inl heq => rw [heq]; exact hx
-      | inr hm => exact ih hr v hm
   have hu_in : InList u symVars32 := by
     have h1 := nthDef_inList 0 symVars32 u (by rw [symVars32_length]; exact hu)
     rw [nthDef_symVars32 u hu] at h1
     exact h1
-  have hp := hall_prop u hu_in
+  have hp := list_all_inList checkWitnessOutAll32_true u hu_in
   have hp12 := bool_and_left hp
   have hc1 := lt_16_of_decide (bool_and_left hp12)
   have hc2 := bool_and_right hp12

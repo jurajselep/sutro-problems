@@ -61,7 +61,7 @@ EXPECTED    LB from 0 -> >= 187 with probability 0.95
 PROBE       Compile `TierDecomp.lean` + `ExitAndInputs.lean` in < 4 minutes.
 KILL RULE   Stop/split if proof exceeds 350 lines without compiling in 6 minutes.
 OWNER       lane lb_foundation
-STATUS      funded
+STATUS      kept (LB: 0 -> 187 in snapshot snap_0003_7bf91daf_8033762e)
 
 BET LB-2    GF(2) Exterior/Multilinear Homomorphism + Multiplicative & Additive Complexity Lower Bound in Lean 4
 BOTTLENECK  Unaccounted internal instruction reads beyond the 32 input first-reads (`260 - 48 = 212` remaining reads in `best_667`!).

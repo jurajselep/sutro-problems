@@ -54,7 +54,7 @@ theorem inPool_to_quadSpan_muls {mulProds stack : List Poly}
         intro ms
         induction ms with
         | nil => rfl
-        | cons _ rms ihr => unfold evalXorList; rw [ihr]; rfl
+        | cons _ rms ihr => dsimp only [List.map, evalXorList]; rw [ihr]; rfl
       exact (hz0 mulProds).symm
     | inr hmw =>
       cases hmw with
@@ -220,18 +220,6 @@ theorem bool_eq_of_beq {a b : Bool} (h : (a == b) = true) : a = b := by
   · cases h
   · cases h
   · rfl
-
-theorem list_all_inList {α : Type _} {p : α → Bool} {xs : List α}
-    (hall : xs.all p = true) : ∀ x, InList x xs → p x = true := by
-  induction xs with
-  | nil => intro _ h; cases h
-  | cons a rs ihr =>
-    have ha := bool_and_left hall
-    have hrs := bool_and_right hall
-    intro x hx
-    cases hx with
-    | inl heq => rw [heq]; exact ha
-    | inr hm => exact ihr hrs x hm
 
 theorem f16_recover_Y {t : B4} (ht : InList t f16List) (Y : Nat → Nat → Bool) (k j : Nat) (hk : k < 4) :
     matMul4 (f16Mat (f16Inv t)) (matMul4 (f16Mat t) Y) k j = Y k j := by
@@ -438,7 +426,7 @@ theorem encSteps_len (t1 t2 : B4) (z : Nat → Bool) (sts : List OtherStep) :
       change (encSteps t1 t2 z rest).length = 0 + sumStepRank t1 t2 rest
       rw [ih]; omega
     | prodMul s1 s2 v1 v2 prod =>
-      unfold encSteps sumStepRank stepRank
+      dsimp only [encSteps, sumStepRank, stepRank]
       rw [list_app_len, encMul_len, ih]
 
 theorem decSteps_encSteps (t1 t2 : B4) (z : Nat → Bool) (sts : List OtherStep)
@@ -455,7 +443,7 @@ theorem decSteps_encSteps (t1 t2 : B4) (z : Nat → Bool) (sts : List OtherStep)
     | prodMul s1 s2 v1 v2 prod =>
       have hst := hval (.prodMul s1 s2 v1 v2 prod) (Or.inl rfl)
       have hom := hst.2.2.2.2.2
-      unfold encSteps decSteps stepProds
+      dsimp only [encSteps, decSteps, stepProds]
       rw [decMul_encMul, ih (fun s hs => hval s (Or.inr hs))]
       dsimp only [List.map]
       rw [hom z (zA t1), hom z (zB t2)]
@@ -497,6 +485,18 @@ theorem list32_ext {v : List Bool} (hv : v.length = 32) :
   cases v32 with
   | nil => rfl
   | cons _ _ => simp only [List.length_cons] at hv; omega
+
+theorem matMul4_congr_left (F H G : Nat → Nat → Bool) (r c : Nat)
+    (h : ∀ k, k < 4 → F r k = H r k) :
+    matMul4 F G r c = matMul4 H G r c := by
+  unfold matMul4
+  rw [h 0 (by omega), h 1 (by omega), h 2 (by omega), h 3 (by omega)]
+
+theorem matMul4_congr_right (G F H : Nat → Nat → Bool) (r c : Nat)
+    (h : ∀ k, k < 4 → F k c = H k c) :
+    matMul4 G F r c = matMul4 G H r c := by
+  unfold matMul4
+  rw [h 0 (by omega), h 1 (by omega), h 2 (by omega), h 3 (by omega)]
 
 open Classical in
 theorem sumStepRank_ge_32 {t1 t2 : B4}
@@ -557,9 +557,7 @@ theorem sumStepRank_ge_32 {t1 t2 : B4}
         have hrow_eq : matMul4 (fun i j => dotBool (getC i j) ((decSteps t1 t2 sts (enc v)).2))
             (f16Mat (f16Inv t2)) (u / 4) (u % 4) =
             matMul4 (matMul4 (xMatOfVec32 v) (f16Mat t2)) (f16Mat (f16Inv t2)) (u / 4) (u % 4) := by
-          unfold matMul4
-          rw [hXB (u / 4) 0 hi (by omega), hXB (u / 4) 1 hi (by omega),
-              hXB (u / 4) 2 hi (by omega), hXB (u / 4) 3 hi (by omega)]
+          exact matMul4_congr_left _ _ _ _ _ (fun k hk => hXB (u / 4) k hi hk)
         rw [hrow_eq, f16_recover_X ht2 (xMatOfVec32 v) (u / 4) (u % 4) hk]
         unfold xMatOfVec32
         have heq_u : 4 * (u / 4) + (u % 4) = u := by omega
@@ -572,9 +570,7 @@ theorem sumStepRank_ge_32 {t1 t2 : B4}
             ((u - 16) / 4) ((u - 16) % 4) =
             matMul4 (f16Mat (f16Inv t1)) (matMul4 (f16Mat t1) (yMatOfVec32 v))
               ((u - 16) / 4) ((u - 16) % 4) := by
-          unfold matMul4
-          rw [hAY 0 ((u - 16) % 4) (by omega) hj, hAY 1 ((u - 16) % 4) (by omega) hj,
-              hAY 2 ((u - 16) % 4) (by omega) hj, hAY 3 ((u - 16) % 4) (by omega) hj]
+          exact matMul4_congr_right _ _ _ _ _ (fun k hk => hAY k ((u - 16) % 4) hk hj)
         rw [hcol_eq, f16_recover_Y ht1 (yMatOfVec32 v) ((u - 16) / 4) ((u - 16) % 4) hk]
         unfold yMatOfVec32
         have heq_u : 16 + 4 * ((u - 16) / 4) + ((u - 16) % 4) = u := by omega
@@ -650,6 +646,17 @@ theorem sumList_add {α : Type _} (f g : α → Nat) (xs : List α) :
     rw [ihr]
     omega
 
+theorem sumList_congr {α : Type _} {f g : α → Nat} (xs : List α) (h : ∀ x, f x = g x) :
+    sumList f xs = sumList g xs := by
+  induction xs with
+  | nil => rfl
+  | cons a rs ihr => unfold sumList; rw [h a, ihr]
+
+theorem sumList_zero {α : Type _} (xs : List α) : sumList (fun _ => 0) xs = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons _ rs ihr => unfold sumList; rw [ihr]
+
 theorem sumStepsWeight_eq_double_sum (sts : List OtherStep) :
     sumList (fun t1 => sumList (fun t2 => sumStepRank t1 t2 sts) f16List) f16List =
       sumStepsWeight sts := by
@@ -664,7 +671,7 @@ theorem sumStepsWeight_eq_double_sum (sts : List OtherStep) :
     have houter : sumList (fun t1 => sumList (fun t2 => sumStepRank t1 t2 (st :: rest)) f16List) f16List =
         sumList (fun t1 => sumList (fun t2 => stepRank t1 t2 st) f16List +
           sumList (fun t2 => sumStepRank t1 t2 rest) f16List) f16List := by
-      congr 1; funext t1; exact hinner t1
+      exact sumList_congr f16List hinner
     rw [houter, sumList_add, ih]
     rfl
 
@@ -784,12 +791,11 @@ theorem sum_singleScore_eq (a2 a1 : Bool) (fB : B4 → Bool × Bool) (ts : List 
   | nil =>
     cases a2 <;> cases a1 <;> rfl
   | cons t2 rts ih =>
-    unfold sumList countPairsList
+    dsimp only [sumList, countPairsList]
     rw [ih]
     obtain ⟨b00, b01, b10, b11⟩ := countPairsList fB rts
     cases hb : fB t2 with
     | mk b2 b1 =>
-      dsimp only []
       cases a2 <;> cases a1 <;> cases b2 <;> cases b1 <;>
         (dsimp only [rank2x2, singleScore]; omega)
 
@@ -797,19 +803,19 @@ theorem double_sum_eq_pairScore (fA fB : B4 → Bool × Bool) (ts1 ts2 : List B4
     sumList (fun t1 => sumList (fun t2 => rank2x2 (fA t1).1 (fA t1).2 (fB t2).1 (fB t2).2) ts2) ts1 =
       pairScore (countPairsList fA ts1) (countPairsList fB ts2) := by
   induction ts1 with
-  | nil => rfl
+  | nil =>
+    dsimp only [sumList, countPairsList, pairScore]
+    omega
   | cons t1 rts1 ih =>
-    unfold sumList countPairsList
+    dsimp only [sumList, countPairsList]
     rw [sum_singleScore_eq (fA t1).1 (fA t1).2 fB ts2, ih]
-    obtain ⟨a00, a01, a10, a11⟩ := countPairsList fA rts1
-    cases ha : fA t1 with
-    | mk a2 a1 =>
-      dsimp only [pairScore]
-      cases a2 <;> cases a1
-      · rw [nat_succ_mul a00]; omega
-      · rw [nat_succ_mul a01]; omega
-      · rw [nat_succ_mul a10]; omega
-      · rw [nat_succ_mul a11]; omega
+    rcases countPairsList fA rts1 with ⟨a00, a01, a10, a11⟩
+    rcases fA t1 with ⟨a2, a1⟩
+    cases a2 <;> cases a1 <;> dsimp only [pairScore]
+    · rw [nat_succ_mul a00]; omega
+    · rw [nat_succ_mul a01]; omega
+    · rw [nat_succ_mul a10]; omega
+    · rw [nat_succ_mul a11]; omega
 
 def allowedDists : List Dist4 :=
   [(15, 0, 0, 0), (7, 8, 0, 0), (7, 0, 8, 0), (7, 0, 0, 8), (3, 4, 4, 4)]
@@ -874,7 +880,7 @@ theorem inDistList_to_inList {d : Dist4} {ds : List Dist4}
   induction ds with
   | nil => cases hc
   | cons a rs ihr =>
-    unfold inDistList at hc
+    dsimp only [inDistList] at hc
     cases hda : (d == a) with
     | true => exact Or.inl (dist_eq_of_beq hda)
     | false =>
@@ -887,15 +893,13 @@ theorem le_of_sub_beq_zero {a b : Nat} (h : ((a - b) == 0) = true) : a ≤ b := 
 
 theorem linEval_zA_singleton_ge16 {u : Nat} (hu : 16 ≤ u) (t : B4) :
     linEval (zA t) [([u], 1)] = false := by
-  unfold linEval polyHom linTerm zA
-  rw [if_neg (by omega), bxor_false_right]
-  rfl
+  dsimp only [linEval, polyHom, linTerm, zA, intOdd]
+  rw [if_neg (by omega), bxor_false_right]; rfl
 
 theorem linEval_zB_singleton_lt16 {u : Nat} (hu : u < 16) (t : B4) :
     linEval (zB t) [([u], 1)] = false := by
-  unfold linEval polyHom linTerm zB
-  rw [if_neg (by omega), bxor_false_right]
-  rfl
+  dsimp only [linEval, polyHom, linTerm, zB, intOdd]
+  rw [if_neg (by omega), bxor_false_right]; rfl
 
 theorem stepWeight_prodMul_bounds (s1 s2 : Nat) (v1 v2 prod : Poly) :
     stepWeight (.prodMul s1 s2 v1 v2 prod) ≤ 312 ∧
@@ -922,8 +926,8 @@ theorem stepWeight_prodMul_bounds (s1 s2 : Nat) (v1 v2 prod : Poly) :
                 (distB4 b2_0 b2_1 b2_2 b2_3 b1_0 b1_1 b1_2 b1_3) := by
     unfold stepWeight stepRank distB4
     rw [← double_sum_eq_pairScore]
-    congr 1; funext t1
-    congr 1; funext t2
+    apply sumList_congr f16List; intro t1
+    apply sumList_congr f16List; intro t2
     rw [← linEval_zA_eq_linB4 v2 t1, ← linEval_zA_eq_linB4 v1 t1,
         ← linEval_zB_eq_linB4 v2 t2, ← linEval_zB_eq_linB4 v1 t2]
   rw [hsw]
@@ -981,6 +985,7 @@ theorem stepWeight_prodMul_bounds (s1 s2 : Nat) (v1 v2 prod : Poly) :
             linEval_zB_singleton_lt16 hu1, linEval_zB_singleton_lt16 hu1,
             linEval_zB_singleton_lt16 hu1, linEval_zB_singleton_lt16 hu1]
         exact distB4_zero_both
+      change pairScore dA dB ≤ 240
       rw [hdB_z0]
       exact le_of_sub_beq_zero (list_all_inList check_pairScore_z0_right_240 dA hdA_all)
     · have hdB_pure : InList dB pureDists := by
@@ -1019,6 +1024,7 @@ theorem stepWeight_prodMul_bounds (s1 s2 : Nat) (v1 v2 prod : Poly) :
             linEval_zA_singleton_ge16 huge1, linEval_zA_singleton_ge16 huge1,
             linEval_zA_singleton_ge16 huge1, linEval_zA_singleton_ge16 huge1]
         exact distB4_zero_both
+      change pairScore dA dB ≤ 240
       rw [hdA_z0]
       exact le_of_sub_beq_zero (list_all_inList check_pairScore_z0_left_240 dB hdB_all)
 
@@ -1033,20 +1039,17 @@ theorem filterKeep_partition_len {α : Type _} (p : α → Bool) (xs : List α) 
   induction xs with
   | nil => rfl
   | cons x rs ihr =>
-    unfold filterKeep
+    let q : α → Bool := fun y => !(p y)
+    change (x :: rs).length = (if p x then x :: filterKeep p rs else filterKeep p rs).length +
+      (if q x then x :: filterKeep q rs else filterKeep q rs).length
+    have hqx : q x = !(p x) := rfl
     cases px : p x with
     | true =>
-      rw [ite_true_bool px]
-      have hnpx : (!(true : Bool)) = false := rfl
-      rw [ite_false_bool hnpx]
-      simp only [List.length_cons]
-      omega
+      rw [px] at hqx; have hqf : q x = false := hqx; rw [if_true_eq, hqf, if_false_eq]
+      simp only [List.length_cons]; dsimp only [q] at *; omega
     | false =>
-      rw [ite_false_bool px]
-      have hnpx : (!(false : Bool)) = true := rfl
-      rw [ite_true_bool hnpx]
-      simp only [List.length_cons]
-      omega
+      rw [px] at hqx; have hqt : q x = true := hqx; rw [if_false_eq, hqt, if_true_eq]
+      simp only [List.length_cons]; dsimp only [q] at *; omega
 
 theorem filterKeep_partition_countGt (k : Nat) (p : (Nat × Nat) → Bool) (xs : List (Nat × Nat)) :
     countGt k (xs.map Prod.snd) =
@@ -1055,24 +1058,18 @@ theorem filterKeep_partition_countGt (k : Nat) (p : (Nat × Nat) → Bool) (xs :
   induction xs with
   | nil => rfl
   | cons x rs ihr =>
-    unfold filterKeep
+    let q : (Nat × Nat) → Bool := fun y => !(p y)
+    change countGt k ((x :: rs).map Prod.snd) =
+      countGt k ((if p x then x :: filterKeep p rs else filterKeep p rs).map Prod.snd) +
+      countGt k ((if q x then x :: filterKeep q rs else filterKeep q rs).map Prod.snd)
+    have hqx : q x = !(p x) := rfl
     cases px : p x with
     | true =>
-      rw [ite_true_bool px]
-      have hnpx : (!(true : Bool)) = false := rfl
-      rw [ite_false_bool hnpx]
-      change gtNat k x.2 + countGt k (rs.map Prod.snd) =
-        (gtNat k x.2 + countGt k ((filterKeep p rs).map Prod.snd)) +
-        countGt k ((filterKeep (fun y => !(p y)) rs).map Prod.snd)
-      rw [ihr]; omega
+      rw [px] at hqx; have hqf : q x = false := hqx; rw [if_true_eq, hqf, if_false_eq]
+      dsimp only [List.map, countGt, q] at *; rw [ihr]; omega
     | false =>
-      rw [ite_false_bool px]
-      have hnpx : (!(false : Bool)) = true := rfl
-      rw [ite_true_bool hnpx]
-      change gtNat k x.2 + countGt k (rs.map Prod.snd) =
-        countGt k ((filterKeep p rs).map Prod.snd) +
-        (gtNat k x.2 + countGt k ((filterKeep (fun y => !(p y)) rs).map Prod.snd))
-      rw [ihr]; omega
+      rw [px] at hqx; have hqt : q x = true := hqx; rw [if_false_eq, hqt, if_true_eq]
+      dsimp only [List.map, countGt, q] at *; rw [ihr]; omega
 
 theorem inList_filterKeep_iff {α : Type _} (p : α → Bool) (xs : List α) (y : α) :
     InList y (filterKeep p xs) ↔ (InList y xs ∧ p y = true) := by
@@ -1080,10 +1077,10 @@ theorem inList_filterKeep_iff {α : Type _} (p : α → Bool) (xs : List α) (y 
   | nil =>
     exact ⟨(fun h => by cases h), (fun ⟨h, _⟩ => by cases h)⟩
   | cons x rs ihr =>
-    unfold filterKeep
+    dsimp only [filterKeep]
     cases px : p x with
     | true =>
-      rw [ite_true_bool px]
+      rw [if_true_eq]
       constructor
       · intro h
         cases h with
@@ -1096,7 +1093,7 @@ theorem inList_filterKeep_iff {α : Type _} (p : α → Bool) (xs : List α) (y 
         | inl heq => exact Or.inl heq
         | inr hm => exact Or.inr ((ihr).mpr ⟨hm, h2⟩)
     | false =>
-      rw [ite_false_bool px]
+      rw [if_false_eq]
       constructor
       · intro hm
         obtain ⟨h1, h2⟩ := (ihr).mp hm
@@ -1113,13 +1110,14 @@ theorem nodup_snd_filterKeep (p : (Nat × Nat) → Bool) {xs : List (Nat × Nat)
   | nil => trivial
   | cons x rs ihr =>
     obtain ⟨hne_x, hnd_rs⟩ := hnd
-    unfold filterKeep
+    dsimp only [filterKeep]
     cases px : p x with
     | false =>
-      rw [ite_false_bool px]
+      rw [if_false_eq]
       exact ihr hnd_rs
     | true =>
-      rw [ite_true_bool px]
+      rw [if_true_eq]
+      dsimp only [List.map]
       refine ⟨?_, ihr hnd_rs⟩
       intro y hy
       obtain ⟨ua, hua_fk, hy_eq⟩ := (inList_map_iff Prod.snd (filterKeep p rs) y).mp hy
@@ -1129,17 +1127,16 @@ theorem nodup_snd_filterKeep (p : (Nat × Nat) → Bool) {xs : List (Nat × Nat)
 
 theorem contains_nat_to_inList {a : Nat} {rs : List Nat} (hc : rs.contains a = true) :
     InList a rs := by
+  unfold List.contains at hc
   induction rs with
   | nil => cases hc
   | cons r rs' ihr =>
-    by_cases har : a = r
-    · exact Or.inl har
-    · cases hrc : rs'.contains a with
-      | true => exact Or.inr (ihr hrc)
-      | false =>
-        have hf : (r :: rs').contains a = false := by simp [har, Ne.symm har, hrc]
-        rw [hf] at hc
-        cases hc
+    unfold List.elem at hc
+    cases har : (a == r) with
+    | true => exact Or.inl (nat_eq_of_beq har)
+    | false =>
+      rw [har] at hc
+      exact Or.inr (ihr hc)
 
 theorem countGt_zero_eq_len {rs : List Nat} (hpos : ∀ r, InList r rs → 1 ≤ r) :
     countGt 0 rs = rs.length := by
@@ -1152,7 +1149,9 @@ theorem countGt_zero_eq_len {rs : List Nat} (hpos : ∀ r, InList r rs → 1 ≤
     simp only [List.length_cons]
     omega
 
-theorem stepWeight_nonMul (rs : List Nat) : stepWeight (.nonMul rs) = 0 := rfl
+theorem stepWeight_nonMul (rs : List Nat) : stepWeight (.nonMul rs) = 0 := by
+  unfold stepWeight
+  simp only [stepRank, sumList_zero]
 
 theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat))
     (hval : ∀ st, InList st sts → stepValid st)
@@ -1165,7 +1164,8 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
   | nil =>
     cases active with
     | nil =>
-      exact ⟨(fun _ h => by cases h), (by decide)⟩
+      exact ⟨(fun _ h => by cases h),
+        (by simp only [sumStepsWeight, List.length_nil, List.map, allOtherReads, countGt]; omega)⟩
     | cons ua _ =>
       obtain ⟨_, hst_nil, _⟩ := hmatch ua (Or.inl rfl)
       cases hst_nil
@@ -1184,7 +1184,7 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
       obtain ⟨st', hst', hm'⟩ := hmatch ua hua_act
       cases hst' with
       | inl heq =>
-        rw [← heq] at hm'
+        rw [heq] at hm'
         rw [hp_false] at hm'
         cases hm'
       | inr hr => exact ⟨st', hr, hm'⟩
@@ -1197,7 +1197,7 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
       | nonMul rs =>
         exact contains_nat_to_inList hm
       | prodMul s1 s2 v1 v2 prod =>
-        unfold stepMatchesInput at hm
+        dsimp only [stepMatchesInput] at hm
         cases h1 : ((s1 == ua.2) && isInputPoly ua.1 v1) with
         | true =>
           exact Or.inl (nat_eq_of_beq (bool_and_left h1)).symm
@@ -1225,7 +1225,7 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
       cases st with
       | nonMul rs =>
         rw [stepWeight_nonMul]
-        unfold stepReads
+        dsimp only [stepReads]
         unfold stepValid at hst_val
         have hsub_rs : ∀ a, InList a (hit.map Prod.snd) → InList a rs := by
           intro a ha
@@ -1243,11 +1243,10 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
       | prodMul s1 s2 v1 v2 prod =>
         obtain ⟨hs1, hs2, hsne, _, _, _⟩ := hst_val
         obtain ⟨h312, h268, h240⟩ := stepWeight_prodMul_bounds s1 s2 v1 v2 prod
-        unfold stepReads
+        dsimp only [stepReads]
         have hc0_2 : countGt 0 [s1, s2] = 2 := by
-          unfold countGt gtNat
+          simp only [countGt, gtNat]
           rw [if_pos (by omega : 0 < s1), if_pos (by omega : 0 < s2)]
-          rfl
         have hc1_ge1 : 1 ≤ countGt 1 [s1, s2] := by
           simp only [countGt, gtNat]
           by_cases hgt1 : 1 < s1
@@ -1267,7 +1266,7 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
           intro ua hua
           have hm : stepMatchesInput ua.1 ua.2 (.prodMul s1 s2 v1 v2 prod) = true :=
             ((inList_filterKeep_iff p active ua).mp hua).2
-          unfold stepMatchesInput at hm
+          dsimp only [stepMatchesInput] at hm
           cases h1 : ((s1 == ua.2) && isInputPoly ua.1 v1) with
           | true =>
             exact Or.inl ⟨nat_eq_of_beq (bool_and_left h1), eq_inputPoly_of_true (bool_and_right h1)⟩
@@ -1276,7 +1275,8 @@ theorem active_accounting_ind (sts : List OtherStep) (active : List (Nat × Nat)
             exact Or.inr ⟨nat_eq_of_beq (bool_and_left hm), eq_inputPoly_of_true (bool_and_right hm)⟩
         cases hhit : hit with
         | nil =>
-          simp only [List.length_nil, List.map, countGt]
+          rw [hc0_2]
+          change stepWeight (OtherStep.prodMul s1 s2 v1 v2 prod) + 28 * 0 + 148 * 0 ≤ 148 * (2 + countGt 1 [s1, s2])
           omega
         | cons ua1 rhit1 =>
           have hua1_in : InList ua1 hit := by rw [hhit]; exact Or.inl rfl

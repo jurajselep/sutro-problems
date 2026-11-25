@@ -52,12 +52,13 @@ private theorem zip_props (xs ys : List Nat) (hlen : xs.length = ys.length) :
 
 theorem matmul_4x4_lower_bound : ∀ p : Program, ValidMatmul4x4 p → p.cost ≥ bestLBScore := by
   intro p hvalid
-  unfold ValidMatmul4x4 scoreMatmul at hvalid
+  dsimp only [ValidMatmul4x4, scoreMatmul] at hvalid
   cases hsim : simulate p (symbolicInputs 4) with
   | none => rw [hsim] at hvalid; cases hvalid
   | some pair =>
     obtain ⟨actual, simCost⟩ := pair
     rw [hsim] at hvalid
+    dsimp only [] at hvalid
     cases hact_beq : (actual == expectedMatmulOutputs 4) with
     | false => rw [ite_false_bool hact_beq] at hvalid; cases hvalid
     | true =>
@@ -65,7 +66,7 @@ theorem matmul_4x4_lower_bound : ∀ p : Program, ValidMatmul4x4 p → p.cost �
       have hact_eq : actual = expectedList4 :=
         listPoly_eq_of_beq_coeffOne expectedList4_allCoeffOne hact_beq
       rw [hact_eq] at hsim
-      unfold simulate at hsim
+      dsimp only [simulate] at hsim
       cases hlen_ne : (p.inputs.length != (symbolicInputs 4).length) with
       | true => rw [ite_true_bool hlen_ne] at hsim; cases hsim
       | false =>
@@ -86,12 +87,12 @@ theorem matmul_4x4_lower_bound : ∀ p : Program, ValidMatmul4x4 p → p.cost �
             rw [ite_false_bool hdist_neg] at hsim
             have hin_nd : NoDupN p.inputs :=
               allDistinct_to_NoDupN (bool_not_eq_false hdist_neg)
-            dsimp only [] at hsim
             cases hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops with
             | none => rw [hrun] at hsim; cases hsim
             | some rpair =>
               obtain ⟨finalMem, opsCost⟩ := rpair
               rw [hrun] at hsim
+              dsimp only [] at hsim
               -- 1. Exit cost ≥ 50 and all 16 expected outputs reside in `finalMem`
               obtain ⟨hexit50, hout_mem⟩ := exitCost_ge_50 hsim
               -- 2. Single-pass trace decomposition of `p.ops`
@@ -151,7 +152,6 @@ theorem matmul_4x4_lower_bound : ∀ p : Program, ValidMatmul4x4 p → p.cost �
                 have hk32 : k < 32 := by rw [symVars32_length] at hk_sym; exact hk_sym
                 have hk_in : k < p.inputs.length := by rw [hin_len]; exact hk32
                 have hinit_k := initMem_var_unique p.inputs symVars32 hsym_eq_in.symm hnd_sym k hk_in
-                dsimp only [] at hinit_k
                 rw [nthDef_symVars32 k hk32] at hinit_k hua_eq
                 rw [hua_eq]
                 cases hinv_all k (nthDef 0 p.inputs k) hinit_k with

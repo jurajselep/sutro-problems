@@ -29,25 +29,52 @@ theorem bxor_and_distrib_right (a b c : Bool) :
     (bxor a b && c) = bxor (a && c) (b && c) := by
   cases a <;> cases b <;> cases c <;> rfl
 
+theorem beq_false_of_ne' {α : Type} [BEq α] [LawfulBEq α] {x y : α} (h : x ≠ y) :
+    (x == y) = false := by
+  cases hxy : (x == y)
+  · rfl
+  · exact False.elim (h (eq_of_beq hxy))
+
+theorem beq_true_of_eq' {α : Type} [BEq α] [LawfulBEq α] {x y : α} (h : x = y) :
+    (x == y) = true := by
+  subst h; exact LawfulBEq.rfl
+
 def b2n (b : Bool) : Nat := if b then 1 else 0
+
+@[simp] theorem b2n_true : b2n true = 1 := rfl
+@[simp] theorem b2n_false : b2n false = 0 := rfl
+
+theorem b2n_decide_pos {P : Prop} [Decidable P] (h : P) : b2n (decide P) = 1 := by
+  rw [decide_eq_true h]; rfl
+
+theorem b2n_decide_neg {P : Prop} [Decidable P] (h : ¬ P) : b2n (decide P) = 0 := by
+  rw [decide_eq_false h]; rfl
 
 /-- Power of 2 defined directly by structural recursion. -/
 def pow2 : Nat → Nat
   | 0 => 1
   | n + 1 => 2 * pow2 n
 
+@[simp] theorem pow2_zero : pow2 0 = 1 := rfl
+@[simp] theorem pow2_succ (n : Nat) : pow2 (n + 1) = 2 * pow2 n := rfl
+
 theorem pow2_pos (n : Nat) : 0 < pow2 n := by
   induction n with
-  | zero => decide
-  | succ _ ih => unfold pow2; omega
+  | zero => simp
+  | succ n ih => rw [pow2_succ]; omega
 
 theorem pow2_strict_mono {a b : Nat} (h : a < b) : pow2 a < pow2 b := by
-  induction h with
-  | refl =>
-    have := pow2_pos a
-    unfold pow2; omega
-  | step _ ih =>
-    unfold pow2; omega
+  induction b with
+  | zero => omega
+  | succ b ih =>
+    rw [pow2_succ]
+    by_cases hab : a = b
+    · subst hab
+      have hp := pow2_pos a
+      omega
+    · have hlt : a < b := by omega
+      have ihb := ih hlt
+      omega
 
 theorem le_of_pow2_le {a b : Nat} (h : pow2 a ≤ pow2 b) : a ≤ b := by
   by_cases hab : a ≤ b
@@ -57,80 +84,88 @@ theorem le_of_pow2_le {a b : Nat} (h : pow2 a ≤ pow2 b) : a ≤ b := by
     omega
 
 /-- Finite Pigeonhole (Surjection form): if `[0..N)` surjects onto `[0..M)`, then `M ≤ N`. -/
-theorem surj_le : ∀ (N M : Nat) (f : Nat → Nat),
-    (∀ y, y < M → ∃ x, x < N ∧ f x = y) → M ≤ N
-  | 0, M, f, h => by
+theorem surj_le (N : Nat) : ∀ (M : Nat) (f : Nat → Nat),
+    (∀ y, y < M → ∃ x, x < N ∧ f x = y) → M ≤ N := by
+  induction N with
+  | zero =>
+    intro M f h
     by_cases hM : M = 0
     · omega
     · obtain ⟨x, hx, _⟩ := h 0 (by omega)
       omega
-  | N + 1, M, f, h => by
-    match M with
-    | 0 => omega
-    | M' + 1 =>
+  | succ N ih =>
+    intro M f h
+    cases M with
+    | zero => omega
+    | succ M' =>
       let f' : Nat → Nat := fun x => if f x = M' then f N else f x
       have h' : ∀ y, y < M' → ∃ x, x < N ∧ f' x = y := by
         intro y hy
         obtain ⟨x, hx, hfx⟩ := h y (by omega)
         by_cases hxN : x < N
         · refine ⟨x, hxN, ?_⟩
-          simp only [f']
-          split
-          · next hEq => omega
-          · exact hfx
+          dsimp [f']
+          by_cases hEq : f x = M'
+          · omega
+          · rw [if_neg hEq]; exact hfx
         · have hxEq : x = N := by omega
           subst hxEq
           obtain ⟨x0, hx0, hfx0⟩ := h M' (by omega)
           have hx0N : x0 < N := by
             by_cases hc : x0 < N
             · exact hc
-            · have : x0 = N := by omega
-              subst this; omega
+            · have hEq0 : x0 = N := by omega
+              subst hEq0; omega
           refine ⟨x0, hx0N, ?_⟩
-          simp only [f', hfx0, ↓reduceIte, hfx]
-      have ih := surj_le N M' f' h'
+          dsimp [f']
+          rw [if_pos hfx0]
+          exact hfx
+      have hle := ih M' f' h'
       omega
 
 /-- Finite Pigeonhole (Injection form): if `[0..M)` injects into `[0..N)`, then `M ≤ N`. -/
-theorem inj_le : ∀ (N M : Nat) (g : Nat → Nat),
+theorem inj_le (N : Nat) : ∀ (M : Nat) (g : Nat → Nat),
     (∀ i, i < M → g i < N) →
     (∀ i j, i < M → j < M → g i = g j → i = j) →
-    M ≤ N
-  | 0, M, g, hb, _ => by
+    M ≤ N := by
+  induction N with
+  | zero =>
+    intro M g hb _
     by_cases hM : M = 0
     · omega
     · have := hb 0 (by omega); omega
-  | N + 1, M, g, hb, hinj => by
-    match M with
-    | 0 => omega
-    | M' + 1 =>
+  | succ N ih =>
+    intro M g hb hinj
+    cases M with
+    | zero => omega
+    | succ M' =>
       let g' : Nat → Nat := fun i => if g i = N then g M' else g i
       have hb' : ∀ i, i < M' → g' i < N := by
         intro i hi
         have hi_lt := hb i (by omega)
-        simp only [g']
-        split
-        · next hEq =>
+        dsimp [g']
+        by_cases hEq : g i = N
+        · rw [if_pos hEq]
           have hM_lt := hb M' (by omega)
           by_cases hM_eq : g M' = N
           · have := hinj i M' (by omega) (by omega) (by omega)
             omega
           · omega
-        · next hNe => omega
+        · rw [if_neg hEq]; omega
       have hinj' : ∀ i j, i < M' → j < M' → g' i = g' j → i = j := by
         intro i j hi hj heq
-        simp only [g'] at heq
-        split at heq <;> split at heq
-        · next hiN hjN =>
-          exact hinj i j (by omega) (by omega) (by omega)
-        · next hiN hjN =>
+        dsimp [g'] at heq
+        by_cases hiN : g i = N <;> by_cases hjN : g j = N
+        · exact hinj i j (by omega) (by omega) (by omega)
+        · rw [if_pos hiN, if_neg hjN] at heq
           have := hinj M' j (by omega) (by omega) heq
           omega
-        · next hiN hjN =>
+        · rw [if_neg hiN, if_pos hjN] at heq
           have := hinj i M' (by omega) (by omega) heq
           omega
-        · exact hinj i j (by omega) (by omega) heq
-      have ih := inj_le N M' g' hb' hinj'
+        · rw [if_neg hiN, if_neg hjN] at heq
+          exact hinj i j (by omega) (by omega) heq
+      have hle := ih M' g' hb' hinj'
       omega
 
 /-- Duplicate-free predicate defined structurally. -/
@@ -144,26 +179,85 @@ def nthDef {α : Type} (d : α) : List α → Nat → α
   | x :: _, 0 => x
   | _ :: xs, i + 1 => nthDef d xs i
 
-theorem nthDef_mem {α : Type} (d : α) : ∀ (xs : List α) (i : Nat),
-    i < xs.length → nthDef d xs i ∈ xs
-  | [], _, h => by simp at h
-  | x :: _, 0, _ => List.Mem.head _
-  | _ :: xs, i + 1, h => List.Mem.tail _ (nthDef_mem d xs i (by simp at h; omega))
+@[simp] theorem nthDef_nil {α : Type} (d : α) (i : Nat) : nthDef d [] i = d := rfl
+@[simp] theorem nthDef_zero {α : Type} (d : α) (x : α) (xs : List α) : nthDef d (x :: xs) 0 = x := rfl
+@[simp] theorem nthDef_succ {α : Type} (d : α) (x : α) (xs : List α) (i : Nat) :
+    nthDef d (x :: xs) (i + 1) = nthDef d xs i := rfl
 
-theorem nthDef_inj_of_noDup {α : Type} (d : α) : ∀ (xs : List α),
-    NoDup xs → ∀ i j, i < xs.length → j < xs.length → nthDef d xs i = nthDef d xs j → i = j
-  | [], _, i, _, hi, _, _ => by simp at hi
-  | x :: xs, ⟨hx, hnd⟩, 0, 0, _, _, _ => rfl
-  | x :: xs, ⟨hx, _⟩, 0, j + 1, _, hj, heq => by
-    have hmem := nthDef_mem d xs j (by simp at hj; omega)
-    rw [← heq] at hmem
-    exact False.elim (hx hmem)
-  | x :: xs, ⟨hx, _⟩, i + 1, 0, hi, _, heq => by
-    have hmem := nthDef_mem d xs i (by simp at hi; omega)
-    rw [heq] at hmem
-    exact False.elim (hx hmem)
-  | _ :: xs, ⟨_, hnd⟩, i + 1, j + 1, hi, hj, heq => by
-    have := nthDef_inj_of_noDup d xs hnd i j (by simp at hi; omega) (by simp at hj; omega) heq
+theorem nthDef_mem {α : Type} (d : α) (xs : List α) : ∀ (i : Nat),
+    i < xs.length → nthDef d xs i ∈ xs := by
+  induction xs with
+  | nil => intro i hi; simp at hi
+  | cons x xs ih =>
+    intro i hi
+    cases i with
+    | zero => exact List.Mem.head _
+    | succ i' =>
+      simp only [List.length_cons] at hi
+      exact List.Mem.tail _ (ih i' (by omega))
+
+theorem exists_nthDef_of_mem {α : Type} (d : α) {w : α} :
+    ∀ (xs : List α), w ∈ xs → ∃ i, i < xs.length ∧ nthDef d xs i = w := by
+  intro xs
+  induction xs with
+  | nil => intro hw; cases hw
+  | cons u us ih =>
+    intro hw
+    cases hw with
+    | head => exact ⟨0, by simp, rfl⟩
+    | tail _ hm =>
+      obtain ⟨i, hi, heq⟩ := ih hm
+      exact ⟨i + 1, by simp only [List.length_cons]; omega, heq⟩
+
+theorem nthDef_inj_of_noDup {α : Type} (d : α) (xs : List α) (hnd : NoDup xs) :
+    ∀ i j, i < xs.length → j < xs.length → nthDef d xs i = nthDef d xs j → i = j := by
+  induction xs with
+  | nil => intro i _ hi _ _; simp at hi
+  | cons x xs ih =>
+    rcases hnd with ⟨hx, hnd_tl⟩
+    intro i j hi hj heq
+    simp only [List.length_cons] at hi hj
+    cases i with
+    | zero =>
+      cases j with
+      | zero => rfl
+      | succ j' =>
+        simp only [nthDef_zero, nthDef_succ] at heq
+        have hmem := nthDef_mem d xs j' (by omega)
+        rw [← heq] at hmem
+        exact False.elim (hx hmem)
+    | succ i' =>
+      cases j with
+      | zero =>
+        simp only [nthDef_zero, nthDef_succ] at heq
+        have hmem := nthDef_mem d xs i' (by omega)
+        rw [heq] at hmem
+        exact False.elim (hx hmem)
+      | succ j' =>
+        simp only [nthDef_succ] at heq
+        have := ih hnd_tl i' j' (by omega) (by omega) heq
+        omega
+
+theorem noDup_of_nthDef_inj {α : Type} (d : α) :
+    ∀ (xs : List α),
+      (∀ i j, i < xs.length → j < xs.length → nthDef d xs i = nthDef d xs j → i = j) →
+      NoDup xs := by
+  intro xs
+  induction xs with
+  | nil => intro _; trivial
+  | cons x rest ih =>
+    intro hxs
+    refine ⟨?_, ih (fun i j hi hj he => by
+      have := hxs (i + 1) (j + 1)
+        (by simp only [List.length_cons]; omega)
+        (by simp only [List.length_cons]; omega) he
+      omega)⟩
+    intro hmem
+    obtain ⟨k, hk, he⟩ := exists_nthDef_of_mem d rest hmem
+    have h0k := hxs 0 (k + 1)
+      (by simp only [List.length_cons]; omega)
+      (by simp only [List.length_cons]; omega)
+      (by simp only [nthDef_zero, nthDef_succ]; exact he.symm)
     omega
 
 /-- Structural sum over a list. -/
@@ -171,60 +265,144 @@ def sumList {α : Type} (f : α → Nat) : List α → Nat
   | [] => 0
   | x :: xs => f x + sumList f xs
 
-theorem foldl_add_eq_sumList {α : Type} (f : α → Nat) :
-    ∀ (xs : List α) (init : Nat), xs.foldl (fun acc x => acc + f x) init = init + sumList f xs
-  | [], init => by simp [sumList]
-  | x :: xs, init => by
-    simp only [List.foldl_cons, sumList]
-    rw [foldl_add_eq_sumList f xs (init + f x)]
+@[simp] theorem sumList_nil {α : Type} (f : α → Nat) : sumList f [] = 0 := rfl
+@[simp] theorem sumList_cons {α : Type} (f : α → Nat) (x : α) (xs : List α) :
+    sumList f (x :: xs) = f x + sumList f xs := rfl
+
+theorem foldl_add_eq_sumList {α : Type} (f : α → Nat) (xs : List α) :
+    ∀ (init : Nat), xs.foldl (fun acc x => acc + f x) init = init + sumList f xs := by
+  induction xs with
+  | nil => intro init; simp
+  | cons x xs ih =>
+    intro init
+    simp only [List.foldl_cons, sumList_cons]
+    rw [ih (init + f x)]
     omega
 
-theorem sumList_add {α : Type} (f g : α → Nat) :
-    ∀ (xs : List α), sumList (fun x => f x + g x) xs = sumList f xs + sumList g xs
-  | [] => rfl
-  | _ :: xs => by simp only [sumList, sumList_add f g xs]; omega
+theorem sumList_add {α : Type} (f g : α → Nat) (xs : List α) :
+    sumList (fun x => f x + g x) xs = sumList f xs + sumList g xs := by
+  induction xs with
+  | nil => rfl
+  | cons _ xs ih => simp only [sumList_cons, ih]; omega
 
-theorem sumList_le {α : Type} (f g : α → Nat) :
-    ∀ (xs : List α), (∀ x ∈ xs, f x ≤ g x) → sumList f xs ≤ sumList g xs
-  | [], _ => Nat.le_refl 0
-  | x :: xs, h => by
-    simp only [sumList]
+theorem sumList_le {α : Type} (f g : α → Nat) (xs : List α)
+    (h : ∀ x ∈ xs, f x ≤ g x) : sumList f xs ≤ sumList g xs := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons x xs ih =>
+    simp only [sumList_cons]
     have h1 := h x (List.Mem.head _)
-    have h2 := sumList_le f g xs (fun y hy => h y (List.Mem.tail _ hy))
+    have h2 := ih (fun y hy => h y (List.Mem.tail _ hy))
     omega
 
-theorem sumList_append {α : Type} (f : α → Nat) :
-    ∀ (xs ys : List α), sumList f (xs ++ ys) = sumList f xs + sumList f ys
-  | [], _ => by simp [sumList]
-  | _ :: xs, ys => by simp only [List.cons_append, sumList, sumList_append f xs ys]; omega
+theorem sumList_append {α : Type} (f : α → Nat) (xs ys : List α) :
+    sumList f (xs ++ ys) = sumList f xs + sumList f ys := by
+  induction xs with
+  | nil => simp
+  | cons _ xs ih => simp only [List.cons_append, sumList_cons, ih]; omega
+
+theorem sumList_const {α : Type} (c : Nat) (xs : List α) :
+    sumList (fun _ => c) xs = c * xs.length := by
+  induction xs with
+  | nil => simp
+  | cons _ tl ih =>
+    simp only [sumList_cons, List.length_cons, ih, Nat.mul_add, Nat.mul_one]
+    omega
 
 /-- Count elements strictly above `S`. -/
 def countGt (S : Nat) (xs : List Nat) : Nat :=
   sumList (fun a => b2n (decide (a > S))) xs
 
-/-- Filter preserving `NoDup`. -/
-theorem mem_filter_imp {α : Type} (p : α → Bool) {x : α} :
-    ∀ {xs : List α}, x ∈ xs.filter p → x ∈ xs ∧ p x = true
-  | [], h => by simp at h
-  | y :: ys, h => by
-    simp only [List.filter] at h
-    split at h
-    · next hp =>
+theorem filter_cons_pos {α : Type} (p : α → Bool) (x : α) (xs : List α) (h : p x = true) :
+    (x :: xs).filter p = x :: xs.filter p := by
+  simp [List.filter, h]
+
+theorem filter_cons_neg {α : Type} (p : α → Bool) (x : α) (xs : List α) (h : p x = false) :
+    (x :: xs).filter p = xs.filter p := by
+  simp [List.filter, h]
+
+theorem filter_partition_length {α : Type} (p q : α → Bool) (xs : List α)
+    (hpq : ∀ x ∈ xs, q x = !(p x)) :
+    xs.length = (xs.filter p).length + (xs.filter q).length := by
+  induction xs with
+  | nil => rfl
+  | cons x tl ih =>
+    have h1 := hpq x (List.Mem.head _)
+    have iht := ih (fun y hy => hpq y (List.Mem.tail _ hy))
+    cases hpx : p x
+    · have hqx : q x = true := by rw [h1, hpx]; rfl
+      rw [filter_cons_neg p x tl hpx, filter_cons_pos q x tl hqx]
+      simp only [List.length_cons]
+      omega
+    · have hqx : q x = false := by rw [h1, hpx]; rfl
+      rw [filter_cons_pos p x tl hpx, filter_cons_neg q x tl hqx]
+      simp only [List.length_cons]
+      omega
+
+theorem filter_partition_sumList {α : Type} (f : α → Nat) (p q : α → Bool) (xs : List α)
+    (hpq : ∀ x ∈ xs, q x = !(p x)) :
+    sumList f xs = sumList f (xs.filter p) + sumList f (xs.filter q) := by
+  induction xs with
+  | nil => rfl
+  | cons x tl ih =>
+    have h1 := hpq x (List.Mem.head _)
+    have iht := ih (fun y hy => hpq y (List.Mem.tail _ hy))
+    cases hpx : p x
+    · have hqx : q x = true := by rw [h1, hpx]; rfl
+      rw [filter_cons_neg p x tl hpx, filter_cons_pos q x tl hqx]
+      simp only [sumList_cons]
+      omega
+    · have hqx : q x = false := by rw [h1, hpx]; rfl
+      rw [filter_cons_pos p x tl hpx, filter_cons_neg q x tl hqx]
+      simp only [sumList_cons]
+      omega
+
+theorem sumList_ge_filter {α : Type} (f : α → Nat) (p : α → Bool) (xs : List α) :
+    sumList f xs ≥ sumList f (xs.filter p) := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons x tl ih =>
+    cases hpx : p x
+    · rw [filter_cons_neg p x tl hpx]
+      simp only [sumList_cons]
+      omega
+    · rw [filter_cons_pos p x tl hpx]
+      simp only [sumList_cons]
+      omega
+
+theorem mem_filter_imp {α : Type} (p : α → Bool) {x : α} {xs : List α} :
+    x ∈ xs.filter p → x ∈ xs ∧ p x = true := by
+  induction xs with
+  | nil => intro h; simp at h
+  | cons y ys ih =>
+    intro h
+    cases hp : p y
+    · rw [filter_cons_neg p y ys hp] at h
+      obtain ⟨h1, h2⟩ := ih h
+      exact ⟨List.Mem.tail _ h1, h2⟩
+    · rw [filter_cons_pos p y ys hp] at h
       cases h with
       | head => exact ⟨List.Mem.head _, hp⟩
       | tail _ hm =>
-        obtain ⟨h1, h2⟩ := mem_filter_imp p hm
+        obtain ⟨h1, h2⟩ := ih hm
         exact ⟨List.Mem.tail _ h1, h2⟩
-    · obtain ⟨h1, h2⟩ := mem_filter_imp p h
-      exact ⟨List.Mem.tail _ h1, h2⟩
 
-theorem mem_filter_of {α : Type} (p : α → Bool) {x : α} :
-    ∀ {xs : List α}, x ∈ xs → p x = true → x ∈ xs.filter p
-  | [], h, _ => by cases h
-  | _ :: _, List.Mem.head _, hp => by simp [List.filter, hp]
-  | _ :: ys, List.Mem.tail _ hm, hp => by
-    simp only [List.filter]
-    split <;> simp [mem_filter_of p hm hp]
+theorem mem_filter_of {α : Type} (p : α → Bool) {x : α} {xs : List α} :
+    x ∈ xs → p x = true → x ∈ xs.filter p := by
+  induction xs with
+  | nil => intro h _; cases h
+  | cons y ys ih =>
+    intro h hp
+    cases h with
+    | head =>
+      rw [filter_cons_pos p x ys hp]
+      exact List.Mem.head _
+    | tail _ hm =>
+      cases hpy : p y
+      · rw [filter_cons_neg p y ys hpy]
+        exact ih hm hp
+      · rw [filter_cons_pos p y ys hpy]
+        exact List.Mem.tail _ (ih hm hp)
 
 def myFilterMap {α β : Type} (f : α → Option β) : List α → List β
   | [] => []
@@ -233,47 +411,63 @@ def myFilterMap {α β : Type} (f : α → Option β) : List α → List β
     | some y => y :: myFilterMap f xs
     | none => myFilterMap f xs
 
-theorem myFilterMap_len_le {α β : Type} (f : α → Option β) :
-    ∀ (xs : List α), (myFilterMap f xs).length ≤ xs.length
-  | [] => Nat.le_refl 0
-  | x :: xs => by
-    have ih := myFilterMap_len_le f xs
+theorem myFilterMap_len_le {α β : Type} (f : α → Option β) (xs : List α) :
+    (myFilterMap f xs).length ≤ xs.length := by
+  induction xs with
+  | nil => exact Nat.le_refl 0
+  | cons x xs ih =>
     simp only [myFilterMap, List.length_cons]
-    cases f x <;> simp <;> omega
+    cases f x with
+    | none => omega
+    | some _ => simp only [List.length_cons]; omega
 
-theorem mem_myFilterMap_of {α β : Type} (f : α → Option β) {x : α} {y : β} :
-    ∀ {xs : List α}, x ∈ xs → f x = some y → y ∈ myFilterMap f xs
-  | [], h, _ => by cases h
-  | _ :: _, List.Mem.head _, hf => by simp [myFilterMap, hf]
-  | a :: xs, List.Mem.tail _ hm, hf => by
-    simp only [myFilterMap]
-    cases f a <;> simp [mem_myFilterMap_of f hm hf]
+theorem mem_myFilterMap_of {α β : Type} (f : α → Option β) {x : α} {y : β} {xs : List α} :
+    x ∈ xs → f x = some y → y ∈ myFilterMap f xs := by
+  induction xs with
+  | nil => intro h _; cases h
+  | cons a xs ih =>
+    intro h hf
+    cases h with
+    | head => simp [myFilterMap, hf]
+    | tail _ hm =>
+      simp only [myFilterMap]
+      cases f a <;> simp [ih hm hf]
 
 def finList : (n : Nat) → List (Fin n)
   | 0 => []
   | n + 1 => ⟨0, Nat.zero_lt_succ n⟩ :: (finList n).map Fin.succ
 
-theorem length_finList : ∀ (n : Nat), (finList n).length = n
-  | 0 => rfl
-  | n + 1 => by simp [finList, length_finList n]
+theorem length_finList (n : Nat) : (finList n).length = n := by
+  induction n with
+  | zero => rfl
+  | succ n ih => simp [finList, ih]
 
-theorem mem_finList : ∀ {n : Nat} (x : Fin n), x ∈ finList n
-  | 0, ⟨_, h⟩ => by omega
-  | _ + 1, ⟨0, _⟩ => List.Mem.head _
-  | n + 1, ⟨k + 1, hk⟩ => by
-    simp only [finList, List.mem_cons, List.mem_map]
-    exact Or.inr ⟨⟨k, by omega⟩, mem_finList ⟨k, by omega⟩, rfl⟩
+theorem mem_finList {n : Nat} (x : Fin n) : x ∈ finList n := by
+  induction n with
+  | zero => exact absurd x.isLt (Nat.not_lt_zero _)
+  | succ n ih =>
+    rcases x with ⟨v, hv⟩
+    cases v with
+    | zero => exact List.Mem.head _
+    | succ k =>
+      simp only [finList, List.mem_cons, List.mem_map]
+      exact Or.inr ⟨⟨k, by omega⟩, ih ⟨k, by omega⟩, rfl⟩
 
-theorem nthDef_finList_map {α : Type} (d : α) :
-    ∀ {n : Nat} (g : Fin n → α) (x : Fin n),
-      nthDef d ((finList n).map g) x.val = g x
-  | 0, _, ⟨_, h⟩ => by omega
-  | _ + 1, _, ⟨0, _⟩ => rfl
-  | n + 1, g, ⟨k + 1, hk⟩ => by
-    simp only [finList, List.map_cons, nthDef]
-    have ih := nthDef_finList_map d (fun i => g i.succ) ⟨k, by omega⟩
-    rw [List.map_map]
-    exact ih
+theorem nthDef_finList_map {α : Type} (d : α) {n : Nat} :
+    ∀ (g : Fin n → α) (x : Fin n),
+      nthDef d ((finList n).map g) x.val = g x := by
+  induction n with
+  | zero => intro _ x; exact absurd x.isLt (Nat.not_lt_zero _)
+  | succ n ih =>
+    intro g x
+    rcases x with ⟨v, hv⟩
+    cases v with
+    | zero => rfl
+    | succ k =>
+      simp only [finList, List.map_cons, nthDef_succ]
+      have ihk := ih (fun i => g i.succ) ⟨k, by omega⟩
+      rw [List.map_map]
+      exact ihk
 
 theorem forall_fin_of_all {n : Nat} (p : Fin n → Bool)
     (h : (finList n).all p = true) : ∀ x : Fin n, p x = true := by
@@ -287,30 +481,37 @@ theorem exists_fin_of_any {n : Nat} (p : Fin n → Bool)
   obtain ⟨x, _, hpx⟩ := h
   exact ⟨x, hpx⟩
 
-theorem noDup_filter {α : Type} (p : α → Bool) :
-    ∀ {xs : List α}, NoDup xs → NoDup (xs.filter p)
-  | [], _ => trivial
-  | x :: xs, ⟨hx, hnd⟩ => by
-    simp only [List.filter]
-    split
-    · refine ⟨?_, noDup_filter p hnd⟩
+theorem noDup_filter {α : Type} (p : α → Bool) {xs : List α} (hnd : NoDup xs) :
+    NoDup (xs.filter p) := by
+  induction xs with
+  | nil => trivial
+  | cons x xs ih =>
+    rcases hnd with ⟨hx, hnd_tl⟩
+    cases hp : p x
+    · rw [filter_cons_neg p x xs hp]
+      exact ih hnd_tl
+    · rw [filter_cons_pos p x xs hp]
+      refine ⟨?_, ih hnd_tl⟩
       intro hm
       exact hx (mem_filter_imp p hm).1
-    · exact noDup_filter p hnd
 
-theorem length_eq_filter_le_add_countGt (S : Nat) :
-    ∀ (xs : List Nat), xs.length = (xs.filter (fun a => decide (a ≤ S))).length + countGt S xs
-  | [] => rfl
-  | x :: xs => by
-    have ih := length_eq_filter_le_add_countGt S xs
-    simp only [List.length_cons, List.filter, countGt, sumList, b2n]
+theorem length_eq_filter_le_add_countGt (S : Nat) (xs : List Nat) :
+    xs.length = (xs.filter (fun a => decide (a ≤ S))).length + countGt S xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    unfold countGt at ih ⊢
     by_cases hx : x ≤ S
     · have h1 : decide (x ≤ S) = true := decide_eq_true hx
-      have h2 : decide (x > S) = false := decide_eq_false (by omega)
-      simp only [h1, h2, List.length_cons]; omega
+      have h2 : ¬ (x > S) := by omega
+      rw [filter_cons_pos _ x xs h1]
+      simp only [List.length_cons, sumList_cons, b2n_decide_neg h2]
+      omega
     · have h1 : decide (x ≤ S) = false := decide_eq_false hx
-      have h2 : decide (x > S) = true := decide_eq_true (by omega)
-      simp only [h1, h2]; omega
+      have h2 : x > S := by omega
+      rw [filter_cons_neg _ x xs h1]
+      simp only [List.length_cons, sumList_cons, b2n_decide_pos h2]
+      omega
 
 /-- Key Pigeonhole Corollary: among `N` pairwise-distinct positive addresses `≥ 1`,
     at most `S` are `≤ S`, so at least `N - S` are strictly `> S`. -/
@@ -357,29 +558,54 @@ def comb {V : Type} (M : XorMod V) : List V → Nat → V
 def InSpan {V : Type} (M : XorMod V) (gs : List V) (v : V) : Prop :=
   ∃ mask, mask < pow2 gs.length ∧ comb M gs mask = v
 
-theorem comb_zero {V : Type} (M : XorMod V) : ∀ (gs : List V), comb M gs 0 = M.zero
-  | [] => rfl
-  | _ :: gs => by simp [comb, comb_zero M gs]
+theorem comb_zero {V : Type} (M : XorMod V) (gs : List V) : comb M gs 0 = M.zero := by
+  induction gs with
+  | nil => rfl
+  | cons _ gs ih => simp [comb, ih]
+
+theorem comb_pow2 {V : Type} (M : XorMod V) (ws : List V) :
+    ∀ (k : Nat), k < ws.length → comb M ws (pow2 k) = nthDef M.zero ws k := by
+  induction ws with
+  | nil => intro _ hk; simp at hk
+  | cons w ws' ihw =>
+    intro k hk
+    simp only [List.length_cons] at hk
+    cases k with
+    | zero =>
+      simp [comb, comb_zero M ws', M.add_zero]
+    | succ k' =>
+      simp only [pow2_succ, comb, nthDef_succ]
+      have hmod : ¬ (((2 * pow2 k') % 2 == 1) = true) := by
+        have : (2 * pow2 k') % 2 = 0 := by omega
+        simp [this]
+      have hdiv : (2 * pow2 k') / 2 = pow2 k' := by omega
+      rw [if_neg hmod, hdiv]
+      exact ihw k' (by omega)
 
 theorem inSpan_zero {V : Type} (M : XorMod V) (gs : List V) : InSpan M gs M.zero :=
   ⟨0, pow2_pos gs.length, comb_zero M gs⟩
 
-theorem inSpan_mem {V : Type} (M : XorMod V) :
-    ∀ (gs : List V) {v : V}, v ∈ gs → InSpan M gs v
-  | [], h => by cases h
-  | g :: gs, h => by
-    cases h with
+theorem inSpan_mem {V : Type} (M : XorMod V) (gs : List V) {v : V} (hv : v ∈ gs) :
+    InSpan M gs v := by
+  induction gs with
+  | nil => cases hv
+  | cons g gs ih =>
+    cases hv with
     | head =>
       refine ⟨1, ?_, ?_⟩
-      · have := pow2_pos gs.length; unfold pow2; omega
+      · simp only [List.length_cons, pow2_succ]
+        have := pow2_pos gs.length; omega
       · simp [comb, comb_zero M gs, M.add_zero]
     | tail _ hm =>
-      obtain ⟨m, hm_lt, hm_eq⟩ := inSpan_mem M gs hm
+      obtain ⟨m, hm_lt, hm_eq⟩ := ih hm
       refine ⟨2 * m, ?_, ?_⟩
-      · unfold pow2; omega
-      · have hmod : (2 * m) % 2 = 0 := by omega
+      · simp only [List.length_cons, pow2_succ]; omega
+      · have hmod : ¬ (((2 * m) % 2 == 1) = true) := by
+          have : (2 * m) % 2 = 0 := by omega
+          simp [this]
         have hdiv : (2 * m) / 2 = m := by omega
-        simp [comb, hmod, hdiv, hm_eq]
+        simp only [comb]
+        rw [if_neg hmod, hdiv, hm_eq]
 
 def maskXor : Nat → Nat → Nat → Nat
   | 0, _, _ => 0
@@ -387,26 +613,30 @@ def maskXor : Nat → Nat → Nat → Nat
     let bit := if bxor (m1 % 2 == 1) (m2 % 2 == 1) then 1 else 0
     bit + 2 * maskXor k (m1 / 2) (m2 / 2)
 
-theorem maskXor_lt_pow2 : ∀ (k m1 m2 : Nat), maskXor k m1 m2 < pow2 k
-  | 0, _, _ => by decide
-  | k + 1, m1, m2 => by
-    have ih := maskXor_lt_pow2 k (m1 / 2) (m2 / 2)
-    simp only [maskXor, pow2]
-    split <;> omega
+theorem maskXor_lt_pow2 (k : Nat) : ∀ (m1 m2 : Nat), maskXor k m1 m2 < pow2 k := by
+  induction k with
+  | zero => intro _ _; simp [maskXor]
+  | succ k ih =>
+    intro m1 m2
+    have ihr := ih (m1 / 2) (m2 / 2)
+    simp only [maskXor, pow2_succ]
+    cases bxor (m1 % 2 == 1) (m2 % 2 == 1) <;> simp <;> omega
 
-theorem comb_maskXor {V : Type} (M : XorMod V) :
-    ∀ (gs : List V) (m1 m2 : Nat),
-      comb M gs (maskXor gs.length m1 m2) = M.add (comb M gs m1) (comb M gs m2)
-  | [], _, _ => by simp [comb, M.add_zero]
-  | g :: gs, m1, m2 => by
-    have ih := comb_maskXor M gs (m1 / 2) (m2 / 2)
+theorem comb_maskXor {V : Type} (M : XorMod V) (gs : List V) :
+    ∀ (m1 m2 : Nat),
+      comb M gs (maskXor gs.length m1 m2) = M.add (comb M gs m1) (comb M gs m2) := by
+  induction gs with
+  | nil => intro _ _; simp [comb, M.add_zero]
+  | cons g gs ih =>
+    intro m1 m2
+    have ihr := ih (m1 / 2) (m2 / 2)
     let b1 := (m1 % 2 == 1)
     let b2 := (m2 % 2 == 1)
     let r := maskXor gs.length (m1 / 2) (m2 / 2)
     let bit := if bxor b1 b2 then 1 else 0
-    have hmod : (bit + 2 * r) % 2 == 1 = bxor b1 b2 := by
+    have hmod : ((bit + 2 * r) % 2 == 1) = bxor b1 b2 := by
       dsimp [bit]
-      cases hbx : bxor b1 b2 <;> simp <;> omega
+      cases bxor b1 b2 <;> simp <;> omega
     have hdiv : (bit + 2 * r) / 2 = r := by
       dsimp [bit]
       cases bxor b1 b2 <;> simp <;> omega
@@ -416,13 +646,13 @@ theorem comb_maskXor {V : Type} (M : XorMod V) :
            M.add (if b1 then M.add g (comb M gs (m1 / 2)) else comb M gs (m1 / 2))
                  (if b2 then M.add g (comb M gs (m2 / 2)) else comb M gs (m2 / 2))
     rw [hmod, hdiv]
-    change (if bxor b1 b2 then M.add g (comb M gs r) else comb M gs r) = _
     dsimp [r]
-    rw [ih]
+    rw [ihr]
     let x := comb M gs (m1 / 2)
     let y := comb M gs (m2 / 2)
-    cases b1 <;> cases b2 <;> simp only [bxor, ↓reduceIte, Bool.false_eq_true]
-    · rfl
+    change (if bxor b1 b2 = true then M.add g (M.add x y) else M.add x y) =
+           M.add (if b1 = true then M.add g x else x) (if b2 = true then M.add g y else y)
+    cases b1 <;> cases b2 <;> simp [bxor]
     · rw [← M.add_assoc, M.add_comm x g, M.add_assoc]
     · rw [M.add_assoc]
     · rw [M.add_assoc g x (M.add g y), ← M.add_assoc x g y, M.add_comm x g,
@@ -435,102 +665,113 @@ theorem inSpan_add {V : Type} (M : XorMod V) (gs : List V) {x y : V}
   refine ⟨maskXor gs.length m1 m2, maskXor_lt_pow2 gs.length m1 m2, ?_⟩
   rw [comb_maskXor, hm1, hm2]
 
-theorem inSpan_mono {V : Type} (M : XorMod V) :
-    ∀ (gs1 : List V) {gs2 : List V} {v : V},
-      (∀ g ∈ gs1, InSpan M gs2 g) → InSpan M gs1 v → InSpan M gs2 v
-  | [], _, _, _, ⟨_, _, hm⟩ => by rw [← hm, comb_zero]; exact inSpan_zero M _
-  | g :: gs1, gs2, _, hsub, ⟨mask, hlt, hm⟩ => by
-    rw [← hm]; simp only [comb]
+theorem inSpan_mono {V : Type} (M : XorMod V) (gs1 : List V) {gs2 : List V}
+    (hsub : ∀ g ∈ gs1, InSpan M gs2 g) :
+    ∀ {v : V}, InSpan M gs1 v → InSpan M gs2 v := by
+  induction gs1 with
+  | nil =>
+    intro v ⟨mask, _, hm⟩
+    have hcz : comb M [] mask = M.zero := rfl
+    rw [← hm, hcz]
+    exact inSpan_zero M gs2
+  | cons g gs1 ih =>
+    intro v ⟨mask, hlt, hm⟩
+    rw [← hm]
+    simp only [comb]
+    simp only [List.length_cons, pow2_succ] at hlt
     have hrest : InSpan M gs2 (comb M gs1 (mask / 2)) :=
-      inSpan_mono M gs1 (fun x hx => hsub x (List.Mem.tail _ hx))
-        ⟨mask / 2, by unfold pow2 at hlt; omega, rfl⟩
-    split
-    · exact inSpan_add M gs2 (hsub g (List.Mem.head _)) hrest
-    · exact hrest
+      ih (fun x hx => hsub x (List.Mem.tail _ hx)) ⟨mask / 2, by omega, rfl⟩
+    by_cases hb : (mask % 2 == 1) = true
+    · rw [if_pos hb]
+      exact inSpan_add M gs2 (hsub g (List.Mem.head _)) hrest
+    · rw [if_neg hb]
+      exact hrest
 
 /-- Encode `k` linear boolean functionals on `v` into a natural number `< 2^k`. -/
 def encodeBits {V : Type} (evalBit : Nat → V → Bool) : Nat → V → Nat
   | 0, _ => 0
   | k + 1, v => (if evalBit 0 v then 1 else 0) + 2 * encodeBits (fun i => evalBit (i + 1)) k v
 
-theorem encodeBits_add_zero_on {V : Type} (M : XorMod V) :
-    ∀ (k : Nat) (evalBit : Nat → V → Bool) (v0 u : V),
+theorem encodeBits_add_zero_on {V : Type} (M : XorMod V) (k : Nat) :
+    ∀ (evalBit : Nat → V → Bool) (v0 u : V),
       (∀ j x w, evalBit j (M.add x w) = bxor (evalBit j x) (evalBit j w)) →
       (∀ j, j < k → evalBit j v0 = false) →
-      encodeBits evalBit k (M.add v0 u) = encodeBits evalBit k u
-  | 0, _, _, _, _, _ => rfl
-  | k + 1, evalBit, v0, u, hadd, hv0 => by
+      encodeBits evalBit k (M.add v0 u) = encodeBits evalBit k u := by
+  induction k with
+  | zero => intro _ _ _ _ _; rfl
+  | succ k ih =>
+    intro evalBit v0 u hadd hv0
     simp only [encodeBits, hadd 0, hv0 0 (by omega), false_bxor]
-    have ih := encodeBits_add_zero_on M k (fun i => evalBit (i + 1)) v0 u
+    have ihk := ih (fun i => evalBit (i + 1)) v0 u
       (fun j x w => hadd (j + 1) x w) (fun j hj => hv0 (j + 1) (by omega))
-    rw [ih]
+    rw [ihk]
 
-theorem encodeBits_comb_pivots {V : Type} (M : XorMod V) :
-    ∀ (vs : List V) (evalBit : Nat → V → Bool),
+theorem eval_comb_false_of_all_false {V : Type} (M : XorMod V) (ws : List V) (f : V → Bool)
+    (fz : f M.zero = false)
+    (fa : ∀ x w, f (M.add x w) = bxor (f x) (f w))
+    (fw : ∀ w ∈ ws, f w = false) :
+    ∀ m, f (comb M ws m) = false := by
+  induction ws with
+  | nil => intro _; exact fz
+  | cons w ws' ih =>
+    intro m
+    simp only [comb]
+    have hr := ih (fun u hu => fw u (List.Mem.tail _ hu)) (m / 2)
+    by_cases hb : (m % 2 == 1) = true
+    · rw [if_pos hb, fa, fw w (List.Mem.head _), hr]; rfl
+    · rw [if_neg hb]; exact hr
+
+theorem encodeBits_comb_pivots {V : Type} (M : XorMod V) (vs : List V) :
+    ∀ (evalBit : Nat → V → Bool),
       (∀ j, evalBit j M.zero = false) →
       (∀ j x y, evalBit j (M.add x y) = bxor (evalBit j x) (evalBit j y)) →
       (∀ i j, i < vs.length → j < vs.length → evalBit j (nthDef M.zero vs i) = (i == j)) →
-      ∀ y, y < pow2 vs.length → encodeBits evalBit vs.length (comb M vs y) = y
-  | [], evalBit, _, _, _, y, hy => by
-    unfold pow2 at hy; simp [encodeBits]; omega
-  | v0 :: vs, evalBit, hz, hadd, hpiv, y, hy => by
-    have ih := encodeBits_comb_pivots M vs (fun i => evalBit (i + 1))
+      ∀ y, y < pow2 vs.length → encodeBits evalBit vs.length (comb M vs y) = y := by
+  induction vs with
+  | nil =>
+    intro evalBit _ _ _ y hy
+    simp only [List.length_nil, pow2_zero] at hy
+    simp only [List.length_nil, encodeBits]
+    omega
+  | cons v0 vs ih =>
+    intro evalBit hz hadd hpiv y hy
+    simp only [List.length_cons, pow2_succ] at hy
+    have ih_half := ih (fun i => evalBit (i + 1))
       (fun j => hz (j + 1)) (fun j x w => hadd (j + 1) x w)
       (by intro i j hi hj
-          have h1 := hpiv (i + 1) (j + 1) (by simp; omega) (by simp; omega)
-          simpa [nthDef] using h1)
-      (y / 2) (by simp only [List.length_cons, pow2] at hy; omega)
+          have h1 := hpiv (i + 1) (j + 1)
+            (by simp only [List.length_cons]; omega)
+            (by simp only [List.length_cons]; omega)
+          simpa using h1)
+      (y / 2) (by omega)
     have h0_rest : ∀ m, evalBit 0 (comb M vs m) = false := by
-      intro m
-      have haux : ∀ (ws : List V) (f : V → Bool),
-          f M.zero = false →
-          (∀ x w, f (M.add x w) = bxor (f x) (f w)) →
-          (∀ w ∈ ws, f w = false) →
-          ∀ m, f (comb M ws m) = false := by
-        intro ws f fz fa fw m
-        induction ws generalizing m with
-        | nil => exact fz
-        | cons w ws' ihw =>
-          simp only [comb]
-          have hr := ihw (fun u hu => fw u (List.Mem.tail _ hu)) (m / 2)
-          split
-          · rw [fa, fw w (List.Mem.head _), hr]; rfl
-          · exact hr
-      apply haux vs (evalBit 0) (hz 0) (hadd 0)
+      apply eval_comb_false_of_all_false M vs (evalBit 0) (hz 0) (hadd 0)
       intro w hw
-      have hex : ∃ i, i < vs.length ∧ nthDef M.zero vs i = w := by
-        induction vs with
-        | nil => cases hw
-        | cons u us ihu =>
-          cases hw with
-          | head => exact ⟨0, by simp, rfl⟩
-          | tail _ hmem =>
-            obtain ⟨i, hi, heq⟩ := ihu hmem
-            exact ⟨i + 1, by simp; omega, heq⟩
-      obtain ⟨i, hi, rfl⟩ := hex
-      have hp := hpiv (i + 1) 0 (by simp; omega) (by simp)
-      simpa [nthDef] using hp
+      obtain ⟨i, hi, rfl⟩ := exists_nthDef_of_mem M.zero vs hw
+      have hp := hpiv (i + 1) 0 (by simp only [List.length_cons]; omega) (by simp)
+      simpa using hp
     have h0_v0 : evalBit 0 v0 = true := by
       have hp := hpiv 0 0 (by simp) (by simp)
-      simpa [nthDef] using hp
+      simpa using hp
     have hv0_hi : ∀ j, j < vs.length → evalBit (j + 1) v0 = false := by
       intro j hj
-      have hp := hpiv 0 (j + 1) (by simp) (by simp; omega)
-      simpa [nthDef] using hp
+      have hp := hpiv 0 (j + 1) (by simp) (by simp only [List.length_cons]; omega)
+      simpa using hp
     simp only [List.length_cons, encodeBits, comb]
     by_cases hm : y % 2 = 1
     · have hb : (y % 2 == 1) = true := by simp [hm]
-      simp only [hb, ↓reduceIte, hadd 0, h0_v0, h0_rest]
-      have htr : bxor true false = true := rfl
-      rw [htr, ↓reduceIte]
+      rw [if_pos hb, hadd 0, h0_v0, h0_rest (y / 2)]
+      have htr : (bxor true false = true) := rfl
+      rw [if_pos htr]
       rw [encodeBits_add_zero_on M vs.length (fun i => evalBit (i + 1)) v0 _
             (fun j x w => hadd (j + 1) x w) hv0_hi]
-      rw [ih]
+      rw [ih_half]
       omega
     · have hmod0 : y % 2 = 0 := by omega
-      have hb : (y % 2 == 1) = false := by simp [hmod0]
-      simp only [hb, Bool.false_eq_true, ↓reduceIte, h0_rest]
-      rw [ih]
+      have hb : ¬ ((y % 2 == 1) = true) := by simp [hmod0]
+      rw [if_neg hb]
+      have hf : ¬ (evalBit 0 (comb M vs (y / 2)) = true) := by simp [h0_rest (y / 2)]
+      rw [if_neg hf, ih_half]
       omega
 
 /-- Fundamental F_2 Pivot Dimension Bound:

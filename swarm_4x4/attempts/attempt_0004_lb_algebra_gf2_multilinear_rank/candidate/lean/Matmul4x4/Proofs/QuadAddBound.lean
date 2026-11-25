@@ -82,18 +82,14 @@ theorem omegaPoly_cPoly_lt4 {i : Nat} (hi : i < 4) (j : Nat) (z z' : Nat → Boo
         (bxor (bxor (z (4 * i + 1) && z' (20 + j)) (z (20 + j) && z' (4 * i + 1)))
           (bxor (bxor (z (4 * i + 2) && z' (24 + j)) (z (24 + j) && z' (4 * i + 2)))
             (bxor (z (4 * i + 3) && z' (28 + j)) (z (28 + j) && z' (4 * i + 3))))) := by
-  unfold cPoly omegaPoly polyHom omegaTerm
   have h0 : 4 * i < 16 + j := by omega
   have h1 : 4 * i + 1 < 20 + j := by omega
   have h2 : 4 * i + 2 < 24 + j := by omega
   have h3 : 4 * i + 3 < 28 + j := by omega
-  have hod : intOdd 1 = true := rfl
-  rw [hod, if_pos h0, if_pos h1, if_pos h2, if_pos h3]
-  change bxor (bxor (z (4 * i) && z' (16 + j)) (z (16 + j) && z' (4 * i)))
-    (bxor (bxor (z (4 * i + 1) && z' (20 + j)) (z (20 + j) && z' (4 * i + 1)))
-      (bxor (bxor (z (4 * i + 2) && z' (24 + j)) (z (24 + j) && z' (4 * i + 2)))
-        (bxor (bxor (z (4 * i + 3) && z' (28 + j)) (z (28 + j) && z' (4 * i + 3))) false))) = _
-  rw [bxor_false_right]
+  have ho : intOdd 1 = true := rfl
+  dsimp only [cPoly, omegaPoly, polyHom, List.foldl, omegaTerm]
+  rw [ho]
+  rw [if_pos h0, if_pos h1, if_pos h2, if_pos h3, bxor_false_right]; rfl
 
 theorem probe8_on_cPoly {i0 j0 i j s : Nat}
     (hi0 : i0 < 4) (hj0 : j0 < 4) (hi : i < 4) (hj : j < 4) (hs : s < 8)
@@ -147,36 +143,36 @@ theorem probe8_on_cPoly {i0 j0 i j s : Nat}
     rw [hza1, hza2, hza3]
     by_cases hij : i = i0 ∧ j = j0
     · obtain ⟨hii, hjj⟩ := hij
-      rw [if_pos ⟨hii, hjj⟩, if_pos hii]
+      rw [if_pos (⟨hii, hjj⟩ : i = i0 ∧ j = j0)]; simp only [if_pos hii]
       match s with
       | 0 =>
-        rw [if_pos ⟨rfl, hjj⟩, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [if_pos (⟨rfl, hjj⟩ : 0 = 0 ∧ j = j0), if_neg (by omega : ¬(1 = 0 ∧ j = j0)), if_neg (by omega : ¬(2 = 0 ∧ j = j0)), if_neg (by omega : ¬(3 = 0 ∧ j = j0))]
         cases nthDef false v 0 <;> cases nthDef false v 1 <;>
           cases nthDef false v 2 <;> cases nthDef false v 3 <;> rfl
       | 1 =>
-        rw [if_neg (by omega), if_pos ⟨rfl, hjj⟩, if_neg (by omega), if_neg (by omega)]
+        rw [if_neg (by omega : ¬(0 = 1 ∧ j = j0)), if_pos (⟨rfl, hjj⟩ : 1 = 1 ∧ j = j0), if_neg (by omega : ¬(2 = 1 ∧ j = j0)), if_neg (by omega : ¬(3 = 1 ∧ j = j0))]
         cases nthDef false v 0 <;> cases nthDef false v 1 <;>
           cases nthDef false v 2 <;> cases nthDef false v 3 <;> rfl
       | 2 =>
-        rw [if_neg (by omega), if_neg (by omega), if_pos ⟨rfl, hjj⟩, if_neg (by omega)]
+        rw [if_neg (by omega : ¬(0 = 2 ∧ j = j0)), if_neg (by omega : ¬(1 = 2 ∧ j = j0)), if_pos (⟨rfl, hjj⟩ : 2 = 2 ∧ j = j0), if_neg (by omega : ¬(3 = 2 ∧ j = j0))]
         cases nthDef false v 0 <;> cases nthDef false v 1 <;>
           cases nthDef false v 2 <;> cases nthDef false v 3 <;> rfl
       | 3 =>
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos ⟨rfl, hjj⟩]
+        rw [if_neg (by omega : ¬(0 = 3 ∧ j = j0)), if_neg (by omega : ¬(1 = 3 ∧ j = j0)), if_neg (by omega : ¬(2 = 3 ∧ j = j0)), if_pos (⟨rfl, hjj⟩ : 3 = 3 ∧ j = j0)]
         cases nthDef false v 0 <;> cases nthDef false v 1 <;>
           cases nthDef false v 2 <;> cases nthDef false v 3 <;> rfl
       | _ + 4 => omega
     · rw [if_neg hij]
       by_cases hii : i = i0
       · have hjj : j ≠ j0 := fun h => hij ⟨hii, h⟩
-        rw [if_pos hii,
+        simp only [if_pos hii,
           if_neg (fun h : 0 = s ∧ j = j0 => hjj h.2),
           if_neg (fun h : 1 = s ∧ j = j0 => hjj h.2),
           if_neg (fun h : 2 = s ∧ j = j0 => hjj h.2),
           if_neg (fun h : 3 = s ∧ j = j0 => hjj h.2)]
         cases nthDef false v 0 <;> cases nthDef false v 1 <;>
           cases nthDef false v 2 <;> cases nthDef false v 3 <;> rfl
-      · rw [if_neg hii]
+      · simp only [if_neg hii]
         cases (if 0 = s ∧ j = j0 then true else false) <;>
           cases (if 1 = s ∧ j = j0 then true else false) <;>
           cases (if 2 = s ∧ j = j0 then true else false) <;>
@@ -224,37 +220,37 @@ theorem probe8_on_cPoly {i0 j0 i j s : Nat}
     rw [hea1, hea2, hea3]
     by_cases hij : i = i0 ∧ j = j0
     · obtain ⟨hii, hjj⟩ := hij
-      rw [if_pos ⟨hii, hjj⟩, if_pos hjj]
+      rw [if_pos (⟨hii, hjj⟩ : i = i0 ∧ j = j0)]; simp only [if_pos hjj]
       match s with
       | 0 | 1 | 2 | 3 => omega
       | 4 =>
-        rw [if_pos ⟨hii, rfl⟩, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+        rw [if_pos (⟨hii, rfl⟩ : i = i0 ∧ 0 = 4 - 4), if_neg (by omega : ¬(i = i0 ∧ 1 = 4 - 4)), if_neg (by omega : ¬(i = i0 ∧ 2 = 4 - 4)), if_neg (by omega : ¬(i = i0 ∧ 3 = 4 - 4))]
         cases nthDef false v 4 <;> cases nthDef false v 5 <;>
           cases nthDef false v 6 <;> cases nthDef false v 7 <;> rfl
       | 5 =>
-        rw [if_neg (by omega), if_pos ⟨hii, rfl⟩, if_neg (by omega), if_neg (by omega)]
+        rw [if_neg (by omega : ¬(i = i0 ∧ 0 = 5 - 4)), if_pos (⟨hii, rfl⟩ : i = i0 ∧ 1 = 5 - 4), if_neg (by omega : ¬(i = i0 ∧ 2 = 5 - 4)), if_neg (by omega : ¬(i = i0 ∧ 3 = 5 - 4))]
         cases nthDef false v 4 <;> cases nthDef false v 5 <;>
           cases nthDef false v 6 <;> cases nthDef false v 7 <;> rfl
       | 6 =>
-        rw [if_neg (by omega), if_neg (by omega), if_pos ⟨hii, rfl⟩, if_neg (by omega)]
+        rw [if_neg (by omega : ¬(i = i0 ∧ 0 = 6 - 4)), if_neg (by omega : ¬(i = i0 ∧ 1 = 6 - 4)), if_pos (⟨hii, rfl⟩ : i = i0 ∧ 2 = 6 - 4), if_neg (by omega : ¬(i = i0 ∧ 3 = 6 - 4))]
         cases nthDef false v 4 <;> cases nthDef false v 5 <;>
           cases nthDef false v 6 <;> cases nthDef false v 7 <;> rfl
       | 7 =>
-        rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos ⟨hii, rfl⟩]
+        rw [if_neg (by omega : ¬(i = i0 ∧ 0 = 7 - 4)), if_neg (by omega : ¬(i = i0 ∧ 1 = 7 - 4)), if_neg (by omega : ¬(i = i0 ∧ 2 = 7 - 4)), if_pos (⟨hii, rfl⟩ : i = i0 ∧ 3 = 7 - 4)]
         cases nthDef false v 4 <;> cases nthDef false v 5 <;>
           cases nthDef false v 6 <;> cases nthDef false v 7 <;> rfl
       | _ + 8 => omega
     · rw [if_neg hij]
       by_cases hjj : j = j0
       · have hii : i ≠ i0 := fun h => hij ⟨h, hjj⟩
-        rw [if_pos hjj,
+        simp only [if_pos hjj,
           if_neg (fun h : i = i0 ∧ 0 = s - 4 => hii h.1),
           if_neg (fun h : i = i0 ∧ 1 = s - 4 => hii h.1),
           if_neg (fun h : i = i0 ∧ 2 = s - 4 => hii h.1),
           if_neg (fun h : i = i0 ∧ 3 = s - 4 => hii h.1)]
         cases nthDef false v 4 <;> cases nthDef false v 5 <;>
           cases nthDef false v 6 <;> cases nthDef false v 7 <;> rfl
-      · rw [if_neg hjj]
+      · simp only [if_neg hjj]
         cases (if i = i0 ∧ 0 = s - 4 then true else false) <;>
           cases (if i = i0 ∧ 1 = s - 4 then true else false) <;>
           cases (if i = i0 ∧ 2 = s - 4 then true else false) <;>
@@ -373,6 +369,7 @@ theorem weight3_of_w1_w2 {mulProds : List Poly}
   obtain ⟨v1, v2, hv1, hv2, hvv⟩ := hv
   refine ⟨_, _, _, isRank2_of_weight1 hmul hu, isRank2_of_weight1 hmul hv1, isRank2_of_weight1 hmul hv2, ?_⟩
   intro z z'
+  change bxor (omegaPoly z z' u) (omegaPoly z z' v) = _
   rw [hvv z z']
 
 theorem weight2_quadEq {mulProds : List Poly} {x y : Poly}
@@ -395,6 +392,7 @@ def CleanGood (mulProds : List Poly) : List Poly → Prop
     ∃ u v, InPool mulProds older u ∧ InPool mulProds older v ∧
       ∀ z z', omegaPoly z z' r = bxor (omegaPoly z z' u) (omegaPoly z z' v)
 
+open Classical in
 theorem cleanStack_props (mulProds stack : List Poly) (hg : GoodStack mulProds stack) :
     let cs := cleanStack mulProds stack
     cs.length ≤ stack.length ∧
@@ -508,19 +506,18 @@ theorem inQuadSpan_mem {gen : List Poly} {g : Poly} (hg : InList g gen) :
           induction rs with
           | nil => rfl
           | cons _ rs' ihr =>
-            unfold evalXorList
+            dsimp only [List.map, evalXorList]
             rw [ihr]
             rfl
-        unfold evalXorList
-        rw [hz0 rest, bxor_false_right]
-        rfl
+        dsimp only [evalXorList]
+        rw [hz0 rest, bxor_false_right]; rfl
     | inr hm =>
       obtain ⟨c, hcl, hc⟩ := ih hm
       refine ⟨false :: c, ?_, ?_⟩
       · change c.length + 1 = rest.length + 1
         rw [hcl]
       · intro z z'
-        unfold evalXorList
+        change omegaPoly z z' g = bxor false (evalXorList z z' rest c)
         rw [bxor_false_left]
         exact hc z z'
 
@@ -540,10 +537,8 @@ theorem evalXorList_bxor (z z' : Nat → Bool) (gen : List Poly) (c1 c2 : List B
         simp only [List.length_cons] at h1 h2
         have hr1 : r1.length = gs.length := by omega
         have hr2 : r2.length = gs.length := by omega
-        change bxor (if bxor b1 b2 then omegaPoly z z' g else false)
-          (evalXorList z z' gs (List.zipWith bxor r1 r2)) = _
+        dsimp only [List.zipWith, evalXorList]
         rw [ih r1 r2 hr1 hr2]
-        unfold evalXorList
         cases b1 <;> cases b2 <;> cases omegaPoly z z' g <;>
           cases evalXorList z z' gs r1 <;> cases evalXorList z z' gs r2 <;> rfl
 
@@ -582,12 +577,15 @@ theorem inQuadSpan_mono {g1 g2 : List Poly} {x : Poly}
     intro l1
     induction l1 with
     | nil =>
-      intro _ _ _
+      intro cs1 _ _
       refine ⟨g2.map (fun _ => false), map_len _ g2, fun z z' => ?_⟩
-      unfold evalXorList
-      induction g2 with
-      | nil => rfl
-      | cons _ rg2 ihr => unfold evalXorList; rw [ihr]; rfl
+      dsimp only [evalXorList]
+      change false = evalXorList z z' g2 (g2.map (fun _ => false))
+      have hz0 : ∀ rs : List Poly, false = evalXorList z z' rs (rs.map (fun _ => false)) := by
+        intro rs; induction rs with
+        | nil => rfl
+        | cons _ rrs ihr => change false = bxor false (evalXorList z z' rrs (rrs.map (fun _ => false))); rw [← ihr]; rfl
+      exact hz0 g2
     | cons g0 rl1 ihl =>
       intro cs1 hcs1 hsub1
       cases cs1 with
@@ -599,16 +597,15 @@ theorem inQuadSpan_mono {g1 g2 : List Poly} {x : Poly}
         cases b0 with
         | false =>
           refine ⟨cs_tail, htl, fun z z' => ?_⟩
-          unfold evalXorList
+          change bxor false (evalXorList z z' rl1 rcs1) = _
           rw [bxor_false_left]
           exact hte z z'
         | true =>
           obtain ⟨cs_g0, hg0l, hg0e⟩ := inQuadSpan_mem (hsub1 g0 (Or.inl rfl))
           refine ⟨List.zipWith bxor cs_g0 cs_tail, ?_, fun z z' => ?_⟩
           · rw [zipWith_len_eq bxor cs_g0 cs_tail (Eq.trans hg0l htl.symm), hg0l]
-          · unfold evalXorList
+          · change bxor (omegaPoly z z' g0) (evalXorList z z' rl1 rcs1) = _
             rw [evalXorList_bxor z z' g2 cs_g0 cs_tail hg0l htl, ← hg0e z z', ← hte z z']
-            rfl
   obtain ⟨c2, hl2, he2⟩ := hrec g1 c hcl hsub
   exact ⟨c2, hl2, fun z z' => Eq.trans (hce z z') (he2 z z')⟩
 
@@ -917,9 +914,9 @@ theorem quadStack_ge_25 {mulProds quadStack : List Poly}
               apply weight3Fun_of_rank2
               obtain ⟨l1, l2, hpl⟩ := isRank2_of_weight1 hmul hp1
               refine ⟨l1, l2, fun z z' => ?_⟩
-              rw [← hreq z z', ← hweq z z', hr_pw z z', ← bxor_assoc,
-                bxor_comm (omegaPoly z z' p) (omegaPoly z z' w), bxor_assoc, bxor_self,
-                bxor_false_right, hpl z z']
+              change bxor (omegaPoly z z' (nthDef [] expectedList4 idx_r)) (omegaPoly z z' (nthDef [] expectedList4 idx_w)) = _
+              rw [← hreq z z', ← hweq z z', hr_pw z z', bxor_assoc, bxor_self, bxor_false_right]
+              exact hpl z z'
           exact ⟨w, (hw3_iff w).mpr ⟨hw_old, hw_not_out, hw_not_w2⟩, hr_pw⟩
       by_cases hout_r : IsOutPoly r
       · by_cases htypeA : (Weight1 mulProds u ∨ Weight1 mulProds v)

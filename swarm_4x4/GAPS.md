@@ -1,7 +1,7 @@
 # Measured Gap Table (`GAPS.md`)
 
 **Date:** 2026-11-25  
-**Current Interval:** `[LB = 0, UB = 667]` (total interval gap = `667`)
+**Current Interval:** `[LB = 187, UB = 667]` (total interval gap = `480`, snapshot `snap_0003_7bf91daf_8033762e`)
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 

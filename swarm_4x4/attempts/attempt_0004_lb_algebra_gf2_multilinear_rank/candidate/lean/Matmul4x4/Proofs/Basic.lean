@@ -127,6 +127,10 @@ theorem ite_false_bool {α : Type _} {b : Bool} {x y : α} (hb : b = false) :
     (if b then x else y) = y := by
   rw [hb]; rfl
 
+theorem if_true_eq {α : Type _} (x y : α) : (if (true : Bool) then x else y) = x := rfl
+
+theorem if_false_eq {α : Type _} (x y : α) : (if (false : Bool) then x else y) = y := rfl
+
 theorem pos_of_lt_one_false {n : Nat} (h : decide (n < 1) = false) : 1 ≤ n := by
   cases n with
   | zero => cases h
@@ -239,7 +243,7 @@ theorem natOdd_add (m n : Nat) : natOdd (m + n) = bxor (natOdd m) (natOdd n) := 
   | zero =>
     exact (bxor_false_right (natOdd m)).symm
   | succ k ih =>
-    change !(natOdd (m + k)) = bxor (natOdd m) (!(natOdd k))
+    change (!natOdd (m + k)) = bxor (natOdd m) (!natOdd k)
     rw [ih]
     cases natOdd m <;> cases natOdd k <;> rfl
 
@@ -248,7 +252,7 @@ theorem natOdd_mul (m n : Nat) : natOdd (m * n) = (natOdd m && natOdd n) := by
   | zero =>
     cases natOdd m <;> rfl
   | succ k ih =>
-    change natOdd (m * k + m) = (natOdd m && !(natOdd k))
+    change natOdd (m * k + m) = (natOdd m && (!natOdd k))
     rw [natOdd_add, ih]
     cases natOdd m <;> cases natOdd k <;> rfl
 
@@ -265,6 +269,7 @@ theorem zero_sub_nat (a : Nat) : 0 - a = 0 := by
   | succ k ih =>
     change Nat.pred (0 - k) = 0
     rw [ih]
+    rfl
 
 def intOdd : Int → Bool
   | Int.ofNat n => natOdd n
@@ -276,9 +281,7 @@ theorem intOdd_subNatNat (m n : Nat) :
   | zero =>
     cases n with
     | zero => rfl
-    | succ k =>
-      change !(natOdd k) = bxor false (!(natOdd k))
-      rfl
+    | succ k => rfl
   | succ m' ih =>
     cases n with
     | zero =>
@@ -291,7 +294,7 @@ theorem intOdd_subNatNat (m n : Nat) :
         unfold Int.subNatNat
         rw [succ_sub_succ, succ_sub_succ]
       rw [hsub, ih n']
-      change bxor (natOdd m') (natOdd n') = bxor (!(natOdd m')) (!(natOdd n'))
+      change bxor (natOdd m') (natOdd n') = bxor (!natOdd m') (!natOdd n')
       cases natOdd m' <;> cases natOdd n' <;> rfl
 
 theorem intOdd_negOfNat (n : Nat) : intOdd (Int.negOfNat n) = natOdd n := by
@@ -305,17 +308,16 @@ theorem intOdd_add (a b : Int) : intOdd (a + b) = bxor (intOdd a) (intOdd b) := 
     cases b with
     | ofNat n => exact natOdd_add m n
     | negSucc n =>
-      change intOdd (Int.subNatNat m (n + 1)) = bxor (natOdd m) (!(natOdd n))
+      change intOdd (Int.subNatNat m (n + 1)) = bxor (natOdd m) (!natOdd n)
       exact intOdd_subNatNat m (n + 1)
   | negSucc m =>
     cases b with
     | ofNat n =>
-      change intOdd (Int.subNatNat n (m + 1)) = bxor (!(natOdd m)) (natOdd n)
+      change intOdd (Int.subNatNat n (m + 1)) = bxor (!natOdd m) (natOdd n)
       rw [intOdd_subNatNat n (m + 1)]
-      exact bxor_comm (natOdd n) (!(natOdd m))
+      exact bxor_comm (natOdd n) (!natOdd m)
     | negSucc n =>
-      change !(natOdd (m + n + 1)) = bxor (!(natOdd m)) (!(natOdd n))
-      change !(!(natOdd (m + n))) = bxor (!(natOdd m)) (!(natOdd n))
+      change (!(!natOdd (m + n))) = bxor (!natOdd m) (!natOdd n)
       rw [natOdd_add]
       cases natOdd m <;> cases natOdd n <;> rfl
 
@@ -347,6 +349,7 @@ theorem ceilSqrtAux_ge (fuel a t : Nat) : t ≤ ceilSqrtAux fuel a t := by
     unfold ceilSqrtAux
     by_cases h : a ≤ t * t
     · rw [if_pos h]
+      exact Nat.le_refl t
     · rw [if_neg h]
       have h1 := ih (t + 1)
       omega
@@ -409,7 +412,9 @@ def countGt (k : Nat) : List Nat → Nat
 theorem countGt_append (k : Nat) (xs ys : List Nat) :
     countGt k (xs ++ ys) = countGt k xs + countGt k ys := by
   induction xs with
-  | nil => rfl
+  | nil =>
+    simp only [List.nil_append, countGt]
+    omega
   | cons x xs' ih =>
     change gtNat k x + countGt k (xs' ++ ys) = (gtNat k x + countGt k xs') + countGt k ys
     rw [ih]
@@ -438,6 +443,31 @@ def NoDupList {α : Type _} : List α → Prop
 
 def NoDupN : List Nat → Prop := NoDupList
 
+theorem contains_self_head (x : Nat) (rest : List Nat) :
+    (x :: rest).contains x = true := by
+  unfold List.contains List.elem
+  rw [nat_beq_refl x]
+
+theorem list_all_inList {α : Type _} {p : α → Bool} {xs : List α}
+    (hall : xs.all p = true) : ∀ x, InList x xs → p x = true := by
+  induction xs with
+  | nil => intro _ h; cases h
+  | cons a rs ihr =>
+    have ha : p a = true := bool_and_left hall
+    have hrs : rs.all p = true := bool_and_right hall
+    intro x hx
+    cases hx with
+    | inl heq => rw [heq]; exact ha
+    | inr hm => exact ihr hrs x hm
+
+theorem contains_cons_of_true {x a : Nat} {rest : List Nat}
+    (hrc : rest.contains x = true) :
+    (a :: rest).contains x = true := by
+  unfold List.contains List.elem
+  unfold List.contains at hrc
+  rw [hrc]
+  cases (x == a) <;> rfl
+
 theorem ne_of_contains_false {x y : Nat} {xs : List Nat}
     (h : xs.contains x = false) (hy : InList y xs) : y ≠ x := by
   induction xs with
@@ -448,14 +478,14 @@ theorem ne_of_contains_false {x y : Nat} {xs : List Nat}
       intro hyx
       have hax : a = x := Eq.trans heq.symm hyx
       rw [hax] at h
-      have h1 : (x :: rest).contains x = true := by simp
+      have h1 : (x :: rest).contains x = true := contains_self_head x rest
       rw [h] at h1
       cases h1
     | inr hmem =>
       cases hrc : rest.contains x with
       | false => exact ih hrc hmem
       | true =>
-        have h1 : (a :: rest).contains x = true := by simp [hrc]
+        have h1 : (a :: rest).contains x = true := contains_cons_of_true hrc
         rw [h] at h1
         cases h1
 
@@ -501,7 +531,9 @@ theorem countEqN_zero_of_forall_ne {v : Nat} {as : List Nat}
 theorem countEqN_le_one {v : Nat} {as : List Nat} (hnd : NoDupN as) :
     countEqN v as ≤ 1 := by
   induction as with
-  | nil => decide
+  | nil =>
+    simp only [countEqN]
+    omega
   | cons a rest ih =>
     obtain ⟨hne_all, hnd_rest⟩ := hnd
     unfold countEqN
