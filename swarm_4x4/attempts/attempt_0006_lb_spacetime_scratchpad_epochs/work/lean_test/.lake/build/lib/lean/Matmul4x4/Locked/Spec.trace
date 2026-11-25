@@ -1,0 +1,31 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["30112f8ac3f13594.olean"],
+  "m": false,
+  "i": "cb08602ce14379ed.ilean",
+  "c": "c635b7941c3696ce.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/lib/lean /home/mnau/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/Matmul4x4/Locked/Spec.lean -o /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/lib/lean/Matmul4x4/Locked/Spec.olean -i /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/lib/lean/Matmul4x4/Locked/Spec.ilean -c /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/ir/Matmul4x4/Locked/Spec.c --setup /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/ir/Matmul4x4/Locked/Spec.setup.json --json",
+   "level": "trace"}],
+ "inputs":
+ [["deps",
+   [["Matmul4x4/Matmul4x4:extraDep",
+     [["@Matmul4x4:extraDep", "00000000000006bb"]]],
+    ["imports", "00000000000006bb"]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.36.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "bd5dd4b1191d6a49"],
+  ["/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/Matmul4x4/Locked/Spec.lean",
+   "c17efb78b9906d53"],
+  ["options", "00000000000006bb"],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: Matmul4x4.Locked.Spec", "f266cada26ab3132"],
+  ["Package.id?: (some Matmul4x4)", "00e72d5bba9032d5"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "1de74afd5c0e53c1"}

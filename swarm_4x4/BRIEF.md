@@ -19,14 +19,12 @@ DO NOT      - Judge your own change as kept or write to shared ledgers.
             - Change more than ONE lever per attempt.
             - Use `sorry`, `axiom`, `native_decide`, `unsafe`, or `@[implemented_by]` in Lean 4.
 
-YOU MAY     Run fast local checks inside your attempt folder:
-            - Python / solver venv: `/home/mnau/Projects/sutro-problems/swarm_4x4/.venv/bin/python`
-              (has `numpy`, `scipy`, `ortools` CP-SAT, `z3-solver`, `python-sat`).
-            - C++20 (`g++ -O3 -march=native -fopenmp`) or Rust (`rustc -O`) inside your folder's ` work/` subdir.
-            - Quick IR check:
-                `/home/mnau/Projects/sutro-problems/swarm_4x4/.venv/bin/python -c "import sys; sys.path.insert(0, '/home/mnau/Projects/sutro-problems'); import matmul; print(matmul.score_4x4(open('<your_attempt>/candidate/best_4x4.ir').read()))"`
-            - Quick Lean check (compile inside a local copy or via `lake env lean` against `swarm_4x4/lean_proj/.lake/build/lib/lean`).
-            Per-attempt compute budget: <= 5-8 minutes wall clock.
+YOU MAY     Write Python scripts, C++20/Rust solvers (`work/`), and Lean 4 proofs (`candidate/lean/`).
+            IMPORTANT EXECUTION RULE: Subagent `run_command` calls hit a 60s interactive prompt timeout!
+            Therefore, DO NOT call `run_command` inside a worker subagent. Write your complete solver
+            script or Lean 4 proof files + preliminary `REPORT.md` using `read_file`/`write_file`/`edit_file`
+            and return immediately — the Harness executes `work/` jobs and `lake build` non-interactively
+            and feeds back exact compiler/solver logs if repairs are needed!
 
 DELIVER     1. For UB lanes (`ub_*`): updated `<attempt_dir>/candidate/best_4x4.ir` (plus any
                reproducer script in `<attempt_dir>/work/`).
@@ -48,4 +46,6 @@ NEXT LEVER   <the single next change you would try in this lane>
 STANDING RULES
   2026-11-25 rule-pure-kernel: Lean proofs must ONLY depend on `{propext, Classical.choice, Quot.sound}`. Never use `native_decide`.
   2026-11-25 rule-ssa-exact-alloc: Fixed-trace address allocation on 4x4 (~164 values) solves to exact optimality in <0.1s via MILP/CP-SAT; always evaluate schedules under exact coloring, not greedy heuristics alone.
+  2026-11-25 rule-exact-per-tier-cap: Cumulative prefix capacities `<= t^2` are NOT sufficient for interval coloring (prefix-list counterexample); ALWAYS use exact per-tier capacities `|{v live at g : tier(v) == t}| <= 2*t - 1` (`1,3,5,7,9,11,13`), which are necessary and sufficient and colorable per-tier by birth order into `(t-1)^2+1..t^2`.
+  2026-11-25 rule-matmul-import: `matmul` is a package (`matmul/__init__.py`); use `matmul.score_4x4(ir)` for scoring and `from matmul import matmul as mm; mm._parse(ir)` if calling `_parse`.
 ```

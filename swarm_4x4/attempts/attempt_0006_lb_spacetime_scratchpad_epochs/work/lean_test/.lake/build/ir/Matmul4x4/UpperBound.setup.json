@@ -1,0 +1,9 @@
+{"plugins": [],
+ "package": "Matmul4x4",
+ "options": {},
+ "name": "Matmul4x4.UpperBound",
+ "isModule": false,
+ "importArts":
+ {"Matmul4x4.Locked.Spec":
+  [["/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0006_lb_spacetime_scratchpad_epochs/work/lean_test/.lake/build/lib/lean/Matmul4x4/Locked/Spec.olean"]]},
+ "dynlibs": []}

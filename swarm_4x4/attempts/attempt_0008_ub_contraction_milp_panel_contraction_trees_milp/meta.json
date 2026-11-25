@@ -1,0 +1,7 @@
+{
+  "attempt_id": 8,
+  "lane": "ub_contraction_milp",
+  "slug": "panel_contraction_trees_milp",
+  "task": "Wave 2 BET UB-5: Decompile best_667.ir's exact 2-row micro-panel contraction & capture structure, search generalized contraction orders (killing B columns earlier, 2x2/2-row micro-panels in Rows 2-3, LIFO snake passes) jointly with optimal 15-way reduction trees and exact 2t-1 per-tier MILP/CP-SAT allocation to beat 667.",
+  "created_at": "2026-11-25T05:36:49Z"
+}

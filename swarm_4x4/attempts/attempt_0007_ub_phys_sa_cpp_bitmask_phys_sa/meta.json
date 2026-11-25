@@ -1,0 +1,7 @@
+{
+  "attempt_id": 7,
+  "lane": "ub_phys_sa",
+  "slug": "cpp_bitmask_phys_sa",
+  "task": "Wave 2 BET UB-4: Build a C++20 OpenMP Physical-Address IR Simulated Annealing + Kempe-Chain Register Swap + Cheapest-Surviving-Replica + (2+2) Balanced-Tree optimizer using O(1) bitmask classical-matmul semantics (scoring best_667.ir at exact 667 with zero allocator error at >1M steps/sec), plus periodic exact 7-tier MILP polish, to beat 667.",
+  "created_at": "2026-11-25T05:36:49Z"
+}

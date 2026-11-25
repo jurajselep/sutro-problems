@@ -1,0 +1,6 @@
+name = "Matmul4x4"
+version = "0.1.0"
+defaultTargets = ["matmul4x4"]
+
+[[lean_lib]]
+name = "Matmul4x4"

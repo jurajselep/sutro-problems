@@ -30,6 +30,24 @@ EXPECTED    -2 to -10 cost units with probability 0.50
 PROBE       Optimize replica trees + local op swaps on `best_667`'s contraction order with OR-Tools CP-SAT (3 min).
 KILL RULE   Stop if replica-tree + CP-SAT LNS cannot beat 667 within 7 minutes.
 OWNER       lane ub_cpsat
+STATUS      killed (667 vs 667 after band-10 CP-SAT + 16 balanced-tree sweep + 55 LNS iters)
+
+BET UB-4    C++20 Direct Physical-Address IR Simulated Annealing + Kempe-Chain Register Swaps + Cheapest-Surviving-Replica Routing + (2+2) Balanced Trees
+BOTTLENECK  `attempt_0002` revealed SSA 2-tier flow had +8 allocator bias (`675` on `best_667`). Operating directly on physical addresses `1..37` gives ZERO allocator error (`667` on `best_667`) at >1,000,000 exact evaluations/sec!
+MECHANISM   Track exact classical semantics in C++20 via O(1) bitmasks (`In(0..31)` or `SubSum(c, 4-bit k-mask)`), route reads/exits dynamically to `min(surviving_replicas[val])` (`best_64074` trick), and run multi-threaded SA with neutral (`delta <= 0`) plateau moves over: Kempe-chain address swaps, input home swaps, copy capture/evacuation/relay insertion & deletion, `(2+2)` vs chain sum rewrites, and whole `(i,k)` / `(k,j)` contraction-group swaps, plus exact 8-tier MILP polish.
+EXPECTED    -2 to -10 cost units (665..657) with probability 0.65
+PROBE       Verify C++ engine scores `best_667.ir` at exact `667` and generates distinct `<= 667` schedules within 30s, then run 12-thread SA + MILP polish (4 min).
+KILL RULE   Stop if >50M exact physical-IR SA evaluations + exact MILP polish do not beat 667.
+OWNER       lane ub_phys_sa
+STATUS      funded
+
+BET UB-5    Generalized 2-Row / 2x2 Micro-Panel Contraction-Order Search + Joint Reduction-Tree & Exact `2t-1` Tier Optimization
+BOTTLENECK  `best_667` keeps all 16 B-inputs live until Row 3 (causing the Tier 5+6 overflow to addr 37!) and uses 2-row B-sharing micro-panels only in Rows 0-2 with `0/16` `(2+2)` trees.
+MECHANISM   Decompile `best_667`'s contraction & capture schedule, systematically search new 64-product contraction orders (2x2 / 2-row micro-panels across all 4 rows, early B-column completion so B slots free up by mid-program, LIFO snake k-orders) paired with optimal 15-way reduction trees and exact `2t-1` per-tier MILP / `AddCumulative` CP-SAT.
+EXPECTED    -2 to -9 cost units (665..658) with probability 0.60
+PROBE       Reconstruct `best_667` (`667`) from its contraction/capture parameters, then search panel/contraction perturbations + joint tree/tier MILP (4 min).
+KILL RULE   Stop if 2,000+ distinct panel contraction orders evaluated under exact tier coloring + tree optimization fail to beat 667.
+OWNER       lane ub_contraction_milp
 STATUS      funded
 ```
 

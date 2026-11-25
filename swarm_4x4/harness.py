@@ -238,7 +238,7 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                     else:
                         cand_scores.append(sc)
         except Exception as e:
-            reason = str(e).replace("\n", " ")[:240]
+            reason = str(e).replace("\n", " ")[-500:]
             line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=REJECT_GATE | reason={reason}"
             record_attempt(line)
             print(json.dumps({"decision": "REJECT", "reason": reason}))
