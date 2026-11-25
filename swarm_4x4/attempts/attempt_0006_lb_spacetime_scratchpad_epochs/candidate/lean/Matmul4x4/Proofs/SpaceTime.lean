@@ -16,6 +16,17 @@ namespace Matmul4x4.Proofs.SpaceTime
 open Classical
 open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp Matmul4x4.Proofs.Algebra
 
+private theorem qAdd_zero (x : QuadForm) : qAdd x qZero = x := by funext a b; exact bxor_false (x a b)
+private theorem zero_qAdd (x : QuadForm) : qAdd qZero x = x := by funext a b; exact false_bxor (x a b)
+private theorem qAdd_comm (x y : QuadForm) : qAdd x y = qAdd y x := by funext a b; exact bxor_comm (x a b) (y a b)
+private theorem qAdd_assoc (x y z : QuadForm) : qAdd (qAdd x y) z = qAdd x (qAdd y z) := by funext a b; exact bxor_assoc (x a b) (y a b) (z a b)
+private theorem qAdd_self (x : QuadForm) : qAdd x x = qZero := by funext a b; exact bxor_self (x a b)
+
+private theorem cdec_pos {P : Prop} (h : P) : @decide P (Classical.propDecidable P) = true :=
+  @decide_eq_true P (Classical.propDecidable P) h
+private theorem cdec_neg {P : Prop} (h : ¬ P) : @decide P (Classical.propDecidable P) = false :=
+  @decide_eq_false P (Classical.propDecidable P) h
+
 /-! ### Part 1: Memory Lookup / Update & `dedupNat` Helpers -/
 
 private theorem find?_cons_pos {α : Type} (p : α → Bool) (x : α) (xs : List α) (h : p x = true) :
@@ -61,32 +72,20 @@ theorem memGet_memSet_ne (mem : Mem) {a b : Nat} (v : Poly) (hba : b ≠ a) :
 theorem memGet_zip_mem {ks : List Nat} {vs : List Poly} {a : Nat} {v : Poly}
     (h : memGet (List.zip ks vs) a = some v) : v ∈ vs := by
   unfold memGet at h
-  suffices ∀ (xs : List Nat) (ys : List Poly),
-      match (List.zip xs ys).find? (fun kv => kv.1 == a) with
-      | some (_, w) => some w = some v → w ∈ ys
-      | none => True by
-    have hmain := this ks vs
-    cases hf : (List.zip ks vs).find? (fun kv => kv.1 == a) with
-    | none => rw [hf] at h; cases h
-    | some kv =>
-      rw [hf] at h hmain
-      exact hmain h
-  intro xs ys
-  induction xs generalizing ys with
-  | nil => simp
+  induction ks generalizing vs with
+  | nil => simp at h
   | cons x xs' ih =>
-    cases ys with
-    | nil => simp
+    cases vs with
+    | nil => simp at h
     | cons y ys' =>
-      simp only [List.zip_cons_cons]
+      simp only [List.zip_cons_cons] at h
       cases hxa : ((x, y).1 == a)
-      · rw [find?_cons_neg _ (x, y) _ hxa]
-        have ihr := ih ys'
-        cases (List.zip xs' ys').find? (fun kv => kv.1 == a) with
-        | none => trivial
-        | some kv => intro heq; exact List.Mem.tail _ (ihr heq)
-      · rw [find?_cons_pos _ (x, y) _ hxa]
-        intro heq; injection heq with hw; subst hw; exact List.Mem.head _
+      · rw [find?_cons_neg _ (x, y) _ hxa] at h
+        exact List.Mem.tail _ (ih h)
+      · rw [find?_cons_pos _ (x, y) _ hxa] at h
+        simp only [Option.map_some, Option.some.injEq] at h
+        subst h
+        exact List.Mem.head _
 
 theorem initMem_validDeg_and_qZero (ks : List Nat) :
     ∀ a v, memGet (List.zip ks (symbolicInputs 4)) a = some v →
@@ -99,7 +98,7 @@ theorem initMem_validDeg_and_qZero (ks : List Nat) :
   · intro mc hmc
     simp at hmc; subst hmc; simp
   · apply qOfPoly_eq_zero_of_maxDeg_le_one
-    simp [maxDeg]; omega
+    simp [maxDeg]
 
 noncomputable def dedupNat : List Nat → List Nat
   | [] => []
@@ -120,7 +119,10 @@ theorem mem_dedupNat {y : Nat} (xs : List Nat) : y ∈ dedupNat xs ↔ y ∈ xs 
         | head => exact hx
         | tail _ h => exact h
     · have hd : ¬ (decide (x ∈ xs) = true) := by rw [decide_eq_false hx]; simp
-      rw [if_neg hd, List.mem_cons, ih]
+      rw [if_neg hd]
+      constructor
+      · intro hy; cases hy with | head => exact List.Mem.head _ | tail _ h => exact List.Mem.tail _ (ih.mp h)
+      · intro hy; cases hy with | head => exact List.Mem.head _ | tail _ h => exact List.Mem.tail _ (ih.mpr h)
 
 theorem noDup_dedupNat (xs : List Nat) : NoDup (dedupNat xs) := by
   induction xs with
@@ -157,14 +159,14 @@ theorem noDup_sublist_le {α : Type} (d : α) {xs ys : List α}
     have hj_eq := (Classical.choose_spec (hex (nthDef d xs j) (nthDef_mem d xs j hj))).2
     rw [heq] at hi_eq
     rw [hi_eq] at hj_eq
-    exact nthDef_inj_of_noDup d xs hnd i j hi hj hj_eq.symm
+    exact nthDef_inj_of_noDup d xs hnd i j hi hj hj_eq
 
 /-! ### Part 2: Step Inversion & Disjoint Read Partition Along Execution Traces -/
 
 theorem stepInst_copy_inv {mem mem' : Mem} {cost cost' dst src : Nat}
     (hs : stepInst mem cost (.copy dst src) = some (mem', cost')) :
     ∃ vs, memGet mem src = some vs ∧ mem' = memSet mem dst vs := by
-  unfold stepInst at hs
+  dsimp only [stepInst] at hs
   by_cases hc : (dst < 1 || src < 1) = true
   · rw [if_pos hc] at hs; cases hs
   · rw [if_neg hc] at hs
@@ -177,7 +179,7 @@ theorem stepInst_copy_inv {mem mem' : Mem} {cost cost' dst src : Nat}
 theorem stepInst_add_inv {mem mem' : Mem} {cost cost' dst s1 s2 : Nat}
     (hs : stepInst mem cost (.add dst s1 s2) = some (mem', cost')) :
     ∃ v1 v2, memGet mem s1 = some v1 ∧ memGet mem s2 = some v2 ∧ mem' = memSet mem dst (polyAdd v1 v2) := by
-  unfold stepInst at hs
+  dsimp only [stepInst] at hs
   by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
   · rw [if_pos hc] at hs; cases hs
   · rw [if_neg hc] at hs
@@ -193,7 +195,7 @@ theorem stepInst_add_inv {mem mem' : Mem} {cost cost' dst s1 s2 : Nat}
 theorem stepInst_sub_inv {mem mem' : Mem} {cost cost' dst s1 s2 : Nat}
     (hs : stepInst mem cost (.sub dst s1 s2) = some (mem', cost')) :
     ∃ v1 v2, memGet mem s1 = some v1 ∧ memGet mem s2 = some v2 ∧ mem' = memSet mem dst (polySub v1 v2) := by
-  unfold stepInst at hs
+  dsimp only [stepInst] at hs
   by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
   · rw [if_pos hc] at hs; cases hs
   · rw [if_neg hc] at hs
@@ -210,7 +212,7 @@ theorem stepInst_mul_inv {mem mem' : Mem} {cost cost' dst s1 s2 : Nat}
     (hs : stepInst mem cost (.mul dst s1 s2) = some (mem', cost')) :
     ∃ v1 v2 prod, memGet mem s1 = some v1 ∧ memGet mem s2 = some v2 ∧
       polyMulChecked v1 v2 = some prod ∧ mem' = memSet mem dst prod := by
-  unfold stepInst at hs
+  dsimp only [stepInst] at hs
   by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
   · rw [if_pos hc] at hs; cases hs
   · rw [if_neg hc] at hs
@@ -220,11 +222,12 @@ theorem stepInst_mul_inv {mem mem' : Mem} {cost cost' dst s1 s2 : Nat}
       cases hm2 : memGet mem s2 with
       | none => rw [hm1, hm2] at hs; cases hs
       | some v2 =>
+        rw [hm1, hm2] at hs; dsimp only [] at hs
         cases hpm : polyMulChecked v1 v2 with
-        | none => rw [hm1, hm2, hpm] at hs; cases hs
+        | none => rw [hpm] at hs; cases hs
         | some prod =>
-          rw [hm1, hm2, hpm] at hs; injection hs with hp; injection hp with hm' _
-          exact ⟨v1, v2, prod, rfl, rfl, rfl, hm'.symm⟩
+          rw [hpm] at hs; injection hs with hp; injection hp with hm' _
+          exact ⟨v1, v2, prod, rfl, rfl, hpm, hm'.symm⟩
 
 theorem stepInst_other_eq {mem mem' : Mem} {cost cost' : Nat} {inst : Inst} {a : Nat}
     (hs : stepInst mem cost inst = some (mem', cost'))
@@ -267,25 +270,25 @@ theorem stepInst_mem_indep_cost (mem : Mem) (c1 c2 : Nat) (inst : Inst) :
     (stepInst mem c1 inst).map Prod.fst = (stepInst mem c2 inst).map Prod.fst := by
   cases inst with
   | copy dst src =>
-    unfold stepInst
+    dsimp only [stepInst]
     by_cases hc : (dst < 1 || src < 1) = true
     · rw [if_pos hc, if_pos hc]
     · rw [if_neg hc, if_neg hc]
       cases memGet mem src <;> rfl
   | add dst s1 s2 =>
-    unfold stepInst
+    dsimp only [stepInst]
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc, if_pos hc]
     · rw [if_neg hc, if_neg hc]
       cases memGet mem s1 <;> cases memGet mem s2 <;> rfl
   | sub dst s1 s2 =>
-    unfold stepInst
+    dsimp only [stepInst]
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc, if_pos hc]
     · rw [if_neg hc, if_neg hc]
       cases memGet mem s1 <;> cases memGet mem s2 <;> rfl
   | mul dst s1 s2 =>
-    unfold stepInst
+    dsimp only [stepInst]
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc, if_pos hc]
     · rw [if_neg hc, if_neg hc]
@@ -295,6 +298,7 @@ theorem stepInst_mem_indep_cost (mem : Mem) (c1 c2 : Nat) (inst : Inst) :
         cases memGet mem s2 with
         | none => rfl
         | some v2 =>
+          dsimp only []
           cases polyMulChecked v1 v2 <;> rfl
 
 theorem stepInst_zero_of_some {mem mem' : Mem} {cost cost' : Nat} {inst : Inst}
@@ -320,21 +324,21 @@ theorem stepInst_preserves_validDeg {mem mem' : Mem} {cost cost' : Nat} {inst : 
     obtain ⟨vs, hm, rfl⟩ := stepInst_copy_inv hs
     intro a v hget
     by_cases had : a = dst
-    · subst had; rw [memGet_memSet_eq] at hget; injection hget with rfl
+    · subst had; rw [memGet_memSet_eq] at hget; injection hget with hv_eq; subst hv_eq
       exact hvd src vs hm
     · rw [memGet_memSet_ne _ _ had] at hget; exact hvd a v hget
   | add dst s1 s2 =>
     obtain ⟨v1, v2, hm1, hm2, rfl⟩ := stepInst_add_inv hs
     intro a v hget
     by_cases had : a = dst
-    · subst had; rw [memGet_memSet_eq] at hget; injection hget with rfl
+    · subst had; rw [memGet_memSet_eq] at hget; injection hget with hv_eq; subst hv_eq
       exact validDeg_polyAddSign 1 (hvd s1 v1 hm1) (hvd s2 v2 hm2)
     · rw [memGet_memSet_ne _ _ had] at hget; exact hvd a v hget
   | sub dst s1 s2 =>
     obtain ⟨v1, v2, hm1, hm2, rfl⟩ := stepInst_sub_inv hs
     intro a v hget
     by_cases had : a = dst
-    · subst had; rw [memGet_memSet_eq] at hget; injection hget with rfl
+    · subst had; rw [memGet_memSet_eq] at hget; injection hget with hv_eq; subst hv_eq
       exact validDeg_polyAddSign (-1) (hvd s1 v1 hm1) (hvd s2 v2 hm2)
     · rw [memGet_memSet_ne _ _ had] at hget; exact hvd a v hget
   | mul dst s1 s2 =>
@@ -342,7 +346,7 @@ theorem stepInst_preserves_validDeg {mem mem' : Mem} {cost cost' : Nat} {inst : 
     have hp := (polyMulChecked_props (hvd s1 v1 hm1) (hvd s2 v2 hm2) hpm).1
     intro a v hget
     by_cases had : a = dst
-    · subst had; rw [memGet_memSet_eq] at hget; injection hget with rfl
+    · subst had; rw [memGet_memSet_eq] at hget; injection hget with hv_eq; subst hv_eq
       exact hp
     · rw [memGet_memSet_ne _ _ had] at hget; exact hvd a v hget
 
@@ -534,6 +538,7 @@ theorem scratchpad_span_invariant (S : Nat) (ops : List Inst) :
             omega
           · have hd1 : ¬ (decide (x > S ∧ x ∉ written) = true) := by rw [decide_eq_false hxcond]; simp
             rw [if_neg hd1]
+            dsimp only []
             omega
       let gs' := gs ++ newVecs
       have hsrc_in_gs' : ∀ s ∈ instSrcs inst, ∀ v, memGet mem s = some v → InSpan linXorMod gs' (lOfPoly v) := by
@@ -616,7 +621,8 @@ theorem scratchpad_span_invariant (S : Nat) (ops : List Inst) :
           have hasw0 : a ≤ S ∨ a ∈ written := by
             rcases hasw with hle | hmemw
             · exact Or.inl hle
-            · cases hmemw with
+            · dsimp only [written'] at hmemw
+              cases hmemw with
               | head => exact False.elim (had rfl)
               | tail _ hw => exact Or.inr hw
           exact inSpan_mono linXorMod gs
@@ -693,7 +699,8 @@ theorem traceQZeroAbove_ge_sub (S : Nat) (p : Program) {finalMem : Mem} {opsCost
   have hid : ∀ i j : Fin 4, matMul4 idMat4 idMat4 i j = idMat4 i j :=
     fun i j => eq_of_beq (forall_fin_of_all _ (forall_fin_of_all _ idMat4_mul_idMat4_all i) j)
   have h32 := invertible_mat4_imDim_32 hid hid gsFinal homega_im
-  have hgs0 := scratchInitVecs_len_le S initMem
+  have hgs0 : gs0.length ≤ S := scratchInitVecs_len_le S initMem
+  dsimp only [initMem, gs0] at *
   omega
 
 /-! ### Part 4: Backward `qLive` + Essential `.mul`s (`≥ 30`) + `lowPot` Potential -/
@@ -773,15 +780,16 @@ theorem essMulWedges_span_outputs (ops : List Inst) :
         | mul d s1 s2 =>
           dsimp [stepWedges]
           cases memGet mem s1 with
-          | none => rfl
+          | none => simp
           | some v1 =>
             cases memGet mem s2 with
-            | none => rfl
+            | none => simp
             | some v2 =>
               cases memGet mem' d with
-              | none => rfl
+              | none => simp
               | some prod =>
-                by_cases hc : (decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) = true)
+                dsimp only [liveAfter]
+                by_cases hc : (decide (d ∈ qLiveBefore rest outLive ∧ qOfPoly prod ≠ qZero) = true)
                 · rw [if_pos hc, if_pos hc]; rfl
                 · rw [if_neg hc, if_neg hc]; rfl
       have hnext : ∀ a ∈ liveAfter, ∀ v, memGet mem' a = some v →
@@ -797,81 +805,83 @@ theorem essMulWedges_span_outputs (ops : List Inst) :
         | copy dst src =>
           obtain ⟨vs, hm, rfl⟩ := stepInst_copy_inv hs
           by_cases had : a = dst
-          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with rfl
+          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
             apply hmono
-            apply hlive src _ vs hm
-            simp only [qLiveBefore, stepQLive, instDst]
-            rw [if_pos (decide_eq_true ha)]
+            refine hlive src ?_ vs hm
+            dsimp only [qLiveBefore, stepQLive, instDst]
+            dsimp only [liveAfter] at ha; simp only [ha, decide_true, if_true]
             exact List.Mem.head _
           · rw [memGet_memSet_ne _ _ had] at hm'
             apply hmono
-            apply hlive a _ v hm'
-            simp only [qLiveBefore, stepQLive, instDst]
-            by_cases hd_in : (decide (dst ∈ liveAfter) = true)
-            · rw [if_pos hd_in]
-              exact List.Mem.tail _ (mem_filter_of _ ha (decide_eq_true had))
-            · rw [if_neg hd_in]; exact ha
+            refine hlive a ?_ v hm'
+            dsimp only [qLiveBefore, stepQLive, instDst]
+            by_cases hd_in : dst ∈ qLiveBefore rest outLive
+            · simp only [hd_in, decide_true, if_true]
+              exact List.Mem.tail _ (mem_filter_of _ ha (by simp [had]))
+            · simp only [hd_in, decide_false]; rw [if_neg (by decide)]; exact ha
         | add dst s1 s2 =>
           obtain ⟨v1, v2, hm1, hm2, rfl⟩ := stepInst_add_inv hs
           by_cases had : a = dst
-          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with rfl
+          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
             rw [qOfPoly_polyAdd]
             apply inSpan_add quadXorMod
-            · apply hmono; apply hlive s1 _ v1 hm1
-              simp only [qLiveBefore, stepQLive, instDst]
-              rw [if_pos (decide_eq_true ha)]
+            · apply hmono; refine hlive s1 ?_ v1 hm1
+              dsimp only [qLiveBefore, stepQLive, instDst]
+              dsimp only [liveAfter] at ha; simp only [ha, decide_true, if_true]
               exact List.Mem.head _
-            · apply hmono; apply hlive s2 _ v2 hm2
-              simp only [qLiveBefore, stepQLive, instDst]
-              rw [if_pos (decide_eq_true ha)]
+            · apply hmono; refine hlive s2 ?_ v2 hm2
+              dsimp only [qLiveBefore, stepQLive, instDst]
+              dsimp only [liveAfter] at ha; simp only [ha, decide_true, if_true]
               exact List.Mem.tail _ (List.Mem.head _)
           · rw [memGet_memSet_ne _ _ had] at hm'
-            apply hmono; apply hlive a _ v hm'
-            simp only [qLiveBefore, stepQLive, instDst]
-            by_cases hd_in : (decide (dst ∈ liveAfter) = true)
-            · rw [if_pos hd_in]
-              exact List.Mem.tail _ (List.Mem.tail _ (mem_filter_of _ ha (decide_eq_true had)))
-            · rw [if_neg hd_in]; exact ha
+            apply hmono; refine hlive a ?_ v hm'
+            dsimp only [qLiveBefore, stepQLive, instDst]
+            by_cases hd_in : dst ∈ qLiveBefore rest outLive
+            · simp only [hd_in, decide_true, if_true]
+              exact List.Mem.tail _ (List.Mem.tail _ (mem_filter_of _ ha (by simp [had])))
+            · simp only [hd_in, decide_false]; rw [if_neg (by decide)]; exact ha
         | sub dst s1 s2 =>
           obtain ⟨v1, v2, hm1, hm2, rfl⟩ := stepInst_sub_inv hs
           by_cases had : a = dst
-          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with rfl
+          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
             rw [qOfPoly_polySub]
             apply inSpan_add quadXorMod
-            · apply hmono; apply hlive s1 _ v1 hm1
-              simp only [qLiveBefore, stepQLive, instDst]
-              rw [if_pos (decide_eq_true ha)]
+            · apply hmono; refine hlive s1 ?_ v1 hm1
+              dsimp only [qLiveBefore, stepQLive, instDst]
+              dsimp only [liveAfter] at ha; simp only [ha, decide_true, if_true]
               exact List.Mem.head _
-            · apply hmono; apply hlive s2 _ v2 hm2
-              simp only [qLiveBefore, stepQLive, instDst]
-              rw [if_pos (decide_eq_true ha)]
+            · apply hmono; refine hlive s2 ?_ v2 hm2
+              dsimp only [qLiveBefore, stepQLive, instDst]
+              dsimp only [liveAfter] at ha; simp only [ha, decide_true, if_true]
               exact List.Mem.tail _ (List.Mem.head _)
           · rw [memGet_memSet_ne _ _ had] at hm'
-            apply hmono; apply hlive a _ v hm'
-            simp only [qLiveBefore, stepQLive, instDst]
-            by_cases hd_in : (decide (dst ∈ liveAfter) = true)
-            · rw [if_pos hd_in]
-              exact List.Mem.tail _ (List.Mem.tail _ (mem_filter_of _ ha (decide_eq_true had)))
-            · rw [if_neg hd_in]; exact ha
+            apply hmono; refine hlive a ?_ v hm'
+            dsimp only [qLiveBefore, stepQLive, instDst]
+            by_cases hd_in : dst ∈ qLiveBefore rest outLive
+            · simp only [hd_in, decide_true, if_true]
+              exact List.Mem.tail _ (List.Mem.tail _ (mem_filter_of _ ha (by simp [had])))
+            · simp only [hd_in, decide_false]; rw [if_neg (by decide)]; exact ha
         | mul dst s1 s2 =>
           obtain ⟨v1, v2, prod, hm1, hm2, hpm, rfl⟩ := stepInst_mul_inv hs
           obtain ⟨_, _, hqw, _⟩ := polyMulChecked_props (hvd s1 v1 hm1) (hvd s2 v2 hm2) hpm
           by_cases had : a = dst
-          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with rfl
+          · subst had; rw [memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
             by_cases hqz : qOfPoly prod = qZero
             · rw [hqz]; exact inSpan_zero quadXorMod _
             · have hcond : (decide (a ∈ liveAfter ∧ qOfPoly prod ≠ qZero) = true) :=
                 decide_eq_true ⟨ha, hqz⟩
               have hsw : stepWedges = [(lOfPoly v1, lOfPoly v2)] := by
-                dsimp [stepWedges]
-                rw [hm1, hm2, memGet_memSet_eq, if_pos hcond]
+                dsimp only [stepWedges]
+                rw [hm1, hm2, memGet_memSet_eq]
+                dsimp only []
+                rw [if_pos hcond]
               rw [hsw, hqw]
               apply inSpan_mem quadXorMod
               rw [List.map_append]; apply List.mem_append_right; simp
           · rw [memGet_memSet_ne _ _ had] at hm'
-            apply hmono; apply hlive a _ v hm'
-            simp only [qLiveBefore, stepQLive, instDst]
-            exact mem_filter_of _ ha (decide_eq_true had)
+            apply hmono; refine hlive a ?_ v hm'
+            dsimp only [qLiveBefore, stepQLive, instDst]
+            exact mem_filter_of _ ha (by simp [had])
       have ihr := ih mem' finalMem cost' finalCost outLive (initWedges ++ stepWedges) hrun hvd' hnext
       rw [hcoll_eq, ← List.append_assoc]
       exact ihr
@@ -916,9 +926,9 @@ theorem traceQZeroAbove_0_ge_two_mul_ess (ops : List Inst) :
       have ihr := ih mem' finalMem cost' finalCost outLive hrun hvd'
       simp only [traceCount, collectEssMulWedges, hs0]
       cases inst with
-      | copy _ _ => omega
-      | add _ _ _ => omega
-      | sub _ _ _ => omega
+      | copy _ _ => dsimp only []; omega
+      | add _ _ _ => dsimp only []; omega
+      | sub _ _ _ => dsimp only []; omega
       | mul d s1 s2 =>
         obtain ⟨_, hsrcs⟩ := stepInst_srcs_pos hs
         obtain ⟨v1, v2, prod, hm1, hm2, hpm, rfl⟩ := stepInst_mul_inv hs
@@ -930,18 +940,53 @@ theorem traceQZeroAbove_0_ge_two_mul_ess (ops : List Inst) :
           have hs1pos : s1 > 0 := by have := (hsrcs s1 (by simp [instSrcs])).1; omega
           have hs2pos : s2 > 0 := by have := (hsrcs s2 (by simp [instSrcs])).1; omega
           have hr2 : readPredCount isQZero 0 mem [s1, s2] = 2 := by
-            simp only [readPredCount, sumList_cons, sumList_nil, hm1, hm2,
-                       b2n_decide_pos ⟨hs1pos, hq1z⟩, b2n_decide_pos ⟨hs2pos, hq2z⟩]
+            simp only [readPredCount, sumList_cons, sumList_nil, hm1, hm2]
+            rw [b2n_decide_pos (⟨hs1pos, hq1z⟩ : s1 > 0 ∧ isQZero v1),
+                b2n_decide_pos (⟨hs2pos, hq2z⟩ : s2 > 0 ∧ isQZero v2)]
           simp only [instSrcs, hr2, List.length_cons]
           omega
-        · rw [if_neg hcond]
-          omega
+        · rw [if_neg hcond]; omega
 
 def isLowCell (mem : Mem) (a : Nat) : Prop :=
   ∃ v, memGet mem a = some v ∧ isLowQ v
 
 noncomputable def lowPot (mem : Mem) (live : List Nat) : Nat :=
   ((dedupNat live).filter (fun a => decide (isLowCell mem a))).length
+
+noncomputable def essMulDelta (mem mem' : Mem) (liveAfter : List Nat) : Inst → Nat
+  | .mul d s1 s2 =>
+    match memGet mem s1, memGet mem s2, memGet mem' d with
+    | some _, some _, some prod => if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then 1 else 0
+    | _, _, _ => 0
+  | _ => 0
+
+theorem essMulWedges_step_len (mem mem' : Mem) (liveAfter : List Nat) (tl : List (LinVec × LinVec)) (i0 : Inst) :
+    (match i0 with
+     | .mul d s1 s2 =>
+       match memGet mem s1, memGet mem s2, memGet mem' d with
+       | some v1, some v2, some prod =>
+         if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then (lOfPoly v1, lOfPoly v2) :: tl else tl
+       | _, _, _ => tl
+     | _ => tl).length = essMulDelta mem mem' liveAfter i0 + tl.length := by
+  cases i0 with
+  | copy _ _ => simp [essMulDelta]
+  | add _ _ _ => simp [essMulDelta]
+  | sub _ _ _ => simp [essMulDelta]
+  | mul d s1 s2 =>
+    unfold essMulDelta
+    cases h0 : memGet mem s1 with
+    | none => simp [h0]
+    | some v1 =>
+      cases h1 : memGet mem s2 with
+      | none => simp [h0, h1]
+      | some v2 =>
+        cases h2 : memGet mem' d with
+        | none => simp [h0, h1, h2]
+        | some prod =>
+          simp only [h0, h1, h2]
+          by_cases hc : d ∈ liveAfter ∧ qOfPoly prod ≠ qZero
+          · simp [hc]; omega
+          · simp [hc]
 
 theorem lowPot_step_telescoping (ops : List Inst) :
     ∀ (mem finalMem : Mem) (cost finalCost : Nat) (outLive : List Nat),
@@ -974,16 +1019,11 @@ theorem lowPot_step_telescoping (ops : List Inst) :
       have hnd_before : NoDup L_before := noDup_filter _ (noDup_dedupNat _)
       simp only [qLiveBefore, collectEssMulWedges, traceCount, hs0]
       have hstep_ineq :
-          L_before.length +
-          (match inst with
-           | .mul d s1 s2 =>
-             match memGet mem s1, memGet mem s2, memGet mem' d with
-             | some _, some _, some prod => if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then 1 else 0
-             | _, _, _ => 0
-           | _ => 0) ≤
+          L_before.length + essMulDelta mem mem' liveAfter inst ≤
           L_after.length + readPredCount isLowQ 0 mem (instSrcs inst) := by
         cases inst with
         | mul d s1 s2 =>
+          unfold essMulDelta
           have hl_eq : liveBefore = liveAfter.filter (fun a => decide (a ≠ d)) := rfl
           obtain ⟨v1, v2, prod, hm1, hm2, hpm, hmem_eq⟩ := stepInst_mul_inv hs
           have hmem_d : memGet mem' d = some prod := by rw [hmem_eq]; exact memGet_memSet_eq _ _ _
@@ -1019,6 +1059,7 @@ theorem lowPot_step_telescoping (ops : List Inst) :
             have hle := noDup_sublist_le 0 hnd_before (ys := L_after) (fun x hx => (hsub_base x hx).1)
             omega
         | copy d s =>
+          unfold essMulDelta
           let lowSrcs := (instSrcs (.copy d s)).filter (fun x => decide (isLowCell mem x))
           have hlowSrcs_len : lowSrcs.length = readPredCount isLowQ 0 mem (instSrcs (.copy d s)) := by
             have hspos : s > 0 := by have := (hsrcs s (by simp [instSrcs])).1; omega
@@ -1030,7 +1071,7 @@ theorem lowPot_step_telescoping (ops : List Inst) :
               rw [filter_cons_pos _ s [] (decide_eq_true hlc), b2n_decide_pos ⟨hspos, hl⟩]
               rfl
             · have hnlc : ¬ isLowCell mem s := by
-                rintro ⟨w, hw, hlw⟩; rw [hvs] at hw; injection hw with rfl; exact hl hlw
+                rintro ⟨w, hw, hlw⟩; rw [hvs] at hw; injection hw with hw_eq; subst hw_eq; exact hl hlw
               rw [filter_cons_neg _ s [] (decide_eq_false hnlc), b2n_decide_neg (fun h => hl h.2)]
               rfl
           have hsub : ∀ a ∈ L_before, a ∈ lowSrcs ++ L_after := by
@@ -1044,22 +1085,24 @@ theorem lowPot_step_telescoping (ops : List Inst) :
                 unfold isLowCell at hlow_a ⊢; rw [stepInst_other_eq hs hrem.2]; exact hlow_a
               exact mem_filter_of _ ((mem_dedupNat liveAfter).mpr hrem.1) (decide_eq_true hlow_a')
             · apply List.mem_append_left
-              dsimp [liveBefore, stepQLive, instDst] at hadup
-              by_cases hd_in : (decide (d ∈ liveAfter) = true)
-              · rw [if_pos hd_in] at hadup
+              dsimp only [liveBefore, stepQLive, instDst] at hadup
+              by_cases hd_in : d ∈ liveAfter
+              · simp only [hd_in, decide_true, if_true] at hadup
                 cases hadup with
                 | head =>
                   exact mem_filter_of _ (List.Mem.head _) (decide_eq_true hlow_a)
                 | tail _ hfilt =>
                   obtain ⟨h1, h2⟩ := mem_filter_imp _ hfilt
                   exact False.elim (hrem ⟨h1, of_decide_eq_true h2⟩)
-              · rw [if_neg hd_in] at hadup
-                have had : a ≠ d := fun he => by subst he; exact hd_in (decide_eq_true hadup)
+              · simp only [hd_in, decide_false] at hadup; rw [if_neg (by decide)] at hadup
+                have had : a ≠ d := fun he => by subst he; exact hd_in hadup
                 exact False.elim (hrem ⟨hadup, had⟩)
           have hle := noDup_sublist_le 0 hnd_before hsub
           rw [List.length_append, hlowSrcs_len] at hle
+          dsimp only []
           omega
         | add d s1 s2 =>
+          unfold essMulDelta
           let lowSrcs := (instSrcs (.add d s1 s2)).filter (fun x => decide (isLowCell mem x))
           have hlowSrcs_len : lowSrcs.length = readPredCount isLowQ 0 mem (instSrcs (.add d s1 s2)) := by
             have hs1pos : s1 > 0 := by have := (hsrcs s1 (by simp [instSrcs])).1; omega
@@ -1071,12 +1114,12 @@ theorem lowPot_step_telescoping (ops : List Inst) :
             have hc1 : decide (isLowCell mem s1) = decide (isLowQ v1) := by
               by_cases h : isLowQ v1
               · rw [decide_eq_true ⟨v1, hv1, h⟩, decide_eq_true h]
-              · have hn : ¬ isLowCell mem s1 := by rintro ⟨w, hw, hlw⟩; rw [hv1] at hw; injection hw with rfl; exact h hlw
+              · have hn : ¬ isLowCell mem s1 := by rintro ⟨w, hw, hlw⟩; rw [hv1] at hw; injection hw with hw_eq; subst hw_eq; exact h hlw
                 rw [decide_eq_false hn, decide_eq_false h]
             have hc2 : decide (isLowCell mem s2) = decide (isLowQ v2) := by
               by_cases h : isLowQ v2
               · rw [decide_eq_true ⟨v2, hv2, h⟩, decide_eq_true h]
-              · have hn : ¬ isLowCell mem s2 := by rintro ⟨w, hw, hlw⟩; rw [hv2] at hw; injection hw with rfl; exact h hlw
+              · have hn : ¬ isLowCell mem s2 := by rintro ⟨w, hw, hlw⟩; rw [hv2] at hw; injection hw with hw_eq; subst hw_eq; exact h hlw
                 rw [decide_eq_false hn, decide_eq_false h]
             by_cases hl1 : isLowQ v1 <;> by_cases hl2 : isLowQ v2
             · rw [filter_cons_pos _ s1 [s2] (by rw [hc1]; exact decide_eq_true hl1),
@@ -1102,9 +1145,9 @@ theorem lowPot_step_telescoping (ops : List Inst) :
                 unfold isLowCell at hlow_a ⊢; rw [stepInst_other_eq hs hrem.2]; exact hlow_a
               exact mem_filter_of _ ((mem_dedupNat liveAfter).mpr hrem.1) (decide_eq_true hlow_a')
             · apply List.mem_append_left
-              dsimp [liveBefore, stepQLive, instDst] at hadup
-              by_cases hd_in : (decide (d ∈ liveAfter) = true)
-              · rw [if_pos hd_in] at hadup
+              dsimp only [liveBefore, stepQLive, instDst] at hadup
+              by_cases hd_in : d ∈ liveAfter
+              · simp only [hd_in, decide_true, if_true] at hadup
                 cases hadup with
                 | head => exact mem_filter_of _ (List.Mem.head _) (decide_eq_true hlow_a)
                 | tail _ htl =>
@@ -1113,13 +1156,15 @@ theorem lowPot_step_telescoping (ops : List Inst) :
                   | tail _ hfilt =>
                     obtain ⟨h1, h2⟩ := mem_filter_imp _ hfilt
                     exact False.elim (hrem ⟨h1, of_decide_eq_true h2⟩)
-              · rw [if_neg hd_in] at hadup
-                have had : a ≠ d := fun he => by subst he; exact hd_in (decide_eq_true hadup)
+              · simp only [hd_in, decide_false] at hadup; rw [if_neg (by decide)] at hadup
+                have had : a ≠ d := fun he => by subst he; exact hd_in hadup
                 exact False.elim (hrem ⟨hadup, had⟩)
           have hle := noDup_sublist_le 0 hnd_before hsub
           rw [List.length_append, hlowSrcs_len] at hle
+          dsimp only []
           omega
         | sub d s1 s2 =>
+          unfold essMulDelta
           let lowSrcs := (instSrcs (.sub d s1 s2)).filter (fun x => decide (isLowCell mem x))
           have hlowSrcs_len : lowSrcs.length = readPredCount isLowQ 0 mem (instSrcs (.sub d s1 s2)) := by
             have hs1pos : s1 > 0 := by have := (hsrcs s1 (by simp [instSrcs])).1; omega
@@ -1131,12 +1176,12 @@ theorem lowPot_step_telescoping (ops : List Inst) :
             have hc1 : decide (isLowCell mem s1) = decide (isLowQ v1) := by
               by_cases h : isLowQ v1
               · rw [decide_eq_true ⟨v1, hv1, h⟩, decide_eq_true h]
-              · have hn : ¬ isLowCell mem s1 := by rintro ⟨w, hw, hlw⟩; rw [hv1] at hw; injection hw with rfl; exact h hlw
+              · have hn : ¬ isLowCell mem s1 := by rintro ⟨w, hw, hlw⟩; rw [hv1] at hw; injection hw with hw_eq; subst hw_eq; exact h hlw
                 rw [decide_eq_false hn, decide_eq_false h]
             have hc2 : decide (isLowCell mem s2) = decide (isLowQ v2) := by
               by_cases h : isLowQ v2
               · rw [decide_eq_true ⟨v2, hv2, h⟩, decide_eq_true h]
-              · have hn : ¬ isLowCell mem s2 := by rintro ⟨w, hw, hlw⟩; rw [hv2] at hw; injection hw with rfl; exact h hlw
+              · have hn : ¬ isLowCell mem s2 := by rintro ⟨w, hw, hlw⟩; rw [hv2] at hw; injection hw with hw_eq; subst hw_eq; exact h hlw
                 rw [decide_eq_false hn, decide_eq_false h]
             by_cases hl1 : isLowQ v1 <;> by_cases hl2 : isLowQ v2
             · rw [filter_cons_pos _ s1 [s2] (by rw [hc1]; exact decide_eq_true hl1),
@@ -1162,9 +1207,9 @@ theorem lowPot_step_telescoping (ops : List Inst) :
                 unfold isLowCell at hlow_a ⊢; rw [stepInst_other_eq hs hrem.2]; exact hlow_a
               exact mem_filter_of _ ((mem_dedupNat liveAfter).mpr hrem.1) (decide_eq_true hlow_a')
             · apply List.mem_append_left
-              dsimp [liveBefore, stepQLive, instDst] at hadup
-              by_cases hd_in : (decide (d ∈ liveAfter) = true)
-              · rw [if_pos hd_in] at hadup
+              dsimp only [liveBefore, stepQLive, instDst] at hadup
+              by_cases hd_in : d ∈ liveAfter
+              · simp only [hd_in, decide_true, if_true] at hadup
                 cases hadup with
                 | head => exact mem_filter_of _ (List.Mem.head _) (decide_eq_true hlow_a)
                 | tail _ htl =>
@@ -1173,48 +1218,19 @@ theorem lowPot_step_telescoping (ops : List Inst) :
                   | tail _ hfilt =>
                     obtain ⟨h1, h2⟩ := mem_filter_imp _ hfilt
                     exact False.elim (hrem ⟨h1, of_decide_eq_true h2⟩)
-              · rw [if_neg hd_in] at hadup
-                have had : a ≠ d := fun he => by subst he; exact hd_in (decide_eq_true hadup)
+              · simp only [hd_in, decide_false] at hadup; rw [if_neg (by decide)] at hadup
+                have had : a ≠ d := fun he => by subst he; exact hd_in hadup
                 exact False.elim (hrem ⟨hadup, had⟩)
           have hle := noDup_sublist_le 0 hnd_before hsub
           rw [List.length_append, hlowSrcs_len] at hle
+          dsimp only []
           omega
-      have hlen_case : (match inst with
-          | .mul d s1 s2 =>
-            match memGet mem s1, memGet mem s2, memGet mem' d with
-            | some v1, some v2, some prod =>
-              if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then
-                (lOfPoly v1, lOfPoly v2) :: collectEssMulWedges mem' rest outLive
-              else collectEssMulWedges mem' rest outLive
-            | _, _, _ => collectEssMulWedges mem' rest outLive
-          | _ => collectEssMulWedges mem' rest outLive).length =
-          (match inst with
-           | .mul d s1 s2 =>
-             match memGet mem s1, memGet mem s2, memGet mem' d with
-             | some _, some _, some prod => if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then 1 else 0
-             | _, _, _ => 0
-           | _ => 0) + (collectEssMulWedges mem' rest outLive).length := by
-        cases inst with
-        | copy _ _ => simp
-        | add _ _ _ => simp
-        | sub _ _ _ => simp
-        | mul d s1 s2 =>
-          cases memGet mem s1 with
-          | none => simp
-          | some v1 =>
-            cases memGet mem s2 with
-            | none => simp
-            | some v2 =>
-              cases memGet mem' d with
-              | none => simp
-              | some prod =>
-                by_cases hc : (decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) = true)
-                · rw [if_pos hc, if_pos hc]; simp only [List.length_cons]; omega
-                · rw [if_neg hc, if_neg hc]; simp
-      rw [hlen_case]
+      have hlc := essMulWedges_step_len mem mem' (qLiveBefore rest outLive) (collectEssMulWedges mem' rest outLive) inst
+      dsimp only [liveAfter] at hstep_ineq
+      dsimp only [] at *
       have hpot_b : lowPot mem (stepQLive inst (qLiveBefore rest outLive)) = L_before.length := rfl
       have hpot_a : lowPot mem' (qLiveBefore rest outLive) = L_after.length := rfl
-      rw [hpot_b]
+      rw [hlc, hpot_b]
       rw [hpot_a] at ihr
       omega
 
@@ -1256,7 +1272,7 @@ theorem traceLowQAbove_0_ge_30 (p : Program) {finalMem : Mem} {opsCost : Nat}
       rw [hlen] at hidx
       have hnl : ¬ isLowCell finalMem (nthDef 0 p.outputs idx) := by
         rintro ⟨v, hm, _, hd2⟩
-        rw [hm_final] at hm; injection hm with rfl
+        rw [hm_final] at hm; injection hm with hveq; rw [← hveq] at hd2
         have hq_eq : qOfPoly (nthDef [] (expectedMatmulOutputs 4) idx) = omegaMask (pow2 idx) := by
           have h1 : idx = 4 * (idx / 4) + idx % 4 := by omega
           have h2 : qOfPoly (nthDef [] (expectedMatmulOutputs 4) idx) = cOutIdx ⟨idx, hidx⟩ := by
@@ -1334,7 +1350,7 @@ theorem validCreationLog_noDup (recs : List CreationRec) :
       ValidCreationLog seen recs →
       (∀ r ∈ recs, r.q ∉ seen) ∧ NoDup (recs.map CreationRec.q) := by
   induction recs with
-  | nil => intro _ _; exact ⟨fun _ h => by cases h, trivial⟩
+  | nil => intro _ _; exact ⟨(fun _ h => by cases h), trivial⟩
   | cons r rest ih =>
     intro seen ⟨_, hnot, _, _, _, _, _, hrest⟩
     obtain ⟨hall, hnd⟩ := ih (seen ++ [r.q]) hrest
@@ -1384,8 +1400,8 @@ theorem buildCreations_props (ops : List Inst) :
         have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
           intro a v hm' hh3
           by_cases had : a = d
-          · subst had; rw [hmem_eq, memGet_memSet_eq] at hm'; injection hm' with rfl
-            exact hseen s v hm hh3
+          · subst had; rw [hmem_eq, memGet_memSet_eq] at hm'; injection hm' with hveq; rw [← hveq] at hh3
+            exact by rw [← hveq]; exact hseen s vs hm hh3
           · rw [stepInst_other_eq hs had] at hm'; exact hseen a v hm' hh3
         obtain ⟨hvlog, hfin, hqnz, hhi⟩ := ih mem' finalMem cost' finalCost seen hrun hvd' hseen'
         simp only [buildCreations, traceCount, hs0]
@@ -1396,7 +1412,7 @@ theorem buildCreations_props (ops : List Inst) :
         have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
           intro a v hm' hh3
           by_cases had : a = d
-          · subst had; rw [hmem_eq, memGet_memSet_eq] at hm'; injection hm' with rfl
+          · subst had; rw [hmem_eq, memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
             exact False.elim (hh3 (by rw [hqw]; exact imDimLe_wedge _ _))
           · rw [stepInst_other_eq hs had] at hm'; exact hseen a v hm' hh3
         obtain ⟨hvlog, hfin, hqnz, hhi⟩ := ih mem' finalMem cost' finalCost seen hrun hvd' hseen'
@@ -1414,17 +1430,17 @@ theorem buildCreations_props (ops : List Inst) :
           rw [if_pos hd_new]
           have hq1_ne : qOfPoly v1 ≠ qZero := by
             intro hz
-            have hq2 : q = qOfPoly v2 := by rw [hq_eq, hz, quadXorMod.zero_add]
+            have hq2 : q = qOfPoly v2 := by rw [hq_eq, hz, zero_qAdd]
             have hh3_2 : isH3 (qOfPoly v2) := by rw [← hq2]; exact hnew.1
             exact hnew.2 (by rw [hq2]; exact hseen s2 v2 hm2 hh3_2)
           have hq2_ne : qOfPoly v2 ≠ qZero := by
             intro hz
-            have hq1 : q = qOfPoly v1 := by rw [hq_eq, hz, quadXorMod.add_zero]
+            have hq1 : q = qOfPoly v1 := by rw [hq_eq, hz, qAdd_zero]
             have hh3_1 : isH3 (qOfPoly v1) := by rw [← hq1]; exact hnew.1
             exact hnew.2 (by rw [hq1]; exact hseen s1 v1 hm1 hh3_1)
           have hs12_ne : s1 ≠ s2 := by
-            intro heq; subst heq; rw [hm1] at hm2; injection hm2 with rfl
-            have hqz : q = qZero := by rw [hq_eq, quadXorMod.add_self]
+            intro heq; subst heq; rw [hm1] at hm2; injection hm2 with hm_eq; subst hm_eq
+            have hqz : q = qZero := by rw [hq_eq, qAdd_self]
             exact hnew.1 (by rw [hqz]; exact imDimLe_mono (by omega) imDimLe_zero)
           have hs1pos : s1 ≥ 1 := (hsrcs s1 (by simp [instSrcs])).1
           have hs2pos : s2 ≥ 1 := (hsrcs s2 (by simp [instSrcs])).1
@@ -1432,8 +1448,8 @@ theorem buildCreations_props (ops : List Inst) :
           have hstep_qnz : readPredCount isQNonZero 1 mem [s1, s2] ≥ 1 := by
             simp only [readPredCount, sumList_cons, sumList_nil, hm1, hm2, isQNonZero]
             rcases hgt1 with h1 | h2
-            · rw [b2n_decide_pos ⟨h1, hq1_ne⟩]; omega
-            · rw [b2n_decide_pos ⟨h2, hq2_ne⟩]; omega
+            · simp [h1, hq1_ne]
+            · simp [h2, hq2_ne]
           have hstep_hi : readPredCount isHighQ 0 mem [s1, s2] =
               recHighCost ⟨q, qOfPoly v1, qOfPoly v2⟩ := by
             have hs1_0 : s1 > 0 := by omega
@@ -1451,7 +1467,7 @@ theorem buildCreations_props (ops : List Inst) :
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen ++ [q] := by
             intro a v hm' hh3
             by_cases had : a = d
-            · subst had; rw [hmem_d] at hm'; injection hm' with rfl
+            · subst had; rw [hmem_d] at hm'; injection hm' with hveq; subst hveq
               exact List.mem_append_right _ (List.Mem.head _)
             · rw [stepInst_other_eq hs had] at hm'
               exact List.mem_append_left _ (hseen a v hm' hh3)
@@ -1462,14 +1478,14 @@ theorem buildCreations_props (ops : List Inst) :
           · intro a v hm' hh3
             have hf := hfin a v hm' hh3
             simpa [List.append_assoc] using hf
-          · simp only [instSrcs, List.length_cons]; omega
-          · simp only [instSrcs, sumList_cons, hstep_hi]; omega
+          · dsimp only [q] at hqnz; simp only [instSrcs] at *; simp only [List.length_cons]; omega
+          · dsimp only [q] at hhi hstep_hi; simp only [instSrcs] at *; simp only [sumList_cons]; omega
         · have hd_new : ¬ (decide (isH3 q ∧ q ∉ seen) = true) := by rw [decide_eq_false hnew]; simp
           rw [if_neg hd_new]
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
             intro a v hm' hh3
             by_cases had : a = d
-            · subst had; rw [hmem_d] at hm'; injection hm' with rfl
+            · subst had; rw [hmem_d] at hm'; injection hm' with hveq; subst hveq
               by_cases hmem_s : q ∈ seen
               · exact hmem_s
               · exact False.elim (hnew ⟨hh3, hmem_s⟩)
@@ -1489,17 +1505,17 @@ theorem buildCreations_props (ops : List Inst) :
           rw [if_pos hd_new]
           have hq1_ne : qOfPoly v1 ≠ qZero := by
             intro hz
-            have hq2 : q = qOfPoly v2 := by rw [hq_eq, hz, quadXorMod.zero_add]
+            have hq2 : q = qOfPoly v2 := by rw [hq_eq, hz, zero_qAdd]
             have hh3_2 : isH3 (qOfPoly v2) := by rw [← hq2]; exact hnew.1
             exact hnew.2 (by rw [hq2]; exact hseen s2 v2 hm2 hh3_2)
           have hq2_ne : qOfPoly v2 ≠ qZero := by
             intro hz
-            have hq1 : q = qOfPoly v1 := by rw [hq_eq, hz, quadXorMod.add_zero]
+            have hq1 : q = qOfPoly v1 := by rw [hq_eq, hz, qAdd_zero]
             have hh3_1 : isH3 (qOfPoly v1) := by rw [← hq1]; exact hnew.1
             exact hnew.2 (by rw [hq1]; exact hseen s1 v1 hm1 hh3_1)
           have hs12_ne : s1 ≠ s2 := by
-            intro heq; subst heq; rw [hm1] at hm2; injection hm2 with rfl
-            have hqz : q = qZero := by rw [hq_eq, quadXorMod.add_self]
+            intro heq; subst heq; rw [hm1] at hm2; injection hm2 with hm_eq; subst hm_eq
+            have hqz : q = qZero := by rw [hq_eq, qAdd_self]
             exact hnew.1 (by rw [hqz]; exact imDimLe_mono (by omega) imDimLe_zero)
           have hs1pos : s1 ≥ 1 := (hsrcs s1 (by simp [instSrcs])).1
           have hs2pos : s2 ≥ 1 := (hsrcs s2 (by simp [instSrcs])).1
@@ -1507,8 +1523,8 @@ theorem buildCreations_props (ops : List Inst) :
           have hstep_qnz : readPredCount isQNonZero 1 mem [s1, s2] ≥ 1 := by
             simp only [readPredCount, sumList_cons, sumList_nil, hm1, hm2, isQNonZero]
             rcases hgt1 with h1 | h2
-            · rw [b2n_decide_pos ⟨h1, hq1_ne⟩]; omega
-            · rw [b2n_decide_pos ⟨h2, hq2_ne⟩]; omega
+            · simp [h1, hq1_ne]
+            · simp [h2, hq2_ne]
           have hstep_hi : readPredCount isHighQ 0 mem [s1, s2] =
               recHighCost ⟨q, qOfPoly v1, qOfPoly v2⟩ := by
             have hs1_0 : s1 > 0 := by omega
@@ -1526,7 +1542,7 @@ theorem buildCreations_props (ops : List Inst) :
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen ++ [q] := by
             intro a v hm' hh3
             by_cases had : a = d
-            · subst had; rw [hmem_d] at hm'; injection hm' with rfl
+            · subst had; rw [hmem_d] at hm'; injection hm' with hveq; subst hveq
               exact List.mem_append_right _ (List.Mem.head _)
             · rw [stepInst_other_eq hs had] at hm'
               exact List.mem_append_left _ (hseen a v hm' hh3)
@@ -1537,14 +1553,14 @@ theorem buildCreations_props (ops : List Inst) :
           · intro a v hm' hh3
             have hf := hfin a v hm' hh3
             simpa [List.append_assoc] using hf
-          · simp only [instSrcs, List.length_cons]; omega
-          · simp only [instSrcs, sumList_cons, hstep_hi]; omega
+          · dsimp only [q] at hqnz; simp only [instSrcs] at *; simp only [List.length_cons]; omega
+          · dsimp only [q] at hhi hstep_hi; simp only [instSrcs] at *; simp only [sumList_cons]; omega
         · have hd_new : ¬ (decide (isH3 q ∧ q ∉ seen) = true) := by rw [decide_eq_false hnew]; simp
           rw [if_neg hd_new]
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
             intro a v hm' hh3
             by_cases had : a = d
-            · subst had; rw [hmem_d] at hm'; injection hm' with rfl
+            · subst had; rw [hmem_d] at hm'; injection hm' with hveq; subst hveq
               by_cases hmem_s : q ∈ seen
               · exact hmem_s
               · exact False.elim (hnew ⟨hh3, hmem_s⟩)
@@ -1570,25 +1586,25 @@ theorem cOut_pair_not_imDimLe_7 {q1 q2 : QuadForm}
   obtain ⟨i2, _, rfl⟩ := h2
   have hclen : cOutList.length = 16 := cOutList_len
   have hm1 : comb quadXorMod cOutList (pow2 i1.val) = cOutIdx i1 := by
-    rw [comb_pow2 quadXorMod cOutList i1.val (by rw [hclen]; exact i1.isLt),
-        nthDef_finList_map qZero cOutIdx i1]
+    rw [comb_pow2 quadXorMod cOutList i1.val (by rw [hclen]; exact i1.isLt)]
+    exact nthDef_finList_map qZero cOutIdx i1
   have hm2 : comb quadXorMod cOutList (pow2 i2.val) = cOutIdx i2 := by
-    rw [comb_pow2 quadXorMod cOutList i2.val (by rw [hclen]; exact i2.isLt),
-        nthDef_finList_map qZero cOutIdx i2]
+    rw [comb_pow2 quadXorMod cOutList i2.val (by rw [hclen]; exact i2.isLt)]
+    exact nthDef_finList_map qZero cOutIdx i2
   let m := maskXor 16 (pow2 i1.val) (pow2 i2.val)
   have hm_lt : m < pow2 16 := maskXor_lt_pow2 16 _ _
   have hm_comb : omegaMask m = qAdd (cOutIdx i1) (cOutIdx i2) := by
     unfold omegaMask
     have hcx := comb_maskXor quadXorMod cOutList (pow2 i1.val) (pow2 i2.val)
     rw [hclen] at hcx
-    rw [hcx, hm1, hm2]
+    rw [hcx, hm1, hm2]; rfl
   have hm_pos : m > 0 := by
     by_cases hmz : m = 0
     · have hz : omegaMask m = qZero := by rw [hmz]; exact comb_zero quadXorMod cOutList
       rw [hm_comb] at hz
       have heq_c : cOutIdx i1 = cOutIdx i2 := by
         have := congrArg (qAdd (cOutIdx i1)) hz
-        rw [← quadXorMod.add_assoc, quadXorMod.add_self, quadXorMod.zero_add, quadXorMod.add_zero] at this
+        rw [← qAdd_assoc, qAdd_self, zero_qAdd, qAdd_zero] at this
         exact this.symm
       exact False.elim (hne heq_c)
     · omega
@@ -1735,7 +1751,7 @@ theorem creation_hierarchy_bounds (recs : List CreationRec)
       · have hd1 : (decide (¬ isH3 r.q1) = true) := decide_eq_true hn1
         rw [if_pos hd1, if_pos hd1]
         have hd2 : ImDimLe r.q1 2 := Classical.byContradiction hn1
-        exact ⟨by rw [hrq_add, quadXorMod.add_comm], hd2, hq1_ne⟩
+        exact ⟨by rw [hrq_add, qAdd_comm], hd2, hq1_ne⟩
       · have hd1 : ¬ (decide (¬ isH3 r.q1) = true) := by rw [decide_eq_false hn1]; simp
         rw [if_neg hd1, if_neg hd1]
         have hn2 : ¬ isH3 r.q2 := by rcases hcond with h | h; { exact False.elim (hn1 h) }; exact h
@@ -1743,20 +1759,20 @@ theorem creation_hierarchy_bounds (recs : List CreationRec)
     obtain ⟨hadd_hl, hlow2, hlow_ne⟩ := hhl
     have hh5 : isH5 (highParent r) := by
       intro hd4
-      exact hrq_not7 (imDimLe_mono (by omega) (by rw [hadd_hl]; exact imDimLe_add hd4 hlow2))
+      exact hrq_not7 (imDimLe_mono (show 4 + 2 ≤ 7 by omega) (by rw [hadd_hl]; exact imDimLe_add hd4 hlow2))
     have hh_not_out : highParent r ∉ cOutList := by
       intro hmem_out
       by_cases heq_p : r.q = highParent r
       · have hlow_z : lowParent r = qZero := by
           have := congrArg (qAdd (highParent r)) hadd_hl
           rw [← heq_p] at this
-          rw [quadXorMod.add_self, ← quadXorMod.add_assoc, quadXorMod.add_self, quadXorMod.zero_add] at this
+          rw [qAdd_self, ← qAdd_assoc, qAdd_self, zero_qAdd] at this
           exact this.symm
         exact hlow_ne hlow_z
       · have hpair_not7 := cOut_pair_not_imDimLe_7 hrcout hmem_out heq_p
         have hpair_eq : qAdd r.q (highParent r) = lowParent r := by
-          rw [hadd_hl, quadXorMod.add_comm (highParent r) (lowParent r),
-              quadXorMod.add_assoc, quadXorMod.add_self, quadXorMod.add_zero]
+          rw [hadd_hl, qAdd_comm (highParent r) (lowParent r),
+              qAdd_assoc, qAdd_self, qAdd_zero]
         rw [hpair_eq] at hpair_not7
         exact hpair_not7 (imDimLe_mono (by omega) hlow2)
     have hcost1 : recHighCost r ≥ 1 := by
@@ -1793,19 +1809,18 @@ theorem creation_hierarchy_bounds (recs : List CreationRec)
       have hpeq : qAdd x.q y.q = qAdd (lowParent x) (lowParent y) := by
         rw [hxadd, hyadd, hyeq]
         funext a b
-        change bxor (bxor (highParent y a b) (lowParent x a b))
-                    (bxor (highParent y a b) (lowParent y a b)) =
-               bxor (lowParent x a b) (lowParent y a b)
-        cases (highParent y a b) <;> cases (lowParent x a b) <;> cases (lowParent y a b) <;> rfl
+        dsimp only [qAdd]
+        cases (highParent x a b) <;> cases (lowParent x a b) <;> cases (lowParent y a b) <;> rfl
       rw [hpeq] at hpnot7
       exact hpnot7 (imDimLe_mono (by omega) (imDimLe_add hxlow2 hylow2))
   let b34Recs := nonOutRecs.filter (fun x => decide (ImDimLe x.q 4))
   let m5Recs := nonOutRecs.filter (fun x => decide (isH5 x.q))
   have hpq_non : ∀ x ∈ nonOutRecs, decide (isH5 x.q) = !(decide (ImDimLe x.q 4)) := by
     intro x _
+    unfold isH5
     by_cases h4 : ImDimLe x.q 4
-    · rw [decide_eq_true h4, decide_eq_false (fun h5 => h5 h4)]; rfl
-    · rw [decide_eq_false h4, decide_eq_true h4]; rfl
+    · rw [cdec_pos h4, cdec_neg (fun h5 => h5 h4)]; rfl
+    · rw [cdec_neg h4, cdec_pos h4]; rfl
   have hnonOut_len : nonOutRecs.length = b34Recs.length + m5Recs.length :=
     filter_partition_length _ _ nonOutRecs hpq_non
   have hm5_ge_k : m5Recs.length ≥ k := by
@@ -1859,7 +1874,7 @@ theorem creation_hierarchy_bounds (recs : List CreationRec)
       intro r hr2
       obtain ⟨h1, h2⟩ := of_decide_eq_true (mem_filter_imp _ hr2).2
       unfold recHighCost
-      rw [b2n_decide_pos h1, b2n_decide_pos h2]
+      rw [b2n_decide_pos h1, b2n_decide_pos h2]; omega
     have h2 := sumList_le (fun _ => 2) recHighCost type2 hge2
     rw [sumList_const 2 type2] at h2
     exact h2
@@ -2043,8 +2058,11 @@ theorem matmul4x4_cost_ge_302 (p : Program) (hv : ValidMatmul4x4 p) :
       have : idx.val = 4 * (idx.val / 4) + idx.val % 4 := by omega
       conv => lhs; rw [this]
       exact qOfPoly_expected ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩
+    have hh3 : isH3 (qOfPoly (nthDef [] (expectedMatmulOutputs 4) idx.val)) := by
+      intro hd2; rw [hq_eq] at hd2
+      exact cOutIdx_not_imDimLe_7 idx (imDimLe_mono (show 2 ≤ 7 by omega) hd2)
     rw [← hq_eq]
-    exact hfin_seen _ _ hm (fun hd2 => cOutIdx_not_imDimLe_7 idx (imDimLe_mono (by omega) hd2))
+    exact hfin_seen _ _ hm hh3
   obtain ⟨hrecs_25, hhigh_32⟩ := creation_hierarchy_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
   have hsplit1 := opsReadsAbove_eq_two_split 1 p.ops hrun
   have hsplit4 := opsReadsAbove_eq_two_split 4 p.ops hrun

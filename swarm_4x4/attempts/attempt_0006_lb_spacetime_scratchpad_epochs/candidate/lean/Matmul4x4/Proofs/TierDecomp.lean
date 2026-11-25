@@ -18,7 +18,7 @@ theorem ceilSqrtAux_ge_self (fuel : Nat) : ∀ (a t : Nat), ceilSqrtAux fuel a t
     intro a t
     simp only [ceilSqrtAux]
     by_cases h : a ≤ t * t
-    · rw [if_pos h]
+    · rw [if_pos h]; exact Nat.le_refl t
     · rw [if_neg h]
       have iht := ih a (t + 1)
       omega
@@ -175,7 +175,7 @@ theorem stepInst_srcs_pos {mem mem' : Mem} {cost cost' : Nat} {inst : Inst}
     instDst inst ≥ 1 ∧ ∀ s ∈ instSrcs inst, s ≥ 1 ∧ (∃ v, memGet mem s = some v) := by
   cases inst with
   | copy dst src =>
-    unfold stepInst at h
+    dsimp only [stepInst] at h
     by_cases hc : (dst < 1 || src < 1) = true
     · rw [if_pos hc] at h; cases h
     · rw [if_neg hc] at h
@@ -190,7 +190,7 @@ theorem stepInst_srcs_pos {mem mem' : Mem} {cost cost' : Nat} {inst : Inst}
         subst hmem
         exact ⟨hs, v, hm⟩
   | add dst s1 s2 =>
-    unfold stepInst at h
+    dsimp only [stepInst] at h
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc] at h; cases h
     · rw [if_neg hc] at h
@@ -210,7 +210,7 @@ theorem stepInst_srcs_pos {mem mem' : Mem} {cost cost' : Nat} {inst : Inst}
           · exact ⟨hs1, v1, hm1⟩
           · exact ⟨hs2, v2, hm2⟩
   | sub dst s1 s2 =>
-    unfold stepInst at h
+    dsimp only [stepInst] at h
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc] at h; cases h
     · rw [if_neg hc] at h
@@ -230,7 +230,7 @@ theorem stepInst_srcs_pos {mem mem' : Mem} {cost cost' : Nat} {inst : Inst}
           · exact ⟨hs1, v1, hm1⟩
           · exact ⟨hs2, v2, hm2⟩
   | mul dst s1 s2 =>
-    unfold stepInst at h
+    dsimp only [stepInst] at h
     by_cases hc : (dst < 1 || s1 < 1 || s2 < 1) = true
     · rw [if_pos hc] at h; cases h
     · rw [if_neg hc] at h
@@ -282,7 +282,7 @@ theorem collectOutputs_props (outs : List Nat) :
     intro _ _ _ actual h
     simp only [collectOutputs, Option.some.injEq, Prod.mk.injEq] at h
     rcases h with ⟨rfl, _⟩
-    exact ⟨rfl, fun _ ha => by cases ha, fun _ hi => by simp at hi⟩
+    exact ⟨rfl, (fun _ ha => by cases ha), (fun _ hi => by simp at hi)⟩
   | cons a rest ih =>
     intro mem cost finalCost actual h
     unfold collectOutputs at h
@@ -326,7 +326,7 @@ theorem contains_true_of_mem {xs : List Nat} {x : Nat} (h : x ∈ xs) :
       · subst hxa; simp
       · have h1 : (x == a) = false := beq_false_of_ne' hxa
         have h2 : (a == x) = false := beq_false_of_ne' (Ne.symm hxa)
-        simp [List.contains, List.elem, h1, h2, ihr]
+        rw [List.contains_eq_mem]; exact decide_eq_true (List.Mem.tail a hm)
 
 theorem noDup_of_allDistinct {xs : List Nat} (h : allDistinct xs = true) :
     NoDup xs := by
@@ -355,13 +355,13 @@ theorem unpack_valid (p : Program) (hv : ValidMatmul4x4 p) :
   | none => rw [hsim] at hv; cases hv
   | some res =>
     rcases res with ⟨actual, cost⟩
-    rw [hsim] at hv
+    rw [hsim] at hv; dsimp only [] at hv
     by_cases heq : (actual == expectedMatmulOutputs 4) = true
     · rw [if_pos heq] at hv
       injection hv with hcost_eq
       have hact : actual = expectedMatmulOutputs 4 := eq_of_beq heq
       subst hact hcost_eq
-      unfold simulate at hsim
+      dsimp only [simulate] at hsim
       have hsym_len : (symbolicInputs 4).length = 32 := symbolicInputs4_len
       by_cases hlen_ne : (p.inputs.length != (symbolicInputs 4).length) = true
       · rw [if_pos hlen_ne] at hsim; cases hsim

@@ -37,7 +37,7 @@ theorem beq_false_of_ne' {α : Type} [BEq α] [LawfulBEq α] {x y : α} (h : x �
 
 theorem beq_true_of_eq' {α : Type} [BEq α] [LawfulBEq α] {x y : α} (h : x = y) :
     (x == y) = true := by
-  subst h; exact LawfulBEq.rfl
+  subst h; exact ReflBEq.rfl
 
 def b2n (b : Bool) : Nat := if b then 1 else 0
 
@@ -109,7 +109,7 @@ theorem surj_le (N : Nat) : ∀ (M : Nat) (f : Nat → Nat),
           · omega
           · rw [if_neg hEq]; exact hfx
         · have hxEq : x = N := by omega
-          subst hxEq
+          rw [hxEq] at hfx
           obtain ⟨x0, hx0, hfx0⟩ := h M' (by omega)
           have hx0N : x0 < N := by
             by_cases hc : x0 < N
@@ -418,8 +418,8 @@ theorem myFilterMap_len_le {α β : Type} (f : α → Option β) (xs : List α) 
   | cons x xs ih =>
     simp only [myFilterMap, List.length_cons]
     cases f x with
-    | none => omega
-    | some _ => simp only [List.length_cons]; omega
+    | none => dsimp only []; omega
+    | some _ => dsimp only []; simp only [List.length_cons]; omega
 
 theorem mem_myFilterMap_of {α β : Type} (f : α → Option β) {x : α} {y : β} {xs : List α} :
     x ∈ xs → f x = some y → y ∈ myFilterMap f xs := by
@@ -574,11 +574,11 @@ theorem comb_pow2 {V : Type} (M : XorMod V) (ws : List V) :
     | zero =>
       simp [comb, comb_zero M ws', M.add_zero]
     | succ k' =>
-      simp only [pow2_succ, comb, nthDef_succ]
-      have hmod : ¬ (((2 * pow2 k') % 2 == 1) = true) := by
-        have : (2 * pow2 k') % 2 = 0 := by omega
+      simp only [comb, nthDef_succ]
+      have hmod : ¬ ((pow2 (k' + 1) % 2 == 1) = true) := by
+        rw [pow2_succ]; have : (2 * pow2 k') % 2 = 0 := by omega
         simp [this]
-      have hdiv : (2 * pow2 k') / 2 = pow2 k' := by omega
+      have hdiv : pow2 (k' + 1) / 2 = pow2 k' := by rw [pow2_succ]; omega
       rw [if_neg hmod, hdiv]
       exact ihw k' (by omega)
 
@@ -653,7 +653,7 @@ theorem comb_maskXor {V : Type} (M : XorMod V) (gs : List V) :
     change (if bxor b1 b2 = true then M.add g (M.add x y) else M.add x y) =
            M.add (if b1 = true then M.add g x else x) (if b2 = true then M.add g y else y)
     cases b1 <;> cases b2 <;> simp [bxor]
-    · rw [← M.add_assoc, M.add_comm x g, M.add_assoc]
+    · rw [← M.add_assoc, M.add_comm g x, M.add_assoc]
     · rw [M.add_assoc]
     · rw [M.add_assoc g x (M.add g y), ← M.add_assoc x g y, M.add_comm x g,
           M.add_assoc g x y, ← M.add_assoc g g (M.add x y), M.add_self, M.zero_add]

@@ -29,12 +29,12 @@ def linXorMod : XorMod LinVec where
   add_zero x := by funext i; exact bxor_false (x i)
   zero_add x := by funext i; exact false_bxor (x i)
   add_comm x y := by funext i; exact bxor_comm (x i) (y i)
-  add_assoc x y z := by funext i; exact bxor_assoc (x i) (y i)
+  add_assoc x y z := by funext i; exact bxor_assoc (x i) (y i) (z i)
   add_self x := by funext i; exact bxor_self (x i)
 
 def qZero : QuadForm := fun _ _ => false
 def qAdd (q1 q2 : QuadForm) : QuadForm := fun a b => bxor (q1 a b) (q2 a b)
-def qScale (b : Bool) (q : QuadForm) : QuadForm := fun a b => b && q a b
+def qScale (s : Bool) (q : QuadForm) : QuadForm := fun a b => s && q a b
 
 def quadXorMod : XorMod QuadForm where
   zero := qZero
@@ -42,7 +42,7 @@ def quadXorMod : XorMod QuadForm where
   add_zero x := by funext a b; exact bxor_false (x a b)
   zero_add x := by funext a b; exact false_bxor (x a b)
   add_comm x y := by funext a b; exact bxor_comm (x a b) (y a b)
-  add_assoc x y z := by funext a b; exact bxor_assoc (x a b) (y a b)
+  add_assoc x y z := by funext a b; exact bxor_assoc (x a b) (y a b) (z a b)
   add_self x := by funext a b; exact bxor_self (x a b)
 
 def wedge (u v : LinVec) : QuadForm :=
@@ -56,7 +56,8 @@ theorem wedge_self (u : LinVec) : wedge u u = qZero := by
   rw [Bool.and_comm (u a) (u b), bxor_self]
 
 theorem iota_wedge (u v : LinVec) (r : Fin 32) :
-    iota (wedge u v) r = vAdd (vScale (u r) v) (vScale (v r) u) := rfl
+    iota (wedge u v) r = vAdd (vScale (u r) v) (vScale (v r) u) := by
+  funext c; unfold iota wedge vAdd vScale; rw [Bool.and_comm (u c) (v r)]
 
 theorem inSpan_vScale (gs : List LinVec) (b : Bool) {u : LinVec}
     (hu : InSpan linXorMod gs u) : InSpan linXorMod gs (vScale b u) := by
@@ -131,7 +132,17 @@ private theorem intOdd_one : intOdd 1 = true := by decide
 
 theorem intOdd_add (a b : Int) : intOdd (a + b) = bxor (intOdd a) (intOdd b) := by
   unfold intOdd
-  by_cases ha : a % 2 = 0 <;> by_cases hb : b % 2 = 0 <;> simp [bxor] <;> omega
+  have hra : a % 2 = 0 ∨ a % 2 = 1 := by omega
+  have hrb : b % 2 = 0 ∨ b % 2 = 1 := by omega
+  rcases hra with ha | ha <;> rcases hrb with hb | hb
+  · have hs : (a + b) % 2 = 0 := by omega
+    simp [ha, hb, hs, bxor]
+  · have hs : (a + b) % 2 = 1 := by omega
+    simp [ha, hb, hs, bxor]
+  · have hs : (a + b) % 2 = 1 := by omega
+    simp [ha, hb, hs, bxor]
+  · have hs : (a + b) % 2 = 0 := by omega
+    simp [ha, hb, hs, bxor]
 
 theorem intOdd_neg (a : Int) : intOdd (-1 * a) = intOdd a := by
   unfold intOdd
@@ -199,7 +210,11 @@ theorem coeffMod2_polyInsert (target m : Monom) (c : Int) (p : Poly) :
         have hodd_eq : intOdd c' = intOdd c := by
           have := intOdd_add c' c
           rw [hsum0, intOdd_zero] at this
-          cases intOdd c' <;> cases intOdd c <;> simp [bxor] at this ⊢
+          cases h1 : intOdd c' <;> cases h2 : intOdd c
+          · rfl
+          · rw [h1, h2] at this; cases this
+          · rw [h1, h2] at this; cases this
+          · rfl
         simp only [coeffMod2_cons, hodd_eq]
         rw [← bxor_assoc, bxor_self, false_bxor]
       · rw [if_neg hcz]
@@ -245,7 +260,7 @@ theorem lOfPoly_polySub (p q : Poly) : lOfPoly (polySub p q) = vAdd (lOfPoly p) 
   funext u; exact coeffMod2_polyAddSign [u.val] p q (-1) intOdd_neg
 
 theorem qOfPoly_polyAdd (p q : Poly) : qOfPoly (polyAdd p q) = qAdd (qOfPoly p) (qOfPoly q) := by
-  funext a b; unfold qOfPoly qAdd
+  funext a b; dsimp only [qOfPoly, qAdd]
   by_cases hab : a.val < b.val
   · rw [if_pos hab, if_pos hab, if_pos hab]
     exact coeffMod2_polyAddSign [a.val, b.val] p q 1 intOdd_one_mul
@@ -256,7 +271,7 @@ theorem qOfPoly_polyAdd (p q : Poly) : qOfPoly (polyAdd p q) = qAdd (qOfPoly p) 
     · rw [if_neg hba, if_neg hba, if_neg hba]; rfl
 
 theorem qOfPoly_polySub (p q : Poly) : qOfPoly (polySub p q) = qAdd (qOfPoly p) (qOfPoly q) := by
-  funext a b; unfold qOfPoly qAdd
+  funext a b; dsimp only [qOfPoly, qAdd]
   by_cases hab : a.val < b.val
   · rw [if_pos hab, if_pos hab, if_pos hab]
     exact coeffMod2_polyAddSign [a.val, b.val] p q (-1) intOdd_neg
@@ -328,6 +343,7 @@ theorem foldl_max_ge_init (p : Poly) : ∀ (d : Nat),
     intro d
     simp only [List.foldl_cons]
     have ihr := ih (Nat.max d mc.1.length)
+    have hle : d ≤ Nat.max d mc.1.length := Nat.le_max_left d mc.1.length
     omega
 
 theorem maxDeg_ge_mem {p : Poly} {mc : Monom × Int} (h : mc ∈ p) :
@@ -344,6 +360,7 @@ theorem maxDeg_ge_mem {p : Poly} {mc : Monom × Int} (h : mc ∈ p) :
     cases hmem with
     | head =>
       have hge := foldl_max_ge_init rest (Nat.max d mc.1.length)
+      have hle : mc.1.length ≤ Nat.max d mc.1.length := Nat.le_max_right d mc.1.length
       omega
     | tail _ hr => exact ih _ hr
 
@@ -517,12 +534,13 @@ theorem outer_mul_foldl (p q : Poly)
           cases hm : mc2.1 with
           | nil => rw [hm] at hl2; simp at hl2
           | cons u2 tl => cases tl with | nil => exact ⟨u2, rfl⟩ | cons _ _ => rw [hm] at hl2; simp at hl2
-        rw [hu2, monomMul_singletons]
         have hlen2 : (if u1 ≤ u2 then [u1, u2] else [u2, u1]).length = 2 := by
           by_cases hle : u1 ≤ u2
           · rw [if_pos hle]; rfl
           · rw [if_neg hle]; rfl
         intro mc hmc
+        dsimp only [] at hmc
+        rw [hu2, monomMul_singletons] at hmc
         exact hpi _ _ a2 hlen2 ha2 mc hmc
   have h2 := hall2 p [] hp1 (fun _ h => by cases h)
   refine ⟨fun mc hmc => ⟨by have := h2 mc hmc; omega, by have := h2 mc hmc; omega⟩, ?_, ?_⟩
@@ -591,7 +609,7 @@ theorem polyMulChecked_props {v1 v2 prod : Poly}
           funext a b; simp [wedge, lOfPoly, qZero, bxor]
         | cons _ _ =>
           rw [hv1, hv2] at hemp; simp at hemp
-    refine ⟨fun _ h => by cases h, hz_l, by rw [hz_q, hw_zero], fun hne => False.elim (hne hz_q)⟩
+    refine ⟨(fun _ h => by cases h), hz_l, (by rw [hz_q, hw_zero]), (fun hne => False.elim (hne hz_q))⟩
   · rw [if_neg hemp] at hmul
     by_cases hgt : maxDeg v1 + maxDeg v2 > 2
     · rw [if_pos hgt] at hmul; cases hmul
@@ -602,16 +620,18 @@ theorem polyMulChecked_props {v1 v2 prod : Poly}
       have hdeg1_ge : maxDeg v1 ≥ 1 := by
         cases hv1 : v1 with
         | nil => exact False.elim (hne1 hv1)
-        | cons mc1 _ =>
-          have h1 := (hd1 mc1 (by rw [hv1]; exact List.Mem.head _)).1
-          have h2 := maxDeg_ge_mem (p := v1) (mc := mc1) (by rw [hv1]; exact List.Mem.head _)
+        | cons mc1 r1 =>
+          subst hv1
+          have h1 := (hd1 mc1 (List.Mem.head r1)).1
+          have h2 := maxDeg_ge_mem (p := mc1 :: r1) (mc := mc1) (List.Mem.head r1)
           omega
       have hdeg2_ge : maxDeg v2 ≥ 1 := by
         cases hv2 : v2 with
         | nil => exact False.elim (hne2 hv2)
-        | cons mc2 _ =>
-          have h1 := (hd2 mc2 (by rw [hv2]; exact List.Mem.head _)).1
-          have h2 := maxDeg_ge_mem (p := v2) (mc := mc2) (by rw [hv2]; exact List.Mem.head _)
+        | cons mc2 r2 =>
+          subst hv2
+          have h1 := (hd2 mc2 (List.Mem.head r2)).1
+          have h2 := maxDeg_ge_mem (p := mc2 :: r2) (mc := mc2) (List.Mem.head r2)
           omega
       have hdeg1_le : maxDeg v1 ≤ 1 := by omega
       have hdeg2_le : maxDeg v2 ≤ 1 := by omega
@@ -851,6 +871,7 @@ theorem cOutIdx_ne {a b : Fin 16} (h : a ≠ b) : cOutIdx a ≠ cOutIdx b := by
   intro heq
   have hp1 := evalCOutPivot_cOutList a.val b.val a.isLt b.isLt
   have hp2 := evalCOutPivot_cOutList b.val b.val b.isLt b.isLt
+  unfold cOutList at hp1 hp2
   rw [nthDef_finList_map qZero cOutIdx a] at hp1
   rw [nthDef_finList_map qZero cOutIdx b] at hp2
   rw [heq, hp2, beq_true_of_eq' rfl] at hp1
@@ -963,7 +984,6 @@ theorem omegaMask_not_imDimLe_7 {mask : Nat} (hlt : mask < pow2 16) (hpos : mask
           have hf0 : ¬ (f 0 (omegaMask mask) = true) := by simp [hf 0 (by omega)]
           simp only [encodeBits]
           rw [if_neg hf0, ih (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
-          omega
       have := hz 16 evalCOutPivot hall0
       omega
   obtain ⟨idx, hbit⟩ := hex_bit
@@ -998,7 +1018,7 @@ theorem omegaMask_not_imDimLe_7 {mask : Nat} (hlt : mask < pow2 16) (hpos : mask
       have ht8 : t = 0 ∨ t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 ∨ t = 5 ∨ t = 6 ∨ t = 7 := by omega
       rcases ht8 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> rfl
     have hev : evalCol t (iota (omegaMask mask) r_s) = omegaMask mask r_s c_t := by
-      dsimp [evalCol]; rw [dif_pos ht]; rfl
+      dsimp only [evalCol]; rw [dif_pos ht]; rfl
     rw [hvs, hev]
     have hgen_eq : ∀ q ∈ cOutList,
         q r_s c_t = ((s == t) && evalCOutPivot idx.val q) := by
@@ -1032,13 +1052,13 @@ theorem omegaMask_not_imDimLe_7 {mask : Nat} (hlt : mask < pow2 16) (hpos : mask
                  ((s == t) && evalCOutPivot idx.val (qAdd w (comb quadXorMod ws' (m / 2))))
           rw [evalCOutPivot_add, and_bxor_distrib_left, hws w (List.Mem.head _), hr]
         · rw [if_neg hb]; exact hr
-    unfold omegaMask
+    unfold omegaMask at hbit ⊢
     rw [hlift cOutList mask hgen_eq, hbit, Bool.and_true]
   have hvslen : vs.length = 8 := rfl
   have h8le : vs.length ≤ gs.length := by
     apply pivots_le_length linXorMod gs vs evalCol
-    · intro t; dsimp [evalCol]; by_cases ht : t < 8; { rw [dif_pos ht]; rfl }; { rw [dif_neg ht] }
-    · intro t x y; dsimp [evalCol]; by_cases ht : t < 8; { rw [dif_pos ht, dif_pos ht, dif_pos ht]; rfl }; { rw [dif_neg ht, dif_neg ht, dif_neg ht]; rfl }
+    · intro t; dsimp only [evalCol]; by_cases ht : t < 8; { rw [dif_pos ht]; rfl }; { rw [dif_neg ht] }
+    · intro t x y; dsimp only [evalCol]; by_cases ht : t < 8; { rw [dif_pos ht, dif_pos ht, dif_pos ht]; rfl }; { rw [dif_neg ht, dif_neg ht, dif_neg ht]; rfl }
     · intro s t hs ht; rw [hvslen] at hs ht; exact hpiv8 s t hs ht
     · intro v hv
       simp only [vs, List.mem_map] at hv
@@ -1128,48 +1148,50 @@ theorem omegaMat4_f16_decomp (m : Fin 16) :
     omegaMat4 (f16Mat m) =
       qAdd (qAdd (qScale b0 (omegaMat4 idMat4)) (qScale b1 (omegaMat4 compP1)))
            (qAdd (qScale b2 (omegaMat4 compP2)) (qScale b3 (omegaMat4 compP3))) := by
-  funext a b
   unfold omegaMat4
-  rw [finList16_explicit]
-  simp only [List.foldr_cons, List.foldr_nil, f16Mat, qAdd, qScale, qZero]
   let b0 := (m.val % 2 == 1)
   let b1 := ((m.val / 2) % 2 == 1)
   let b2 := ((m.val / 4) % 2 == 1)
   let b3 := ((m.val / 8) % 2 == 1)
-  change _ = bxor (bxor (b0 && _) (b1 && _)) (bxor (b2 && _) (b3 && _))
-  have hdist : ∀ (g : Bool) (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : Bool),
-      (g && bxor x0 (bxor x1 (bxor x2 (bxor x3 (bxor x4 (bxor x5 (bxor x6 (bxor x7
-        (bxor x8 (bxor x9 (bxor x10 (bxor x11 (bxor x12 (bxor x13 (bxor x14 (bxor x15 false)))))))))))))))) =
-      bxor (g && x0) (bxor (g && x1) (bxor (g && x2) (bxor (g && x3) (bxor (g && x4)
-        (bxor (g && x5) (bxor (g && x6) (bxor (g && x7) (bxor (g && x8) (bxor (g && x9)
-        (bxor (g && x10) (bxor (g && x11) (bxor (g && x12) (bxor (g && x13)
-        (bxor (g && x14) (g && x15))))))))))))))) := by
-    intro g x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15
-    cases g <;> simp [bxor_false]
-  rw [hdist b0, hdist b1, hdist b2, hdist b3]
-  have hterm : ∀ (c p0 p1 p2 p3 : Bool),
-      (bxor (bxor (b0 && p0) (b1 && p1)) (bxor (b2 && p2) (b3 && p3)) && c) =
-      bxor (bxor (b0 && (p0 && c)) (b1 && (p1 && c)))
-           (bxor (b2 && (p2 && c)) (b3 && (p3 && c))) := by
-    intro c p0 p1 p2 p3
-    cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> cases c <;>
-      cases p0 <;> cases p1 <;> cases p2 <;> cases p3 <;> rfl
-  repeat rw [hterm]
-  have h4shuffle : ∀ (u0 u1 u2 u3 v0 v1 v2 v3 : Bool),
-      bxor (bxor (bxor u0 u1) (bxor u2 u3)) (bxor (bxor v0 v1) (bxor v2 v3)) =
-      bxor (bxor (bxor u0 v0) (bxor u1 v1)) (bxor (bxor u2 v2) (bxor u3 v3)) := by
-    intro u0 u1 u2 u3 v0 v1 v2 v3
-    cases u0 <;> cases u1 <;> cases u2 <;> cases u3 <;>
-      cases v0 <;> cases v1 <;> cases v2 <;> cases v3 <;> rfl
-  simp only [bxor_false]
-  repeat rw [h4shuffle]
+  suffices ∀ ls : List (Fin 16),
+      ls.foldr (fun idx acc => qAdd (qScale (f16Mat m ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero =
+      qAdd (qAdd (qScale b0 (ls.foldr (fun idx acc => qAdd (qScale (idMat4 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero))
+                 (qScale b1 (ls.foldr (fun idx acc => qAdd (qScale (compP1 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero)))
+           (qAdd (qScale b2 (ls.foldr (fun idx acc => qAdd (qScale (compP2 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero))
+                 (qScale b3 (ls.foldr (fun idx acc => qAdd (qScale (compP3 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero))) by
+    exact this (finList 16)
+  intro ls; induction ls with
+  | nil => funext a b; dsimp only [List.foldr, qAdd, qScale, qZero]; cases b0 <;> cases b1 <;> cases b2 <;> cases b3 <;> rfl
+  | cons idx rest ih =>
+    simp only [List.foldr_cons]
+    rw [ih]
+    funext a b
+    dsimp only [f16Mat, qAdd, qScale]
+    let i : Fin 4 := ⟨idx.val / 4, by omega⟩
+    let j : Fin 4 := ⟨idx.val % 4, by omega⟩
+    let c := cOut i j a b
+    let x0 := (rest.foldr (fun idx acc => qAdd (qScale (idMat4 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) a b
+    let x1 := (rest.foldr (fun idx acc => qAdd (qScale (compP1 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) a b
+    let x2 := (rest.foldr (fun idx acc => qAdd (qScale (compP2 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) a b
+    let x3 := (rest.foldr (fun idx acc => qAdd (qScale (compP3 ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) a b
+    change bxor (bxor (bxor (b0 && idMat4 i j) (b1 && compP1 i j)) (bxor (b2 && compP2 i j) (b3 && compP3 i j)) && c)
+                (bxor (bxor (b0 && x0) (b1 && x1)) (bxor (b2 && x2) (b3 && x3))) =
+           bxor (bxor (b0 && bxor (idMat4 i j && c) x0) (b1 && bxor (compP1 i j && c) x1))
+                (bxor (b2 && bxor (compP2 i j && c) x2) (b3 && bxor (compP3 i j && c) x3))
+    have h1 : ∀ (u p x : Bool), (u && bxor (p && c) x) = bxor ((u && p) && c) (u && x) := by
+      intro u p x; cases u <;> cases p <;> cases c <;> cases x <;> rfl
+    have h2 : ∀ (p0 p1 p2 p3 : Bool), (bxor (bxor p0 p1) (bxor p2 p3) && c) = bxor (bxor (p0 && c) (p1 && c)) (bxor (p2 && c) (p3 && c)) := by
+      intro p0 p1 p2 p3; cases p0 <;> cases p1 <;> cases p2 <;> cases p3 <;> cases c <;> rfl
+    have h3 : ∀ (u0 u1 u2 u3 v0 v1 v2 v3 : Bool), bxor (bxor (bxor u0 u1) (bxor u2 u3)) (bxor (bxor v0 v1) (bxor v2 v3)) = bxor (bxor (bxor u0 v0) (bxor u1 v1)) (bxor (bxor u2 v2) (bxor u3 v3)) := by
+      intro u0 u1 u2 u3 v0 v1 v2 v3; cases u0 <;> cases u1 <;> cases u2 <;> cases u3 <;> cases v0 <;> cases v1 <;> cases v2 <;> cases v3 <;> rfl
+    rw [h1 b0, h1 b1, h1 b2, h1 b3, h2, h3]
 
 private theorem fold16_select (A : Fin 4 → Fin 4 → Bool) (b : Bool) (ic j : Fin 4) :
     (finList 16).foldr (fun idx acc =>
       bxor (A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩ &&
             (b && (idx.val / 4 == ic.val) && (idx.val % 4 == j.val))) acc) false =
     (if b then A ic j else false) := by
-  rw [finList16_explicit]
+  dsimp only [finList, List.map, Fin.succ, List.foldr]
   revert ic; apply fin4_cases <;> (revert j; apply fin4_cases) <;> cases b <;>
     simp [bxor_false, false_bxor]
 
@@ -1291,8 +1313,7 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
                 (rem.val == k0.val) && (id'.val / 4 == ic.val) && (id'.val % 4 == j.val)) idx
               rw [← hnth1, ← hnth2, hmap]
             rw [foldr_eq_of_mem _ _ false (finList 16) (fun idx _ acc => by rw [hpoint idx])]
-            rw [fold16_select A (rem.val == k0.val) ic j]
-            rfl
+            exact fold16_select A (rem.val == k0.val) ic j
           · rw [dif_neg hcf]
             let chi : Fin 16 := ⟨c.val - 16, by omega⟩
             have hcval : c.val = 16 + chi.val := by dsimp [chi]; omega
@@ -1302,9 +1323,9 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
               rw [hcval]
               have hb := forall_fin_of_all _ (forall_fin_of_all _
                 (forall_fin_of_all _ (forall_fin_of_all _ cOutNat_rowB_hi_all k0) j) chi) idx
-              cases cOutNat (idx.val / 4) (idx.val % 4) (16 + 4 * k0.val + j.val) (16 + chi.val)
+              cases hcn : cOutNat (idx.val / 4) (idx.val % 4) (16 + 4 * k0.val + j.val) (16 + chi.val)
               · rfl
-              · simp at hb
+              · rw [hcn] at hb; cases hb
             suffices ∀ ls : List (Fin 16),
                 ls.foldr (fun idx acc => bxor (A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩ &&
                   cOutNat (idx.val / 4) (idx.val % 4) (16 + 4 * k0.val + j.val) c.val) acc) false = false by
@@ -1314,8 +1335,12 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
             | nil => rfl
             | cons hd tl ih =>
               simp only [List.foldr_cons, hallf hd, Bool.and_false, false_bxor, ih]
-        dsimp [comb4, vAdd, vScale, iota, r0, r1, r2, r3]
-        rw [hstep f0, hstep f1, hstep f2, hstep f3]
+        dsimp only [comb4, vAdd, vScale, iota]
+        have hr0 : r0 = ⟨16 + 4 * k0.val + f0.val, by omega⟩ := rfl
+        have hr1 : r1 = ⟨16 + 4 * k0.val + f1.val, by omega⟩ := rfl
+        have hr2 : r2 = ⟨16 + 4 * k0.val + f2.val, by omega⟩ := rfl
+        have hr3 : r3 = ⟨16 + 4 * k0.val + f3.val, by omega⟩ := rfl
+        rw [hr0, hr1, hr2, hr3, hstep f0, hstep f1, hstep f2, hstep f3]
         by_cases hclt : c.val < 16
         · rw [dif_pos hclt, dif_pos hclt, dif_pos hclt, dif_pos hclt]
           by_cases hrem : (c.val % 4 == k0.val) = true
@@ -1336,9 +1361,9 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
                 intro he; subst he
                 exact hci (beq_true_of_eq' rfl)
               rw [beq_false_of_ne' hcne]
-              cases (c.val / 4 == i0.val)
+              cases hcvb : (c.val / 4 == i0.val)
               · rfl
-              · exact False.elim (hci rfl)
+              · exact False.elim (hci hcvb)
           · rw [if_neg hrem, if_neg hrem, if_neg hrem, if_neg hrem]
             simp only [Bool.and_false, bxor_self]
             unfold unitVec
@@ -1380,7 +1405,6 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
           intro i
           unfold omegaMat4
           rw [hfold_eval]
-          dsimp
           by_cases hcge : 16 ≤ c.val
           · rw [dif_pos hcge]
             let kc : Fin 4 := ⟨(c.val - 16) / 4, by omega⟩
@@ -1399,8 +1423,7 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
                 (kc.val == k0.val) && (id'.val / 4 == i.val) && (id'.val % 4 == jc.val)) idx
               rw [← hnth1, ← hnth2, hmap]
             rw [foldr_eq_of_mem _ _ false (finList 16) (fun idx _ acc => by rw [hpoint idx])]
-            rw [fold16_select A (kc.val == k0.val) i jc]
-            rfl
+            exact fold16_select A (kc.val == k0.val) i jc
           · rw [dif_neg hcge]
             let clo : Fin 16 := ⟨c.val, by omega⟩
             have hallf : ∀ idx : Fin 16,
@@ -1409,9 +1432,9 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
               have hb := forall_fin_of_all _ (forall_fin_of_all _
                 (forall_fin_of_all _ (forall_fin_of_all _ cOutNat_rowA_lo_all k0) i) clo) idx
               dsimp [clo] at hb
-              cases cOutNat (idx.val / 4) (idx.val % 4) (4 * i.val + k0.val) c.val
+              cases hcn : cOutNat (idx.val / 4) (idx.val % 4) (4 * i.val + k0.val) c.val
               · rfl
-              · simp at hb
+              · rw [hcn] at hb; cases hb
             suffices ∀ ls : List (Fin 16),
                 ls.foldr (fun idx acc => bxor (A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩ &&
                   cOutNat (idx.val / 4) (idx.val % 4) (4 * i.val + k0.val) c.val) acc) false = false by
@@ -1421,8 +1444,12 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
             | nil => rfl
             | cons hd tl ih =>
               simp only [List.foldr_cons, hallf hd, Bool.and_false, false_bxor, ih]
-        dsimp [comb4, vAdd, vScale, iota, r0, r1, r2, r3]
-        rw [hstep f0, hstep f1, hstep f2, hstep f3]
+        dsimp only [comb4, vAdd, vScale, iota]
+        have hr0 : r0 = ⟨4 * f0.val + k0.val, by omega⟩ := rfl
+        have hr1 : r1 = ⟨4 * f1.val + k0.val, by omega⟩ := rfl
+        have hr2 : r2 = ⟨4 * f2.val + k0.val, by omega⟩ := rfl
+        have hr3 : r3 = ⟨4 * f3.val + k0.val, by omega⟩ := rfl
+        rw [hr0, hr1, hr2, hr3, hstep f0, hstep f1, hstep f2, hstep f3]
         by_cases hcge : 16 ≤ c.val
         · rw [dif_pos hcge, dif_pos hcge, dif_pos hcge, dif_pos hcge]
           by_cases hdiv : ((c.val - 16) / 4 == k0.val) = true
@@ -1441,9 +1468,9 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
                 intro he; subst he
                 exact hcj (beq_true_of_eq' rfl)
               rw [beq_false_of_ne' hcne]
-              cases (j0.val == (c.val - 16) % 4)
+              cases hjvb : (j0.val == (c.val - 16) % 4)
               · rfl
-              · exact False.elim (hcj rfl)
+              · exact False.elim (hcj hjvb)
           · rw [if_neg hdiv, if_neg hdiv, if_neg hdiv, if_neg hdiv]
             simp only [Bool.and_false, bxor_self]
             unfold unitVec
@@ -1468,16 +1495,16 @@ theorem invertible_mat4_imDim_32 {A B : Fin 4 → Fin 4 → Bool}
     let fj : Fin 32 := ⟨j, hj⟩
     change eval32 fj.val (nthDef vZero basis32 fi.val) = (fi.val == fj.val)
     rw [nthDef_finList_map vZero unitVec fi]
-    dsimp [eval32]
+    dsimp only [eval32]
     rw [dif_pos fj.isLt]
     unfold unitVec
     by_cases he : fj = fi
-    · subst he; rw [beq_true_of_eq' rfl, beq_true_of_eq' rfl]
+    · rw [he, beq_true_of_eq' rfl, beq_true_of_eq' rfl]
     · have hvne : fi.val ≠ fj.val := fun hv => he (Fin.ext hv.symm)
       rw [beq_false_of_ne' he, beq_false_of_ne' hvne]
   have hle := pivots_le_length linXorMod gs basis32 eval32
-    (fun j => by dsimp [eval32]; by_cases hj : j < 32; { rw [dif_pos hj]; rfl }; { rw [dif_neg hj] })
-    (fun j x y => by dsimp [eval32]; by_cases hj : j < 32; { rw [dif_pos hj, dif_pos hj, dif_pos hj]; rfl }; { rw [dif_neg hj, dif_neg hj, dif_neg hj]; rfl })
+    (fun j => by dsimp only [eval32]; by_cases hj : j < 32; { rw [dif_pos hj]; rfl }; { rw [dif_neg hj] })
+    (fun j x y => by dsimp only [eval32]; by_cases hj : j < 32; { rw [dif_pos hj, dif_pos hj, dif_pos hj]; rfl }; { rw [dif_neg hj, dif_neg hj, dif_neg hj]; rfl })
     hpiv32
     (fun v hv => by
       simp only [basis32, List.mem_map] at hv
@@ -1649,7 +1676,7 @@ theorem wedges_len_ge_30 (wedges : List (LinVec × LinVec))
     induction k with
     | zero =>
       intro _ _ _ _
-      rw [finList16_explicit]; rfl
+      rw [finList16_explicit]; simp only [sumList_cons, sumList_nil, maskWt_zero]; omega
     | succ k ih =>
       intro a0 a1 a2 a3
       have htail := ih (a0 / 2) (a1 / 2) (a2 / 2) (a3 / 2)
@@ -1674,21 +1701,23 @@ theorem wedges_len_ge_30 (wedges : List (LinVec × LinVec))
         let b1 := ((f.val / 2) % 2 == 1)
         let b2 := ((f.val / 4) % 2 == 1)
         let b3 := ((f.val / 8) % 2 == 1)
-        have hbit_div : ∀ x y : Nat,
-            (((if bxor (x % 2 == 1) (y % 2 == 1) then 1 else 0) + 2 * maskXor k (x / 2) (y / 2)) % 2 == 1) =
-            bxor (x % 2 == 1) (y % 2 == 1) := by
-          intro x y
-          cases bxor (x % 2 == 1) (y % 2 == 1) <;> simp <;> omega
-        have hdiv2 : ∀ x y : Nat,
-            ((if bxor (x % 2 == 1) (y % 2 == 1) then 1 else 0) + 2 * maskXor k (x / 2) (y / 2)) / 2 =
-            maskXor k (x / 2) (y / 2) := by
-          intro x y
-          cases bxor (x % 2 == 1) (y % 2 == 1) <;> simp <;> omega
+        have hbit_div : ∀ x y : Nat, (maskXor (k + 1) x y % 2 == 1) = bxor (x % 2 == 1) (y % 2 == 1) := by
+          intro x y; simp only [maskXor]
+          cases bxor (x % 2 == 1) (y % 2 == 1)
+          · have h0 : (0 + 2 * maskXor k (x / 2) (y / 2)) % 2 = 0 := by omega
+            simp [h0]
+          · have h1 : (1 + 2 * maskXor k (x / 2) (y / 2)) % 2 = 1 := by omega
+            simp [h1]
+        have hdiv2 : ∀ x y : Nat, maskXor (k + 1) x y / 2 = maskXor k (x / 2) (y / 2) := by
+          intro x y; simp only [maskXor]
+          cases bxor (x % 2 == 1) (y % 2 == 1)
+          · change (0 + 2 * maskXor k (x / 2) (y / 2)) / 2 = _; omega
+          · change (1 + 2 * maskXor k (x / 2) (y / 2)) / 2 = _; omega
         have hif_mod : ∀ (b : Bool) (a : Nat), ((if b then a else 0) % 2 == 1) = (b && (a % 2 == 1)) := by
           intro b a; cases b <;> simp
         have hif_div : ∀ (b : Bool) (a : Nat), (if b then a else 0) / 2 = (if b then a / 2 else 0) := by
           intro b a; cases b <;> simp
-        simp only [maskWt_succ, maskXor]
+        simp only [maskWt_succ]
         rw [hbit_div, hdiv2, hbit_div, hbit_div, hdiv2, hdiv2,
             hif_mod b0 a0, hif_mod b1 a1, hif_mod b2 a2, hif_mod b3 a3,
             hif_div b0 a0, hif_div b1 a1, hif_div b2 a2, hif_div b3 a3]
@@ -1740,22 +1769,24 @@ theorem wedges_len_ge_30 (wedges : List (LinVec × LinVec))
       omega
   have hwlen : wForms.length = wedges.length := List.length_map _
   have h240 : 240 ≤ sumList (fun f : Fin 16 => maskWt wedges.length (fMask f)) (finList 16) := by
+    let g : Fin 16 → Nat := fun f => maskWt wedges.length (fMask f)
+    change 240 ≤ sumList g (finList 16)
     rw [finList16_explicit]
-    have h1 := hwt_ge_16 ⟨1, by omega⟩ (by omega)
-    have h2 := hwt_ge_16 ⟨2, by omega⟩ (by omega)
-    have h3 := hwt_ge_16 ⟨3, by omega⟩ (by omega)
-    have h4 := hwt_ge_16 ⟨4, by omega⟩ (by omega)
-    have h5 := hwt_ge_16 ⟨5, by omega⟩ (by omega)
-    have h6 := hwt_ge_16 ⟨6, by omega⟩ (by omega)
-    have h7 := hwt_ge_16 ⟨7, by omega⟩ (by omega)
-    have h8 := hwt_ge_16 ⟨8, by omega⟩ (by omega)
-    have h9 := hwt_ge_16 ⟨9, by omega⟩ (by omega)
-    have h10 := hwt_ge_16 ⟨10, by omega⟩ (by omega)
-    have h11 := hwt_ge_16 ⟨11, by omega⟩ (by omega)
-    have h12 := hwt_ge_16 ⟨12, by omega⟩ (by omega)
-    have h13 := hwt_ge_16 ⟨13, by omega⟩ (by omega)
-    have h14 := hwt_ge_16 ⟨14, by omega⟩ (by omega)
-    have h15 := hwt_ge_16 ⟨15, by omega⟩ (by omega)
+    have h1 : g ⟨1, by omega⟩ ≥ 16 := hwt_ge_16 ⟨1, by omega⟩ (show 1 > 0 by omega)
+    have h2 : g ⟨2, by omega⟩ ≥ 16 := hwt_ge_16 ⟨2, by omega⟩ (show 2 > 0 by omega)
+    have h3 : g ⟨3, by omega⟩ ≥ 16 := hwt_ge_16 ⟨3, by omega⟩ (show 3 > 0 by omega)
+    have h4 : g ⟨4, by omega⟩ ≥ 16 := hwt_ge_16 ⟨4, by omega⟩ (show 4 > 0 by omega)
+    have h5 : g ⟨5, by omega⟩ ≥ 16 := hwt_ge_16 ⟨5, by omega⟩ (show 5 > 0 by omega)
+    have h6 : g ⟨6, by omega⟩ ≥ 16 := hwt_ge_16 ⟨6, by omega⟩ (show 6 > 0 by omega)
+    have h7 : g ⟨7, by omega⟩ ≥ 16 := hwt_ge_16 ⟨7, by omega⟩ (show 7 > 0 by omega)
+    have h8 : g ⟨8, by omega⟩ ≥ 16 := hwt_ge_16 ⟨8, by omega⟩ (show 8 > 0 by omega)
+    have h9 : g ⟨9, by omega⟩ ≥ 16 := hwt_ge_16 ⟨9, by omega⟩ (show 9 > 0 by omega)
+    have h10 : g ⟨10, by omega⟩ ≥ 16 := hwt_ge_16 ⟨10, by omega⟩ (show 10 > 0 by omega)
+    have h11 : g ⟨11, by omega⟩ ≥ 16 := hwt_ge_16 ⟨11, by omega⟩ (show 11 > 0 by omega)
+    have h12 : g ⟨12, by omega⟩ ≥ 16 := hwt_ge_16 ⟨12, by omega⟩ (show 12 > 0 by omega)
+    have h13 : g ⟨13, by omega⟩ ≥ 16 := hwt_ge_16 ⟨13, by omega⟩ (show 13 > 0 by omega)
+    have h14 : g ⟨14, by omega⟩ ≥ 16 := hwt_ge_16 ⟨14, by omega⟩ (show 14 > 0 by omega)
+    have h15 : g ⟨15, by omega⟩ ≥ 16 := hwt_ge_16 ⟨15, by omega⟩ (show 15 > 0 by omega)
     simp only [sumList_cons, sumList_nil]
     omega
   have hub := hplotkin wedges.length m0 m1 m2 m3
