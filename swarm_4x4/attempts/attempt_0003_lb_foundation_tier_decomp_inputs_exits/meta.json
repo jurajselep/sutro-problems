@@ -1,0 +1,7 @@
+{
+  "attempt_id": 3,
+  "lane": "lb_foundation",
+  "slug": "tier_decomp_inputs_exits",
+  "task": "BET LB-1: Prove in Lean 4 (pure kernel axioms only, modular files in Matmul4x4/Proofs/) that any ValidMatmul4x4 program p has distinct exit outputs (exit cost >= 50) and reads all 32 distinct input addresses at least once before overwrite (first-read cost >= 137), establishing p.cost >= 187 (or higher if combined with basic instruction count bounds) in LowerBound.lean.",
+  "created_at": "2026-11-25T04:42:19Z"
+}

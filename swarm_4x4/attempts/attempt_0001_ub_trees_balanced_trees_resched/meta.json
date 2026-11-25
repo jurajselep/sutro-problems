@@ -1,0 +1,7 @@
+{
+  "attempt_id": 1,
+  "lane": "ub_trees",
+  "slug": "balanced_trees_resched",
+  "task": "BET UB-1: Extract the 64-product schedule & copy graph of best_667.ir, search over all 15 binary addition tree shapes per output (including (2+2) balanced trees + commutativity) jointly with dependency-safe topological instruction rescheduling and exact interval/MILP/CP-SAT coloring to beat cost 667.",
+  "created_at": "2026-11-25T04:42:19Z"
+}

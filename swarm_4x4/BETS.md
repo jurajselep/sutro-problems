@@ -1,0 +1,71 @@
+# Ranked Portfolio of Bets (`BETS.md`)
+
+Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an explicit kill rule.
+
+## Active Funded Bets — Upper Bound (`UB`, lower is better, control = `667`)
+
+```text
+BET UB-1    Joint Reduction-Tree (15^16 associative shapes) + Topological Rescheduling + Exact Coloring
+BOTTLENECK  `add` reads (178 vs 144 floor) & Tier-7 spill (`max_addr=37`, 1 read at cost 7): `best_667` has 0/16 `(2+2)` balanced trees!
+MECHANISM   Extract the 64-product schedule & copy graph from `best_667.ir`, allow all 15 binary addition trees per output (especially `(2+2)` balanced trees + operand commutativity) and dependency-safe instruction reordering + copy-lifetime tweaks, scored by fast C++/CP-SAT exact interval coloring.
+EXPECTED    -2 to -8 cost units (665..659) with probability 0.65
+PROBE       Test all single-output & pair-output reduction-tree switches + topological window rescheduling + exact coloring around `best_667.ir` (3 min).
+KILL RULE   Stop if C++/CP-SAT local+LNS search over trees + topological schedules around `best_667` finds 0 improvements (< 667) after 6 minutes.
+OWNER       lane ub_trees
+STATUS      funded
+
+BET UB-2    C++20 Multi-Threaded Simulated Annealing / Ruin-and-Recreate over Contraction Order + Multi-Hop Input/Sum Relays + Exact Allocation
+BOTTLENECK  `mul` + `copy` + `exit` joint trade-off (489 combined cost): `best_667` only uses 1-hop input copies (plus a single 2-hop on `B[1,0]`) and a specific asymmetric contraction order.
+MECHANISM   Build a fast C++20 (`-O3 -march=native -fopenmp`, 24 threads) optimizer directly over valid 4x4 schedules with dynamic input home capture, multi-hop relay copies (`tier 1 -> tier 5 -> tier 2 -> tier 1`), partial-sum evacuation, contraction order mutations, and exact tier/address coloring polish.
+EXPECTED    -3 to -15 cost units (664..652) with probability 0.60
+PROBE       Verify C++ engine reproduces `<= 667` starting from both `best_675` and `best_667` perturbations within 2 minutes, then run 24-thread LNS/SA.
+KILL RULE   Stop if 24-thread C++ search evaluates >2,000,000 valid schedules + CP-SAT polish without beating 667 within 8 minutes.
+OWNER       lane ub_global_sa
+STATUS      funded
+
+BET UB-3    CP-SAT Joint Micro-Block Contraction + Copy-Insertion Synthesis
+BOTTLENECK  `mul` (319) + `exit` (68): late completion of outputs vs early input death.
+MECHANISM   Formulate a joint CP-SAT / LNS model over `(i,j,k)` contraction orderings and optimal replica trees (selecting for each of the 32 inputs whether it sits at home, evacuates early, or stages into addr 1/2 for 2, 3, or 4 multiplies), seeded from `best_667` and `best_675`.
+EXPECTED    -2 to -10 cost units with probability 0.50
+PROBE       Optimize replica trees + local op swaps on `best_667`'s contraction order with OR-Tools CP-SAT (3 min).
+KILL RULE   Stop if replica-tree + CP-SAT LNS cannot beat 667 within 7 minutes.
+OWNER       lane ub_cpsat
+STATUS      funded
+```
+
+## Active Funded Bets — Lean 4 Lower Bound (`LB`, higher is better, control = `0`)
+
+```text
+BET LB-1    Abel Tier Decomposition + Essential Input First-Reads & Distinct Exit-Reads in Lean 4
+BOTTLENECK  `R_{>0}..R_{>25}` baseline (`0` proved vs `187` from input-first-reads + exit-reads alone).
+MECHANISM   Prove in Lean 4: (1) `addrCost` monotonicity & exact tier decomposition `cost ≥ ∑_{t=0}^5 R_{>t²}`; (2) all 16 outputs have distinct polynomials hence 16 distinct exit addresses (`exit_cost ≥ 50`); (3) every one of the 32 distinct input addresses must be read at least once before being overwritten (`first_input_reads_cost ≥ 137`), establishing `LB ≥ 187` cleanly in modular `Proofs/`.
+EXPECTED    LB from 0 -> >= 187 with probability 0.95
+PROBE       Compile `TierDecomp.lean` + `ExitAndInputs.lean` in < 4 minutes.
+KILL RULE   Stop/split if proof exceeds 350 lines without compiling in 6 minutes.
+OWNER       lane lb_foundation
+STATUS      funded
+
+BET LB-2    GF(2) Exterior/Multilinear Homomorphism + Multiplicative & Additive Complexity Lower Bound in Lean 4
+BOTTLENECK  Unaccounted internal instruction reads beyond the 32 input first-reads (`260 - 48 = 212` remaining reads in `best_667`!).
+MECHANISM   Map `Poly` to multilinear polynomials over `GF(2)` (`x_u^2 = 0`, represented cleanly as functions/bitmasks). Prove: (1) every productive `mul`/`add`/`sub` has `s1 ≠ s2` (so pays ≥ `1 + 2 = 3`, i.e., ≥1 read in `R_{>1}`!); (2) via bilinear/rank/substitution argument over `GF(2)` (or `Int`), prove any valid 4x4 matmul requires ≥ M productive `mul`s (e.g. M ≥ 32..35 via Alder-Strassen / Bläser substitution or matrix rank) AND ≥ A productive `add`/`sub`s, disjointly accounting for reads beyond the 32 input first-reads to jump `LB` to `300..420+`!
+EXPECTED    LB jump +120 to +240 units (to `310..430+`) with probability 0.85
+PROBE       Formalize the `GF(2)` homomorphism on `Spec.Poly` and prove productive `s1 ≠ s2` + first rank bound in 5 minutes.
+KILL RULE   If full substitution takes too long in one step, ship `M ≥ 16` (`symRank = 32` vs `≤ 2`) first, then `M ≥ 32+` in next attempt.
+OWNER       lane lb_algebra
+STATUS      funded
+
+BET LB-3    Space-Time / Live-Dimension & Multi-Tier Scratchpad (`R_{>4}, R_{>9}, R_{>16}`) Lower Bounds in Lean 4
+BOTTLENECK  Higher-tier reads `R_{>4}=104, R_{>9}=67, R_{>16}=38` in `best_667`.
+MECHANISM   Combine live-subspace invariant (`C ⊆ W_t + Λ²(U_t)`) and Hong-Kung / Loomis-Whitney / epoch pebbling arguments on scratchpads of size `S ∈ {1, 4, 9, 16, 25}` in Lean 4 to prove mandatory cache-miss reads `R_{>S}` during execution (not just at input-birth and exit!).
+EXPECTED    LB jump +60 to +150 units (pushing LB toward `450..550+`) with probability 0.70
+PROBE       Test epoch bound on `S=1` and `S=4` in Python on `best_667` to verify exact mathematical tightness, then formalize in Lean 4.
+KILL RULE   Stop if a tier lemma yields < +10 over input/exit baseline after 6 minutes.
+OWNER       lane lb_spacetime
+STATUS      funded
+```
+
+## Not Funded: Closed by Measurement (Step 3d)
+
+- **Global Winograd 48-mul quadratic scheme (`probe_nonclassical.py`):** 48 `mul`, 120 `add`/`sub` (168 ops). Exact MILP optimal address-coloring cost = **1,226** (`+559` worse than `667`). Closed globally because the +72 extra linear/quadratic additions cost far more than saving 16 `mul`s. (Still theoretically open ONLY if a local 1-pair identity saved `mul`s with ≤0 net ops, which is algebraically impossible for 2-term dot products).
+- **Global 1-level Winograd-Strassen 56-mul block scheme (`probe_nonclassical.py`):** 56 `mul`, 88 `add`/`sub` (144 ops). Exact MILP optimal address-coloring cost = **1,244** (`+577` worse than `667`). Closed globally.
+- **Re-coloring `best_667.ir`'s fixed SSA trace (`step3_measure_gaps.py`):** Exact HiGHS MILP over `1..49` addresses proves `667.0` in 1 node (`0` slack). Closed for fixed SSA trace without schedule/tree/copy changes.

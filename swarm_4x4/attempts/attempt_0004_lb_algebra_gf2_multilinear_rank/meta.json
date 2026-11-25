@@ -1,0 +1,7 @@
+{
+  "attempt_id": 4,
+  "lane": "lb_algebra",
+  "slug": "gf2_multilinear_rank",
+  "task": "BET LB-2: Formalize in Lean 4 (under Matmul4x4/Proofs/Algebra.lean + LowerBound.lean, pure kernel axioms only) a clean homomorphism from Spec.Poly (e.g. coeff extraction or GF(2) multilinear evaluation) to prove: (1) every valid execution keeps polynomials purely in degree {1,2} so mul requires linear operands, (2) every productive mul/add/sub has s1 != s2 under GF(2) multilinear map (paying >= 3 per op), and (3) lower bound the number of productive mul/add/sub ops + input/exit costs to maximize bestLBScore!",
+  "created_at": "2026-11-25T04:42:19Z"
+}

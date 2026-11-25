@@ -1,0 +1,7 @@
+{
+  "attempt_id": 2,
+  "lane": "ub_global_sa",
+  "slug": "cpp_joint_sa_relays",
+  "task": "BET UB-2: Write a multi-threaded C++20 (-O3 -march=native -fopenmp) Simulated Annealing / Ruin-and-Recreate optimizer in work/ that mutates 4x4 contraction order, input home captures, multi-hop relay/staging copies (1->tier5->tier2->1), reduction trees, and exact register allocation (with scipy/OR-Tools exact coloring polish) to beat cost 667.",
+  "created_at": "2026-11-25T04:42:19Z"
+}
