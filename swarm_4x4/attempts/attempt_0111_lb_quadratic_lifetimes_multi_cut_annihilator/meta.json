@@ -1,0 +1,8 @@
+{
+  "attempt_id": 111,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "multi_cut_annihilator",
+  "task": "At each suffix multiplication-rank drop, project outputs through the whole annihilator of the remaining operand span. Replay the multicut read inequality and test whether two width-35 boundaries force an intervening read above 25.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-27T23:45:09Z"
+}
