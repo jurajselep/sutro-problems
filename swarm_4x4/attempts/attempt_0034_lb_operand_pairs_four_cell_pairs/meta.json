@@ -1,0 +1,11 @@
+{
+  "attempt_id": 34,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Track which pairs of independent multiplication operands can be simultaneously present in four cheap cells between writes. Start from the latest snapshot and the product-sensitive 425 relaxation in attempt 0032. Test a chronological inequality against its minimizing counts and valid traces. Prove a strict improvement in the candidate Lean theorem if the inequality survives.",
+  "base_snapshot": "snap_0032_7bf91daf_54b92a2d",
+  "created_at": "2026-11-27T19:47:14Z",
+  "team_run": "20261127T194520.835437Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence"
+}
