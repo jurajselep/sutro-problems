@@ -1,0 +1,7 @@
+[Unit]
+Description=Continue Sutro research while the certified bounds differ
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/sutro-problems
+ExecStart=/usr/bin/python3 -u %h/Projects/sutro-problems/swarm_4x4/campaign.py renew

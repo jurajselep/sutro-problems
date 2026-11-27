@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run consecutive Sutro swarm waves against one persisted wall-clock deadline."""
+"""Run Sutro swarm waves in resumable 24-hour windows until the certified bounds meet."""
 from __future__ import annotations
 
 import argparse
@@ -29,17 +29,24 @@ def now():
 
 
 def snapshot():
-    return json.loads(harness.SNAPSHOTS_LOG.read_text().splitlines()[-1])
+    entry = json.loads(harness.SNAPSHOTS_LOG.read_text().splitlines()[-1])
+    if not 0 <= entry["lb_score"] <= entry["ub_score"]:
+        raise ValueError("Certified snapshot contains an inconsistent interval")
+    return entry
+
+
+def write_json(path, data):
+    with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, delete=False) as out:
+        json.dump(data, out, indent=2)
+        out.write("\n")
+        out.flush()
+        os.fsync(out.fileno())
+    os.replace(out.name, path)
 
 
 def save(state):
     state["heartbeat_epoch"] = now()
-    with tempfile.NamedTemporaryFile(mode="w", dir=STATE.parent, delete=False) as out:
-        json.dump(state, out, indent=2)
-        out.write("\n")
-        out.flush()
-        os.fsync(out.fileno())
-    os.replace(out.name, STATE)
+    write_json(STATE, state)
 
 
 def event(state, kind, **metadata):
@@ -59,6 +66,8 @@ def start(hours):
         if not old or old["status"] in CLOSED:
             ts = now()
             base = snapshot()
+            if base["lb_score"] == base["ub_score"]:
+                return
             if old:
                 shutil.copy2(STATE, STATE.parent / (old["id"] + ".json"))
             state = dict(id=dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("sutro-%Y%m%dT%H%M%SZ"),
@@ -73,7 +82,64 @@ def start(hours):
     print(STATE.read_text())
 
 
-def decisions(first, campaign_id):
+def renew():
+    """Adopt a live window, recover its service, or open the next window after it drains."""
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    manifest = STATE.with_name("series.json")
+    with (STATE.parent / "series.lock").open("a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        window = json.loads(STATE.read_text()) if STATE.exists() else None
+        series = json.loads(manifest.read_text()) if manifest.exists() else {
+            "policy": "until_equal", "window_hours": 24, "windows": [],
+            "started_epoch": window["start_epoch"] if window else now(),
+        }
+
+        def remember_window(current):
+            if current is None:
+                return
+            fields = ("id", "start_epoch", "deadline_epoch", "baseline_lb", "baseline_ub",
+                      "finished_epoch", "final")
+            row = {key: current[key] for key in fields if key in current}
+            if series["windows"] and series["windows"][-1]["id"] == row["id"]:
+                series["windows"][-1].update(row)
+            else:
+                series["windows"].append(row)
+
+        remember_window(window)
+        base = snapshot()
+        if base["lb_score"] < base["ub_score"]:
+            active_state = subprocess.check_output(
+                ["systemctl", "--user", "show", SERVICE, "--property=ActiveState", "--value"],
+                text=True, timeout=15).strip()
+            if active_state in {"failed", "inactive"}:
+                # start() reuses unfinished state, including its original deadline.
+                # A completed window is archived only after systemd releases its cgroup.
+                start(series["window_hours"])
+                window = json.loads(STATE.read_text()) if STATE.exists() else None
+                remember_window(window)
+                base = snapshot()
+        closed = base["lb_score"] == base["ub_score"]
+        draining = window and now() >= window["deadline_epoch"]
+        series.update(current_window=len(series["windows"]), latest_lb=base["lb_score"],
+                      latest_ub=base["ub_score"], latest_snapshot=base["snapshot_id"],
+                      heartbeat_epoch=now(), status="optimal" if closed else
+                      ("draining" if draining else "running"))
+        write_json(manifest, series)
+
+
+def belongs_to_dispatch(meta, campaign_id, kind):
+    if meta.get("campaign_id") != campaign_id:
+        return False
+    if kind is None:
+        return True
+    if kind == "team":
+        return bool(meta.get("team_run"))
+    if kind == "native":
+        return meta.get("lane") == "ub_native_fallback"
+    return meta.get("lane") == "lb_minimizers" and meta.get("slug") == "extremal_counts"
+
+
+def decisions(first, campaign_id, kind=None):
     rows = {}
     for line in harness.ATTEMPTS_LOG.read_text().splitlines():
         m = re.search(r'\battempt=(\d+)\b', line)
@@ -82,7 +148,7 @@ def decisions(first, campaign_id):
     members = {}
     for aid, line in rows.items():
         meta = next(harness.ATTEMPTS_DIR.glob(f"attempt_{aid:04}_*/meta.json"), None)
-        if meta and attempt_metadata(meta).get("campaign_id") == campaign_id:
+        if meta and belongs_to_dispatch(attempt_metadata(meta), campaign_id, kind):
             members[aid] = line
     return members
 
@@ -98,13 +164,13 @@ def attempt_metadata(path):
 def recover(state):
     """After a process or machine restart, finish reports from this campaign's interrupted dispatch."""
     first = state["active_first_id"]
-    known = decisions(first, state["id"])
+    known = decisions(first, state["id"], state["active_kind"])
     for folder in sorted(harness.ATTEMPTS_DIR.glob("attempt_*")):
         number = folder.name.split("_")[1]
         if not number.isdecimal() or int(number) < first or int(number) in known:
             continue
         meta = attempt_metadata(folder / "meta.json")
-        if meta.get("campaign_id") != state["id"]:
+        if not belongs_to_dispatch(meta, state["id"], state["active_kind"]):
             continue
         aid = meta["attempt_id"]
         report = folder / "REPORT.md"
@@ -120,7 +186,7 @@ def recover(state):
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 harness.record_attempt(f"{harness.utc_now()} | attempt={aid:04d} | lane={meta['lane']} | "
                                        f"slug={meta['slug']} | decision=WORKER_FAILED | reason={detail}", folder)
-    rows = decisions(first, state["id"])
+    rows = decisions(first, state["id"], state["active_kind"])
     if state["active_kind"] == "team":
         state["waves_completed"] += int(bool(rows))
         state["waves_failed"] += int(len(rows) != 8 or any("decision=WORKER_FAILED" in r for r in rows.values()))
@@ -153,7 +219,7 @@ def dispatch(state, kind, cmd):
     save(state)
     event(state, "dispatch", kind_started=kind, first_attempt=first)
     rc = run_command(state, cmd)
-    rows = decisions(first, state["id"])
+    rows = decisions(first, state["id"], kind)
     submitted = [line for line in rows.values() if "decision=WORKER_FAILED" not in line]
     # A worker process may exit cleanly after an API refusal, without producing a report.
     failed = rc != 0 or not submitted
@@ -229,8 +295,11 @@ if __name__ == "__main__":
     sub = parser.add_subparsers(dest="command", required=True)
     sub.add_parser("start").add_argument("--hours", type=float, default=24)
     sub.add_parser("run")
+    sub.add_parser("renew", help="Maintain a series of consecutive 24-hour research windows")
     args = parser.parse_args()
     if args.command == "start":
         start(args.hours)
+    elif args.command == "renew":
+        renew()
     else:
         run()

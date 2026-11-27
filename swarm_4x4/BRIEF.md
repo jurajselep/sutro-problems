@@ -71,11 +71,11 @@ Open `/#attempt-31` for a shared attempt or search the history by worker, role, 
 
 ### Continuous campaigns on the workstation
 
-The November 27 run started at 22:06:55 UTC from **433–666** and searches until November 28 at 22:06:55 UTC. Its supervisor dispatches fresh eight-role waves from the latest certified snapshot. It gives each new worker its lane's recent reports, next suggested experiment and a distinct seed. A strict improvement advances the snapshot and the next wave continues. Equality of the bounds ends research early. At the deadline, workers stop searching and the evaluator finishes checking submitted proposals.
+The first 24-hour window started November 27 at 22:06:55 UTC from **433–666**. Its supervisor dispatches fresh eight-role waves from the latest certified snapshot. On reaching the window deadline, workers finish searching and the evaluator drains submitted proposals. While the certified bounds differ, a user timer opens the next 24-hour window from the latest snapshot after the previous service exits. Equality ends research. The window deadline and all accepted evidence survive a rollover.
 
 The dashboard and `GET /api/progress` show the fixed deadline, supervisor heartbeat, attempts, wave count, retry reason and certified gains. The supervisor persists its state in `~/.local/state/sutro-4x4/campaign.json` and writes the final interval there. A failed wave backs off and retries. If all workers fail, the supervisor can run a registered native upper-bound experiment while waiting, then try one agent before resuming the full team. The original deadline survives a logout, service restart or reboot. The workstation's user manager has lingering enabled.
 
-On this workstation the enabled unit is `sutro-4x4-campaign.service`. To start a new day after the previous one ends, run `python3 swarm_4x4/campaign.py start --hours 24`. Calling the same command during a campaign keeps its current deadline. To inspect the service log, run `journalctl --user -u sutro-4x4-campaign.service`.
+On this workstation `sutro-4x4-renew.timer` checks `sutro-4x4-campaign.service` every minute. The timer adopts a running window and recovers an interrupted one. It records window history, policy and latest certified snapshot in `~/.local/state/sutro-4x4/series.json`. Completed windows retain their individual state and event logs in that directory. Inspect scheduling with `systemctl --user list-timers sutro-4x4-renew.timer` and execution with `journalctl --user -u sutro-4x4-campaign.service`. To suspend both renewal and research deliberately, stop the timer first and then stop the campaign service. Re-enabling the timer resumes from disk.
 
 ### Fast lower-bound experiments
 
