@@ -1,0 +1,6 @@
+RESULT       The integrated Lean theorem proves 429 for every valid Sutro program. The private gate checked 429–667, a 238-point gap. The same gate gave 428 for the exact-product parent and 426 for the four-cell parent.
+CHANGE       Applied the charged four-cell scan to the backwards-live product list. That list is a sublist of the original, so both operand covers and the strict cost branch transfer. Counted tier-one quadratic reads with that same product list and combined both bounds.
+CHECKS       The pinned Lake build checked all 44 jobs and the unmodified gate allowed only propext, Classical.choice and Quot.sound. The combined integer probe reaches 429 at 38 exact products. Reproduce with GENERAL=1 SLACK=1 CHEAP=4 and probe.py 0 1 4 9 16 25.
+DID NOT WORK The frozen four-cell scan used the old copy-write lemma in one refined branch. The compiler rejected that type mismatch. Using write_cheap and the bound on recordCheap length closes the branch.
+RISKS        The 38-product count assignment is a relaxation witness. Constructing an executable program with those counts remains open.
+NEXT LEVER   Count which linear-form writes can occupy the four cheap cells while an output remains there.

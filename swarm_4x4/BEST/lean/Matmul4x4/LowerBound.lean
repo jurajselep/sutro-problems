@@ -19,13 +19,14 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ : Nat)
     (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
     (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
-    (hq₁ : prod + 32 ≤ 2 * q₁) :
-    324 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄) := by
+    (hq₁ : prod + 32 ≤ 2 * q₁)
+    (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod) :
+    325 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄) := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
-  omega
+  rcases hcharge with h | h <;> omega
 
 /-- Essential products, their eventual low-rank reads, and the four-cell operand cover jointly bound read cost. -/
-def bestLBScore : Nat := 428
+def bestLBScore : Nat := 429
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -87,7 +88,7 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
   obtain ⟨frequent, hnd, htouched, hfreq⟩ :=
     UntouchedRank.missed_directions_exact p hlen_in hpos_in hnd_in hrun hcol
-  have hcheap := CheapForms.cheap_reads_exact 4 p hrun hcol frequent hnd hfreq
+  obtain ⟨hcheap, hcharge⟩ := CheapForms.cheap_reads_exact 4 p hrun hcol frequent hnd hfreq
   have hcut := LoomisWhitney.lw_tier4_a4_ge_95 p hlen_in hpos_in hnd_in hrun hcol
   let prod := (collectEssMulWedgesExact initMem p.ops p.outputs).length
   have hsub := (ExactProducts.sublist p.ops initMem p.outputs).length_le
@@ -106,8 +107,16 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
       2 * traceMulQZero 4 initMem p.ops + 4 * prod := by
     dsimp only [prod, initMem] at *
     omega
+  have hcharged : 538 + 5 * frequent.length ≤ 2 * opsReadsAbove 0 p +
+      2 * traceMulQZero 4 initMem p.ops + 4 * prod ∨
+      408 + 5 * frequent.length ≤ 2 * traceNonMulQZero 0 initMem p.ops +
+        2 * traceMulQZero 4 initMem p.ops + 8 * prod := by
+    dsimp only [prod, initMem] at *
+    rcases hcharge with h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hcut hread₀ hproduct hcover hjoint
+    (htouched 4) hcut hread₀ hproduct hcover hjoint hcharged
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
