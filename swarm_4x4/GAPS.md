@@ -1,7 +1,7 @@
 # Measured Gap Table (`GAPS.md`)
 
 **Date:** 2026-11-25  
-**Current Interval:** `[LB = 187, UB = 667]` (total interval gap = `480`, snapshot `snap_0003_7bf91daf_8033762e`)
+**Current Interval:** `[LB = 302, UB = 667]` (total interval gap = `365`, snapshot `snap_0006_7bf91daf_72a5f091`; Wave 3 targeting `LB = 363` in `attempt_0010` and `UB < 667` in `attempt_0011`)
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 
@@ -19,13 +19,13 @@ Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 
 
 Because `addrCost(a) = ⌈√a⌉ = 1 + ∑_{t≥1} 1[a > t²]`, ANY valid program's cost equals the sum of reads outside fast scratchpads of sizes `0, 1, 4, 9, 16, 25, 36`:
 
-| Tier Term | Scratchpad Excluded | `best_667` Actual | Current Lean Proved | Gap to `best_667` | Realistic Provable Target in Lean 4 |
+| Tier Term | Scratchpad Excluded | `best_667` Actual | Current Lean Proved (`302`) | Gap to `best_667` | Wave 3 Target (`attempt_0010`: `363`) |
 | --- | --- | ---: | ---: | ---: | --- |
-| `R_{>0}` | Total reads (`ops + 16 exit`) | `260` | `0` | `260` | `180–230` (via `mul` rank/substitution + `add` combination + `16` exit) |
-| `R_{>1}` | Outside `addr 1` (1 cell) | `182` | `0` | `182` | `95–135` (`s1 ≠ s2` under GF(2) multilinear map forces ≥1 read >1 per productive binary op + 15 exit + 31 input first-reads) |
-| `R_{>4}` | Outside `1..4` (4 cells) | `104` | `0` | `104` | `40–80` (28 input first-reads >4 + 12 exit >4 + Hong-Kung/epoch scratchpad-4 misses) |
-| `R_{>9}` | Outside `1..9` (9 cells) | `67` | `0` | `67` | `30–55` (23 input first-reads >9 + 7 exit >9 + scratchpad-9 misses) |
-| `R_{>16}` | Outside `1..16` (16 cells) | `38` | `0` | `38` | `16–32` (16 input first-reads >16 + live-cut overflow >16) |
-| `R_{>25}` | Outside `1..25` (25 cells) | `15` | `0` | `15` | `7–14` (7 input first-reads >25 + early live-cut overflow >25) |
+| `R_{>0}` | Total reads (`ops + 16 exit`) | `260` | `138` (`60 QZ + 30 LowQ + 32 HighQ + 16 Exit`) | `122` | `138+` (coupled with `R_{>1}` & `R_{>4}` via `N_0 + N_1 + N_4 + M_4 >= 84`) |
+| `R_{>1}` | Outside `addr 1` (1 cell) | `182` | `71` (`31 QZ + 25 QNZ + 15 Exit`) | `111` | `106+` (`M_1 >= 30`, `QNZ_1 >= 31`, plus `N_1 >= N_4` amplification) |
+| `R_{>4}` | Outside `1..4` (4 cells) | `104` | `40` (`28 QZ + 0 QNZ + 12 Exit`) | `64` | `4 * N_4 + M_4 >= 112` (Untouched-Input 4-Read Theorem on 28 inputs `>4`!) |
+| `R_{>9}` | Outside `1..9` (9 cells) | `67` | `30` (`23 QZ + 7 Exit`) | `37` | `30` |
+| `R_{>16}` | Outside `1..16` (16 cells) | `38` | `16` (`16 QZ`) | `22` | `16` |
+| `R_{>25}` | Outside `1..25` (25 cells) | `15` | `7` (`7 QZ`) | `8` | `7` |
 | `R_{>36}` | Outside `1..36` (36 cells) | `1` | `0` | `1` | `0` |
-| **Total** | **`Program.cost`** | **`667`** | **`0`** | **`667`** | **`368–546` unconditional in Lean 4** |
+| **Total** | **`Program.cost`** | **`667`** | **`302`** | **`365`** | **`363+` unconditional in Lean 4** |

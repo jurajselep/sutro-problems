@@ -70,15 +70,33 @@ EXPECTED    LB jump +120 to +240 units (to `310..430+`) with probability 0.85
 PROBE       Formalize the `GF(2)` homomorphism on `Spec.Poly` and prove productive `s1 ≠ s2` + first rank bound in 5 minutes.
 KILL RULE   If full substitution takes too long in one step, ship `M ≥ 16` (`symRank = 32` vs `≤ 2`) first, then `M ≥ 32+` in next attempt.
 OWNER       lane lb_algebra
-STATUS      funded
+STATUS      kept (LB: 187 -> 285 in snapshot snap_0004_7bf91daf_71385ede)
 
 BET LB-3    Space-Time / Live-Dimension & Multi-Tier Scratchpad (`R_{>4}, R_{>9}, R_{>16}`) Lower Bounds in Lean 4
 BOTTLENECK  Higher-tier reads `R_{>4}=104, R_{>9}=67, R_{>16}=38` in `best_667`.
-MECHANISM   Combine live-subspace invariant (`C ⊆ W_t + Λ²(U_t)`) and Hong-Kung / Loomis-Whitney / epoch pebbling arguments on scratchpads of size `S ∈ {1, 4, 9, 16, 25}` in Lean 4 to prove mandatory cache-miss reads `R_{>S}` during execution (not just at input-birth and exit!).
-EXPECTED    LB jump +60 to +150 units (pushing LB toward `450..550+`) with probability 0.70
+MECHANISM   Combine live-subspace invariant (`C ⊆ W_t + Λ²(U_t)`), `F_{16}` Plotkin `wedges >= 30`, backward `lowPot >= 30`, and chronological `H_3` creation hierarchy (`HighQ(0) >= 32`, `QNZ(1) >= 25`) across `S in {0, 1, 4, 9, 16, 25}`.
+EXPECTED    LB jump +17 units (`285 -> 302`) with probability 0.90
 PROBE       Test epoch bound on `S=1` and `S=4` in Python on `best_667` to verify exact mathematical tightness, then formalize in Lean 4.
 KILL RULE   Stop if a tier lemma yields < +10 over input/exit baseline after 6 minutes.
 OWNER       lane lb_spacetime
+STATUS      kept (LB: 285 -> 302 in snapshot snap_0006_7bf91daf_72a5f091)
+
+BET LB-4    Untouched-Input 4-Read Amplification (`4*N_4 + M_4 >= 112`) + Exact `qLive` `QNZ(1) >= 31` in Lean 4
+BOTTLENECK  `QZero` multi-tier sum is `165` vs `438` in `best_667` because `SpaceTime.lean` only charged 1 read per input `> 4` without distinguishing cheap `copy` staging (which pays at `S=0, 1, 4` simultaneously!) from direct `.mul` reads (which require `>= 4` `.mul` participations per input!).
+MECHANISM   Prove in `FourUse.lean`: (1) `M_0 >= 60`, `M_1 >= 30`, `N_0 >= N_4`, `N_1 >= N_4`; (2) any input `u` with `inAddr > 4` untouched by non-mul `isQZero` reads maintains `invU` so at least 4 wedges in `collectEssMulWedges` read `inAddr > 4`, giving `4*N_4 + M_4 >= 112` and `sum QZero >= 220` (`+55`); (3) memory-aware `qLiveExact` gives `2*QNZ(1) >= 30 + 32 = 62 -> QNZ(1) >= 31` (`+6`), jumping `LB` from `302` to `363`!
+EXPECTED    LB jump +61 units (`302 -> 363`) with probability 0.90
+PROBE       Verified exact MILP minimum `220` + `93` + `50` = `363` and checked `4*N_S + M_S >= 4*(32-S)` on `best_667.ir` (all 6 tiers pass with margin).
+KILL RULE   Ship `357` (`+55`) immediately if Part B (`+6`) exceeds 120 lines; otherwise ship full `363`.
+OWNER       lane lb_4use_amp (`attempt_0010`)
+STATUS      funded
+
+BET UB-6    Local 1-Block (`63`-mul) & 2-Block (`62`-mul) Strassen-Winograd / Waksman Hybrids + Deep 8-Worker Wide-Band & Half-Program Unison CP-SAT
+BOTTLENECK  All classical 64-mul local/panel/relay searches (`4.55B` physical SA evals + `5,113` MILP panels) hit a hard floor at `667`; local late-row partial rank-reduction hybrids and wide-band (`band=32` / 65-op free-order) multi-worker CDCL CP-SAT with `obj <= 666` remain untested.
+MECHANISM   Test late Row 2-3 `63`-mul and `62`-mul Winograd-Strassen & Waksman hybrids under exact `solve_tier_exact`, AND run 8-worker OR-Tools CP-SAT `AddCumulative` with warm-start + strict `obj <= 666` cutoff on `band=32` and 65-op unrestricted half-program windows across top diverse `667` elites.
+EXPECTED    Either `< 667` breakthrough OR formal CP-SAT `INFEASIBLE` (`>= 667` optimality) certificates on 65-op half-programs!
+PROBE       Calibrate warm-start at `667` in `<0.2s`, score hybrid families, and run 120s of 16-core (`2 x 8` workers) `< 667` CP-SAT.
+KILL RULE   Stop after 165s wall clock if hybrids score `> 667` and wide-band/half-program CP-SAT proves `INFEASIBLE` or hits `667`.
+OWNER       lane ub_hybrid_cpsat (`attempt_0011`)
 STATUS      funded
 ```
 
