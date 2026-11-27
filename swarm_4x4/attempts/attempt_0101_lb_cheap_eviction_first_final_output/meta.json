@@ -1,0 +1,15 @@
+{
+  "attempt_id": 101,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Scan the trace backwards from final addresses and track the last read of a displaced live value. Test whether a necessary expensive read follows from the first overwrite of a still-needed cheap value.",
+  "approach_id": "reverse_overwrite",
+  "approach_title": "Last read before overwrite",
+  "pivot_reason": "Attempt 92 used two_disjoint_cuts and ended REJECT_NO_GAIN. Switch to reverse_overwrite, tried 0 times at lb_score 440 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}
