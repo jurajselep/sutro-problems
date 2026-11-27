@@ -288,7 +288,7 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
     ctrl_lean = BEST_DIR / "lean"
 
     LOCK_FILE.touch(exist_ok=True)
-    with open(LOCK_FILE, "r+", encoding="utf-8") as lk:
+    with open(LOCK_FILE, "r+", encoding="utf-8") as lk, tempfile.TemporaryDirectory(prefix="swarm_proposal_") as frozen:
         fcntl.flock(lk.fileno(), fcntl.LOCK_EX)
 
         # 1. Check REPORT.md format
@@ -308,6 +308,13 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
         # 2. Interleaved K copies (K=3 for fast UB, K=2 for LB Lean compilation; alternating order)
         K = 3 if is_ub else 2
         try:
+            # Compare and integrate the same immutable proposal even if a worker resumes.
+            if is_ub:
+                cand_ir = Path(shutil.copy2(cand_ir, Path(frozen) / "candidate.ir"))
+                cand_lean = ctrl_lean
+            else:
+                cand_lean = shutil.copytree(cand_lean, Path(frozen) / "lean")
+                cand_ir = ctrl_ir
             for rep in range(K):
                 order = [("ctrl", ctrl_ir, ctrl_lean), ("cand", cand_ir, cand_lean)]
                 if rep % 2 == 1:

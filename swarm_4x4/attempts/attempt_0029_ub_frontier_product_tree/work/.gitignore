@@ -1,0 +1,3 @@
+# Per-trial IRs are reproducible from the scripts and JSONL results.
+*/
+*.err

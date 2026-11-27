@@ -1,0 +1,50 @@
+{"seed": "outer", "parent": "outer_1_146_148_1171_eager_0_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_12_159_161_1301_eager_0_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_1_100_99_679_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_4_79_78_469_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_51_53_221_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_64_6_68_14_66_eager_0_5.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_10_65_69_381_anchored_4_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_5_97_99_681_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_12_82_81_499_anchored_5_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_51_58_271_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_14_68_66_349_anchored_2_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_54_53_219_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_12_139_143_1121_eager_0_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_14_141_140_1089_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_77_8_82_12_81_anchored_5_5.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_12_149_148_1169_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_9_98_102_711_eager_5_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_15_112_114_831_anchored_4_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_12_149_146_1149_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_55_58_271_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_2_67_66_349_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_4_164_167_1361_eager_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_97_5_101_13_99_eager_5_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_12_82_78_469_anchored_2_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_5_150_151_1201_eager_2_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_10_140_141_1101_eager_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_5_97_102_711_eager_5_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_55_56_251_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_1_100_102_711_eager_2_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_2_49_58_271_anchored_5_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_12_139_140_1091_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_55_53_219_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_14_141_143_1121_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_1_146_147_1161_eager_0_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_14_150_152_1211_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_13_145_148_1171_anchored_0_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_6_64_66_351_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_4_79_81_501_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_14_150_151_1201_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_10_104_108_771_anchored_10_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_2_49_53_221_anchored_5_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_15_128_129_981_anchored_3_0.ir", "counts": {}, "verified": []}
+{"seed": "outer", "parent": "outer_6_136_137_1061_eager_2_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_51_56_251_anchored_7_0.ir", "counts": {}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_54_50_189_anchored_7_0.ir", "counts": {"filtered": 27, "cost_672": 10, "cost_673": 11, "cost_680": 6}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_1_51_50_189_anchored_3_0.ir", "counts": {"filtered": 26, "cost_672": 10, "cost_673": 11, "cost_680": 5}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_3_41_45_141_anchored_7_0.ir", "counts": {"filtered": 25, "cost_672": 10, "cost_673": 11, "cost_680": 4}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_3_42_45_141_anchored_5_0.ir", "counts": {"filtered": 30, "cost_672": 10, "cost_673": 11, "cost_680": 9}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_3_46_43_119_eager_4_0.ir", "counts": {"filtered": 34, "cost_672": 10, "cost_673": 11, "cost_680": 13}, "verified": []}
+{"seed": "incumbent", "parent": "incumbent_0_39_36_49_eager_4_0.ir", "counts": {"filtered": 117, "cost_672": 10, "cost_673": 11, "cost_680": 96}, "verified": []}

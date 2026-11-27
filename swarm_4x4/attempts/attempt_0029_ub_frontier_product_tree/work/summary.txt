@@ -1,0 +1,37 @@
+scan
+   {'control': 'incumbent', 'canonical': 667, 'reallocated': 667, 'optimal': True, 'path': 'control_incumbent.ir'}
+   {'control': 'outer', 'canonical': 671, 'reallocated': 671, 'optimal': True, 'path': 'control_outer.ir'}
+   incumbent {'jobs': 44, 'optimal': 516, 'feasible': 516, 'duplicate': 336, 'filtered': 8} best [(667, 'incumbent_0_39_36_49_eager_4_0.ir', True), (670, 'incumbent_12_149_161_1301_anchored_10_0.ir', True)] bound_range None
+   outer {'jobs': 4, 'optimal': 78, 'feasible': 78, 'filtered': 14, 'duplicate': 44} best [] bound_range None
+full
+   {'control': 'incumbent', 'canonical': 667, 'reallocated': 667, 'optimal': True, 'path': 'control_incumbent.ir'}
+   {'control': 'outer', 'canonical': 671, 'reallocated': 671, 'optimal': True, 'path': 'control_outer.ir'}
+   incumbent {'jobs': 900, 'optimal': 10635, 'feasible': 10652, 'filtered': 1258, 'duplicate': 7985} best [(667, 'incumbent_0_39_36_49_eager_4_0.ir', True), (667, 'incumbent_12_139_140_1091_anchored_10_0.ir', True)] bound_range None
+   outer {'jobs': 942, 'filtered': 4862, 'optimal': 14463, 'feasible': 14497, 'duplicate': 9483, 'unresolved': 6} best [(671, 'outer_10_140_141_1101_eager_3_0.ir', True), (671, 'outer_10_65_69_381_anchored_4_0.ir', True)] bound_range None
+swap
+   incumbent {'jobs': 144, 'optimal': 4493, 'feasible': 4497, 'filtered': 1389, 'duplicate': 1318} best [(668, 'incumbent_139_12_141_14_140_eager_0_7.ir', True), (668, 'incumbent_139_12_141_14_140_eager_3_7.ir', True)] bound_range None
+   outer {'jobs': 170, 'filtered': 5081, 'optimal': 3029, 'feasible': 3031, 'duplicate': 390} best [(671, 'outer_64_6_68_14_66_eager_0_5.ir', True), (671, 'outer_64_6_68_14_66_eager_0_7.ir', True)] bound_range None
+shared_swap
+   incumbent {'jobs': 53, 'optimal': 851, 'feasible': 857, 'filtered': 1023, 'duplicate': 706} best [(667, 'incumbent_49_2_54_1_50_eager_5_3.ir', True), (671, 'incumbent_41_3_48_2_43_anchored_8_2.ir', True)] bound_range None
+   outer {'jobs': 79, 'filtered': 1030, 'optimal': 2810, 'feasible': 2812} best [(673, 'outer_132_2_140_10_133_eager_0_10.ir', True), (673, 'outer_132_2_140_10_133_eager_0_8.ir', True)] bound_range None
+beam
+   incumbent {'jobs': 640, 'optimal': 2328, 'feasible': 2334, 'filtered': 936, 'duplicate': 196} best [(667, 'incumbent_0_39_36_49_eager_4_0_1_51_50_189_anchored_3_0.ir', True), (667, 'incumbent_0_39_36_49_eager_4_0_1_51_53_221_anchored_3_0.ir', True)] bound_range None
+   outer {'jobs': 640, 'optimal': 919, 'feasible': 919, 'filtered': 2989, 'duplicate': 62} best [(671, 'outer_10_65_69_381_anchored_4_0_2_65_67_361_anchored_10_0.ir', True), (671, 'outer_1_100_102_711_eager_2_0_9_98_103_721_anchored_8_0.ir', True)] bound_range None
+retime
+   incumbent {'jobs': 25, 'filtered': 3548} best [] bound_range None
+   outer {'jobs': 25, 'filtered': 4101} best [] bound_range None
+joint
+   incumbent {'integer improvement excluded by pricing bound': 144, 'control': 1} best [] bound_range (667.0, 673.0)
+   outer {'control': 1} best [] bound_range (671.0, 671.0)
+joint_full
+   incumbent {'integer improvement excluded by pricing bound': 225, 'control': 1} best [] bound_range (667.0, 671.0)
+   outer {'control': 1, 'integer improvement excluded by pricing bound': 225} best [] bound_range (670.5, 673.0)
+targeted
+   incumbent {'control': 1, 'integer improvement excluded by pricing bound': 70} best [] bound_range (667.0, 669.0)
+   outer {'control': 1, 'integer improvement excluded by pricing bound': 70} best [] bound_range (671.0, 672.0)
+window
+   incumbent {'UNKNOWN': 80, 'control': 2} best [] bound_range None
+   outer {'control': 2, 'UNKNOWN': 80} best [] bound_range None
+joint_pair
+   incumbent {'control': 1, 'integer improvement excluded by pricing bound': 65} best [] bound_range (667.0, 670.0)
+   outer {'control': 1, 'integer improvement excluded by pricing bound': 63, 'mip': 2} best [(670, 'outer_1_100_99_679_anchored_10_0_8_91_95_641_eager_5_2.ir'), (670, 'outer_4_79_78_469_anchored_7_0_8_91_95_641_eager_7_0.ir')] bound_range (670.0, 673.0)

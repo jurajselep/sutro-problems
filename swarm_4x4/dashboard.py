@@ -263,6 +263,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
             activity = json.loads(activity_path.read_text()) if activity_path.is_file() else {}
             updated = activity.get("updated_at") or meta.get("created_at")
             stage = activity.get("stage", "PREPARED")
+            worker_report = report_txt or (read_text_safe(folder / "work" / "REPORT.md") if stage == "WORKING" else "")
+            fields = dict(re.findall(r"^(RESULT|DID NOT WORK|NEXT LEVER)\b[: \t]+([^\n]*)", worker_report, re.MULTILINE))
             if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
                 dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
             ).total_seconds() > 900:
@@ -279,7 +281,12 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "eval_ts": latest.get("ts", ""),
                 "decision": decision,
                 "updated_at": latest.get("ts") or updated,
-                "activity": activity.get("detail", ""),
+                "activity": latest.get("note") or latest.get("reason") or (
+                    f"Worker report: {fields['RESULT']}" if stage == "WORKING" and "RESULT" in fields
+                    else activity.get("detail", "")
+                ),
+                "obstacle": fields.get("DID NOT WORK", ""),
+                "next_lever": fields.get("NEXT LEVER", ""),
                 "workers": activity.get("workers", []),
                 "task": meta.get("task", ""),
                 "ctrl": latest.get("ctrl", "—"),
@@ -394,9 +401,12 @@ def gather_state() -> dict[str, Any]:
     priorities = [b for b in portfolio if b["status"] == "open"]
     ids = {int(b["owner"].split("/")[1]) for b in portfolio}
     team = [
-        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "decision", "activity", "updated_at", "note", "ctrl", "cand")}
+        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "decision", "activity", "obstacle",
+                           "next_lever", "updated_at", "note", "ctrl", "cand")}
         for i, a in enumerate(attempts) if i < 8 or a["attempt_id"] in ids or a["decision"] in ("WORKING", "EVALUATING", "PENDING_EVAL")
     ]
+    working = sum(a["decision"] == "WORKING" for a in team)
+    checking = sum(a["decision"] in ("EVALUATING", "PENDING_EVAL") for a in team)
 
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -404,7 +414,7 @@ def gather_state() -> dict[str, Any]:
         "lb": lb_score,
         "ub": ub_score,
         "gap": ub_score - lb_score,
-        "progress": {"team": team, "blockers": [
+        "progress": {"working_lanes": working, "verification_queue": checking, "team": team, "blockers": [
             {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
              "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
         ]},
@@ -953,9 +963,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       // Convergence SVG
       renderConvergenceChart(S);
       const team = S.progress.team;
-      const active = team.filter(a => a.decision === 'WORKING').length;
-      const checking = team.filter(a => ['EVALUATING','PENDING_EVAL'].includes(a.decision)).length;
-      document.getElementById('team-summary').textContent = `${active} working · ${checking} in verification · Updated ${S.generated_at}`;
+      document.getElementById('team-summary').textContent = `${S.progress.working_lanes} lanes working · ${S.progress.verification_queue} in verification · Updated ${S.generated_at}`;
       document.getElementById('team-table').innerHTML = `<table><thead><tr><th>Attempt</th><th>Workers and lane</th><th>Status</th><th>Last update</th><th>UTC</th></tr></thead>
         <tbody>${team.map(a => `<tr><td>#${Number(a.attempt_id)}</td><td><strong>${esc(a.workers.join(', '))}</strong><br>${esc(a.lane)}</td><td>${esc(a.decision)}</td>
         <td>${esc(a.decision.startsWith('REJECT') || a.decision === 'KEEP' ? a.note : a.activity || a.task)}</td><td>${esc(a.updated_at)}</td></tr>`).join('')}</tbody></table>`;
