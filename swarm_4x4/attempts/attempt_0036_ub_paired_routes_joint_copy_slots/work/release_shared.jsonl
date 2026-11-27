@@ -1,0 +1,196 @@
+{"key": "release_shared_1", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 6502], "outputs": [1, 2]}
+{"key": "release_shared_2", "status": "dual", "bound": 668.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 6718], "outputs": [1, 2]}
+{"key": "release_shared_3", "status": "dual", "bound": 670.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 6818], "outputs": [1, 2]}
+{"key": "release_shared_4", "status": "dual", "bound": 670.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 6918], "outputs": [1, 2]}
+{"key": "release_shared_5", "status": "dual", "bound": 670.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 7018], "outputs": [1, 2]}
+{"key": "release_shared_6", "status": "dual", "bound": 672.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6103, 7118], "outputs": [1, 2]}
+{"key": "release_shared_7", "status": "dual", "bound": 670.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 6502], "outputs": [1, 2]}
+{"key": "release_shared_8", "status": "dual", "bound": 670.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 6718], "outputs": [1, 2]}
+{"key": "release_shared_9", "status": "dual", "bound": 671.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 6818], "outputs": [1, 2]}
+{"key": "release_shared_10", "status": "dual", "bound": 671.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 6918], "outputs": [1, 2]}
+{"key": "release_shared_11", "status": "dual", "bound": 671.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 7018], "outputs": [1, 2]}
+{"key": "release_shared_12", "status": "dual", "bound": 673.666015625, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6318, 7118], "outputs": [1, 2]}
+{"key": "release_shared_13", "status": "dual", "bound": 673.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 6502], "outputs": [1, 2]}
+{"key": "release_shared_14", "status": "dual", "bound": 674.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 6718], "outputs": [1, 2]}
+{"key": "release_shared_15", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 6818], "outputs": [1, 2]}
+{"key": "release_shared_16", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 6918], "outputs": [1, 2]}
+{"key": "release_shared_17", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 7018], "outputs": [1, 2]}
+{"key": "release_shared_18", "status": "dual", "bound": 676.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6418, 7118], "outputs": [1, 2]}
+{"key": "release_shared_19", "status": "dual", "bound": 673.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 6502], "outputs": [1, 2]}
+{"key": "release_shared_20", "status": "dual", "bound": 673.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 6518], "outputs": [1, 2]}
+{"key": "release_shared_21", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 6718], "outputs": [1, 2]}
+{"key": "release_shared_22", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 6818], "outputs": [1, 2]}
+{"key": "release_shared_23", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 6918], "outputs": [1, 2]}
+{"key": "release_shared_24", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 7018], "outputs": [1, 2]}
+{"key": "release_shared_25", "status": "dual", "bound": 676.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6518, 7118], "outputs": [1, 2]}
+{"key": "release_shared_26", "status": "dual", "bound": 673.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 6502], "outputs": [1, 2]}
+{"key": "release_shared_27", "status": "dual", "bound": 674.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 6718], "outputs": [1, 2]}
+{"key": "release_shared_28", "status": "dual", "bound": 674.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 6818], "outputs": [1, 2]}
+{"key": "release_shared_29", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 6918], "outputs": [1, 2]}
+{"key": "release_shared_30", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 7018], "outputs": [1, 2]}
+{"key": "release_shared_31", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6718, 7118], "outputs": [1, 2]}
+{"key": "release_shared_32", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 6502], "outputs": [1, 2]}
+{"key": "release_shared_33", "status": "dual", "bound": 674.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 6718], "outputs": [1, 2]}
+{"key": "release_shared_34", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 6818], "outputs": [1, 2]}
+{"key": "release_shared_35", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 6918], "outputs": [1, 2]}
+{"key": "release_shared_36", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 7018], "outputs": [1, 2]}
+{"key": "release_shared_37", "status": "dual", "bound": 679.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6818, 7118], "outputs": [1, 2]}
+{"key": "release_shared_38", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 6502], "outputs": [1, 2]}
+{"key": "release_shared_39", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 6718], "outputs": [1, 2]}
+{"key": "release_shared_40", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 6818], "outputs": [1, 2]}
+{"key": "release_shared_41", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 6918], "outputs": [1, 2]}
+{"key": "release_shared_42", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 7018], "outputs": [1, 2]}
+{"key": "release_shared_43", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [6918, 7118], "outputs": [1, 2]}
+{"key": "release_shared_44", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 6502], "outputs": [1, 2]}
+{"key": "release_shared_45", "status": "dual", "bound": 675.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 6718], "outputs": [1, 2]}
+{"key": "release_shared_46", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 6818], "outputs": [1, 2]}
+{"key": "release_shared_47", "status": "dual", "bound": 678.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 6918], "outputs": [1, 2]}
+{"key": "release_shared_48", "status": "dual", "bound": 679.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 7018], "outputs": [1, 2]}
+{"key": "release_shared_49", "status": "dual", "bound": 679.0, "roots": [3, 29, 30], "pair": [49, 54], "product_shift": [-100, -100], "release": [7018, 7118], "outputs": [1, 2]}
+{"key": "release_shared_50", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 6502], "outputs": [1, 2]}
+{"key": "release_shared_51", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 6718], "outputs": [1, 2]}
+{"key": "release_shared_52", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 6818], "outputs": [1, 2]}
+{"key": "release_shared_53", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 6918], "outputs": [1, 2]}
+{"key": "release_shared_54", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 7018], "outputs": [1, 2]}
+{"key": "release_shared_55", "status": "dual", "bound": 669.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6103, 7118], "outputs": [1, 2]}
+{"key": "release_shared_56", "status": "dual", "bound": 668.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 6502], "outputs": [1, 2]}
+{"key": "release_shared_57", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 6718], "outputs": [1, 2]}
+{"key": "release_shared_58", "status": "dual", "bound": 668.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 6818], "outputs": [1, 2]}
+{"key": "release_shared_59", "status": "dual", "bound": 668.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 6918], "outputs": [1, 2]}
+{"key": "release_shared_60", "status": "dual", "bound": 668.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 7018], "outputs": [1, 2]}
+{"key": "release_shared_61", "status": "dual", "bound": 670.666015625, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6318, 7118], "outputs": [1, 2]}
+{"key": "release_shared_62", "status": "dual", "bound": 670.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 6502], "outputs": [1, 2]}
+{"key": "release_shared_63", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 6718], "outputs": [1, 2]}
+{"key": "release_shared_64", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 6818], "outputs": [1, 2]}
+{"key": "release_shared_65", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 6918], "outputs": [1, 2]}
+{"key": "release_shared_66", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 7018], "outputs": [1, 2]}
+{"key": "release_shared_67", "status": "dual", "bound": 673.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6418, 7118], "outputs": [1, 2]}
+{"key": "release_shared_68", "status": "dual", "bound": 670.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 6502], "outputs": [1, 2]}
+{"key": "release_shared_69", "status": "dual", "bound": 670.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 6518], "outputs": [1, 2]}
+{"key": "release_shared_70", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 6718], "outputs": [1, 2]}
+{"key": "release_shared_71", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 6818], "outputs": [1, 2]}
+{"key": "release_shared_72", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 6918], "outputs": [1, 2]}
+{"key": "release_shared_73", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 7018], "outputs": [1, 2]}
+{"key": "release_shared_74", "status": "dual", "bound": 673.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6518, 7118], "outputs": [1, 2]}
+{"key": "release_shared_75", "status": "dual", "bound": 670.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 6502], "outputs": [1, 2]}
+{"key": "release_shared_76", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 6718], "outputs": [1, 2]}
+{"key": "release_shared_77", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 6818], "outputs": [1, 2]}
+{"key": "release_shared_78", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 6918], "outputs": [1, 2]}
+{"key": "release_shared_79", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 7018], "outputs": [1, 2]}
+{"key": "release_shared_80", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6718, 7118], "outputs": [1, 2]}
+{"key": "release_shared_81", "status": "dual", "bound": 673.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 6502], "outputs": [1, 2]}
+{"key": "release_shared_82", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 6718], "outputs": [1, 2]}
+{"key": "release_shared_83", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 6818], "outputs": [1, 2]}
+{"key": "release_shared_84", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 6918], "outputs": [1, 2]}
+{"key": "release_shared_85", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 7018], "outputs": [1, 2]}
+{"key": "release_shared_86", "status": "dual", "bound": 676.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6818, 7118], "outputs": [1, 2]}
+{"key": "release_shared_87", "status": "dual", "bound": 673.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 6502], "outputs": [1, 2]}
+{"key": "release_shared_88", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 6718], "outputs": [1, 2]}
+{"key": "release_shared_89", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 6818], "outputs": [1, 2]}
+{"key": "release_shared_90", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 6918], "outputs": [1, 2]}
+{"key": "release_shared_91", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 7018], "outputs": [1, 2]}
+{"key": "release_shared_92", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [6918, 7118], "outputs": [1, 2]}
+{"key": "release_shared_93", "status": "dual", "bound": 673.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 6502], "outputs": [1, 2]}
+{"key": "release_shared_94", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 6718], "outputs": [1, 2]}
+{"key": "release_shared_95", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 6818], "outputs": [1, 2]}
+{"key": "release_shared_96", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 6918], "outputs": [1, 2]}
+{"key": "release_shared_97", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 7018], "outputs": [1, 2]}
+{"key": "release_shared_98", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [-100, -100], "release": [7018, 7118], "outputs": [1, 2]}
+{"key": "release_shared_99", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 6502], "outputs": [1, 2]}
+{"key": "release_shared_100", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 6718], "outputs": [1, 2]}
+{"key": "release_shared_101", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 6818], "outputs": [1, 2]}
+{"key": "release_shared_102", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 6918], "outputs": [1, 2]}
+{"key": "release_shared_103", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 7018], "outputs": [1, 2]}
+{"key": "release_shared_104", "status": "dual", "bound": 671.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6103, 7118], "outputs": [1, 2]}
+{"key": "release_shared_105", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 6502], "outputs": [1, 2]}
+{"key": "release_shared_106", "status": "dual", "bound": 669.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 6718], "outputs": [1, 2]}
+{"key": "release_shared_107", "status": "dual", "bound": 670.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 6818], "outputs": [1, 2]}
+{"key": "release_shared_108", "status": "dual", "bound": 670.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 6918], "outputs": [1, 2]}
+{"key": "release_shared_109", "status": "dual", "bound": 670.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 7018], "outputs": [1, 2]}
+{"key": "release_shared_110", "status": "dual", "bound": 672.666015625, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6318, 7118], "outputs": [1, 2]}
+{"key": "release_shared_111", "status": "dual", "bound": 672.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 6502], "outputs": [1, 2]}
+{"key": "release_shared_112", "status": "dual", "bound": 673.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 6718], "outputs": [1, 2]}
+{"key": "release_shared_113", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 6818], "outputs": [1, 2]}
+{"key": "release_shared_114", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 6918], "outputs": [1, 2]}
+{"key": "release_shared_115", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 7018], "outputs": [1, 2]}
+{"key": "release_shared_116", "status": "dual", "bound": 675.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6418, 7118], "outputs": [1, 2]}
+{"key": "release_shared_117", "status": "dual", "bound": 672.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 6502], "outputs": [1, 2]}
+{"key": "release_shared_118", "status": "dual", "bound": 672.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 6518], "outputs": [1, 2]}
+{"key": "release_shared_119", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 6718], "outputs": [1, 2]}
+{"key": "release_shared_120", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 6818], "outputs": [1, 2]}
+{"key": "release_shared_121", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 6918], "outputs": [1, 2]}
+{"key": "release_shared_122", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 7018], "outputs": [1, 2]}
+{"key": "release_shared_123", "status": "dual", "bound": 675.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6518, 7118], "outputs": [1, 2]}
+{"key": "release_shared_124", "status": "dual", "bound": 672.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 6502], "outputs": [1, 2]}
+{"key": "release_shared_125", "status": "dual", "bound": 673.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 6718], "outputs": [1, 2]}
+{"key": "release_shared_126", "status": "dual", "bound": 673.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 6818], "outputs": [1, 2]}
+{"key": "release_shared_127", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 6918], "outputs": [1, 2]}
+{"key": "release_shared_128", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 7018], "outputs": [1, 2]}
+{"key": "release_shared_129", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6718, 7118], "outputs": [1, 2]}
+{"key": "release_shared_130", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 6502], "outputs": [1, 2]}
+{"key": "release_shared_131", "status": "dual", "bound": 673.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 6718], "outputs": [1, 2]}
+{"key": "release_shared_132", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 6818], "outputs": [1, 2]}
+{"key": "release_shared_133", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 6918], "outputs": [1, 2]}
+{"key": "release_shared_134", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 7018], "outputs": [1, 2]}
+{"key": "release_shared_135", "status": "dual", "bound": 678.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6818, 7118], "outputs": [1, 2]}
+{"key": "release_shared_136", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 6502], "outputs": [1, 2]}
+{"key": "release_shared_137", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 6718], "outputs": [1, 2]}
+{"key": "release_shared_138", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 6818], "outputs": [1, 2]}
+{"key": "release_shared_139", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 6918], "outputs": [1, 2]}
+{"key": "release_shared_140", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 7018], "outputs": [1, 2]}
+{"key": "release_shared_141", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [6918, 7118], "outputs": [1, 2]}
+{"key": "release_shared_142", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 6502], "outputs": [1, 2]}
+{"key": "release_shared_143", "status": "dual", "bound": 674.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 6718], "outputs": [1, 2]}
+{"key": "release_shared_144", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 6818], "outputs": [1, 2]}
+{"key": "release_shared_145", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 6918], "outputs": [1, 2]}
+{"key": "release_shared_146", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 7018], "outputs": [1, 2]}
+{"key": "release_shared_147", "status": "dual", "bound": 677.0, "roots": [2, 25, 26], "pair": [50, 48], "product_shift": [-100, -100], "release": [7018, 7118], "outputs": [1, 2]}
+{"key": "release_shared_148", "status": "dual", "bound": 669.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 6502], "outputs": [1, 2]}
+{"key": "release_shared_149", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 6718], "outputs": [1, 2]}
+{"key": "release_shared_150", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 6818], "outputs": [1, 2]}
+{"key": "release_shared_151", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 6918], "outputs": [1, 2]}
+{"key": "release_shared_152", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 7018], "outputs": [1, 2]}
+{"key": "release_shared_153", "status": "dual", "bound": 677.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6103, 7118], "outputs": [1, 2]}
+{"key": "release_shared_154", "status": "dual", "bound": 674.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 6502], "outputs": [1, 2]}
+{"key": "release_shared_155", "status": "dual", "bound": 675.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 6718], "outputs": [1, 2]}
+{"key": "release_shared_156", "status": "dual", "bound": 676.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 6818], "outputs": [1, 2]}
+{"key": "release_shared_157", "status": "dual", "bound": 676.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 6918], "outputs": [1, 2]}
+{"key": "release_shared_158", "status": "dual", "bound": 676.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 7018], "outputs": [1, 2]}
+{"key": "release_shared_159", "status": "dual", "bound": 678.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6318, 7118], "outputs": [1, 2]}
+{"key": "release_shared_160", "status": "dual", "bound": 677.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 6502], "outputs": [1, 2]}
+{"key": "release_shared_161", "status": "dual", "bound": 678.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 6718], "outputs": [1, 2]}
+{"key": "release_shared_162", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 6818], "outputs": [1, 2]}
+{"key": "release_shared_163", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 6918], "outputs": [1, 2]}
+{"key": "release_shared_164", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 7018], "outputs": [1, 2]}
+{"key": "release_shared_165", "status": "dual", "bound": 680.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6418, 7118], "outputs": [1, 2]}
+{"key": "release_shared_166", "status": "dual", "bound": 677.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 6502], "outputs": [1, 2]}
+{"key": "release_shared_167", "status": "dual", "bound": 677.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 6518], "outputs": [1, 2]}
+{"key": "release_shared_168", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 6718], "outputs": [1, 2]}
+{"key": "release_shared_169", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 6818], "outputs": [1, 2]}
+{"key": "release_shared_170", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 6918], "outputs": [1, 2]}
+{"key": "release_shared_171", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 7018], "outputs": [1, 2]}
+{"key": "release_shared_172", "status": "dual", "bound": 680.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6518, 7118], "outputs": [1, 2]}
+{"key": "release_shared_173", "status": "dual", "bound": 677.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 6502], "outputs": [1, 2]}
+{"key": "release_shared_174", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 6718], "outputs": [1, 2]}
+{"key": "release_shared_175", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 6818], "outputs": [1, 2]}
+{"key": "release_shared_176", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 6918], "outputs": [1, 2]}
+{"key": "release_shared_177", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 7018], "outputs": [1, 2]}
+{"key": "release_shared_178", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6718, 7118], "outputs": [1, 2]}
+{"key": "release_shared_179", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 6502], "outputs": [1, 2]}
+{"key": "release_shared_180", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 6718], "outputs": [1, 2]}
+{"key": "release_shared_181", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 6818], "outputs": [1, 2]}
+{"key": "release_shared_182", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 6918], "outputs": [1, 2]}
+{"key": "release_shared_183", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 7018], "outputs": [1, 2]}
+{"key": "release_shared_184", "status": "dual", "bound": 683.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6818, 7118], "outputs": [1, 2]}
+{"key": "release_shared_185", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 6502], "outputs": [1, 2]}
+{"key": "release_shared_186", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 6718], "outputs": [1, 2]}
+{"key": "release_shared_187", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 6818], "outputs": [1, 2]}
+{"key": "release_shared_188", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 6918], "outputs": [1, 2]}
+{"key": "release_shared_189", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 7018], "outputs": [1, 2]}
+{"key": "release_shared_190", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [6918, 7118], "outputs": [1, 2]}
+{"key": "release_shared_191", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 6502], "outputs": [1, 2]}
+{"key": "release_shared_192", "status": "dual", "bound": 679.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 6718], "outputs": [1, 2]}
+{"key": "release_shared_193", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 6818], "outputs": [1, 2]}
+{"key": "release_shared_194", "status": "dual", "bound": 682.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 6918], "outputs": [1, 2]}
+{"key": "release_shared_195", "status": "dual", "bound": 684.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 7018], "outputs": [1, 2]}
+{"key": "release_shared_196", "status": "dual", "bound": 684.0, "roots": [1, 2, 22, 25], "pair": [50, 52], "product_shift": [100, -100], "release": [7018, 7118], "outputs": [1, 2]}

@@ -68,3 +68,15 @@ Run `python3 swarm_4x4/harness.py run-team --workers 8 --minutes 10` for one bou
 The team section and `GET /api/progress` show the most recent wave. The `roles` list has an entry for every assigned role, including those still queued. `team_run` identifies that wave, and `team_parallelism` gives its worker limit. Worker reports update the activity and obstacle fields. The snapshot ledger supplies the certified bounds.
 
 Open `/#attempt-31` for a shared attempt or search the history by worker, role, lane, or attempt number. `GET /api/attempts` lists all assignments and reported contributions. `GET /api/attempts/31` includes the work summary, attribution sources, activity and individual evaluator decisions. An older run may record only its lane. Its shared report is still available. For work shared by several people, use `harness.py activity` with `--worker NAME` to record a dated update describing that person's contribution.
+
+### Fast lower-bound experiments
+
+Run the finite count search with the cached Rust launcher. It prints one surviving projected row per line, in deterministic order. For example, this command enumerates the seven rows at cap 430 under the exact-product, output-residency and operand-charge inequalities.
+
+```sh
+swarm_4x4/scripts/extremal-scan cases 430 --exact-tier-one --arrival --operand-charge
+```
+
+`extremal-scan cycles` checks all four-cycle tags. `--saturation` tests an additional research hypothesis. A result with this flag is conditional until the hypothesis has a program-level proof. The runner caches the optimized binary by source and compiler version. A team launch precompiles it once for all workers. Reproduce the native/Python output comparison and paired wall timings with `python3 swarm_4x4/scripts/benchmark_extremal.py`. Lean and the canonical scorer verify every proposed improvement.
+
+The evaluator queue can reject an unchanged submission by comparing the frozen files byte for byte. When the comparison uses an older dispatch, the harness also checks the evaluator version, Git provenance, scoring inputs and certified direction. An unchanged submission gets a `REJECT_UNCHANGED` decision without a new score. In attempt 38, replaying the identical submission against its 428 control took about 15 ms with this check. The original queue held its lock for 103 seconds to perform four Lean builds. A modified imported lemma goes through the usual verification.

@@ -1,0 +1,15 @@
+{"key": "within_first285", "status": "feasible", "bound": 659.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first285.ir"}
+{"key": "within_first66", "status": "dual", "bound": 676.0}
+{"key": "within_first0", "status": "feasible", "bound": 659.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first0.ir"}
+{"key": "within_first4", "status": "feasible", "bound": 660.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first4.ir"}
+{"key": "within_first7", "status": "dual", "bound": 671.0}
+{"key": "within_first8", "status": "feasible", "bound": 661.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first8.ir"}
+{"key": "within_first10", "status": "feasible", "bound": 664.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first10.ir"}
+{"key": "within_first12", "status": "dual", "bound": 671.0}
+{"key": "within_first18", "status": "feasible", "bound": 660.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first18.ir"}
+{"key": "within_first20", "status": "dual", "bound": 671.0}
+{"key": "within_first21", "status": "dual", "bound": 670.0}
+{"key": "within_first22", "status": "dual", "bound": 671.0}
+{"key": "within_first32", "status": "dual", "bound": 670.0}
+{"key": "within_first39", "status": "dual", "bound": 671.0}
+{"key": "within_first41", "status": "feasible", "bound": 660.0, "score": 667, "file": "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0036_ub_paired_routes_joint_copy_slots/work/witness_within_first41.ir"}

@@ -1,0 +1,36 @@
+{"key": "base0", "status": "dual", "bound": 667.0, "roots": [2, 3, 24, 28], "mode": "fullgap_coalesce", "limits": [32, 44]}
+{"key": "base1", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "fullgap_coalesce", "limits": [44, 58]}
+{"key": "base2", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "fullgap_coalesce", "limits": [44, 57]}
+{"key": "base3", "status": "dual", "bound": 667.0, "roots": [12, 14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 154]}
+{"key": "base5", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "fullgap_coalesce", "limits": [32, 42]}
+{"key": "base6", "status": "dual", "bound": 667.0, "roots": [12, 13, 14, 15], "mode": "fullgap_coalesce", "limits": [133, 154]}
+{"key": "within_first30", "status": "dual", "bound": 667.0, "roots": [0, 3, 19, 31], "mode": "fullgap_coalesce", "limits": [40, 51]}
+{"key": "within_first285", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "fullgap_coalesce", "limits": [47, 59]}
+{"key": "within_first0", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "fullgap_coalesce", "limits": [47, 59]}
+{"key": "within_first4", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "fullgap_coalesce", "limits": [44, 57]}
+{"key": "within_first7", "status": "dual", "bound": 670.0, "roots": [1, 3, 23, 31], "mode": "fullgap_coalesce", "limits": [38, 49]}
+{"key": "within_first8", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 29], "mode": "fullgap_coalesce", "limits": [50, 60]}
+{"key": "within_first10", "status": "dual", "bound": 667.0, "roots": [0, 1, 18, 22], "mode": "fullgap_coalesce", "limits": [48, 66]}
+{"key": "within_first12", "status": "dual", "bound": 670.0, "roots": [0, 3, 17, 29], "mode": "fullgap_coalesce", "limits": [50, 70]}
+{"key": "within_first18", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "fullgap_coalesce", "limits": [44, 57]}
+{"key": "within_first20", "status": "dual", "bound": 669.0, "roots": [0, 3, 19, 31], "mode": "fullgap_coalesce", "limits": [40, 51]}
+{"key": "within_first21", "status": "dual", "bound": 668.5, "roots": [1, 3, 20, 28], "mode": "fullgap_coalesce", "limits": [31, 44]}
+{"key": "within_first22", "status": "dual", "bound": 671.0, "roots": [2, 3, 26, 30], "mode": "fullgap_coalesce", "limits": [44, 54]}
+{"key": "within_first32", "status": "dual", "bound": 671.0, "roots": [0, 3, 18, 30], "mode": "fullgap_coalesce", "limits": [45, 66]}
+{"key": "within_first39", "status": "dual", "bound": 671.0, "roots": [0, 1, 16, 20], "mode": "fullgap_coalesce", "limits": [30, 40]}
+{"key": "within_first41", "status": "dual", "bound": 667.0, "roots": [0, 2, 19, 27], "mode": "fullgap_coalesce", "limits": [37, 51]}
+{"key": "within_first43", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "fullgap_coalesce", "limits": [30, 40]}
+{"key": "within_first55", "status": "dual", "bound": 666.5, "roots": [0, 1, 16, 20], "mode": "fullgap_coalesce", "limits": [30, 40]}
+{"key": "within_first60", "status": "dual", "bound": 667.0, "roots": [1, 2, 21, 25], "mode": "fullgap_coalesce", "limits": [47, 60]}
+{"key": "within_first62", "status": "dual", "bound": 669.5, "roots": [1, 3, 20, 28], "mode": "fullgap_coalesce", "limits": [31, 44]}
+{"key": "within_first63", "status": "dual", "bound": 670.5, "roots": [0, 1, 16, 20], "mode": "fullgap_coalesce", "limits": [30, 40]}
+{"key": "near_last701", "status": "dual", "bound": 671.0, "roots": [14, 24, 25], "mode": "fullgap_coalesce", "limits": [134, 145]}
+{"key": "near_last905", "status": "dual", "bound": 669.5, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last1015", "status": "dual", "bound": 671.0, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last1241", "status": "dual", "bound": 672.0, "roots": [14, 24, 25], "mode": "fullgap_coalesce", "limits": [134, 145]}
+{"key": "near_last1285", "status": "dual", "bound": 673.0, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last1431", "status": "dual", "bound": 670.0, "roots": [14, 24, 25], "mode": "fullgap_coalesce", "limits": [134, 145]}
+{"key": "near_last1715", "status": "dual", "bound": 673.0, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last1890", "status": "dual", "bound": 672.0, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last0", "status": "dual", "bound": 666.5, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}
+{"key": "near_last25", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "fullgap_coalesce", "limits": [136, 146]}

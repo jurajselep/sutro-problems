@@ -6,7 +6,7 @@ Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [
 
 ## Research after snapshot 17
 
-**Verified interval on 2026-11-27: 425 ≤ optimum ≤ 667. The remaining gap is 242 read-cost units.** Snapshot `snap_0032_7bf91daf_54b92a2d`, commit `d3859f5`, contains the proof and exact program.
+**Verified interval on 2026-11-27: 428 ≤ optimum ≤ 667. The remaining gap is 239 read-cost units.** Snapshot `snap_0033_7bf91daf_b08b7caa`, commit `e6ea3f1`, contains the proof and exact program.
 
 | Accepted lower bound | What the proof adds |
 | ---: | --- |
@@ -17,10 +17,11 @@ Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [
 | 403 | Tightens that count for repeatedly used, untouched input directions. |
 | 423 | Counts how each required direction reaches the four cheapest cells, charging linear-form creation, copies and expensive operand reads. |
 | 425 | Charges one low-rank quadratic read for every essential product, in addition to 32 high-rank reads. |
+| 428 | Counts the products that actually contribute a quadratic result, coupling their number to the reads above address one. |
 
 The 425 proof excludes the former 423-point assignment at 41 essential products. The upper-bound lane verified a second 667 program and brought an independently constructed outer-product program from 678 to 670. Twelve proposals received score decisions in this wave. Two more worker launches were reissued after a shell setup failure.
 
-The next eight-role wave takes 425 as its starting lower bound. Its integer relaxation permits 38 essential products, 70 quadratic reads in total and 32 quadratic reads above address one.
+The eight-role wave started from 425. Its outer-product scheduling role improved the separately constructed 670 witness to 667. The result uses 222 read-cost units on multiplications, 267 on additions, 126 on copies and 52 on exit. [Independent program](attempts/attempt_0040_ub_outer_schedule_early_output/work/best_early_outer.ir)
 
 The [ranked open questions](BETS.md) and [worker instructions](BRIEF.md) are available to subsequent workers. The compact API reports zero active lanes once a bounded wave has completed. All scores and commits in this wave are local.
 

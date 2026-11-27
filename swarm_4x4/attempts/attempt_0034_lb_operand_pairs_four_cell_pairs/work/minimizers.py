@@ -1,0 +1,90 @@
+from ortools.sat.python import cp_model
+import sys
+stages=(0,1,4,9,16,25)
+dim=(0,8,12,16,16,20,20,24,24,24,28,28,28,32,32,32,32)
+m=cp_model.CpModel()
+N,M,Q,E=([[m.new_int_var(0,200, f'{cat}{s}') for s in stages] for cat in 'NMQE'])
+for t,s in enumerate(stages):
+    m.add(E[t]>=max(0,16-s))
+    m.add(4*N[t]+M[t]>=4*(32-s))
+    if t:
+        for cat in (N,M,Q,E):
+            m.add(cat[t-1]>=cat[t])
+    for k in (range(17) if str(s) in sys.argv[1:] else []):
+        rw = m.new_int_var(0,200,f'rw{s}_{k}')
+        minrw = []
+        for q in range(201):
+            w1 = max(0, dim[k]-s)
+            w2 = min(max(0,dim[max(0,16-k-e)]+e-s-q) for e in range(min(s+q,16-k)+1))
+            minrw.append(w1+w2+2*(32-s))
+        m.add_element(Q[t],minrw,rw)
+        m.add(3*N[t]+M[t]>=rw)
+    if s==4:
+        m.add(3*N[t]+M[t]+3*Q[t]>=93)
+        m.add(3*N[t]+M[t]+4*Q[t]>=95)
+    if s in (4,9,16):
+        m.add(N[t]+M[t]+Q[t]+E[t]>=52-2*s)
+m.add(M[0]>=60); m.add(M[1]>=30);m.add(Q[0]>=64);m.add(Q[1]>=32)
+b=m.new_bool_var("all_touched")
+for t,s in enumerate(stages):
+    m.add(N[t]>=32-s).only_enforce_if(b)
+m.add(M[0]>=66).only_enforce_if(b.Not())
+m.add(M[1]>=33).only_enforce_if(b.Not())
+import os
+case = os.environ.get('CASE','')
+if case: m.add(b == int(case))
+if os.environ.get('GENERAL'):
+    P = m.new_int_var(30,100,'P')
+    m.add(M[0] >= 2*P)
+    m.add(M[1] >= P)
+    m.add(P >= 33).only_enforce_if(b.Not())
+    m.add(N[0]+M[0]+Q[0] >= 240 - 2*P)
+if os.environ.get('SLACK'):
+    c=m.new_int_var(0,32,'c')
+    if os.environ.get('C'): m.add(c==int(os.environ['C']))
+    for t,s in enumerate(stages):
+        m.add(N[t]+c>=32-s)
+    m.add(c==0).only_enforce_if(b)
+    m.add(c>=1).only_enforce_if(b.Not())
+    if os.environ.get('TWO'):
+        f=m.new_bool_var('two')
+        m.add(c<=1).only_enforce_if(f.Not())
+        m.add(c>=2).only_enforce_if(f)
+        m.add(P>=34).only_enforce_if(f)
+    a=m.new_int_var(0,100,'a')
+    m.add(480+5*c <=4*(32+a)+8*P)
+    m.add(N[0]+M[0]+Q[0]>=2*(P+32+a))
+if os.environ.get('CHEAP'):
+    # Additional two-read creations, copies into the first four cells,
+    # and essential multiplication reads beyond address four cover all directions.
+    L=m.new_int_var(0,100,'L')
+    C=m.new_int_var(0,160,'C')
+    D=m.new_int_var(32,160,'D')
+    m.add(480+5*c <=4*D+8*P)
+    m.add(D<=32+L)
+    for s in map(int,os.environ['CHEAP'].split(',')):
+        m.add(D<=s+L+C+M[stages.index(s)])
+    m.add(N[0]+M[0]+Q[0]>=2*(P+32+L)+C)
+if os.environ.get('LINEAR'):
+    for s in map(int,os.environ['LINEAR'].split(',')):
+        m.add(416+5*c+4*32<=2*(N[0]+M[0]+Q[0]+M[stages.index(s)]+s)+4*P)
+if os.environ.get('OVERWRITE'):
+    untouched = m.new_bool_var("first_overwrite")
+    m.add(N[0]>=29).only_enforce_if(untouched)
+    m.add(M[2]>=1).only_enforce_if(untouched.Not())
+if os.environ.get('FRESH'):
+    thirty = m.new_bool_var('thirty')
+    m.add(M[0] >= 62).only_enforce_if(thirty.Not())
+    m.add(M[1] >= 31).only_enforce_if(thirty.Not())
+    m.add(N[0]+M[0]+Q[0] >= 180).only_enforce_if(thirty)
+m.add(Q[0] >= P + 32)
+m.add(sum(N+M+Q+E)==425)
+sol=cp_model.CpSolver()
+vars=[P,c,D,L,C]+[x for i in zip(N,M,Q,E) for x in i]
+n=0
+while sol.solve(m) in (cp_model.OPTIMAL,cp_model.FEASIBLE):
+    row=[sol.value(v) for v in vars]
+    print(row[:5], list(zip(*[iter(row[5:])]*4)), 'cover slack',2*sum(row[5:8])+2*row[14]+4*row[0]-536-5*row[1])
+    m.add_forbidden_assignments(vars,[row])
+    n+=1
+print(n)

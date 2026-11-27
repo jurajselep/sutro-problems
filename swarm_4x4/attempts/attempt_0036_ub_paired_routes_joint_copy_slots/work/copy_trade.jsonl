@@ -1,0 +1,12 @@
+{"key": "trade0", "status": "dual", "bound": 667.0, "roots": [4, 6, 9, 10, 20], "mode": "capture", "limits": [48, 68]}
+{"key": "trade0", "status": "dual", "bound": 667.0, "roots": [4, 6, 9, 10, 20], "mode": "fullgap_coalesce", "limits": [48, 68]}
+{"key": "trade1", "status": "dual", "bound": 667.0, "roots": [0, 1, 6, 10, 18, 22], "mode": "capture", "limits": [48, 68]}
+{"key": "trade1", "status": "dual", "bound": 667.0, "roots": [0, 1, 6, 10, 18, 22], "mode": "fullgap_coalesce", "limits": [48, 68]}
+{"key": "trade2", "status": "dual", "bound": 667.0, "roots": [6, 9, 20], "mode": "capture", "limits": [48, 68]}
+{"key": "trade2", "status": "dual", "bound": 667.0, "roots": [6, 9, 20], "mode": "fullgap_coalesce", "limits": [48, 68]}
+{"key": "trade3", "status": "dual", "bound": 667.0, "roots": [16, 20], "mode": "capture", "limits": [48, 68]}
+{"key": "trade3", "status": "dual", "bound": 667.0, "roots": [16, 20], "mode": "fullgap_coalesce", "limits": [48, 68]}
+{"key": "trade4", "status": "dual", "bound": 667.0, "roots": [10, 15], "mode": "capture", "limits": [48, 68]}
+{"key": "trade4", "status": "dual", "bound": 667.0, "roots": [10, 15], "mode": "fullgap_coalesce", "limits": [48, 68]}
+{"key": "trade5", "status": "dual", "bound": 667.0, "roots": [6, 10, 15, 20], "mode": "capture", "limits": [48, 68]}
+{"key": "trade5", "status": "dual", "bound": 667.0, "roots": [6, 10, 15, 20], "mode": "fullgap_coalesce", "limits": [48, 68]}

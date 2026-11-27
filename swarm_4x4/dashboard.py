@@ -236,7 +236,8 @@ def report_fields(report: str) -> dict[str, str]:
     fields = {key: "" for key in REPORT_FIELDS.values()}
     sections = re.split(r"^(RESULT|CHANGE|CHECKS|DID NOT WORK|RISKS|NEXT LEVER)\b[ \t:]*", report, flags=re.M)
     for label, body in zip(sections[1::2], sections[2::2]):
-        fields[REPORT_FIELDS[label]] = body.strip()
+        key = REPORT_FIELDS[label]
+        fields[key] = "\n".join(part for part in (fields[key], body.strip()) if part)
     return fields
 
 
@@ -360,7 +361,7 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "work_summary": fields,
                 "contributors": participants,
                 "events": events,
-                "workers": activity.get("workers", []),
+                "workers": [person["worker"] for person in participants if person["worker"] != "Identity unrecorded"],
                 "task": meta.get("task", ""),
                 "ctrl": latest.get("ctrl", "—"),
                 "cand": latest.get("cand", "—"),
@@ -484,14 +485,28 @@ def gather_state() -> dict[str, Any]:
     last_run = next((a for a in attempts if a["team_run"]), None)
     run_id = last_run["team_run"] if last_run else None
     current = {a["lane"]: a for a in attempts if run_id and a["team_run"] == run_id}
+    other_active = [{"attempt_id": a["attempt_id"], "workers": [c["worker"] for c in a["contributors"]],
+                     "lane": a["lane"], "status": a["decision"], "activity": a["activity"]}
+                    for a in attempts if (not run_id or a["team_run"] != run_id) and a["decision"] in
+                    ("WORKING", "EVALUATING", "PENDING_EVAL")]
     roles = []
     for role in roster:
         attempt = current.get(role["lane"])
-        roles.append({"role": role["role"], "lane": role["lane"], "task": role["task"],
+        roles.append({"role": role["role"], "lane": role["lane"], "task": attempt["task"] if attempt else role["task"],
                       "side": "lower" if role["lane"].startswith("lb_") else "upper",
                       "status": attempt["decision"] if attempt else ("QUEUED" if run_id else "READY"),
+                      "workers": [c["worker"] for c in attempt["contributors"]] if attempt else [],
+                      "attempt_url": f"/api/attempts/{attempt['attempt_id']}" if attempt else None,
                       **{key: attempt[key] if attempt else None for key in
                          ("attempt_id", "activity", "obstacle", "next_lever", "updated_at")}})
+    timings = None
+    report = json.loads(read_text_safe(SWARM_DIR / "scripts" / "extremal_benchmark.json") or "{}")
+    sample = report.get("samples", {}).get("cases 430 --exact-tier-one --arrival --operand-charge")
+    if sample:
+        timings = {"cost_cap": 430, "rows": sample["rows"], "output_sha256": sample["sha256"],
+                   "median_ms": sample["median_ms"], "speedup": sample["launcher_speedup"],
+                   "rounds": len(sample["elapsed_ms"]["python"]),
+                   "cold_compile_and_run_ms": report["cold_compile_and_run_ms"]}
 
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -500,7 +515,8 @@ def gather_state() -> dict[str, Any]:
         "ub": ub_score,
         "gap": ub_score - lb_score,
         "progress": {"working_lanes": working, "verification_queue": checking, "team": team,
-                     "role_count": len(roles), "team_run": run_id, "roles": roles,
+                     "role_count": len(roles), "team_run": run_id, "roles": roles, "other_active": other_active,
+                     "experiment_timing": timings,
                      "team_parallelism": last_run["team_parallelism"] if last_run else len(roles), "blockers": [
             {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
              "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
@@ -858,6 +874,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       <h2>Team progress</h2>
       <p class="sec-lead" id="team-summary"></p>
       <div class="table-wrap" id="team-table"></div>
+      <div id="other-active" aria-live="polite"></div>
+      <p id="experiment-timing" hidden></p>
       <p><a href="#attempts">Browse work from every attempt</a></p>
       <h3>Biggest open questions</h3>
       <ol id="blocker-list"></ol>
@@ -1102,6 +1120,12 @@ HTML_TEMPLATE = r"""<!doctype html>
           <td data-label="Latest work">${esc(r.activity || r.task)}</td><td data-label="Obstacle">${esc(r.obstacle || '—')}</td></tr>`;
       }).join('');
       updateMarkup('team-table', `<table class="attempt-contrib-team"><thead><tr><th>Role and worker</th><th>Attempt</th><th>Status</th><th>Latest work</th><th>Reported obstacle</th></tr></thead><tbody>${teamRows}</tbody></table>`);
+      updateMarkup('other-active', (S.progress.other_active || []).map(a =>
+        `<p><a href="#attempt-${Number(a.attempt_id)}">Attempt #${Number(a.attempt_id)}</a> · ${esc(a.workers.join(', '))} · ${statusBadge(a.status)}<br>${esc(a.activity)}</p>`).join(''));
+      const timing = S.progress.experiment_timing;
+      const timingLine = document.getElementById('experiment-timing');
+      timingLine.hidden = !timing;
+      if (timing) timingLine.textContent = `Cost-${timing.cost_cap} search · ${timing.median_ms.rust_launcher.toFixed(1)} ms in cached Rust · ${(timing.median_ms.python/1000).toFixed(2)} s in Python. Both produced the same ${timing.rows} rows over ${timing.rounds} paired runs. First Rust build and run took ${Math.round(timing.cold_compile_and_run_ms)} ms.`;
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)} ${attemptLink(b.attempt_id, 'blocker-attempt')}</p></li>`).join(''));
       renderAuditBox(S);
@@ -1333,7 +1357,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const states = {KEEP:['keep','Kept'], WORKING:['live','Working'], EVALUATING:['live','Verifying'],
         PENDING_EVAL:['pending','Awaiting verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
         PREPARED:['pending','Prepared'], STALE:['pending','Stale'], BLOCKED:['reject','Blocked'],
-        WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'],
+        WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'], REJECT_UNCHANGED:['pending','Unchanged'],
         REJECT_GATE:['reject','Failed verification'], REJECT_REPORT:['reject','Incomplete report'],
         REJECT_INTEGRATION:['reject','Integration failed'], SUSPECT_CTRL_DRIFT:['pending','Control drift']};
       const [css, text] = states[status] || ['pending', status.replaceAll('_', ' ').toLowerCase()];

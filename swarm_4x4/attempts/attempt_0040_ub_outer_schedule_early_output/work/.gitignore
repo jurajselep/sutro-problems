@@ -1,0 +1,6 @@
+# Local build products and verbose, reproducible trial transcripts.
+*/
+*.err
+/cluster.jsonl
+/cross.jsonl
+/paired.jsonl

@@ -1,0 +1,165 @@
+import Matmul4x4.Locked.Spec
+
+namespace Matmul4x4.UpperBound
+
+open Matmul4x4.Spec
+
+def bestUBScore : Nat := 667
+
+def bestProgram : Program := {
+  inputs := [6, 5, 3, 4, 17, 26, 18, 27, 20, 28, 37, 19, 31, 29, 30, 32, 1, 21, 22, 14, 2, 11, 7, 10, 12, 8, 9, 13, 24, 15, 16, 23],
+  ops := [
+    .copy 25 1,
+    .copy 33 2,
+    .mul 1 6 1,
+    .mul 2 5 2,
+    .add 2 1 2,
+    .mul 1 3 12,
+    .add 1 2 1,
+    .mul 2 4 24,
+    .add 34 1 2,
+    .mul 2 5 10,
+    .mul 1 3 13,
+    .add 1 1 2,
+    .mul 2 4 23,
+    .add 1 1 2,
+    .mul 2 6 14,
+    .add 35 1 2,
+    .mul 2 3 9,
+    .mul 1 4 16,
+    .add 1 1 2,
+    .mul 2 3 8,
+    .mul 3 5 7,
+    .add 3 1 3,
+    .mul 4 4 15,
+    .mul 1 5 11,
+    .add 1 1 2,
+    .copy 2 17,
+    .add 4 4 1,
+    .copy 1 22,
+    .mul 5 2 1,
+    .mul 1 6 1,
+    .add 17 1 3,
+    .copy 1 21,
+    .mul 3 2 1,
+    .mul 1 6 1,
+    .add 36 1 4,
+    .copy 1 18,
+    .mul 4 1 8,
+    .add 6 3 4,
+    .mul 3 1 12,
+    .mul 4 1 13,
+    .mul 1 1 9,
+    .add 5 5 1,
+    .mul 1 2 25,
+    .add 3 1 3,
+    .mul 1 2 14,
+    .add 2 4 1,
+    .copy 1 26,
+    .mul 4 1 33,
+    .add 3 3 4,
+    .mul 4 1 11,
+    .add 6 6 4,
+    .mul 4 1 10,
+    .mul 1 1 7,
+    .add 1 5 1,
+    .add 5 2 4,
+    .copy 2 27,
+    .mul 4 2 16,
+    .add 26 1 4,
+    .mul 1 2 15,
+    .add 18 6 1,
+    .copy 4 19,
+    .copy 1 24,
+    .mul 6 4 1,
+    .mul 1 2 1,
+    .add 27 3 1,
+    .copy 1 23,
+    .mul 3 4 1,
+    .mul 1 2 1,
+    .add 19 5 1,
+    .copy 1 37,
+    .mul 2 1 13,
+    .add 5 3 2,
+    .mul 2 1 9,
+    .mul 3 1 8,
+    .mul 1 1 12,
+    .add 6 6 1,
+    .mul 1 4 16,
+    .add 2 1 2,
+    .mul 1 4 15,
+    .add 3 1 3,
+    .copy 1 20,
+    .mul 4 1 14,
+    .add 5 5 4,
+    .mul 4 1 25,
+    .add 6 6 4,
+    .mul 4 1 21,
+    .mul 1 1 22,
+    .add 3 3 4,
+    .add 2 2 1,
+    .copy 1 28,
+    .mul 4 1 11,
+    .add 20 3 4,
+    .copy 3 10,
+    .mul 4 1 3,
+    .add 10 5 4,
+    .mul 4 1 7,
+    .add 5 2 4,
+    .copy 2 33,
+    .mul 1 1 2,
+    .add 6 6 1,
+    .copy 1 29,
+    .mul 3 1 3,
+    .mul 4 1 11,
+    .mul 11 1 2,
+    .mul 7 1 7,
+    .copy 1 30,
+    .mul 2 1 8,
+    .mul 8 1 12,
+    .add 2 4 2,
+    .mul 4 1 9,
+    .mul 1 1 13,
+    .add 9 1 3,
+    .copy 1 31,
+    .mul 3 1 21,
+    .add 2 2 3,
+    .mul 3 1 14,
+    .add 3 9 3,
+    .mul 9 1 25,
+    .mul 1 1 22,
+    .add 1 1 7,
+    .add 7 4 1,
+    .copy 1 32,
+    .mul 4 1 23,
+    .add 3 3 4,
+    .mul 4 1 15,
+    .add 2 2 4,
+    .mul 4 1 16,
+    .mul 1 1 24,
+    .add 4 7 4,
+    .add 1 1 11,
+    .add 1 1 8,
+    .add 1 9 1
+  ],
+  outputs := [34, 36, 17, 35, 27, 18, 26, 19, 6, 20, 5, 10, 1, 2, 4, 3]
+}
+
+set_option maxRecDepth 200000 in
+theorem bestProgram_score : scoreMatmul 4 bestProgram = some bestUBScore := rfl
+
+set_option maxRecDepth 200000 in
+theorem bestProgram_cost : bestProgram.cost = bestUBScore := rfl
+
+theorem bestProgram_valid : ValidMatmul4x4 bestProgram := by
+  unfold ValidMatmul4x4
+  rw [bestProgram_score, bestProgram_cost]
+
+theorem matmul_4x4_upper_bound : ∃ p : Program, ValidMatmul4x4 p ∧ p.cost ≤ bestUBScore := by
+  refine ⟨bestProgram, bestProgram_valid, ?_⟩
+  rw [bestProgram_cost]
+  exact Nat.le_refl _
+
+end Matmul4x4.UpperBound
+
+#print axioms Matmul4x4.UpperBound.matmul_4x4_upper_bound

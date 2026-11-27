@@ -1,0 +1,38 @@
+private theorem before_seventh (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
+    ∃ seg1 i tail, p.ops = seg1 ++ i :: tail ∧
+      (unwrittenOutIdxs p.outputs (i :: tail)).length = 6 ∧
+      (unwrittenOutIdxs p.outputs tail).length = 7 := by
+  obtain ⟨pre, rest, he, h6, _⟩ := exists_output_split p hr hc 6 (by decide)
+  obtain ⟨hlen,_,hnd⟩ := noDup_outputs_of_valid hc
+  have go : ∀ ops : List Inst, (unwrittenOutIdxs p.outputs ops).length = 6 →
+      ∃ mid i tail, ops = mid ++ i :: tail ∧
+        (unwrittenOutIdxs p.outputs (i :: tail)).length = 6 ∧
+        (unwrittenOutIdxs p.outputs tail).length = 7 := by
+    intro ops
+    induction ops with
+    | nil =>
+      intro h
+      have he : unwrittenOutIdxs p.outputs [] = finList 16 := by simp [unwrittenOutIdxs]
+      rw [he, length_finList] at h
+      contradiction
+    | cons i tail ih =>
+      intro h
+      have hstep := unwrittenOutIdxs_step_le hlen hnd i tail
+      by_cases hnew : (unwrittenOutIdxs p.outputs tail).length = 7
+      · exact ⟨[], i, tail, rfl, h, hnew⟩
+      · obtain ⟨mid, j, rem, hr, ha, hb⟩ := ih (by omega)
+        exact ⟨i :: mid, j, rem, by rw [hr]; rfl, ha, hb⟩
+  obtain ⟨mid,i,tail,hr,ha,hb⟩ := go rest h6
+  exact ⟨pre ++ mid,i,tail,by rw [he,hr,List.append_assoc],ha,hb⟩
+
+private theorem mixed_nil {gs : List LinVec} {q : QuadForm} (h : Mixed [] gs q) :
+    ImInSpan gs q := by
+  obtain ⟨r, ⟨b,hb,rfl⟩, hq⟩ := h
+  simpa only [comb, quadXorMod, qadd_zero] using hq
+
+private theorem mix_of_im {gs : List LinVec} {q : QuadForm} (h : ImInSpan gs q) :
+    Mixed [] gs q :=
+  ⟨qZero, inSpan_zero quadXorMod _, by rwa [qadd_zero]⟩
+

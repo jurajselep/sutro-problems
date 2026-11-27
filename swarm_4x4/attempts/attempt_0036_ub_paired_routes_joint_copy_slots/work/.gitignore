@@ -1,0 +1,5 @@
+# Local build products and verbose, reproducible trial transcripts.
+*/
+*.err
+/near_last.jsonl
+/near_shared.jsonl

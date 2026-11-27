@@ -1,0 +1,653 @@
+{"desc": {"output": 0, "old": 135, "new": 94, "pulled": [127, 129, 134, 135]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 95, "pulled": [127, 129, 134, 135]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 96, "pulled": [127, 129, 134, 135]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 97, "pulled": [127, 129, 134, 135]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 98, "pulled": [127, 129, 134, 135]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 99, "pulled": [127, 129, 134, 135]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 100, "pulled": [127, 129, 134, 135]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 101, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 102, "pulled": [127, 129, 134, 135]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 103, "pulled": [127, 129, 134, 135]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 104, "pulled": [127, 129, 134, 135]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 105, "pulled": [127, 129, 134, 135]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 106, "pulled": [127, 129, 134, 135]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 107, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 108, "pulled": [127, 129, 134, 135]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 109, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 110, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 111, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 112, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 113, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 114, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 115, "pulled": [127, 129, 134, 135]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 116, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 117, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 118, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 119, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 120, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 121, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 122, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 123, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 124, "pulled": [127, 129, 134, 135]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 125, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 126, "pulled": [127, 129, 134, 135]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 127, "pulled": [127, 129, 134, 135]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 128, "pulled": [127, 129, 134, 135]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 129, "pulled": [127, 129, 134, 135]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 130, "pulled": [127, 129, 134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 130, "pulled": [129, 134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 131, "pulled": [129, 134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 131, "pulled": [134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 132, "pulled": [134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 133, "pulled": [134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 0, "old": 135, "new": 134, "pulled": [134, 135]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 77, "pulled": [113, 114, 115, 116, 117]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 78, "pulled": [113, 114, 115, 116, 117]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 79, "pulled": [113, 114, 115, 116, 117]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 80, "pulled": [113, 114, 115, 116, 117]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 81, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 82, "pulled": [113, 114, 115, 116, 117]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 83, "pulled": [113, 114, 115, 116, 117]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 84, "pulled": [113, 114, 115, 116, 117]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 85, "pulled": [113, 114, 115, 116, 117]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 86, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 87, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 88, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 89, "pulled": [113, 114, 115, 116, 117]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 90, "pulled": [113, 114, 115, 116, 117]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 91, "pulled": [113, 114, 115, 116, 117]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 92, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 93, "pulled": [113, 114, 115, 116, 117]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 94, "pulled": [113, 114, 115, 116, 117]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 95, "pulled": [113, 114, 115, 116, 117]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 96, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 97, "pulled": [113, 114, 115, 116, 117]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 98, "pulled": [113, 114, 115, 116, 117]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 99, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 100, "pulled": [113, 114, 115, 116, 117]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 101, "pulled": [113, 114, 115, 116, 117]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 102, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 103, "pulled": [113, 114, 115, 116, 117]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 104, "pulled": [113, 114, 115, 116, 117]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 105, "pulled": [113, 114, 115, 116, 117]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 106, "pulled": [113, 114, 115, 116, 117]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 107, "pulled": [113, 114, 115, 116, 117]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 108, "pulled": [113, 114, 115, 116, 117]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 109, "pulled": [113, 114, 115, 116, 117]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 110, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 111, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 112, "pulled": [113, 114, 115, 116, 117]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 113, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 114, "pulled": [113, 114, 115, 116, 117]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 115, "pulled": [113, 114, 115, 116, 117]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 1, "old": 117, "new": 116, "pulled": [113, 114, 115, 116, 117]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 65, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 66, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 67, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 68, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 69, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 70, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 71, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 72, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 73, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 74, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 75, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 76, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 77, "pulled": [71, 74, 99, 100, 101, 102, 103]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 77, "pulled": [74, 99, 100, 101, 102, 103]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 78, "pulled": [74, 99, 100, 101, 102, 103]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 79, "pulled": [74, 99, 100, 101, 102, 103]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 79, "pulled": [99, 100, 101, 102, 103]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 80, "pulled": [99, 100, 101, 102, 103]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 81, "pulled": [99, 100, 101, 102, 103]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 82, "pulled": [99, 100, 101, 102, 103]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 83, "pulled": [99, 100, 101, 102, 103]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 84, "pulled": [99, 100, 101, 102, 103]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 85, "pulled": [99, 100, 101, 102, 103]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 86, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 87, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 88, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 89, "pulled": [99, 100, 101, 102, 103]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 90, "pulled": [99, 100, 101, 102, 103]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 91, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 92, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 93, "pulled": [99, 100, 101, 102, 103]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 94, "pulled": [99, 100, 101, 102, 103]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 95, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 96, "pulled": [99, 100, 101, 102, 103]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 97, "pulled": [99, 100, 101, 102, 103]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 98, "pulled": [99, 100, 101, 102, 103]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 99, "pulled": [99, 100, 101, 102, 103]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 100, "pulled": [99, 100, 101, 102, 103]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 101, "pulled": [99, 100, 101, 102, 103]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 2, "old": 103, "new": 102, "pulled": [99, 100, 101, 102, 103]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 47, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 48, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 49, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 50, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 51, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 52, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 53, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 54, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 55, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 56, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 57, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 58, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 59, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 60, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 61, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 62, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 63, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 64, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 65, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 66, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 67, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 68, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 69, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 70, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 71, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 72, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 73, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 74, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 75, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 76, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 77, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 78, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 79, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 80, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 81, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 82, "pulled": [77, 78, 83, 84, 85, 86]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 82, "pulled": [78, 83, 84, 85, 86]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 82, "pulled": [83, 84, 85, 86]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 83, "pulled": [83, 84, 85, 86]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 84, "pulled": [83, 84, 85, 86]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 3, "old": 86, "new": 85, "pulled": [83, 84, 85, 86]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 96, "pulled": [127, 131, 136, 137]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 97, "pulled": [127, 131, 136, 137]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 98, "pulled": [127, 131, 136, 137]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 99, "pulled": [127, 131, 136, 137]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 100, "pulled": [127, 131, 136, 137]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 101, "pulled": [127, 131, 136, 137]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 102, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 103, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 104, "pulled": [127, 131, 136, 137]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 105, "pulled": [127, 131, 136, 137]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 106, "pulled": [127, 131, 136, 137]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 107, "pulled": [127, 131, 136, 137]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 108, "pulled": [127, 131, 136, 137]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 109, "pulled": [127, 131, 136, 137]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 110, "pulled": [127, 131, 136, 137]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 111, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 112, "pulled": [127, 131, 136, 137]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 113, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 114, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 115, "pulled": [127, 131, 136, 137]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 116, "pulled": [127, 131, 136, 137]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 117, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 118, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 119, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 120, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 121, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 122, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 123, "pulled": [127, 131, 136, 137]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 124, "pulled": [127, 131, 136, 137]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 125, "pulled": [127, 131, 136, 137]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 126, "pulled": [127, 131, 136, 137]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 127, "pulled": [127, 131, 136, 137]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 128, "pulled": [127, 131, 136, 137]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 129, "pulled": [127, 131, 136, 137]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 130, "pulled": [127, 131, 136, 137]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 130, "pulled": [131, 136, 137]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 131, "pulled": [131, 136, 137]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 132, "pulled": [131, 136, 137]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 133, "pulled": [131, 136, 137]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 133, "pulled": [136, 137]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 134, "pulled": [136, 137]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 4, "old": 137, "new": 135, "pulled": [136, 137]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 4, "old": 137, "new": 136, "pulled": [136, 137]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 82, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 83, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 84, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 85, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 86, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 87, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 88, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 89, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 90, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 91, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 92, "pulled": [87, 113, 118, 119, 120, 121]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 92, "pulled": [113, 118, 119, 120, 121]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 93, "pulled": [113, 118, 119, 120, 121]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 94, "pulled": [113, 118, 119, 120, 121]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 95, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 96, "pulled": [113, 118, 119, 120, 121]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 97, "pulled": [113, 118, 119, 120, 121]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 98, "pulled": [113, 118, 119, 120, 121]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 99, "pulled": [113, 118, 119, 120, 121]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 100, "pulled": [113, 118, 119, 120, 121]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 101, "pulled": [113, 118, 119, 120, 121]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 102, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 103, "pulled": [113, 118, 119, 120, 121]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 104, "pulled": [113, 118, 119, 120, 121]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 105, "pulled": [113, 118, 119, 120, 121]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 106, "pulled": [113, 118, 119, 120, 121]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 107, "pulled": [113, 118, 119, 120, 121]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 108, "pulled": [113, 118, 119, 120, 121]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 109, "pulled": [113, 118, 119, 120, 121]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 110, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 111, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 112, "pulled": [113, 118, 119, 120, 121]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 113, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 114, "pulled": [113, 118, 119, 120, 121]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 115, "pulled": [113, 118, 119, 120, 121]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 116, "pulled": [113, 118, 119, 120, 121]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 117, "pulled": [113, 118, 119, 120, 121]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 5, "old": 121, "new": 117, "pulled": [118, 119, 120, 121]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 5, "old": 121, "new": 118, "pulled": [118, 119, 120, 121]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 119, "pulled": [118, 119, 120, 121]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 5, "old": 121, "new": 120, "pulled": [118, 119, 120, 121]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 70, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 71, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 72, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 73, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 74, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 75, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 76, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 695, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 77, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 78, "pulled": [71, 73, 87, 99, 104, 105, 106, 107]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 78, "pulled": [73, 87, 99, 104, 105, 106, 107]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 79, "pulled": [73, 87, 99, 104, 105, 106, 107]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 79, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 80, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 81, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 82, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 83, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 84, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 85, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 86, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 87, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 88, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 89, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 90, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 91, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 92, "pulled": [87, 99, 104, 105, 106, 107]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 92, "pulled": [99, 104, 105, 106, 107]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 93, "pulled": [99, 104, 105, 106, 107]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 94, "pulled": [99, 104, 105, 106, 107]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 95, "pulled": [99, 104, 105, 106, 107]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 96, "pulled": [99, 104, 105, 106, 107]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 97, "pulled": [99, 104, 105, 106, 107]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 98, "pulled": [99, 104, 105, 106, 107]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 99, "pulled": [99, 104, 105, 106, 107]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 100, "pulled": [99, 104, 105, 106, 107]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 101, "pulled": [99, 104, 105, 106, 107]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 102, "pulled": [99, 104, 105, 106, 107]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 103, "pulled": [99, 104, 105, 106, 107]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 6, "old": 107, "new": 103, "pulled": [104, 105, 106, 107]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 6, "old": 107, "new": 104, "pulled": [104, 105, 106, 107]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 105, "pulled": [104, 105, 106, 107]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 6, "old": 107, "new": 106, "pulled": [104, 105, 106, 107]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 53, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 705, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 54, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 55, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 698, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 56, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 57, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 695, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 58, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 59, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 60, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 61, "pulled": [54, 77, 79, 83, 87, 88, 89, 90]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 61, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 62, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 63, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 64, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 65, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 66, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 67, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 696, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 68, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 69, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 70, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 71, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 695, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 72, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 695, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 73, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 74, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 75, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 76, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 77, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 78, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 79, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 80, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 81, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 82, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 83, "pulled": [77, 79, 83, 87, 88, 89, 90]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 83, "pulled": [79, 83, 87, 88, 89, 90]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 84, "pulled": [79, 83, 87, 88, 89, 90]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 84, "pulled": [83, 87, 88, 89, 90]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 85, "pulled": [83, 87, 88, 89, 90]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 86, "pulled": [83, 87, 88, 89, 90]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 87, "pulled": [83, 87, 88, 89, 90]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 87, "pulled": [87, 88, 89, 90]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 88, "pulled": [87, 88, 89, 90]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 7, "old": 90, "new": 89, "pulled": [87, 88, 89, 90]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 89, "pulled": [91, 127, 128, 130]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 90, "pulled": [91, 127, 128, 130]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 91, "pulled": [91, 127, 128, 130]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 92, "pulled": [91, 127, 128, 130]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 93, "pulled": [91, 127, 128, 130]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 94, "pulled": [91, 127, 128, 130]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 94, "pulled": [127, 128, 130]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 95, "pulled": [127, 128, 130]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 96, "pulled": [127, 128, 130]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 97, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 98, "pulled": [127, 128, 130]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 99, "pulled": [127, 128, 130]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 100, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 101, "pulled": [127, 128, 130]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 102, "pulled": [127, 128, 130]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 103, "pulled": [127, 128, 130]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 104, "pulled": [127, 128, 130]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 105, "pulled": [127, 128, 130]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 106, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 107, "pulled": [127, 128, 130]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 108, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 109, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 110, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 111, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 112, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 113, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 114, "pulled": [127, 128, 130]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 115, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 116, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 117, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 118, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 119, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 120, "pulled": [127, 128, 130]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 121, "pulled": [127, 128, 130]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 122, "pulled": [127, 128, 130]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 123, "pulled": [127, 128, 130]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 124, "pulled": [127, 128, 130]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 125, "pulled": [127, 128, 130]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 126, "pulled": [127, 128, 130]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 127, "pulled": [127, 128, 130]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 128, "pulled": [127, 128, 130]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 8, "old": 130, "new": 129, "pulled": [127, 128, 130]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 8, "old": 130, "new": 129, "pulled": [128, 130]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 9, "old": 124, "new": 84, "pulled": [91, 113, 122, 123, 124]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 85, "pulled": [91, 113, 122, 123, 124]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 86, "pulled": [91, 113, 122, 123, 124]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 87, "pulled": [91, 113, 122, 123, 124]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 88, "pulled": [91, 113, 122, 123, 124]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 89, "pulled": [91, 113, 122, 123, 124]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 90, "pulled": [91, 113, 122, 123, 124]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 91, "pulled": [91, 113, 122, 123, 124]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 92, "pulled": [91, 113, 122, 123, 124]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 93, "pulled": [91, 113, 122, 123, 124]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 94, "pulled": [91, 113, 122, 123, 124]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 95, "pulled": [91, 113, 122, 123, 124]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 95, "pulled": [113, 122, 123, 124]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 96, "pulled": [113, 122, 123, 124]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 97, "pulled": [113, 122, 123, 124]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 98, "pulled": [113, 122, 123, 124]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 99, "pulled": [113, 122, 123, 124]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 100, "pulled": [113, 122, 123, 124]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 101, "pulled": [113, 122, 123, 124]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 102, "pulled": [113, 122, 123, 124]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 103, "pulled": [113, 122, 123, 124]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 104, "pulled": [113, 122, 123, 124]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 105, "pulled": [113, 122, 123, 124]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 106, "pulled": [113, 122, 123, 124]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 107, "pulled": [113, 122, 123, 124]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 108, "pulled": [113, 122, 123, 124]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 109, "pulled": [113, 122, 123, 124]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 110, "pulled": [113, 122, 123, 124]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 111, "pulled": [113, 122, 123, 124]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 112, "pulled": [113, 122, 123, 124]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 113, "pulled": [113, 122, 123, 124]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 114, "pulled": [113, 122, 123, 124]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 115, "pulled": [113, 122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 116, "pulled": [113, 122, 123, 124]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 9, "old": 124, "new": 116, "pulled": [122, 123, 124]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 9, "old": 124, "new": 117, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 118, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 119, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 120, "pulled": [122, 123, 124]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 9, "old": 124, "new": 121, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 122, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 9, "old": 124, "new": 123, "pulled": [122, 123, 124]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 72, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 696, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 73, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 698, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 74, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 75, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 76, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 77, "pulled": [71, 72, 91, 99, 108, 109, 110]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 77, "pulled": [72, 91, 99, 108, 109, 110]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 77, "pulled": [91, 99, 108, 109, 110]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 78, "pulled": [91, 99, 108, 109, 110]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 79, "pulled": [91, 99, 108, 109, 110]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 80, "pulled": [91, 99, 108, 109, 110]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 81, "pulled": [91, 99, 108, 109, 110]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 82, "pulled": [91, 99, 108, 109, 110]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 83, "pulled": [91, 99, 108, 109, 110]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 84, "pulled": [91, 99, 108, 109, 110]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 85, "pulled": [91, 99, 108, 109, 110]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 86, "pulled": [91, 99, 108, 109, 110]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 87, "pulled": [91, 99, 108, 109, 110]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 88, "pulled": [91, 99, 108, 109, 110]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 89, "pulled": [91, 99, 108, 109, 110]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 90, "pulled": [91, 99, 108, 109, 110]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 91, "pulled": [91, 99, 108, 109, 110]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 92, "pulled": [91, 99, 108, 109, 110]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 93, "pulled": [91, 99, 108, 109, 110]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 94, "pulled": [91, 99, 108, 109, 110]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 95, "pulled": [91, 99, 108, 109, 110]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 95, "pulled": [99, 108, 109, 110]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 96, "pulled": [99, 108, 109, 110]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 97, "pulled": [99, 108, 109, 110]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 98, "pulled": [99, 108, 109, 110]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 99, "pulled": [99, 108, 109, 110]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 100, "pulled": [99, 108, 109, 110]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 101, "pulled": [99, 108, 109, 110]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 102, "pulled": [99, 108, 109, 110]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 10, "old": 110, "new": 102, "pulled": [108, 109, 110]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 10, "old": 110, "new": 103, "pulled": [108, 109, 110]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 104, "pulled": [108, 109, 110]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 105, "pulled": [108, 109, 110]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 106, "pulled": [108, 109, 110]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 10, "old": 110, "new": 107, "pulled": [108, 109, 110]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 108, "pulled": [108, 109, 110]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 10, "old": 110, "new": 109, "pulled": [108, 109, 110]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 68, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 69, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 698, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 70, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 71, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 72, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 73, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 74, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 75, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 696, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 76, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 696, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 77, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 78, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 690, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 79, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 695, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 80, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 691, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 81, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 82, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 696, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 83, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 84, "pulled": [77, 81, 82, 83, 91, 92, 93, 94]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 84, "pulled": [81, 82, 83, 91, 92, 93, 94]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 85, "pulled": [81, 82, 83, 91, 92, 93, 94]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 86, "pulled": [81, 82, 83, 91, 92, 93, 94]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 87, "pulled": [81, 82, 83, 91, 92, 93, 94]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 87, "pulled": [82, 83, 91, 92, 93, 94]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 87, "pulled": [83, 91, 92, 93, 94]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 87, "pulled": [91, 92, 93, 94]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 88, "pulled": [91, 92, 93, 94]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 89, "pulled": [91, 92, 93, 94]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 90, "pulled": [91, 92, 93, 94]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 91, "pulled": [91, 92, 93, 94]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 92, "pulled": [91, 92, 93, 94]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 11, "old": 94, "new": 93, "pulled": [91, 92, 93, 94]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 92, "pulled": [95, 127, 132, 133]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 93, "pulled": [95, 127, 132, 133]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 94, "pulled": [95, 127, 132, 133]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 95, "pulled": [95, 127, 132, 133]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 96, "pulled": [95, 127, 132, 133]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 97, "pulled": [95, 127, 132, 133]}, "cost": 688, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 98, "pulled": [95, 127, 132, 133]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 98, "pulled": [127, 132, 133]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 99, "pulled": [127, 132, 133]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 100, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 101, "pulled": [127, 132, 133]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 102, "pulled": [127, 132, 133]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 103, "pulled": [127, 132, 133]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 104, "pulled": [127, 132, 133]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 105, "pulled": [127, 132, 133]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 106, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 107, "pulled": [127, 132, 133]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 108, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 109, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 110, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 111, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 112, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 113, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 114, "pulled": [127, 132, 133]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 115, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 116, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 117, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 118, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 119, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 120, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 121, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 122, "pulled": [127, 132, 133]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 123, "pulled": [127, 132, 133]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 124, "pulled": [127, 132, 133]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 125, "pulled": [127, 132, 133]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 126, "pulled": [127, 132, 133]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 127, "pulled": [127, 132, 133]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 128, "pulled": [127, 132, 133]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 129, "pulled": [127, 132, 133]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 129, "pulled": [132, 133]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 130, "pulled": [132, 133]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 131, "pulled": [132, 133]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 12, "old": 133, "new": 132, "pulled": [132, 133]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 85, "pulled": [95, 113, 125, 126]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 86, "pulled": [95, 113, 125, 126]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 87, "pulled": [95, 113, 125, 126]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 88, "pulled": [95, 113, 125, 126]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 89, "pulled": [95, 113, 125, 126]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 90, "pulled": [95, 113, 125, 126]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 91, "pulled": [95, 113, 125, 126]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 92, "pulled": [95, 113, 125, 126]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 93, "pulled": [95, 113, 125, 126]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 94, "pulled": [95, 113, 125, 126]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 95, "pulled": [95, 113, 125, 126]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 96, "pulled": [95, 113, 125, 126]}, "cost": 681, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 97, "pulled": [95, 113, 125, 126]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 98, "pulled": [95, 113, 125, 126]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 98, "pulled": [113, 125, 126]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 99, "pulled": [113, 125, 126]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 100, "pulled": [113, 125, 126]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 101, "pulled": [113, 125, 126]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 102, "pulled": [113, 125, 126]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 103, "pulled": [113, 125, 126]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 104, "pulled": [113, 125, 126]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 105, "pulled": [113, 125, 126]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 106, "pulled": [113, 125, 126]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 107, "pulled": [113, 125, 126]}, "cost": 676, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 108, "pulled": [113, 125, 126]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 109, "pulled": [113, 125, 126]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 110, "pulled": [113, 125, 126]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 111, "pulled": [113, 125, 126]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 112, "pulled": [113, 125, 126]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 113, "pulled": [113, 125, 126]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 114, "pulled": [113, 125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 115, "pulled": [113, 125, 126]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 13, "old": 126, "new": 115, "pulled": [125, 126]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 13, "old": 126, "new": 116, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 117, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 118, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 119, "pulled": [125, 126]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 13, "old": 126, "new": 120, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 121, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 122, "pulled": [125, 126]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 123, "pulled": [125, 126]}, "cost": 713, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 124, "pulled": [125, 126]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 13, "old": 126, "new": 125, "pulled": [125, 126]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 74, "pulled": [71, 75, 76, 95, 99, 111, 112]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 75, "pulled": [71, 75, 76, 95, 99, 111, 112]}, "cost": 692, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 76, "pulled": [71, 75, 76, 95, 99, 111, 112]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 77, "pulled": [71, 75, 76, 95, 99, 111, 112]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 77, "pulled": [75, 76, 95, 99, 111, 112]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 78, "pulled": [75, 76, 95, 99, 111, 112]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 79, "pulled": [75, 76, 95, 99, 111, 112]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 80, "pulled": [75, 76, 95, 99, 111, 112]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 80, "pulled": [76, 95, 99, 111, 112]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 80, "pulled": [95, 99, 111, 112]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 81, "pulled": [95, 99, 111, 112]}, "cost": 686, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 82, "pulled": [95, 99, 111, 112]}, "cost": 685, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 83, "pulled": [95, 99, 111, 112]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 84, "pulled": [95, 99, 111, 112]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 85, "pulled": [95, 99, 111, 112]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 86, "pulled": [95, 99, 111, 112]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 87, "pulled": [95, 99, 111, 112]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 88, "pulled": [95, 99, 111, 112]}, "cost": 684, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 89, "pulled": [95, 99, 111, 112]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 90, "pulled": [95, 99, 111, 112]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 91, "pulled": [95, 99, 111, 112]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 92, "pulled": [95, 99, 111, 112]}, "cost": 683, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 93, "pulled": [95, 99, 111, 112]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 94, "pulled": [95, 99, 111, 112]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 95, "pulled": [95, 99, 111, 112]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 96, "pulled": [95, 99, 111, 112]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 97, "pulled": [95, 99, 111, 112]}, "cost": 680, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 98, "pulled": [95, 99, 111, 112]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 98, "pulled": [99, 111, 112]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 99, "pulled": [99, 111, 112]}, "cost": 675, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 100, "pulled": [99, 111, 112]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 101, "pulled": [99, 111, 112]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 14, "old": 112, "new": 101, "pulled": [111, 112]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 14, "old": 112, "new": 102, "pulled": [111, 112]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 103, "pulled": [111, 112]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 104, "pulled": [111, 112]}, "cost": 672, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 105, "pulled": [111, 112]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 14, "old": 112, "new": 106, "pulled": [111, 112]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 107, "pulled": [111, 112]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 108, "pulled": [111, 112]}, "cost": 671, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 109, "pulled": [111, 112]}, "cost": 669, "optimal": true, "witness": true}
+{"desc": {"output": 14, "old": 112, "new": 110, "pulled": [111, 112]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 14, "old": 112, "new": 111, "pulled": [111, 112]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 65, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 701, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 66, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 704, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 67, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 68, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 704, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 69, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 701, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 70, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 71, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 72, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 703, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 73, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 703, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 74, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 704, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 75, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 76, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 700, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 77, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 697, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 78, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 693, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 79, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 698, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 80, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 699, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 81, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 702, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 82, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 705, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 83, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 694, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 84, "pulled": [77, 80, 83, 92, 95, 96, 97, 98]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 84, "pulled": [80, 83, 92, 95, 96, 97, 98]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 85, "pulled": [80, 83, 92, 95, 96, 97, 98]}, "cost": 689, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 86, "pulled": [80, 83, 92, 95, 96, 97, 98]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 86, "pulled": [83, 92, 95, 96, 97, 98]}, "cost": 687, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 87, "pulled": [83, 92, 95, 96, 97, 98]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 88, "pulled": [83, 92, 95, 96, 97, 98]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 88, "pulled": [92, 95, 96, 97, 98]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 89, "pulled": [92, 95, 96, 97, 98]}, "cost": 682, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 90, "pulled": [92, 95, 96, 97, 98]}, "cost": 679, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 91, "pulled": [92, 95, 96, 97, 98]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 92, "pulled": [92, 95, 96, 97, 98]}, "cost": 678, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 93, "pulled": [92, 95, 96, 97, 98]}, "cost": 677, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 94, "pulled": [92, 95, 96, 97, 98]}, "cost": 674, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 95, "pulled": [92, 95, 96, 97, 98]}, "cost": 670, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 96, "pulled": [92, 95, 96, 97, 98]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 96, "pulled": [95, 96, 97, 98]}, "cost": 673, "optimal": false, "witness": false}
+{"desc": {"output": 15, "old": 98, "new": 97, "pulled": [95, 96, 97, 98]}, "cost": 672, "optimal": false, "witness": false}

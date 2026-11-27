@@ -1,0 +1,6 @@
+RESULT Lean proves the unconditional lower bound 428, up from 425. The locked gate reported LB 428, UB 667, gap 239, axioms_ok true.
+CHANGE Proved the exact list is a sublist of the original, so the original tier-zero and tier-one multiplication-read bounds and tier-zero low-rank read bound apply to P_exact. Rebuilt the four-cell operand cover and untouched-direction multiplicities for exact wedges. FourUse.joint_quadratic_reads proves P_exact + 32 <= 2*Q1, where Q1 counts quadratic-nonzero operand reads above address 1.
+CHECKS Cached-module check and clean lake build Matmul4x4 both passed the unmodified locked gate. The clean build took 59.5 seconds. Both Python and Lean validated the cancellation witness at cost 714. The trace probe counted P=65 and P_exact=64 on that witness and 64 for both on the incumbent.
+DID NOT WORK List equality fails on work/cancelled_product.ir. The original scan selects an extra wedge whose value is cancelled by self-subtraction before contributing to an output.
+RISKS The local clean build passed. Harness integration and scoring are pending.
+NEXT LEVER Test whether exact quadratic live ranges across successive products force a stronger read bound above address four.

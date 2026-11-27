@@ -7,6 +7,33 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 The supervisor orders these open questions by expected benefit per local attempt. The attempt ledger supplies the formal decisions.
 
 ```text
+BET LB-22   Does the saturation condition hold for every valid program?
+BOTTLENECK  Seven projected count rows survive the checked conditions at cost 430. The extra saturation condition removes all seven in the finite scan. The existing proof covers only the scalar reduction and four-cycle calculations.
+MECHANISM   Tie each exact product's operand directions to the field-extension rank constraint for an arbitrary valid trace.
+EXPECTED    A proof of the missing implication could exclude cost 430. The conditional scan admits rows at 431.
+PROBE       Replay the native 430 search with and without the saturation flag, then isolate the unrestricted program-to-rank lemma.
+KILL RULE   A valid trace contradicting the implication closes this particular condition.
+OWNER       attempt/38
+STATUS      open (program-level bridge)
+
+BET LB-21   Which intermediate pays the single quadratic read above four?
+BOTTLENECK  The integrated integer model admits a 430 assignment with 39 essential products, ten multiplication-operand reads above address four, and one quadratic read above four. Its timestamps and intermediate values are unspecified.
+MECHANISM   Follow that single quadratic read over the permanent-output writes and locate the partial output consuming it.
+EXPECTED    A stronger universal result requires excluding every surviving minimum by a program-level argument.
+PROBE       Enumerate the residual counts in the native finite scan and test a lifetime constraint against valid traces before formalization.
+KILL RULE   A feasible minimum for the refined scope closes that particular constraint.
+OWNER       attempt/42
+STATUS      open (next lower-bound question)
+
+BET UB-11   Can the independent 667 outer-product schedule improve?
+BOTTLENECK  The outer-product program reached 667 after changing the final reduction trees and product order. Searches over one ending at a time tied 667.
+MECHANISM   Optimize finalization for C[2,2] and C[3,0] jointly with their competing final-k products.
+EXPECTED    A valid complete program scoring 666 or less narrows the interval.
+PROBE       Search a finite window at the two finalizations, then rescore emitted programs with the canonical checker.
+KILL RULE   A closed window at 667 ends only that window; a timeout leaves its optimum open.
+OWNER       attempt/40
+STATUS      open (next upper-bound question)
+
 BET LB-19   Can the tier-one proof charge each essential product?
 BOTTLENECK  The 425 relaxation permits 38 essential products and 32 quadratic reads above address one. The existing tier-one theorem counts a narrower set of products than the operand-cover argument.
 MECHANISM   Use the same backward liveness definition for the operand cover and the quadratic-read potential.
@@ -14,7 +41,7 @@ EXPECTED    The proposed tier-one inequality projects 428 in the integer relaxat
 PROBE       Prove the operand-cover and untouched-direction estimates for the exact product list, then check the combined certificate.
 KILL RULE   End the ten-minute probe with a checked theorem or the first unproved implication.
 OWNER       attempt/33
-STATUS      open (assigned to the quadratic-lifetimes role)
+STATUS      kept (428, after the exact product list was used in both estimates)
 
 BET LB-20   Can an optimal count assignment fit four physical cells?
 BOTTLENECK  A 425 assignment uses 14 multiplication-operand reads above address four and zero quadratic reads there. The totals omit the relative times of product uses and permanent output writes.
@@ -23,7 +50,7 @@ EXPECTED    A strict proof improvement if every minimum assignment violates that
 PROBE       Enumerate the minimum assignments, then check which are excluded by the four-cell chronology.
 KILL RULE   An explicit feasible minimum for the refined constraints ends that version of the cut.
 OWNER       attempt/34
-STATUS      open (assigned to the co-residence, eviction and relaxation roles)
+STATUS      evaluated (the component proofs each reached 426 from 425; integrator attempts 41 and 42 combine them with the exact-product proof)
 
 BET LB-18   Can the extreme four-cell read counts coexist in one schedule?
 BOTTLENECK  The four-cell integer relaxation admits 41 essential products, eight multiplication reads above address four, and just one quadratic-nonzero read there. Its counts do not track which intermediate must still be live at each product.
@@ -41,7 +68,7 @@ EXPECTED    A complete valid witness costing 666 would move the upper bound by o
 PROBE       Use a small joint panel with flexible copy slots and measure its entire program against the 667 control.
 KILL RULE   An exhausted panel with a lower bound of 667 closes only that choice of panel and route set.
 OWNER       attempt/29
-STATUS      open (next research question)
+STATUS      explored (paired routing did not beat 667 in this wave)
 
 BET LB-17   Can four cheap cells supply all the required operand directions?
 BOTTLENECK  The full-memory proof counts at most 32 initial directions as free. Only four inputs begin in the cheapest four cells. A product using another direction must get it through a write or a more expensive read.

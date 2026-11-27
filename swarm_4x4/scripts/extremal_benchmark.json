@@ -1,0 +1,166 @@
+{
+  "command": "python3 swarm_4x4/scripts/benchmark_extremal.py 23",
+  "scope": "Projected integer rows and ordered binary four-cycle tags. Saturation is a research hypothesis.",
+  "cpu_affinity": [
+    23
+  ],
+  "host_cpu": "12th Gen Intel(R) Core(TM) i9-12900K",
+  "python": "3.12.3",
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "source_sha256": "796cecd8e7fec7c19fc0ca06fc648bf385d90988e3aea639c1d863cf51343712",
+  "python_oracle_sha256": "379d6f569edd4408e936aa9b20c8a3b790a1ad748c088619bf89ec72b86c4a10",
+  "cold_compile_and_run_ms": 296.902,
+  "order": "Five paired rounds, order reverses on odd rounds. Each duration includes process startup and stdout capture. Cold run in empty launcher cache.",
+  "samples": {
+    "cases 425": {
+      "rows": 12,
+      "sha256": "01dce21e61c675779b0b1ee88644fb93b953e2a277c8287903f8a337c2c0a824",
+      "elapsed_ms": {
+        "python": [
+          4392.769,
+          4316.413,
+          4305.756,
+          4386.146,
+          4289.661
+        ],
+        "rust_launcher": [
+          15.731,
+          15.469,
+          15.567,
+          15.846,
+          15.703
+        ],
+        "cached_binary": [
+          0.742,
+          0.672,
+          0.732,
+          0.712,
+          0.754
+        ]
+      },
+      "median_ms": {
+        "python": 4316.413,
+        "rust_launcher": 15.703,
+        "cached_binary": 0.732
+      },
+      "launcher_speedup": 274.9
+    },
+    "cases 430 --exact-tier-one --arrival --operand-charge": {
+      "rows": 7,
+      "sha256": "d7c3ebbb2f0426d2d481649f92993f8c9871d41d5692714d0ac701493d575240",
+      "elapsed_ms": {
+        "python": [
+          4749.617,
+          4677.697,
+          4657.264,
+          4687.776,
+          4683.9
+        ],
+        "rust_launcher": [
+          16.377,
+          16.136,
+          15.237,
+          14.494,
+          15.02
+        ],
+        "cached_binary": [
+          0.824,
+          0.658,
+          0.694,
+          0.645,
+          0.691
+        ]
+      },
+      "median_ms": {
+        "python": 4683.9,
+        "rust_launcher": 15.237,
+        "cached_binary": 0.691
+      },
+      "launcher_speedup": 307.4
+    },
+    "cycles": {
+      "rows": 420,
+      "sha256": "271ed5b16d11a86cfe218e04e293e6c5aaec40671306bddf7f55e94ce6fb3117",
+      "elapsed_ms": {
+        "python": [
+          126.39,
+          126.114,
+          126.342,
+          127.236,
+          128.129
+        ],
+        "rust_launcher": [
+          16.583,
+          16.206,
+          16.521,
+          15.811,
+          16.266
+        ],
+        "cached_binary": [
+          1.747,
+          1.67,
+          1.74,
+          1.693,
+          1.691
+        ]
+      },
+      "median_ms": {
+        "python": 126.39,
+        "rust_launcher": 16.266,
+        "cached_binary": 1.693
+      },
+      "launcher_speedup": 7.8
+    }
+  },
+  "differential_checks": {
+    "424": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 0,
+      "tier_one_arrival_operand_charge_rows": 0,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "c5f954062ea6a5f0485c2efa3e23fe340a91823c6eb094f49c49979efa45cb74"
+    },
+    "425": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 12,
+      "tier_one_arrival_operand_charge_rows": 0,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "25bffbe3b246a60c2c491a6efb8438b943f6a837d278f318ccd5f14f94aa8c28"
+    },
+    "426": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 127,
+      "tier_one_arrival_operand_charge_rows": 0,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "4b29f252ae7eed49b7b6b70d609d24227b63bf9ed87040f46eacc36e0c8672df"
+    },
+    "428": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 1769,
+      "tier_one_arrival_operand_charge_rows": 0,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "be41645cfbfd5d5cbc6c7cc0c46483333fd87a56fdcb8a4db1a28fd0cf679d29"
+    },
+    "429": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 4335,
+      "tier_one_arrival_operand_charge_rows": 0,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "d93e7208f48349ffe079ae38d371e0e3dfc737c1923bfcda7359232aabc26849"
+    },
+    "430": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 9205,
+      "tier_one_arrival_operand_charge_rows": 7,
+      "with_conditional_saturation_rows": 0,
+      "sha256_of_ordered_result_hashes": "a051821065b47cb2e50f8c5c33f7e9164cf301ee11f4fbcce69ed1a0f4fbab7c"
+    },
+    "431": {
+      "verified_flag_combinations": 16,
+      "base_projected_rows": 17598,
+      "tier_one_arrival_operand_charge_rows": 88,
+      "with_conditional_saturation_rows": 43,
+      "sha256_of_ordered_result_hashes": "51d75dd234a6ece7a0662015cf822af6c9f83fa5e2298ee09c64f537acdae29d"
+    }
+  }
+}

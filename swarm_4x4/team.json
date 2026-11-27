@@ -3,48 +3,48 @@
     "role": "Operand co-residence",
     "lane": "lb_operand_pairs",
     "slug": "four_cell_pairs",
-    "task": "Track which pairs of independent multiplication operands can be simultaneously present in four cheap cells between writes. Start from the latest snapshot and the product-sensitive 425 relaxation in attempt 0032. Test a chronological inequality against its minimizing counts and valid traces. Prove a strict improvement in the candidate Lean theorem if the inequality survives."
+    "task": "Use the latest accepted exact-product and four-cell operand bounds. Track both operands between one product and the next, and test which surviving count rows would force another expensive read. Prove a strict improvement in the candidate Lean theorem if justified."
   },
   {
     "role": "Cheap-cell eviction",
     "lane": "lb_cheap_eviction",
     "slug": "first_final_output",
-    "task": "Use the first permanent output placed in the four cheapest cells as a cut. Count any extra operand arrival or expensive read forced by its residence. Compare with the product-sensitive integer minimum in attempt 0032 and discharge the new inequality in Lean if it improves the bound."
+    "task": "Track the first permanently resident output and the next quadratic read above address four. Use the residency lemma from attempt 0035, then apply a specific additional cut to the surviving count rows and discharge it in Lean."
   },
   {
     "role": "Character incidence",
     "lane": "lb_pair_incidence",
     "slug": "shared_pair_masks",
-    "task": "Strengthen the fifteen-character operand count using joint multiplicities of pairs of directions in essential products. Measure the minimum under the proposed incidence constraint and prove it in Lean if it yields a strict unconditional gain. Inspect the relevant cached FreshForms, CharacterCount and CheapForms results."
+    "task": "Test the provisional saturation condition from attempt 0038 using the native scanner, then bridge its character and rank hypotheses to the exact-product list for all valid programs. A conditional or finite result should name the missing program-level implication."
   },
   {
     "role": "Quadratic lifetimes",
     "lane": "lb_quadratic_lifetimes",
     "slug": "terminal_span",
-    "task": "Test the tier-one joint quadratic-read potential from FourUse.qLiveExact_joint_telescoping. Attempt 0032 proves the tier-zero inequality depends on P. Check whether the exact and original essential-product lists agree or rebuild the operand cover for the exact list. A justified 2*Q1 >= P_exact+32 projects 428. Prove the full theorem in Lean if feasible."
+    "task": "Starting from the accepted exact-product liveness theorem, track an additional quadratic read above four across a cut or explain a schedule that defeats it. Measure the effect with the cached finite scan before a Lean proof."
   },
   {
     "role": "Algebraic prior art",
     "lane": "lb_rank_bridge",
     "slug": "mixed_products",
-    "task": "Investigate one published lower bound on the multiplicative complexity of matrix multiplication that applies to general mixed linear operands. Check its original theorem, field and hypotheses against the Sutro model and supply a precise source. Derive or refute an implication for the product-sensitive relaxation from attempt 0032 and formalize any available improvement in Lean."
+    "task": "Investigate a published lower bound or wedge restriction on mixed quadratic operands that adds information beyond the rank-weight code in attempt 0039. Verify the original theorem and its domain. Show what the result does to the latest relaxation and formalize any gain."
   },
   {
     "role": "Relaxation audit",
     "lane": "lb_minimizers",
     "slug": "extremal_counts",
-    "task": "Reproduce the attempt 0032 product-sensitive 425 integer relaxation, fix its optimal objective and enumerate or rigorously bound the ranges of its projected tier counts across all minimizers. Pick one unavoidable equality, derive a justified new cut and test its impact. Leave reproducible evidence and promote only through a full Lean theorem."
+    "task": "Use the cached Rust extremal-scan experiment to enumerate the surviving counts near the latest certified floor. Check the flags against the Lean hypotheses in that snapshot and cross-check important survivors against the independent CP-SAT model. Try one justified new cut, then submit a full Lean theorem if it raises the floor."
   },
   {
     "role": "Paired product routing",
     "lane": "ub_paired_routes",
     "slug": "joint_copy_slots",
-    "task": "Reoptimize two related products together with their input-copy slots in the incumbent's 667 program, using the measured panels from attempt 0029 to choose a fresh neighborhood. Use exact address allocation and verify the whole emitted IR. Propose a candidate if it beats the frozen upper bound."
+    "task": "Vary the paired product route and shared input-copy slots from the 667 incumbent using a different neighborhood than the 5,549 tested trials in attempt 0036. Use exact allocation, emit and score complete programs, and propose a witness if it beats the latest upper bound."
   },
   {
     "role": "Outer-product scheduling",
     "lane": "ub_outer_schedule",
     "slug": "early_output",
-    "task": "Start from attempt 0029 work/best_moved_outer.ir, the independently constructed 670 outer-product program. Change the point at which an output is finalized so at least one competing live range ends earlier, then recolor and score the whole IR. Keep the best reproducible witness in work and propose a candidate if it beats the frozen upper bound."
+    "task": "Start from the independently constructed 667 witness in attempt 0040 work/best_early_outer.ir. Move one output finalization while changing the associated product or copy schedule, then recolor and score the entire IR. Keep the best reproducible witness and submit it if it beats the latest certified upper bound."
   }
 ]

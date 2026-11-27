@@ -1,0 +1,172 @@
+{"key": "base0", "status": "dual", "bound": 667.0, "roots": [2, 3, 24, 28], "mode": "capture", "limits": [32, 44]}
+{"key": "base1", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [44, 58]}
+{"key": "base2", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "capture", "limits": [44, 57]}
+{"key": "base3", "status": "dual", "bound": 667.0, "roots": [12, 14, 24, 26], "mode": "capture", "limits": [136, 154]}
+{"key": "base4", "status": "dual", "bound": 667.0, "roots": [2, 3, 4, 18, 29, 30], "mode": "capture", "limits": [48, 62]}
+{"key": "base5", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "capture", "limits": [32, 42]}
+{"key": "base6", "status": "dual", "bound": 667.0, "roots": [12, 13, 14, 15], "mode": "capture", "limits": [133, 154]}
+{"key": "within_first30", "status": "dual", "bound": 666.5, "roots": [0, 3, 19, 31], "mode": "capture", "limits": [40, 51]}
+{"key": "within_first285", "status": "dual", "bound": 666.5, "roots": [2, 3, 25, 29], "mode": "capture", "limits": [47, 59]}
+{"key": "within_first66", "status": "dual", "bound": 666.9970703125, "roots": [0, 1, 2, 3, 18, 22, 26, 30], "mode": "capture", "limits": [45, 66]}
+{"key": "within_first0", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "capture", "limits": [47, 59]}
+{"key": "within_first4", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "capture", "limits": [44, 57]}
+{"key": "within_first7", "status": "dual", "bound": 667.0, "roots": [1, 3, 23, 31], "mode": "capture", "limits": [38, 49]}
+{"key": "within_first8", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 29], "mode": "capture", "limits": [50, 60]}
+{"key": "within_first10", "status": "dual", "bound": 667.0, "roots": [0, 1, 18, 22], "mode": "capture", "limits": [48, 66]}
+{"key": "within_first12", "status": "dual", "bound": 667.0, "roots": [0, 3, 17, 29], "mode": "capture", "limits": [50, 70]}
+{"key": "within_first18", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "capture", "limits": [44, 57]}
+{"key": "within_first20", "status": "dual", "bound": 667.0, "roots": [0, 3, 19, 31], "mode": "capture", "limits": [40, 51]}
+{"key": "within_first21", "status": "dual", "bound": 667.0, "roots": [1, 3, 20, 28], "mode": "capture", "limits": [31, 44]}
+{"key": "within_first22", "status": "dual", "bound": 667.0, "roots": [2, 3, 26, 30], "mode": "capture", "limits": [44, 54]}
+{"key": "within_first32", "status": "dual", "bound": 667.0, "roots": [0, 3, 18, 30], "mode": "capture", "limits": [45, 66]}
+{"key": "within_first39", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "capture", "limits": [30, 40]}
+{"key": "within_first41", "status": "dual", "bound": 667.0, "roots": [0, 2, 19, 27], "mode": "capture", "limits": [37, 51]}
+{"key": "within_first43", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "capture", "limits": [30, 40]}
+{"key": "within_first53", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 19, 23, 27, 31], "mode": "capture", "limits": [38, 49]}
+{"key": "within_first55", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "capture", "limits": [30, 40]}
+{"key": "within_first60", "status": "dual", "bound": 667.0, "roots": [1, 2, 21, 25], "mode": "capture", "limits": [47, 60]}
+{"key": "within_first62", "status": "dual", "bound": 667.0, "roots": [1, 3, 20, 28], "mode": "capture", "limits": [31, 44]}
+{"key": "within_first63", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "capture", "limits": [30, 40]}
+{"key": "near_last701", "status": "dual", "bound": 666.998046875, "roots": [14, 24, 25], "mode": "capture", "limits": [134, 145]}
+{"key": "near_last905", "status": "dual", "bound": 666.998046875, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last1015", "status": "dual", "bound": 666.998046875, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last0", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last25", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last41", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "capture", "limits": [134, 145]}
+{"key": "near_last82", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_last225", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last274", "status": "dual", "bound": 667.0, "roots": [15, 28, 30], "mode": "capture", "limits": [154, 164]}
+{"key": "near_last397", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_last398", "status": "dual", "bound": 667.0, "roots": [12, 16, 17], "mode": "capture", "limits": [141, 154]}
+{"key": "near_last403", "status": "dual", "bound": 667.0, "roots": [12, 16, 17], "mode": "capture", "limits": [141, 154]}
+{"key": "near_last406", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "capture", "limits": [134, 145]}
+{"key": "near_last407", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_last416", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "capture", "limits": [134, 145]}
+{"key": "near_last424", "status": "dual", "bound": 667.0, "roots": [15, 28, 30], "mode": "capture", "limits": [154, 164]}
+{"key": "near_last432", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_last437", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_last451", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "capture", "limits": [134, 145]}
+{"key": "near_last454", "status": "dual", "bound": 667.0, "roots": [15, 28, 30], "mode": "capture", "limits": [154, 164]}
+{"key": "near_last455", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "capture", "limits": [136, 146]}
+{"key": "near_last457", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "capture", "limits": [145, 155]}
+{"key": "near_shared0", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared25", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared26", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "capture", "limits": [44, 55]}
+{"key": "near_shared29", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "capture", "limits": [50, 61]}
+{"key": "near_shared35", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared36", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 25, 26], "mode": "capture", "limits": [44, 55]}
+{"key": "near_shared84", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "capture", "limits": [50, 61]}
+{"key": "near_shared225", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared250", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared254", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "capture", "limits": [50, 61]}
+{"key": "near_shared260", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared268", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "capture", "limits": [46, 57]}
+{"key": "near_shared276", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "capture", "limits": [44, 55]}
+{"key": "near_shared295", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared296", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "capture", "limits": [44, 55]}
+{"key": "near_shared344", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "capture", "limits": [50, 61]}
+{"key": "near_shared358", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "capture", "limits": [46, 57]}
+{"key": "near_shared395", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "capture", "limits": [45, 59]}
+{"key": "near_shared478", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 22, 25], "mode": "capture", "limits": [46, 57]}
+{"key": "near_shared524", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "capture", "limits": [50, 61]}
+{"key": "near_shared568", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "capture", "limits": [46, 57]}
+{"key": "near_shared603", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "capture", "limits": [46, 57]}
+{"key": "bridge_2_1", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "capture", "limits": [113, 123]}
+{"key": "bridge_2_17", "status": "dual", "bound": 667.0, "roots": [9, 13, 22], "mode": "capture", "limits": [123, 141]}
+{"key": "bridge_2_19", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "capture", "limits": [113, 123]}
+{"key": "bridge_2_25", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "capture", "limits": [113, 123]}
+{"key": "bridge_2_27", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "capture", "limits": [121, 138]}
+{"key": "bridge_2_28", "status": "dual", "bound": 667.0, "roots": [9, 13, 14, 20], "mode": "capture", "limits": [126, 140]}
+{"key": "bridge_2_38", "status": "dual", "bound": 670.0, "roots": [8, 9, 16, 20], "mode": "capture", "limits": [111, 135]}
+{"key": "bridge_2_39", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "capture", "limits": [121, 138]}
+{"key": "bridge_2_57", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "capture", "limits": [121, 138]}
+{"key": "bridge_2_69", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "capture", "limits": [121, 138]}
+{"key": "bridge_2_87", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "capture", "limits": [121, 138]}
+{"key": "bridge_2_180", "status": "dual", "bound": 667.0, "roots": [8, 16, 19], "mode": "capture", "limits": [109, 120]}
+{"key": "bridge_2_182", "status": "dual", "bound": 667.0, "roots": [8, 9, 16, 20], "mode": "capture", "limits": [111, 135]}
+{"key": "opening971", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "capture", "limits": [45, 55]}
+{"key": "base0", "status": "dual", "bound": 666.5, "roots": [2, 3, 24, 28], "mode": "relay", "limits": [32, 44]}
+{"key": "base1", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [44, 58]}
+{"key": "base2", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "relay", "limits": [44, 57]}
+{"key": "base3", "status": "dual", "bound": 667.0, "roots": [12, 14, 24, 26], "mode": "relay", "limits": [136, 154]}
+{"key": "base4", "status": "dual", "bound": 667.0, "roots": [2, 3, 4, 18, 29, 30], "mode": "relay", "limits": [48, 62]}
+{"key": "base5", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "relay", "limits": [32, 42]}
+{"key": "base6", "status": "dual", "bound": 667.0, "roots": [12, 13, 14, 15], "mode": "relay", "limits": [133, 154]}
+{"key": "within_first30", "status": "dual", "bound": 667.0, "roots": [0, 3, 19, 31], "mode": "relay", "limits": [40, 51]}
+{"key": "within_first285", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "relay", "limits": [47, 59]}
+{"key": "within_first66", "status": "dual", "bound": 675.330078125, "roots": [0, 1, 2, 3, 18, 22, 26, 30], "mode": "relay", "limits": [45, 66]}
+{"key": "within_first0", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "relay", "limits": [47, 59]}
+{"key": "within_first4", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "relay", "limits": [44, 57]}
+{"key": "within_first7", "status": "dual", "bound": 671.0, "roots": [1, 3, 23, 31], "mode": "relay", "limits": [38, 49]}
+{"key": "within_first8", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 29], "mode": "relay", "limits": [50, 60]}
+{"key": "within_first10", "status": "dual", "bound": 667.0, "roots": [0, 1, 18, 22], "mode": "relay", "limits": [48, 66]}
+{"key": "within_first12", "status": "dual", "bound": 669.0, "roots": [0, 3, 17, 29], "mode": "relay", "limits": [50, 70]}
+{"key": "within_first18", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "relay", "limits": [44, 57]}
+{"key": "within_first20", "status": "dual", "bound": 668.5, "roots": [0, 3, 19, 31], "mode": "relay", "limits": [40, 51]}
+{"key": "within_first21", "status": "dual", "bound": 672.0, "roots": [1, 3, 20, 28], "mode": "relay", "limits": [31, 44]}
+{"key": "within_first22", "status": "dual", "bound": 670.0, "roots": [2, 3, 26, 30], "mode": "relay", "limits": [44, 54]}
+{"key": "within_first32", "status": "dual", "bound": 670.0, "roots": [0, 3, 18, 30], "mode": "relay", "limits": [45, 66]}
+{"key": "within_first39", "status": "dual", "bound": 670.0, "roots": [0, 1, 16, 20], "mode": "relay", "limits": [30, 40]}
+{"key": "within_first41", "status": "dual", "bound": 667.0, "roots": [0, 2, 19, 27], "mode": "relay", "limits": [37, 51]}
+{"key": "within_first43", "status": "dual", "bound": 669.0, "roots": [0, 1, 16, 20], "mode": "relay", "limits": [30, 40]}
+{"key": "within_first53", "status": "dual", "bound": 674.0, "roots": [0, 1, 2, 3, 19, 23, 27, 31], "mode": "relay", "limits": [38, 49]}
+{"key": "within_first55", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "relay", "limits": [30, 40]}
+{"key": "within_first60", "status": "dual", "bound": 667.0, "roots": [1, 2, 21, 25], "mode": "relay", "limits": [47, 60]}
+{"key": "within_first62", "status": "dual", "bound": 671.0, "roots": [1, 3, 20, 28], "mode": "relay", "limits": [31, 44]}
+{"key": "within_first63", "status": "dual", "bound": 671.0, "roots": [0, 1, 16, 20], "mode": "relay", "limits": [30, 40]}
+{"key": "near_last701", "status": "dual", "bound": 671.0, "roots": [14, 24, 25], "mode": "relay", "limits": [134, 145]}
+{"key": "near_last905", "status": "dual", "bound": 671.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last1015", "status": "dual", "bound": 673.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last0", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last25", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last41", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "relay", "limits": [134, 145]}
+{"key": "near_last82", "status": "dual", "bound": 670.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_last225", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last274", "status": "dual", "bound": 667.0, "roots": [15, 28, 30], "mode": "relay", "limits": [154, 164]}
+{"key": "near_last397", "status": "dual", "bound": 671.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_last398", "status": "dual", "bound": 672.0, "roots": [12, 16, 17], "mode": "relay", "limits": [141, 154]}
+{"key": "near_last403", "status": "dual", "bound": 671.0, "roots": [12, 16, 17], "mode": "relay", "limits": [141, 154]}
+{"key": "near_last406", "status": "dual", "bound": 667.0, "roots": [14, 24, 25], "mode": "relay", "limits": [134, 145]}
+{"key": "near_last407", "status": "dual", "bound": 667.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_last416", "status": "dual", "bound": 671.0, "roots": [14, 24, 25], "mode": "relay", "limits": [134, 145]}
+{"key": "near_last424", "status": "dual", "bound": 671.0, "roots": [15, 28, 30], "mode": "relay", "limits": [154, 164]}
+{"key": "near_last432", "status": "dual", "bound": 670.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_last437", "status": "dual", "bound": 671.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_last451", "status": "dual", "bound": 671.0, "roots": [14, 24, 25], "mode": "relay", "limits": [134, 145]}
+{"key": "near_last454", "status": "dual", "bound": 669.0, "roots": [15, 28, 30], "mode": "relay", "limits": [154, 164]}
+{"key": "near_last455", "status": "dual", "bound": 667.0, "roots": [14, 24, 26], "mode": "relay", "limits": [136, 146]}
+{"key": "near_last457", "status": "dual", "bound": 671.0, "roots": [12, 16, 18], "mode": "relay", "limits": [145, 155]}
+{"key": "near_shared0", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared25", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared26", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "relay", "limits": [44, 55]}
+{"key": "near_shared29", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 30], "mode": "relay", "limits": [50, 61]}
+{"key": "near_shared35", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared36", "status": "dual", "bound": 667.0, "roots": [0, 1, 2, 3, 25, 26], "mode": "relay", "limits": [44, 55]}
+{"key": "near_shared84", "status": "dual", "bound": 668.0, "roots": [1, 3, 21, 30], "mode": "relay", "limits": [50, 61]}
+{"key": "near_shared225", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared250", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared254", "status": "dual", "bound": 668.0, "roots": [1, 3, 21, 30], "mode": "relay", "limits": [50, 61]}
+{"key": "near_shared260", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared268", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "relay", "limits": [46, 57]}
+{"key": "near_shared276", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "relay", "limits": [44, 55]}
+{"key": "near_shared295", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared296", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "relay", "limits": [44, 55]}
+{"key": "near_shared344", "status": "dual", "bound": 668.0, "roots": [1, 3, 21, 30], "mode": "relay", "limits": [50, 61]}
+{"key": "near_shared358", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 25], "mode": "relay", "limits": [46, 57]}
+{"key": "near_shared395", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "relay", "limits": [45, 59]}
+{"key": "near_shared478", "status": "dual", "bound": 672.0, "roots": [0, 1, 2, 3, 22, 25], "mode": "relay", "limits": [46, 57]}
+{"key": "near_shared524", "status": "dual", "bound": 672.0, "roots": [1, 3, 21, 30], "mode": "relay", "limits": [50, 61]}
+{"key": "near_shared568", "status": "dual", "bound": 671.0, "roots": [1, 2, 22, 25], "mode": "relay", "limits": [46, 57]}
+{"key": "near_shared603", "status": "dual", "bound": 672.0, "roots": [1, 2, 22, 25], "mode": "relay", "limits": [46, 57]}
+{"key": "bridge_2_1", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "relay", "limits": [113, 123]}
+{"key": "bridge_2_17", "status": "dual", "bound": 667.0, "roots": [9, 13, 22], "mode": "relay", "limits": [123, 141]}
+{"key": "bridge_2_19", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "relay", "limits": [113, 123]}
+{"key": "bridge_2_25", "status": "dual", "bound": 667.0, "roots": [8, 17, 18], "mode": "relay", "limits": [113, 123]}
+{"key": "bridge_2_27", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "relay", "limits": [121, 138]}
+{"key": "bridge_2_28", "status": "dual", "bound": 667.0, "roots": [9, 13, 14, 20], "mode": "relay", "limits": [126, 140]}
+{"key": "bridge_2_38", "status": "dual", "bound": 671.0, "roots": [8, 9, 16, 20], "mode": "relay", "limits": [111, 135]}
+{"key": "bridge_2_39", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "relay", "limits": [121, 138]}
+{"key": "bridge_2_57", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "relay", "limits": [121, 138]}
+{"key": "bridge_2_69", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "relay", "limits": [121, 138]}
+{"key": "bridge_2_87", "status": "dual", "bound": 667.0, "roots": [9, 13, 23], "mode": "relay", "limits": [121, 138]}
+{"key": "bridge_2_180", "status": "dual", "bound": 674.0, "roots": [8, 16, 19], "mode": "relay", "limits": [109, 120]}

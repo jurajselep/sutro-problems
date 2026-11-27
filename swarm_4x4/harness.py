@@ -104,24 +104,34 @@ def cmd_prepare(args: argparse.Namespace) -> None:
 def allocate_attempt(args: argparse.Namespace) -> Path:
     if not re.fullmatch(r"(lb|ub)_[a-z0-9_]+", args.lane) or not re.fullmatch(r"[a-z0-9_]+", args.slug):
         raise ValueError("Use lowercase letters, digits and underscores for lane and slug")
-    with open(LOCK_FILE, "a+") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        folder = prepare_attempt(args)
-    return folder
+    ATTEMPTS_DIR.mkdir(parents=True, exist_ok=True)
+    allocation = os.open(ATTEMPTS_DIR, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(allocation, fcntl.LOCK_EX)
+        if SNAPSHOTS_LOG.is_file() and SNAPSHOTS_LOG.stat().st_size:
+            return prepare_attempt(args)
+        with open(LOCK_FILE, "a+") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return prepare_attempt(args)
+    finally:
+        os.close(allocation)
 
 
 def prepare_attempt(args: argparse.Namespace) -> Path:
     aid = next_attempt_id()
     history = SNAPSHOTS_LOG.read_text().splitlines() if SNAPSHOTS_LOG.is_file() else []
     base_snapshot = json.loads(history[-1])["snapshot_id"] if history else None
+    # A published ledger row names a fully written immutable directory. Workers
+    # can copy it while verification of another proposal is in progress.
+    base = SNAPSHOTS_DIR / base_snapshot if base_snapshot else BEST_DIR
     folder = ATTEMPTS_DIR / f"attempt_{aid:04d}_{args.lane}_{args.slug}"
     cand = folder / "candidate"
     work = folder / "work"
     cand.mkdir(parents=True, exist_ok=False)
     work.mkdir(parents=True, exist_ok=False)
 
-    shutil.copy2(BEST_DIR / "best_4x4.ir", cand / "best_4x4.ir")
-    shutil.copytree(BEST_DIR / "lean", cand / "lean")
+    shutil.copy2(base / "best_4x4.ir", cand / "best_4x4.ir")
+    shutil.copytree(base / "lean", cand / "lean")
 
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)
 
@@ -258,6 +268,9 @@ def cmd_run_team(args: argparse.Namespace) -> int:
         except BlockingIOError:
             print("A team run is already active for this checkout", file=sys.stderr)
             return 1
+        # Populate the shared binary cache once, before entering worker sandboxes.
+        if shutil.which("rustc"):
+            subprocess.run([SWARM_DIR / "scripts" / "extremal-scan", "cases", "0"], check=True)
         print(f"Team {team_run}: {len(roles)} roles, up to {args.workers} active", flush=True)
         failed = False
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -307,6 +320,52 @@ def record_attempt(line: str, folder: Path) -> None:
 
 def beats_control(is_ub: bool, candidate: list[int], control: list[int]) -> bool:
     return max(candidate) < min(control) if is_ub else min(candidate) > max(control)
+
+
+def artifact_contents(path: Path) -> dict[Path, bytes]:
+    if path.is_file():
+        return {Path("."): path.read_bytes()}
+    if not path.is_dir():
+        raise FileNotFoundError(path)
+    return {p.relative_to(path): p.read_bytes() for p in path.rglob("*") if p.is_file()}
+
+
+def unchanged_proposal(candidate: Path, control: Path, relative: str, history: list[dict],
+                       base_id: str | None, side: str) -> str | None:
+    """Identify a zero-change proposal. A match can only reject, never certify a score."""
+    contents = artifact_contents(candidate)
+    if contents == artifact_contents(control):
+        return "current control"
+    base = next((s for s in reversed(history) if s["snapshot_id"] == base_id), None)
+    if not base or base["snapshot_id"] == history[-1]["snapshot_id"]:
+        return None
+    latest = history[-1]
+    score = f"{side}_score"
+    if base["evaluator_version"] != latest["evaluator_version"] or beats_control(
+        side == "ub", [base[score]], [latest[score]]
+    ):
+        return None
+    # A lower-bound module can import the generated upper-witness module. A changed
+    # IR therefore changes an input to the Lean build even for identical proof files.
+    if side == "lb" and hashlib.sha256((BEST_DIR / "best_4x4.ir").read_bytes()).hexdigest() != base["ir_sha256"]:
+        return None
+    prior = SNAPSHOTS_DIR / base_id / relative
+    if not prior.exists() or contents != artifact_contents(prior):
+        return None
+    # Check the historical tree and scoring sources against the snapshot commit before
+    # treating an older dispatch as unchanged. An unavailable commit takes the normal path.
+    project = SWARM_DIR / "lean_proj"
+    watched = [prior, EVALUATOR, EVALUATOR.parent / "golden_hashes.json", REPO_ROOT / "matmul" / "__init__.py",
+               REPO_ROOT / "matmul" / "matmul.py", SWARM_DIR / "scripts" / "ir_to_lean.py", project / "lean-toolchain",
+               project / "lakefile.toml", project / "lakefile.lean", project / "lake-manifest.json",
+               project / "Matmul4x4.lean", project / "Matmul4x4" / "Locked"]
+    check = subprocess.run(["git", "diff", "--quiet", base["git_commit"], "--", *watched],
+                           cwd=REPO_ROOT, capture_output=True)
+    if check.returncode:
+        return None
+    extra = subprocess.run(["git", "ls-files", "--others", "-z", "--", *watched],
+                           cwd=REPO_ROOT, capture_output=True)
+    return base_id if extra.returncode == 0 and not extra.stdout else None
 
 
 def git_autocommit(msg: str, paths: list[Path]) -> str:
@@ -380,7 +439,11 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             else:
                 cand_lean = shutil.copytree(cand_lean, Path(frozen) / "lean")
                 cand_ir = ctrl_ir
-            for rep in range(K):
+            match = unchanged_proposal(
+                cand_ir if is_ub else cand_lean, ctrl_ir if is_ub else ctrl_lean,
+                "best_4x4.ir" if is_ub else "lean", history, meta.get("base_snapshot"), mode,
+            )
+            for rep in range(0 if match else K):
                 order = [("ctrl", ctrl_ir, ctrl_lean), ("cand", cand_ir, cand_lean)]
                 if rep % 2 == 1:
                     order.reverse()
@@ -397,6 +460,13 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=REJECT_GATE | reason={reason}"
             record_attempt(line, folder)
             print(json.dumps({"decision": "REJECT", "reason": reason}))
+            return
+
+        if match:
+            reason = f"Frozen {mode} proposal is byte-identical to {match}. Scoring skipped."
+            record_attempt(f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | "
+                           f"decision=REJECT_UNCHANGED | reason={reason}", folder)
+            print(json.dumps({"decision": "REJECT_UNCHANGED", "reason": reason}))
             return
 
         # 3. Verify zero control drift (A/A band = 0)
@@ -552,6 +622,18 @@ def cmd_selftest(_args: argparse.Namespace) -> None:
     # 2e. Deliberately broken UB and LB artifacts MUST be rejected
     with tempfile.TemporaryDirectory(prefix="selftest_") as tmp:
         tdir = Path(tmp)
+        baseline_tree = tdir / "baseline_tree"
+        (baseline_tree / "Proofs").mkdir(parents=True)
+        (baseline_tree / "LowerBound.lean").write_text("import Proofs.Lemma\n")
+        (baseline_tree / "Proofs" / "Lemma.lean").write_text("-- old\n")
+        candidate_tree = shutil.copytree(baseline_tree, tdir / "candidate_tree")
+        assert unchanged_proposal(candidate_tree, baseline_tree, "lean", [], None, "lb") == "current control"
+        (candidate_tree / "Proofs" / "Lemma.lean").write_text("-- new\n")
+        assert unchanged_proposal(candidate_tree, baseline_tree, "lean", [], None, "lb") is None
+        (candidate_tree / "Proofs" / "Lemma.lean").unlink()
+        (candidate_tree / "Proofs" / "Renamed.lean").write_text("-- old\n")
+        assert unchanged_proposal(candidate_tree, baseline_tree, "lean", [], None, "lb") is None
+        print("[PASS] Exact proposal comparison detects changed and renamed proof dependencies.")
         good_ir = (REPO_ROOT / "matmul" / "submissions" / "best_667.ir").read_text(encoding="utf-8")
         broken_irs = {
             "wrong_op": good_ir.replace("add 34,1,4", "sub 34,1,4", 1),

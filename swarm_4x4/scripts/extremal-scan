@@ -1,0 +1,22 @@
+#!/bin/sh
+# Each concurrent worker can reuse an optimized binary for this source/toolchain.
+set -eu
+umask 077
+src=$(dirname "$(readlink -f "$0")")/extremal_scan.rs
+cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/sutro-4x4/extremal-scan
+mkdir -p "$cache"
+key=$({ rustc -vV; cat "$src"; } | sha256sum | cut -d ' ' -f 1)
+bin="$cache/$key"
+if [ ! -x "$bin" ]; then
+    (
+        flock -x 9
+        if [ ! -x "$bin" ]; then
+            tmp=$(mktemp "$cache/build.XXXXXXXX")
+            trap 'rm -f "$tmp"' EXIT
+            rustc --edition=2021 -C opt-level=3 "$src" -o "$tmp"
+            chmod 700 "$tmp"
+            mv "$tmp" "$bin"
+        fi
+    ) 9>"$cache/$key.lock"
+fi
+exec "$bin" "$@"

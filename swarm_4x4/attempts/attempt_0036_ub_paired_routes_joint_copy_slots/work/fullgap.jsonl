@@ -1,0 +1,19 @@
+{"key": "base0", "status": "dual", "bound": 667.0, "roots": [2, 3, 24, 28], "mode": "fullgap", "limits": [32, 44]}
+{"key": "base1", "status": "dual", "bound": 667.0, "roots": [3, 29, 30], "mode": "fullgap", "limits": [44, 58]}
+{"key": "base2", "status": "dual", "bound": 667.0, "roots": [2, 25, 26], "mode": "fullgap", "limits": [44, 57]}
+{"key": "base3", "status": "dual", "bound": 667.0, "roots": [12, 14, 24, 26], "mode": "fullgap", "limits": [136, 154]}
+{"key": "base5", "status": "dual", "bound": 667.0, "roots": [0, 1, 16, 20], "mode": "fullgap", "limits": [32, 42]}
+{"key": "base6", "status": "dual", "bound": 667.0, "roots": [12, 13, 14, 15], "mode": "fullgap", "limits": [133, 154]}
+{"key": "within_first30", "status": "dual", "bound": 667.0, "roots": [0, 3, 19, 31], "mode": "fullgap", "limits": [40, 51]}
+{"key": "within_first285", "status": "dual", "bound": 666.5, "roots": [2, 3, 25, 29], "mode": "fullgap", "limits": [47, 59]}
+{"key": "within_first0", "status": "dual", "bound": 667.0, "roots": [2, 3, 25, 29], "mode": "fullgap", "limits": [47, 59]}
+{"key": "within_first4", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "fullgap", "limits": [44, 57]}
+{"key": "within_first7", "status": "dual", "bound": 667.0, "roots": [1, 3, 23, 31], "mode": "fullgap", "limits": [38, 49]}
+{"key": "within_first8", "status": "dual", "bound": 667.0, "roots": [1, 3, 21, 29], "mode": "fullgap", "limits": [50, 60]}
+{"key": "within_first10", "status": "dual", "bound": 667.0, "roots": [0, 1, 18, 22], "mode": "fullgap", "limits": [48, 66]}
+{"key": "within_first12", "status": "dual", "bound": 667.0, "roots": [0, 3, 17, 29], "mode": "fullgap", "limits": [50, 70]}
+{"key": "within_first18", "status": "dual", "bound": 667.0, "roots": [1, 2, 22, 26], "mode": "fullgap", "limits": [44, 57]}
+{"key": "within_first20", "status": "dual", "bound": 667.0, "roots": [0, 3, 19, 31], "mode": "fullgap", "limits": [40, 51]}
+{"key": "within_first21", "status": "dual", "bound": 667.0, "roots": [1, 3, 20, 28], "mode": "fullgap", "limits": [31, 44]}
+{"key": "within_first22", "status": "dual", "bound": 667.0, "roots": [2, 3, 26, 30], "mode": "fullgap", "limits": [44, 54]}
+{"key": "within_first32", "status": "dual", "bound": 667.0, "roots": [0, 3, 18, 30], "mode": "fullgap", "limits": [45, 66]}
