@@ -1,0 +1,47 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 384.993778,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "2f8022e551725d8aa435b92f5813da4e799a30a58d13a58ef8f215906c26c4bd",
+  "reference_sha256": "148c89a630e373c7b8b610659bd11a10df6cdc9521ec800849e0aad36d4db8e1",
+  "caps": {
+    "437": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_median_ms": 2.849395,
+      "binary_median_ms": 0.975493,
+      "launcher_median_ms": 16.514969
+    },
+    "438": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_median_ms": 4.062537,
+      "binary_median_ms": 0.983187,
+      "launcher_median_ms": 16.934839
+    },
+    "439": {
+      "rows": 10,
+      "rows_sha256": "3c8c7e6c91a1a8b1d5847344e8ea7f7eb237a1a95df82bb321ba71bda9525b5c",
+      "reference_median_ms": 21.682428,
+      "binary_median_ms": 1.042271,
+      "launcher_median_ms": 16.759586
+    },
+    "440": {
+      "rows": 223,
+      "rows_sha256": "df94f4b2549b252ffcedb10bbe13dfb9c799ac1e7b51c2cb34ee73cd6ab2981f",
+      "reference_median_ms": 191.891661,
+      "binary_median_ms": 1.184545,
+      "launcher_median_ms": 16.943798
+    },
+    "441": {
+      "rows": 2169,
+      "rows_sha256": "4c79dc7961329422d5aebc115497fe76921d0b37770b3272c8bcb210867d095b",
+      "reference_median_ms": 2092.352293,
+      "binary_median_ms": 2.163227,
+      "launcher_median_ms": 18.344117
+    }
+  }
+}

@@ -3,9 +3,15 @@
 set -eu
 umask 077
 directory=$(dirname "$(readlink -f "$0")")
+print_binary=false
+if [ "${1:-}" = "--print-binary" ]; then
+    print_binary=true
+    shift
+fi
 case ${1:-} in
     count|batch) src=$directory/extremal_batch.rs ;;
-    --help|-h) printf '%s\n' 'For counts, use extremal-scan count CAP [FLAGS...] or pipe CAP/flag lines to extremal-scan batch.'; src=$directory/extremal_scan.rs ;;
+    joint-reserve) src=$directory/joint_reserve.rs ;;
+    --help|-h) printf '%s\n' 'For counts, use extremal-scan count CAP [FLAGS...] or pipe CAP/flag lines to extremal-scan batch.' 'For the joint 14-counter projection, use extremal-scan joint-reserve count CAP or joint-reserve cases CAP.'; src=$directory/extremal_scan.rs ;;
     *) src=$directory/extremal_scan.rs ;;
 esac
 cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/sutro-4x4/extremal-scan
@@ -23,5 +29,9 @@ if [ ! -x "$bin" ]; then
             mv "$tmp" "$bin"
         fi
     ) 9>"$cache/$key.lock"
+fi
+if [ "$print_binary" = true ]; then
+    printf '%s\n' "$bin"
+    exit 0
 fi
 exec "$bin" "$@"

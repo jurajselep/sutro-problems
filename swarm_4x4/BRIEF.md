@@ -108,3 +108,13 @@ done | swarm_4x4/scripts/extremal-scan batch
 The counts are 0, 0 and 29. The optional saturation flag enumerates every admissible operand-cover size for a projected row. Compare distinct parent rows when comparing counts across that flag. A surviving row describes aggregate read counts. Only a fully scored program supplies an upper bound. Source and reference-check measurements for these flags are in [the joint-tier benchmark](scripts/extremal_joint_benchmark.json).
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
+
+For the combined residency and cancellation constraints in attempts 80 and 89, use the joint Rust scan. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
+
+```sh
+joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
+"$joint_scan" joint-reserve cases 439
+"$joint_scan" joint-reserve count 440
+```
+
+Complete row sets agreed with the independent CP-SAT model at caps 437 through 441. The counts were 0, 0, 10, 223 and 2,169. At cap 440, emitting all rows took a median 1.18 ms including Rust process startup, 16.94 ms through the resolving launcher, and 191.89 ms with CP-SAT already imported. Compiling and resolving from an empty cache took 385 ms on the measured core. These timings cover the finite experiment. The evaluator separately checks universal claims in Lean. Reproduce from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Measured timings and result hashes](scripts/joint_reserve_benchmark.json)
