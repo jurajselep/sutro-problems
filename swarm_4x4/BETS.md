@@ -124,7 +124,7 @@ EXPECTED    LB jump +3 standalone (`+1` to `+3` extra on top of LB-5 + LB-6 -> `
 PROBE       Verified zero violations across all 13 benchmark & adversarial circuits (`min slack +26`).
 KILL RULE   Stop if segment Rank-Nullity plumbing exceeds 450 LOC.
 OWNER       lane lb_loomis_whitney (`attempt_0014`)
-STATUS      funded
+STATUS      kept (LB: 363 -> 366 standalone in snapshot snap_0014_7bf91daf_080e097c; exports lw_tier4_a4_ge_95, lw_tier4_a3_ge_93, lw_tier1_a3_ge_108 for Wave 4 integration)
 
 BET UB-7    From-Scratch Global Multi-Topology Synthesis + C++20 Parallel Tempering Basin Escape + Exact `2t-1` MIP Polish
 BOTTLENECK  All prior UB searches explored neighborhoods of `best_667` or fixed copy-routing graphs; global constructive synthesis across distinct `(2x2 snake, Gray-k, balanced-tree-native, early-B-death)` topologies + multi-temperature replica-exchange Parallel Tempering remains open.
