@@ -88,7 +88,7 @@ EXPECTED    LB jump +61 units (`302 -> 363`) with probability 0.90
 PROBE       Verified exact MILP minimum `220` + `93` + `50` = `363` and checked `4*N_S + M_S >= 4*(32-S)` on `best_667.ir` (all 6 tiers pass with margin).
 KILL RULE   Ship `357` (`+55`) immediately if Part B (`+6`) exceeds 120 lines; otherwise ship full `363`.
 OWNER       lane lb_4use_amp (`attempt_0010`)
-STATUS      funded
+STATUS      kept (LB: 302 -> 363 in snapshot snap_0010_7bf91daf_d017dd4c)
 
 BET UB-6    Local 1-Block (`63`-mul) & 2-Block (`62`-mul) Strassen-Winograd / Waksman Hybrids + Deep 8-Worker Wide-Band & Half-Program Unison CP-SAT
 BOTTLENECK  All classical 64-mul local/panel/relay searches (`4.55B` physical SA evals + `5,113` MILP panels) hit a hard floor at `667`; local late-row partial rank-reduction hybrids and wide-band (`band=32` / 65-op free-order) multi-worker CDCL CP-SAT with `obj <= 666` remain untested.
@@ -97,7 +97,43 @@ EXPECTED    Either `< 667` breakthrough OR formal CP-SAT `INFEASIBLE` (`>= 667` 
 PROBE       Calibrate warm-start at `667` in `<0.2s`, score hybrid families, and run 120s of 16-core (`2 x 8` workers) `< 667` CP-SAT.
 KILL RULE   Stop after 165s wall clock if hybrids score `> 667` and wide-band/half-program CP-SAT proves `INFEASIBLE` or hits `667`.
 OWNER       lane ub_hybrid_cpsat (`attempt_0011`)
+STATUS      killed (667 vs 667 across 1,659 algebraic hybrids [best 63-mul=744, 62-mul=781] + >3.1M CP-SAT branches; band=0 + 15^16 trees proved INFEASIBLE <= 666 in 1.561s)
+
+BET LB-5    Input-Arrival Cutwidth & Dormant-Output Coupling (`R_{>4} >= 48, R_{>9} >= 34, R_{>16} >= 20`) in Lean 4
+BOTTLENECK  `LB=363` LP sets `R_{>4}=40, R_{>9}=30, R_{>16}=16` (`best_667` has `104, 67, 38`), pretending `32-S` inputs and `16-S` outputs never coexist above `S`.
+MECHANISM   Prove in `Proofs/Cutwidth.lean` using stopping time `tau(m)` (`|U(tau)| in {m, m+1}`) and degree-1 multiplicative annihilation (`lOfPoly prod = vZero`) that `|L(tau)| >= u + |kf(U)| + mfpq(p_clean)` (`>= 21, 22` at `m=1`, plus `m=12` / multi-cut), giving `R_{>4} >= 44..48, R_{>9} >= 34, R_{>16} >= 20`.
+EXPECTED    LB jump +8 to +11 units (`363 -> 371..374` standalone; stacks orthogonally with LB-6!) with probability 0.90
+PROBE       Verified zero violations across all 13 benchmark & adversarial circuits (`min slack +18..+56`).
+KILL RULE   Ship `m=1` (`+8` pts, `LB=371`) immediately if `m=12` (`+3` pts) exceeds 150 extra LOC.
+OWNER       lane lb_cutwidth (`attempt_0012`)
 STATUS      funded
+
+BET LB-6    Dual-Threshold (`d=4,6`) Plotkin + `R_ext` & 4-per-Base Rank-2 Cluster on `CreationLog` (`QNZ_0+QNZ_1 >= 105..106`) in Lean 4
+BOTTLENECK  `LB=363` proves `QNZ_0=62, QNZ_1=31` (`sum=93`, vs `161` in `best_667` and `108` coding-theoretic ceiling) because `SpaceTime.lean` only split `ImDim` at `d=2` and `d=4`, ignoring `d=6` (`isH7`) and rank-2 (`ImDim=16`) 4-per-base clustering.
+MECHANISM   Prove in `Proofs/CreationCluster.lean` on `ValidCreationLog`: `d=4` and `d=6` F_16 Plotkin bounds (`4|B34| + 2*TypeS_{>=5} >= 60`, `6|M56| + 8*BB + 4*BM_BH + 2*LM_LH >= 60`) + `R_ext` linear-independence span + rank-2 (`ImDim >= 16` for non-collinear/co-row pairs) 4-per-grandparent cap on 2-step `Out_LM/Out_LH` chains, yielding `QNZ_0 + QNZ_1 >= 105..106` (`QNZ_0 >= 70, QNZ_1 >= 35`).
+EXPECTED    LB jump +12 to +13 units (`363 -> 375` standalone; `+23` combined with LB-5 -> `386+`!) with probability 0.85
+PROBE       Exact MILP over all `b_case in 1..4` proves `QNZ_0+QNZ_1 >= 105..106`; zero violations on all 13 circuits (`min slack +63`).
+KILL RULE   Ship `R_ext` + `d=4,6` Plotkin (`QNZ_0+QNZ_1 >= 96`) if 2-step rank-2 cluster takes >300 LOC; otherwise ship full `105+`.
+OWNER       lane lb_creation_cluster (`attempt_0013`)
+STATUS      funded
+
+BET LB-7    Exterior Loomis-Whitney (`dim(C ∩ Λ²(U)) <= floor(floor(d/4)^2 / 4)`) + `[7,9]` Deduplicated Output-Finalization in Lean 4
+BOTTLENECK  `LB=363` LP sets `M_4 = 0, QNZ_4 = 0, N_4 = 28` (`best_667` has `M_4=58, QNZ_4=16`), pretending 16 outputs can be finalized inside `1..4` with zero quadratic spills and zero `.mul` reads above 4.
+MECHANISM   Prove in `Proofs/LoomisWhitney.lean` the 30-line Exterior Loomis-Whitney bound (`4a + 4b <= d => dim(C_0) <= a*b`) and apply Rank-Nullity across `[0, w_7]` and `[w_7+1, T)` with unwritten `.mul` deduplication (`FourUse.lean`) to establish `3*N_4 + M_4 + 4*QNZ_4 >= 94` (and `S=1` counterpart `3*N_1 + M_1 + 4*QNZ_1 >= 108`).
+EXPECTED    LB jump +3 standalone (`+1` to `+3` extra on top of LB-5 + LB-6 -> `387+`) with probability 0.80
+PROBE       Verified zero violations across all 13 benchmark & adversarial circuits (`min slack +26`).
+KILL RULE   Stop if segment Rank-Nullity plumbing exceeds 450 LOC.
+OWNER       lane lb_loomis_whitney (`attempt_0014`)
+STATUS      funded
+
+BET UB-7    From-Scratch Global Multi-Topology Synthesis + C++20 Parallel Tempering Basin Escape + Exact `2t-1` MIP Polish
+BOTTLENECK  All prior UB searches explored neighborhoods of `best_667` or fixed copy-routing graphs; global constructive synthesis across distinct `(2x2 snake, Gray-k, balanced-tree-native, early-B-death)` topologies + multi-temperature replica-exchange Parallel Tempering remains open.
+MECHANISM   Synthesize diverse classical 64-mul contraction + dynamic-copy seeds from scratch (not derived from `best_667`), run 8-replica C++20 Parallel Tempering (`phys_pt.cpp`) with replica-exchange swaps, variable `K` split/coalesce, and `(2+2)` tree mutations, then polish top non-isomorphic basins with exact `2t-1` HiGHS MILP + Unison CP-SAT.
+EXPECTED    Either `< 667` discovery in a new topological basin OR independent convergence to `667` from scratch confirming global floor!
+PROBE       Verify from-scratch synthesis reaches `<= 670` without seeding `best_667`, then run 120s PT + MIP polish.
+KILL RULE   Stop after 150s wall-clock if from-scratch PT + exact MIP polish converges to `>= 667`.
+OWNER       lane ub_constructive_pt (`attempt_0015`)
+STATUS      killed (667 vs 667; de-novo 0-seed PT + MILP/CP-SAT reached 678 in `fam_outer_k` [mul=239, exit=54, 6 balanced trees], 687 in `fam_col_hybrid`, 690 in `fam_greedy_lookahead` across 22.98M PT evals)
 ```
 
 ## Not Funded: Closed by Measurement (Step 3d)

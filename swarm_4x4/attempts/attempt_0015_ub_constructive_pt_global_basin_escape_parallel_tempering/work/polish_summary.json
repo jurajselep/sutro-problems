@@ -1,0 +1,273 @@
+{
+  "wall_seconds": 35.047,
+  "workers": 6,
+  "basins_polished": 24,
+  "best_denovo_polished_score": 678,
+  "best_denovo_family": "fam_outer_k",
+  "best_denovo_file": "basin_02_fam_outer_k_sc691_cp22_bal6_dA8_dB8.ir",
+  "promoted_candidate_lt_667": false,
+  "family_bests": {
+    "fam_outer_k": {
+      "pt_best": 682,
+      "polished_best": 678,
+      "count": 5
+    },
+    "fam_col_hybrid": {
+      "pt_best": 688,
+      "polished_best": 687,
+      "count": 4
+    },
+    "fam_greedy_lookahead": {
+      "pt_best": 691,
+      "polished_best": 690,
+      "count": 10
+    },
+    "fam_morton_2x2": {
+      "pt_best": 734,
+      "polished_best": 734,
+      "count": 5
+    }
+  },
+  "basins": [
+    {
+      "file": "basin_02_fam_outer_k_sc691_cp22_bal6_dA8_dB8.ir",
+      "family": "fam_outer_k",
+      "pt_score": 691,
+      "milp_score": 680,
+      "tree_milp_score": 678,
+      "polished_score": 678,
+      "gain": 13,
+      "elapsed_s": 7.642
+    },
+    {
+      "file": "basin_00_fam_outer_k_sc682_cp23_bal5_dA8_dB8.ir",
+      "family": "fam_outer_k",
+      "pt_score": 682,
+      "milp_score": 681,
+      "tree_milp_score": 681,
+      "polished_score": 681,
+      "gain": 1,
+      "elapsed_s": 7.529
+    },
+    {
+      "file": "basin_01_fam_col_hybrid_sc688_cp18_bal1_dA0_dB8.ir",
+      "family": "fam_col_hybrid",
+      "pt_score": 688,
+      "milp_score": 688,
+      "tree_milp_score": 687,
+      "polished_score": 687,
+      "gain": 1,
+      "elapsed_s": 7.199
+    },
+    {
+      "file": "basin_03_fam_greedy_lookahead_sc691_cp13_bal5_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 691,
+      "milp_score": 690,
+      "tree_milp_score": 690,
+      "polished_score": 690,
+      "gain": 1,
+      "elapsed_s": 7.039
+    },
+    {
+      "file": "basin_04_fam_greedy_lookahead_sc695_cp12_bal6_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 695,
+      "milp_score": 694,
+      "tree_milp_score": 691,
+      "polished_score": 691,
+      "gain": 4,
+      "elapsed_s": 7.095
+    },
+    {
+      "file": "basin_05_fam_outer_k_sc697_cp23_bal11_dA8_dB8.ir",
+      "family": "fam_outer_k",
+      "pt_score": 697,
+      "milp_score": 697,
+      "tree_milp_score": 691,
+      "polished_score": 691,
+      "gain": 6,
+      "elapsed_s": 8.757
+    },
+    {
+      "file": "basin_06_fam_greedy_lookahead_sc699_cp12_bal2_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 6.988
+    },
+    {
+      "file": "basin_07_fam_greedy_lookahead_sc699_cp12_bal2_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 6.996
+    },
+    {
+      "file": "basin_08_fam_greedy_lookahead_sc699_cp12_bal3_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 7.049
+    },
+    {
+      "file": "basin_09_fam_greedy_lookahead_sc699_cp12_bal3_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 6.996
+    },
+    {
+      "file": "basin_10_fam_greedy_lookahead_sc699_cp12_bal3_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 6.959
+    },
+    {
+      "file": "basin_11_fam_greedy_lookahead_sc699_cp12_bal4_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 692,
+      "tree_milp_score": 692,
+      "polished_score": 692,
+      "gain": 7,
+      "elapsed_s": 7.073
+    },
+    {
+      "file": "basin_14_fam_outer_k_sc701_cp17_bal7_dA8_dB8.ir",
+      "family": "fam_outer_k",
+      "pt_score": 701,
+      "milp_score": 696,
+      "tree_milp_score": 693,
+      "polished_score": 693,
+      "gain": 8,
+      "elapsed_s": 7.202
+    },
+    {
+      "file": "basin_13_fam_greedy_lookahead_sc699_cp13_bal2_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 695,
+      "tree_milp_score": 694,
+      "polished_score": 694,
+      "gain": 5,
+      "elapsed_s": 7.086
+    },
+    {
+      "file": "basin_12_fam_greedy_lookahead_sc699_cp13_bal5_dA8_dB0.ir",
+      "family": "fam_greedy_lookahead",
+      "pt_score": 699,
+      "milp_score": 698,
+      "tree_milp_score": 696,
+      "polished_score": 696,
+      "gain": 3,
+      "elapsed_s": 7.052
+    },
+    {
+      "file": "basin_18_fam_outer_k_sc741_cp24_bal13_dA8_dB8.ir",
+      "family": "fam_outer_k",
+      "pt_score": 741,
+      "milp_score": 741,
+      "tree_milp_score": 733,
+      "polished_score": 733,
+      "gain": 8,
+      "elapsed_s": 7.636
+    },
+    {
+      "file": "basin_15_fam_morton_2x2_sc734_cp15_bal6_dA5_dB6.ir",
+      "family": "fam_morton_2x2",
+      "pt_score": 734,
+      "milp_score": 734,
+      "tree_milp_score": 734,
+      "polished_score": 734,
+      "gain": 0,
+      "elapsed_s": 7.264
+    },
+    {
+      "file": "basin_17_fam_col_hybrid_sc739_cp21_bal2_dA8_dB0.ir",
+      "family": "fam_col_hybrid",
+      "pt_score": 739,
+      "milp_score": 739,
+      "tree_milp_score": 736,
+      "polished_score": 736,
+      "gain": 3,
+      "elapsed_s": 6.917
+    },
+    {
+      "file": "basin_21_fam_morton_2x2_sc746_cp30_bal10_dA0_dB8.ir",
+      "family": "fam_morton_2x2",
+      "pt_score": 746,
+      "milp_score": 739,
+      "tree_milp_score": 737,
+      "polished_score": 737,
+      "gain": 9,
+      "elapsed_s": 7.138
+    },
+    {
+      "file": "basin_19_fam_morton_2x2_sc742_cp26_bal6_dA8_dB0.ir",
+      "family": "fam_morton_2x2",
+      "pt_score": 742,
+      "milp_score": 742,
+      "tree_milp_score": 738,
+      "polished_score": 738,
+      "gain": 4,
+      "elapsed_s": 7.385
+    },
+    {
+      "file": "basin_16_fam_col_hybrid_sc739_cp17_bal0_dA4_dB4.ir",
+      "family": "fam_col_hybrid",
+      "pt_score": 739,
+      "milp_score": 739,
+      "tree_milp_score": 739,
+      "polished_score": 739,
+      "gain": 0,
+      "elapsed_s": 7.046
+    },
+    {
+      "file": "basin_20_fam_col_hybrid_sc742_cp26_bal8_dA0_dB8.ir",
+      "family": "fam_col_hybrid",
+      "pt_score": 742,
+      "milp_score": 742,
+      "tree_milp_score": 741,
+      "polished_score": 741,
+      "gain": 1,
+      "elapsed_s": 6.997
+    },
+    {
+      "file": "basin_22_fam_morton_2x2_sc753_cp26_bal4_dA0_dB8.ir",
+      "family": "fam_morton_2x2",
+      "pt_score": 753,
+      "milp_score": 747,
+      "tree_milp_score": 746,
+      "polished_score": 746,
+      "gain": 7,
+      "elapsed_s": 7.23
+    },
+    {
+      "file": "basin_23_fam_morton_2x2_sc762_cp21_bal12_dA0_dB8.ir",
+      "family": "fam_morton_2x2",
+      "pt_score": 762,
+      "milp_score": 760,
+      "tree_milp_score": 757,
+      "polished_score": 757,
+      "gain": 5,
+      "elapsed_s": 7.489
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "hybrids": {
+    "H1_63mul_1blk": {
+      "tested": 672,
+      "best_score": 744,
+      "ops": 142,
+      "breakdown": "63 mul, 52 add, 7 sub, 20 copy",
+      "best_variant": "H1_63m_r23_k30_j12_after_cls_sb0"
+    },
+    "H2_62mul_sharedAB": {
+      "tested": 960,
+      "best_score": 781,
+      "ops": 145,
+      "breakdown": "62 mul, 55 add, 11 sub, 17 copy",
+      "best_variant": "H2_62m_r23_k02_j01_a00_only_after_cls"
+    },
+    "H3_60mul_4blk": {
+      "tested": 12,
+      "best_score": 887,
+      "ops": 158,
+      "breakdown": "60 mul, 62 add, 22 sub, 14 copy",
+      "best_variant": "H3_60m_k12_03_r23_sa1"
+    },
+    "H4_winograd68_quad": {
+      "tested": 13,
+      "best_score": 800,
+      "ops": 149,
+      "breakdown": "63 mul, 54 add, 12 sub, 20 copy",
+      "best_variant": "H4_win68_3col_63m_k01_st1"
+    },
+    "H5_49mul_2level": {
+      "tested": 2,
+      "best_score": 1547,
+      "ops": 214,
+      "breakdown": "49 mul, 88 add, 77 sub, 0 copy",
+      "best_variant": "H5_49m_2level_stage0"
+    }
+  },
+  "warmstart": {
+    "score": 667,
+    "cpsat_wall_s": 0.2604,
+    "total_wall_s": 0.2931,
+    "status": "FEASIBLE"
+  },
+  "half_program_certs": [
+    {
+      "elite": "best_667_K20",
+      "window": "[0:65]",
+      "mode": "tier<=6_ub667_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 3.514,
+      "branches": 75123,
+      "conflicts": 11207
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[33:98]",
+      "mode": "tier<=6_ub667_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 3.514,
+      "branches": 61396,
+      "conflicts": 479
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[67:132]",
+      "mode": "tier<=6_ub667_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 3.513,
+      "branches": 79072,
+      "conflicts": 13938
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[0:65]",
+      "mode": "tier<=7_ub666_free65_fixedDAG",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.516,
+      "branches": 116712,
+      "conflicts": 36020
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[0:65]",
+      "mode": "tier<=7_ub666_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.517,
+      "branches": 64101,
+      "conflicts": 192
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[33:98]",
+      "mode": "tier<=7_ub666_free65_fixedDAG",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.514,
+      "branches": 96445,
+      "conflicts": 21813
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[33:98]",
+      "mode": "tier<=7_ub666_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.514,
+      "branches": 63983,
+      "conflicts": 81
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[67:132]",
+      "mode": "tier<=7_ub666_free65_fixedDAG",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.514,
+      "branches": 101507,
+      "conflicts": 30159
+    },
+    {
+      "elite": "best_667_K20",
+      "window": "[67:132]",
+      "mode": "tier<=7_ub666_free65+15trees",
+      "status": "UNKNOWN",
+      "score": null,
+      "max_addr": null,
+      "wall_s": 4.543,
+      "branches": 62057,
+      "conflicts": 357
+    }
+  ],
+  "wide_band": [
+    {
+      "elite": "best_667_K20",
+      "orig_score": 667,
+      "K": 20,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.432,
+      "branches": 77646,
+      "conflicts": 85
+    },
+    {
+      "elite": "transpose_best_667_K20",
+      "orig_score": 667,
+      "K": 20,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.426,
+      "branches": 261350,
+      "conflicts": 114114
+    },
+    {
+      "elite": "a0007_pool_cand_01_K20",
+      "orig_score": 667,
+      "K": 20,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.422,
+      "branches": 131303,
+      "conflicts": 39919
+    },
+    {
+      "elite": "div_seed_02_667_a07_pool_cand_00_667_K20",
+      "orig_score": 667,
+      "K": 20,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.416,
+      "branches": 77577,
+      "conflicts": 78
+    },
+    {
+      "elite": "div_seed_05_667_a07_pool_cand_03_667_K20",
+      "orig_score": 667,
+      "K": 20,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.408,
+      "branches": 116441,
+      "conflicts": 27433
+    },
+    {
+      "elite": "a0009_seed_13_667_s2_02_splitSuf_a07_pool_cand_00_667_v2_r2__K21",
+      "orig_score": 667,
+      "K": 21,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.399,
+      "branches": 78414,
+      "conflicts": 138
+    },
+    {
+      "elite": "a0009_seed_15_668_s2_04_coal_best667_c97_full_K19",
+      "orig_score": 668,
+      "K": 19,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.394,
+      "branches": 201766,
+      "conflicts": 37433
+    },
+    {
+      "elite": "split_B01_K22",
+      "orig_score": 672,
+      "K": 22,
+      "status": "UNKNOWN",
+      "score": null,
+      "wall_s": 5.335,
+      "branches": 78880,
+      "conflicts": 70
+    }
+  ],
+  "p01_tier6_ub667_check": {
+    "status": "UNKNOWN",
+    "score": null,
+    "max_addr": null,
+    "wall_s": 4.02,
+    "branches": 118559,
+    "conflicts": 34780
+  },
+  "total_wall_s": 88.03,
+  "final_candidate_score": 667,
+  "formal_infeasible_certificates": [
+    {
+      "model": "best_667_band0_15trees_ub666",
+      "status": "INFEASIBLE",
+      "wall_s": 1.561,
+      "branches": 32988,
+      "conflicts": 1198
+    }
+  ]
+}

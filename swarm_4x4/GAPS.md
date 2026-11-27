@@ -1,7 +1,7 @@
 # Measured Gap Table (`GAPS.md`)
 
-**Date:** 2026-11-25  
-**Current Interval:** `[LB = 302, UB = 667]` (total interval gap = `365`, snapshot `snap_0006_7bf91daf_72a5f091`; Wave 3 targeting `LB = 363` in `attempt_0010` and `UB < 667` in `attempt_0011`)
+**Date:** 2026-11-27  
+**Current Interval:** `[LB = 363, UB = 667]` (total interval gap = `304`, snapshot `snap_0010_7bf91daf_d017dd4c`; Wave 4 targeting `LB = 400+` in Lean 4 and global constructive UB basin-escape)
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 
@@ -10,7 +10,7 @@ Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 
 | Stage | Current Cost (`best_667`) | Measured / Combinatorial Floor | Stage Gap | Mechanism Where Slack Lives |
 | --- | ---: | ---: | ---: | --- |
 | Fixed-SSA Address Coloring | `667` | `667` (HiGHS exact MILP) | `0` | Coloring is already exact for `best_667`'s fixed SSA trace; gains require changing trace/trees/copies/order |
-| `mul` operand reads (128 reads) | `319` (`2.492`/read) | `~256` (if 64 at tier 1 + 64 at tier 3) | `~63` | 12 A-values & 6 B-values staged; remaining un-staged reads hit tiers 3–5; 2x2 micro-tiling & B-relay chains open |
+| `mul` operand reads (128 reads) | `319` (`2.492`/read) | `239` (measured in `attempt_0015` `fam_outer_k`!) | `80` | Dual-staged `k`-outer panels reach `mul=239` & `exit=54`, but trade `+88` on `add` (`266` vs `178`) keeping 16 sums live |
 | `add` operand reads (96 reads) | `178` (`1.854`/read) | `144` (`48 × (1+2)` distinct-src floor) | `34` | `best_667` uses `16/16` left-linear chains (`0/16` `(2+2)` balanced trees!); parked partial sums reread at tiers 3–5 |
 | `copy` source reads (20 reads) | `102` (`5.100`/read) | `~75` (if fewer/cheaper splits) | `~27` | 1 read spills to addr `37` (tier 7, cost 7, peak live = 37 vs tier-6 cap 36!); multi-hop relays barely explored |
 | `exit` output reads (16 reads) | `68` (`4.250`/read) | `50` (addrs `1..16` packed) | `18` | Early-completed row-0/row-1 outputs sit in tiers 5–6 (`34,35,36,29,27,26,17,18`) until exit |

@@ -1,0 +1,7 @@
+{
+  "attempt_id": 13,
+  "lane": "lb_creation_cluster",
+  "slug": "plotkin_d4_d6_rank2_cluster",
+  "task": "Prove Theorem 3 (d=4,6 Plotkin + R_ext & 4-per-base Rank-2 Cluster on CreationLog: QNZ_0+QNZ_1 >= 105) in Proofs/CreationCluster.lean",
+  "created_at": "2026-11-27T15:39:21Z"
+}

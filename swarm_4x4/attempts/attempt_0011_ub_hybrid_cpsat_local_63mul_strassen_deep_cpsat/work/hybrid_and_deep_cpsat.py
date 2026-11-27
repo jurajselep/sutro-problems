@@ -117,6 +117,7 @@ def solve_unison_cpsat(
     minimize: bool = True,
     init_tiers: Optional[list[int]] = None,
     use_hints: bool = True,
+    fast_presolve: bool = False,
     num_workers: int = 8,
     time_limit: float = 10.0,
 ) -> CPSATResult:
@@ -184,6 +185,35 @@ def solve_unison_cpsat(
     out_set = set(prog.outputs)
     model = cp_model.CpModel()
 
+    # Compute transitive fixed-DAG ancestors/descendants for tightest valid step domains!
+    fixed_preds: list[set[int]] = [set() for _ in range(M)]
+    for cons_idx, op in enumerate(prog.ops):
+        is_flex_add = (32 + cons_idx) in flex_c_of_val and op.code == "add"
+        if is_flex_add:
+            # Even for flex_outputs, every add_m of output c must come after at least (m+2 if m<2 else 4) muls/adds!
+            continue
+        for s in op.srcs:
+            if s >= 32:
+                fixed_preds[cons_idx].add(s - 32)
+    for c, (ms, ads) in flex_outputs.items():
+        # a0 < a1 < a2 is invariant across all 15 trees, and a2 is after all 4 muls!
+        fixed_preds[ads[1]].add(ads[0])
+        fixed_preds[ads[2]].add(ads[1])
+        for m_idx in ms:
+            fixed_preds[ads[2]].add(m_idx)
+
+    anc: list[set[int]] = [set() for _ in range(M)]
+    for i in range(M):
+        s_anc = set(fixed_preds[i])
+        for p_idx in fixed_preds[i]:
+            s_anc |= anc[p_idx]
+        anc[i] = s_anc
+
+    desc: list[set[int]] = [set() for _ in range(M)]
+    for i in range(M - 1, -1, -1):
+        for p_idx in anc[i]:
+            desc[p_idx].add(i)
+
     # Step position variables pos[0..M-1] in 1..M
     pos: list[cp_model.IntVar | int] = []
     if window is not None:
@@ -192,7 +222,11 @@ def solve_unison_cpsat(
         win_vars = []
         for i in range(M):
             if w_lo <= i < w_hi:
-                pv = model.NewIntVar(w_lo + 1, w_hi, f"pos_{i}")
+                n_anc_w = sum(1 for a in anc[i] if w_lo <= a < w_hi)
+                n_desc_w = sum(1 for d in desc[i] if w_lo <= d < w_hi)
+                lo = w_lo + 1 + n_anc_w
+                hi = w_hi - n_desc_w
+                pv = model.NewIntVar(lo, hi, f"pos_{i}")
                 pos.append(pv)
                 win_vars.append(pv)
             else:
@@ -201,8 +235,8 @@ def solve_unison_cpsat(
     else:
         assert band is not None
         for i in range(M):
-            lo = max(1, i + 1 - band)
-            hi = min(M, i + 1 + band)
+            lo = max(1 + len(anc[i]), i + 1 - band)
+            hi = min(M - len(desc[i]), i + 1 + band)
             pos.append(model.NewIntVar(lo, hi, f"pos_{i}"))
         model.AddAllDifferent(pos)  # type: ignore[arg-type]
 
@@ -278,6 +312,49 @@ def solve_unison_cpsat(
     for v in range(nV):
         model.AddExactlyOne(x[v])
 
+    # Unconditional core-clique linear cuts across gaps g = 1..M+1 (pure Python bounds)
+    pos_lo = []
+    pos_hi = []
+    if window is not None:
+        w_lo, w_hi = window
+        for i in range(M):
+            if w_lo <= i < w_hi:
+                pos_lo.append(w_lo + 1 + sum(1 for a in anc[i] if w_lo <= a < w_hi))
+                pos_hi.append(w_hi - sum(1 for d in desc[i] if w_lo <= d < w_hi))
+            else:
+                pos_lo.append(i + 1)
+                pos_hi.append(i + 1)
+    else:
+        assert band is not None
+        for i in range(M):
+            pos_lo.append(max(1 + len(anc[i]), i + 1 - band))
+            pos_hi.append(min(M - len(desc[i]), i + 1 + band))
+
+    max_birth_v = [0 if v < 32 else pos_hi[v - 32] for v in range(nV)]
+    min_end_v = []
+    for v in range(nV):
+        if v in out_set:
+            min_end_v.append(M + 1)
+        elif v in flex_c_of_val:
+            c = flex_c_of_val[v]
+            _, ads = flex_outputs[c]
+            # Earliest consumer among ads[0..2]
+            min_end_v.append(pos_lo[ads[0]] if v - 32 != ads[0] else pos_lo[ads[1]])
+        elif not readers_of[v]:
+            min_end_v.append(1)
+        else:
+            min_end_v.append(max(pos_lo[r] for r in readers_of[v]))
+
+    raw_core_clqs: set[tuple[int, ...]] = set()
+    for g in range(1, M + 2):
+        clq = tuple(v for v in range(nV) if max_birth_v[v] < g <= min_end_v[v])
+        if len(clq) > 1:
+            raw_core_clqs.add(clq)
+    for clq in raw_core_clqs:
+        for ti in range(max_tier):
+            if len(clq) > caps[ti]:
+                model.Add(sum(x[v][ti] for v in clq) <= caps[ti])
+
     tier_ivs: list[list[cp_model.IntervalVar]] = [[] for _ in range(max_tier)]
     span_vars: dict[int, cp_model.IntVar | int] = {}
     for v in range(nV):
@@ -307,37 +384,45 @@ def solve_unison_cpsat(
     if minimize:
         model.Minimize(total_cost)
 
-    # Complete 100% variable warm-start hints (pos, tree vars, end_vars, span_vars, x)
+    # Complete 100% deduplicated variable warm-start hints (pos, tree vars, end_vars, span_vars, x)
     if use_hints:
+        hinted_idx: set[int] = set()
+
+        def hint_once(var: cp_model.IntVar | int, val: int) -> None:
+            if isinstance(var, int):
+                return
+            vidx = var.Index()
+            if vidx not in hinted_idx:
+                hinted_idx.add(vidx)
+                model.AddHint(var, int(val))
+
         _, orig_birth, orig_end, _, _, _ = extract_liveness_and_cliques(prog)
         for i in range(M):
-            if not isinstance(pos[i], int):
-                model.AddHint(pos[i], i + 1)  # type: ignore[arg-type]
+            hint_once(pos[i], i + 1)
         for c, (ms, ads) in flex_outputs.items():
             is_bal, u = tree_vars[c]
             a0, a1, a2 = ads
             s_a2 = set(prog.ops[a2].srcs)
             h_bal = 1 if ((32 + a0) in s_a2 and (32 + a1) in s_a2) else 0
-            model.AddHint(is_bal, h_bal)
+            hint_once(is_bal, h_bal)
             for k in range(4):
                 pk_v = 32 + ms[k]
                 for m in range(3):
-                    model.AddHint(u[k][m], 1 if pk_v in prog.ops[ads[m]].srcs else 0)
+                    hint_once(u[k][m], 1 if pk_v in prog.ops[ads[m]].srcs else 0)
         for v in range(nV):
-            ev = end_vars[v]
-            if not isinstance(ev, int):
-                model.AddHint(ev, orig_end[v])
-            sv = span_vars[v]
-            if not isinstance(sv, int):
-                model.AddHint(sv, orig_end[v] - orig_birth[v])
+            hint_once(end_vars[v], orig_end[v])
+            hint_once(span_vars[v], orig_end[v] - orig_birth[v])
         if init_tiers is not None and len(init_tiers) == nV and all(1 <= t <= max_tier for t in init_tiers):
             for v in range(nV):
                 for ti in range(max_tier):
-                    model.AddHint(x[v][ti], 1 if init_tiers[v] == ti + 1 else 0)
+                    hint_once(x[v][ti], 1 if init_tiers[v] == ti + 1 else 0)
 
     solver = cp_model.CpSolver()
     solver.parameters.max_time_in_seconds = float(time_limit)
     solver.parameters.num_search_workers = int(num_workers)
+    if fast_presolve:
+        solver.parameters.cp_model_probing_level = 0
+        solver.parameters.max_presolve_iterations = 1
     if strict_ub is not None and use_hints:
         if strict_ub < 667:
             solver.parameters.repair_hint = True
@@ -571,12 +656,13 @@ def main() -> None:
             band=32,
             enable_trees=True,
             max_tier=7,
-            strict_ub=667,
+            strict_ub=None,
             minimize=True,
             init_tiers=hints_667,
             use_hints=True,
+            fast_presolve=True,
             num_workers=1,
-            time_limit=0.45,
+            time_limit=0.25,
         )
         ws_total = time.perf_counter() - t_hint0
         print(
@@ -609,9 +695,9 @@ def main() -> None:
         return
 
     # ------------------------------------------------------------------
-    # Part 2A: Unrestricted 65-Op Half-Program LNS Windows (<= 666)
+    # Part 2A: Unrestricted 65-Op Half-Program LNS Windows (obj <= 666 & tier<=6 check)
     # ------------------------------------------------------------------
-    print("\n=== PART 2A: Unrestricted 65-Op Half-Program LNS Windows (obj <= 666) ===", flush=True)
+    print("\n=== PART 2A: Unrestricted 65-Op Half-Program LNS Windows ===", flush=True)
     elites = build_diverse_elite_pool()
     print(f"Loaded {len(elites)} diverse elites: {[ (nm, sc, k) for nm, _, sc, k in elites ]}", flush=True)
 
@@ -623,56 +709,74 @@ def main() -> None:
         ("suffix_[67:132]", (67, M667)),
     ]
 
-    # Test both best_667 and pool_cand_01_tier6 (if available) on the 3 unrestricted 65-op windows!
-    half_targets = [elites[0]]
-    for el in elites:
-        if "tier6_maxaddr36" in el[0]:
-            half_targets.append(el)
-            break
-
-    for el_name, el_prog, el_sc, _ in half_targets:
-        M_el = len(el_prog.ops)
-        el_hints = extract_hint_tiers_from_ir_or_milp(el_prog, max_tier=7)
-        for w_label, (w_lo, w_hi_raw) in windows_65:
-            w_hi = min(M_el, w_hi_raw)
-            w_lo_adj = w_hi - 65 if (w_hi - w_lo) != 65 else w_lo
-            for tree_flag in (False, True):
-                # Only run tree_flag=True on best_667 to save wall clock for wide-band
-                if tree_flag and el_name != "best_667_K20":
-                    continue
-                mode_tag = "free65+15trees" if tree_flag else "free65_fixedDAG"
-                t_lim = 9.0 if not tree_flag else 9.0
+    for max_t, ub_cut, tag_goal in ((6, 667, "tier<=6_ub667"), (7, 666, "tier<=7_ub666")):
+        for w_label, (w_lo, w_hi) in windows_65:
+            for tree_flag in ((False, True) if max_t == 7 else (True,)):
+                mode_tag = f"{tag_goal}_{'free65+15trees' if tree_flag else 'free65_fixedDAG'}"
                 res = solve_unison_cpsat(
-                    el_prog,
+                    p667,
                     band=None,
-                    window=(w_lo_adj, w_hi),
+                    window=(w_lo, w_hi),
                     enable_trees=tree_flag,
-                    max_tier=7,
-                    strict_ub=666,
+                    max_tier=max_t,
+                    strict_ub=ub_cut,
                     minimize=False,
-                    init_tiers=el_hints,
-                    use_hints=False,  # pure CDCL/SAT decision search for <= 666 optimality proof!
+                    init_tiers=None,
+                    use_hints=False,
+                    fast_presolve=False,
                     num_workers=8,
-                    time_limit=t_lim,
+                    time_limit=3.5 if max_t == 6 else 4.5,
                 )
                 print(
-                    f"[HalfProg {el_name} {w_label} ({w_lo_adj}:{w_hi}) {mode_tag}] "
-                    f"status={res.status_name} | score={res.score} | time={res.wall_time:.2f}s "
-                    f"| branches={res.num_branches} | conflicts={res.num_conflicts}",
+                    f"[HalfProg best_667 {w_label:15s} {mode_tag:30s}] "
+                    f"status={res.status_name:10s} | score={res.score} | max_a={res.max_addr} "
+                    f"| time={res.wall_time:.2f}s | branches={res.num_branches} | conflicts={res.num_conflicts}",
                     flush=True,
                 )
                 if res.score is not None and res.ir_text is not None:
-                    maybe_promote_candidate(res.ir_text, f"HalfProg_{el_name}_{w_label}_{mode_tag}")
+                    maybe_promote_candidate(res.ir_text, f"HalfProg_{w_label}_{mode_tag}")
                 summary_data["half_program_certs"].append({
-                    "elite": el_name,
-                    "window": f"[{w_lo_adj}:{w_hi}]",
+                    "elite": "best_667_K20",
+                    "window": f"[{w_lo}:{w_hi}]",
                     "mode": mode_tag,
                     "status": res.status_name,
                     "score": res.score,
+                    "max_addr": res.max_addr,
                     "wall_s": round(res.wall_time, 3),
                     "branches": res.num_branches,
                     "conflicts": res.num_conflicts,
                 })
+
+    p01_el = next((el for el in elites if "pool_cand_01" in el[0]), None)
+    if p01_el is not None:
+        res_p01_t6 = solve_unison_cpsat(
+            p01_el[1],
+            band=32,
+            window=None,
+            enable_trees=True,
+            max_tier=6,
+            strict_ub=667,
+            minimize=False,
+            init_tiers=None,
+            use_hints=False,
+            fast_presolve=True,
+            num_workers=8,
+            time_limit=4.0,
+        )
+        print(
+            f"[SpillFreeCheck {p01_el[0]} band=32+15trees tier<=6 ub<=667] "
+            f"status={res_p01_t6.status_name} | score={res_p01_t6.score} | max_addr={res_p01_t6.max_addr} "
+            f"| time={res_p01_t6.wall_time:.2f}s | branches={res_p01_t6.num_branches} | conflicts={res_p01_t6.num_conflicts}",
+            flush=True,
+        )
+        summary_data["p01_tier6_ub667_check"] = {
+            "status": res_p01_t6.status_name,
+            "score": res_p01_t6.score,
+            "max_addr": res_p01_t6.max_addr,
+            "wall_s": round(res_p01_t6.wall_time, 3),
+            "branches": res_p01_t6.num_branches,
+            "conflicts": res_p01_t6.num_conflicts,
+        }
 
     # ------------------------------------------------------------------
     # Part 2B: Wide-Band (band = 32) + Universal 15^16 Reduction Trees (obj <= 666)
@@ -680,11 +784,10 @@ def main() -> None:
     print("\n=== PART 2B: Wide-Band (band=32) + 15^16 Associative Trees Across Diverse Elites (obj <= 666) ===", flush=True)
     for idx, (el_name, el_prog, el_sc, el_k) in enumerate(elites):
         elapsed = time.perf_counter() - t_global
-        rem_budget = 158.0 - elapsed
-        if rem_budget <= 4.0:
+        rem_budget = 88.0 - elapsed
+        if rem_budget <= 2.5:
             break
-        per_elite_time = min(10.0, max(4.5, rem_budget / max(1, len(elites) - idx)))
-        el_hints = extract_hint_tiers_from_ir_or_milp(el_prog, max_tier=7)
+        per_elite_time = min(5.5, max(3.0, rem_budget / max(1, len(elites) - idx)))
         res = solve_unison_cpsat(
             el_prog,
             band=32,
@@ -692,9 +795,10 @@ def main() -> None:
             enable_trees=True,
             max_tier=7,
             strict_ub=666,
-            minimize=True,
-            init_tiers=el_hints,
-            use_hints=True,
+            minimize=False,
+            init_tiers=None,
+            use_hints=False,
+            fast_presolve=True,
             num_workers=8,
             time_limit=per_elite_time,
         )

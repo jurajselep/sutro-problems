@@ -1,0 +1,7 @@
+{
+  "attempt_id": 15,
+  "lane": "ub_constructive_pt",
+  "slug": "global_basin_escape_parallel_tempering",
+  "task": "Global multi-topology 64-mul constructive synthesis + C++20 Parallel Tempering + exact 2t-1 MIP polish for UB < 667",
+  "created_at": "2026-11-27T15:39:21Z"
+}

@@ -1,0 +1,67 @@
+{
+  "wall_seconds": 80.056,
+  "threads": 6,
+  "global_de_novo_pt_best": 682,
+  "global_best_family": "fam_outer_k",
+  "total_evals": 22979720,
+  "total_macro_swaps_accepted": 2241,
+  "total_splits_accepted": 7529,
+  "total_coalesces_accepted": 12194,
+  "total_pt_swaps_accepted": 898,
+  "total_pt_swaps_attempted": 6380,
+  "dumped_distinct_basins": 24,
+  "families": [
+    {
+      "id": 0,
+      "name": "fam_morton_2x2",
+      "zero_copy_best": 850,
+      "staged_init_best": 764,
+      "pt_best": 734,
+      "evals": 5389952,
+      "macro_swaps": 83,
+      "splits": 2016,
+      "coalesces": 2208,
+      "pt_exch_acc": 228,
+      "pt_exch_try": 1525
+    },
+    {
+      "id": 1,
+      "name": "fam_outer_k",
+      "zero_copy_best": 873,
+      "staged_init_best": 724,
+      "pt_best": 682,
+      "evals": 5163806,
+      "macro_swaps": 21,
+      "splits": 2253,
+      "coalesces": 4138,
+      "pt_exch_acc": 91,
+      "pt_exch_try": 1445
+    },
+    {
+      "id": 2,
+      "name": "fam_col_hybrid",
+      "zero_copy_best": 806,
+      "staged_init_best": 710,
+      "pt_best": 688,
+      "evals": 6156943,
+      "macro_swaps": 1,
+      "splits": 157,
+      "coalesces": 139,
+      "pt_exch_acc": 345,
+      "pt_exch_try": 1695
+    },
+    {
+      "id": 3,
+      "name": "fam_greedy_lookahead",
+      "zero_copy_best": 810,
+      "staged_init_best": 735,
+      "pt_best": 691,
+      "evals": 6269019,
+      "macro_swaps": 2136,
+      "splits": 3103,
+      "coalesces": 5709,
+      "pt_exch_acc": 234,
+      "pt_exch_try": 1715
+    }
+  ]
+}

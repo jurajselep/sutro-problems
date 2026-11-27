@@ -1,0 +1,13 @@
+RESULT       Formalized Theorem 2 (Exterior Loomis-Whitney + [7, 9] & [5, 11] Output-Finalization) in Lean 4, raising bestLBScore from 363 to 366 (GATE_JSON lb=366, axioms_ok=true).
+CHANGE       Added candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean and updated candidate/lean/Matmul4x4/LowerBound.lean (leaving Pigeonhole, TierDecomp, Algebra, SpaceTime, FourUse untouched):
+             1. Exterior Loomis-Whitney Quotient (loomis_whitney_quotient, loomis_whitney_minDim): via generic diagonal echelon basis extendEchelon on Nat -> Bool, extracts ker(M_ext) row/col bases (dim a, b <= 4) giving 4*a + 4*b <= gs.length and outs.length <= qs.length + a*b.
+             2. Discrete IVT Split (exists_output_split): splits p.ops = seg1 ++ seg2 into k finalized outputs not overwritten in seg2 and 16 - k outputs written in seg2.
+             3. Segment 1 + Segment 2 Coupling (seg1_dedup_span, seg2_hybrid_span, two_seg_loomis_whitney): seg1 starts from initMem with 0 QNZ slack; seg2 quotients H <= S + QNZ_S(seg2) hybrid (q, l) pairs via rank-nullity echelon projection on mulKerMasks; couples unwritten inputs via strengthened invUnwU 4-read bound (g1 + g2 + 2 <= 3*unwN + unwM).
+             4. Exported Tier Bounds & Master Theorem: lw_tier4_a4_ge_95 (3*N_4 + M_4 + 4*QNZ_4 >= 95), lw_tier4_a4_ge_94, lw_tier4_a5_ge_95, lw_tier4_a3_ge_93 (3*N_4 + M_4 + 3*QNZ_4 >= 93), lw_tier1_a3_ge_108, lw_tier1_a4_ge_108, and matmul4x4_cost_ge_366.
+CHECKS       1. Isolated lake build Matmul4x4 passed in ~9s (RC=0): GATE_JSON {"lb": 366, "ub": 667, "gap": 301, "lb_axioms": "[propext, Classical.choice, Quot.sound]", "axioms_ok": true}.
+             2. Verified diff -q identical on all 5 existing Proofs/*.lean modules; grep confirmed zero sorry, axiom, native_decide, unsafe, or ofReduceBool.
+             3. work/check_lw_lp.py verified 0 violations across all 13 benchmark/adversarial circuits and exact standalone LP optimum 366.
+DID NOT WORK 1. Placing decide lemmas after open Classical caused Classical.propDecidable shadowing; fixed by placing Part 0 computable pivot/capacity checks before open Classical.
+             2. Direct invU from FourUse left an overwrite-and-refill edge case for unwritten-only hits; strengthened to invUnwU (tracking b = a_u /\ a_u notin written /\ isQZero v).
+RISKS        None for standalone correctness or axiom purity; Wave 4 integration should import Matmul4x4.Proofs.LoomisWhitney and combine lw_tier4_a4_ge_95, lw_tier4_a3_ge_93, and lw_tier1_a3_ge_108 with Cutwidth and CreationCluster bounds in omega.
+NEXT LEVER   Extend two_seg_loomis_whitney to a 3-segment [5, 5, 6] output-finalization split at S = 4 and S = 9, or stack lw_tier4_a4_ge_95 + lw_tier1_a3_ge_108 with Cutwidth & CreationCluster.

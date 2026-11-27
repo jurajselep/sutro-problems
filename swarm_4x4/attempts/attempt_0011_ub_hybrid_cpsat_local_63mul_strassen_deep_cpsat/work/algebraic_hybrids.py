@@ -179,7 +179,7 @@ def extract_best667_row01_prefix(p667: SSAProgram):
 
     done_muls: set[tuple[int, int, int]] = set()
     a_cur: dict[tuple[int, int], int] = {(i, k): i * 4 + k for i in range(4) for k in range(4)}
-    b_cur: dict[tuple[int, int], int] = {(k, j): 16 + k * 4 + j for k in range(4) for k in range(4)}
+    b_cur: dict[tuple[int, int], int] = {(k, j): 16 + k * 4 + j for k in range(4) for j in range(4)}
     acc_r23: dict[tuple[int, int], Optional[int]] = {
         (r, j): None for r in (2, 3) for j in range(4)
     }
