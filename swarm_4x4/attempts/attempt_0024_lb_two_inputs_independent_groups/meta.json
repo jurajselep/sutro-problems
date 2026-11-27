@@ -1,0 +1,7 @@
+{
+  "attempt_id": 24,
+  "lane": "lb_two_inputs",
+  "slug": "independent_groups",
+  "task": "Extend the single untouched input dichotomy of attempt 0021 to multiple untouched variables, or count distinct first non-multiplication reads more sharply; test the relaxed optimum first, then formalize a strict gain. Ten-minute cap.",
+  "created_at": "2026-11-27T19:18:49Z"
+}
