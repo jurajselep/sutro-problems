@@ -112,6 +112,8 @@ def main():
     for file,rows in [('cuts.csv',cuts),('pairs.csv',pairs)]:
         if rows:
             with (WORK/file).open('w') as out:
-                writer=csv.DictWriter(out,fieldnames=list(rows[0]));writer.writeheader();writer.writerows(rows)
+                writer = csv.DictWriter(out, fieldnames=list(rows[0]), lineterminator="\n")
+                writer.writeheader()
+                writer.writerows(rows)
 
 if __name__=='__main__': main()

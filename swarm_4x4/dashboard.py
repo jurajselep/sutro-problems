@@ -755,7 +755,7 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
     reports = [by_attempt.get(b["attempt_id"], b) for b in reports]
     if campaign:
         campaign["reported_blockers"] = reports
-    blockers = reports or cards
+    blockers = [*cards, *(report for report in reports if report["attempt_id"] not in by_attempt)]
     if lb_score == ub_score:
         blockers = []
     if campaign and campaign["service_issue"]:
