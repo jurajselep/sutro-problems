@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.CleanBasis
 import Matmul4x4.Proofs.OperandMixing
 import Matmul4x4.Proofs.ResidentCut
 import Matmul4x4.Locked.Spec
@@ -16,6 +17,7 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
+set_option maxHeartbeats 8000000 in
 private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉ : Nat)
     (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
@@ -26,10 +28,12 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
     (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄)
     (hmix : 196 ≤ t₀ + m₄) (hr₉ : 34 ≤ r₉)
+    (hcopy₄ : 656+3*c ≤ 2*t₀+2*n₀+4*m₄+4*prod)
+    (hcopy₉ : 756 ≤ 2*t₀+2*n₀+4*r₉+c+4*prod)
     (hcharge₉ : 588 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
       522 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod) :
 
-    374 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+    375 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
@@ -37,7 +41,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, and the four- and nine-cell operand covers jointly bound read cost. -/
-def bestLBScore : Nat := 432
+def bestLBScore : Nat := 433
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -155,9 +159,19 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     4 * (opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops + 4) at hmix0
   have hmix : 196 ≤ opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops := by
     omega
+  have hc4 := CleanBasis.tier 4 p hlen_in hrun hcol frequent hnd hfreq
+  have hc9 := CleanBasis.tier 9 p hlen_in hrun hcol frequent hnd hfreq
+  have hcopy4 : 656 + 3*frequent.length ≤ 2*opsReadsAbove 0 p +
+        2*traceNonMulQZero 0 initMem p.ops + 4*traceMulQZero 4 initMem p.ops + 4*prod := by
+    dsimp only [prod, initMem] at hc4 hrecs_32 ⊢
+    omega
+  have hcopy9 : 756 ≤ 2*opsReadsAbove 0 p + 2*traceNonMulQZero 0 initMem p.ops
+        + 4*r₉ + frequent.length + 4*prod := by
+    dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
+    omega
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
     (htouched 4) hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
-    hmix hcw9 hcharged9
+    hmix hcw9 hcopy4 hcopy9 hcharged9
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
