@@ -49,3 +49,4 @@
 2026-11-27T20:32:44Z | attempt=0050 | lane=ub_outer_schedule | slug=early_output | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0042_7bf91daf_4a5b4db6. Scoring skipped.
 2026-11-27T20:32:44Z | attempt=0054 | lane=ub_dual_screen | slug=paired_rotations | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-27T20:34:52Z | attempt=0051 | lane=lb_copy_charge | slug=clean_directions | ctrl=432 | cand=433 | eval=v1.0.0 | decision=KEEP | snapshot=snap_0051_ee3356cc_94a34d28 | bounds=[433, 666] | note=The private locked Lean gate returns a universal lower bound of 433 and upper bound of 667. The attempt started from 430 and integrates the intervening nine-cel
+2026-11-27T20:34:52Z | attempt=0052 | lane=ub_joint_migration | slug=all_values | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0042_7bf91daf_4a5b4db6. Scoring skipped.
