@@ -1,0 +1,12 @@
+{
+  "attempt_id": 68,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Starting from the accepted exact-product liveness theorem, track an additional quadratic read above four across a cut or explain a schedule that defeats it. Measure the effect with the cached finite scan before a Lean proof.",
+  "base_snapshot": "snap_0056_adeae94f_a2c20a9e",
+  "created_at": "2026-11-27T22:25:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T222501.472661Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}
