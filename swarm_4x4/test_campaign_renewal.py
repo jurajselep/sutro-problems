@@ -2,7 +2,9 @@
 import contextlib
 import io
 import json
+import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -133,6 +135,33 @@ class RenewalTest(unittest.TestCase):
         self.assertIn("decision=WORKER_FAILED", results[2])
         self.assertFalse((attempts / "attempt_0003_lb_minimizers_probe/REPORT.md").exists())
         self.assertIsNone(state["active_first_id"])
+
+
+class ExperimentIsolationTest(unittest.TestCase):
+    def test_worker_memory_kill_is_identified_and_scope_released(self):
+        command = ["timeout", "10m", "worker"]
+        completed = subprocess.CompletedProcess
+        with patch.dict(os.environ, {"SUTRO_CAMPAIGN_STATE": "local.json", "INVOCATION_ID": "unit"}), \
+             patch("harness.subprocess.run", side_effect=[
+                 completed([], -9), completed([], 0, stdout="oom-kill\n"), completed([], 0)
+             ]) as run:
+            with self.assertRaisesRegex(campaign.harness.ExperimentMemoryLimit, "worker-42 exceeded its 5G"):
+                campaign.harness.run_experiment("worker-42", "5G", command)
+        scoped, inspect, cleanup = [call.args[0] for call in run.call_args_list]
+        self.assertEqual(scoped[-len(command):], command)
+        for setting in ("MemoryMax=5G", "OOMPolicy=kill", "BindsTo=sutro-4x4-campaign.service"):
+            self.assertIn(setting, scoped)
+        unit = next(arg.removeprefix("--unit=") for arg in scoped if arg.startswith("--unit="))
+        self.assertIn(unit, inspect)
+        self.assertEqual(cleanup, ["systemctl", "--user", "reset-failed", unit])
+
+    def test_ordinary_solver_failure_keeps_its_diagnostic(self):
+        failure = subprocess.CompletedProcess([], 1, stderr="failed lemma")
+        gone = subprocess.CompletedProcess([], 1, stdout="")
+        with patch.dict(os.environ, {"SUTRO_CAMPAIGN_STATE": "local.json", "INVOCATION_ID": "unit"}), \
+             patch("harness.subprocess.run", side_effect=[failure, gone]):
+            result = campaign.harness.run_experiment("evaluator", "11G", ["lake", "build"])
+        self.assertIs(result, failure)
 
 
 if __name__ == "__main__":
