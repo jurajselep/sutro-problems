@@ -280,15 +280,14 @@ private theorem nodup_map_on {α β : Type} (f : α → β) (xs : List α)
 
 /-- A missed input remains a pure basis vector. At least four essential products
     use its direction, and each missed input accounts for one missing tier read. -/
-theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
+theorem missed_directions_all (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
     (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
     (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
     let m := List.zip p.inputs (symbolicInputs 4)
     let ws := collectEssMulWedges m p.ops p.outputs
     ∃ ds : List LinVec, ds.Nodup ∧
-      32 ≤ ds.length + traceNonMulQZero 0 m p.ops ∧
-      31 ≤ ds.length + traceNonMulQZero 1 m p.ops ∧
+      (∀ S : Nat, 32 - S ≤ ds.length + traceNonMulQZero S m p.ops) ∧
       ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
   classical
   let m := List.zip p.inputs (symbolicInputs 4)
@@ -325,15 +324,15 @@ theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
     exact (hidx a ha).choose_spec
   let dir (a : Nat) := unitVec (idx a)
   let ds := missed.map dir
-  refine ⟨ds, ?_, ?_, ?_, ?_⟩
+  refine ⟨ds, ?_, ?_, ?_⟩
   · apply nodup_map_on dir missed (noDup_filter _ hnd_in)
     intro a ha b hb he
     have hu := congrFun he (idx a)
     change (idx a == idx a) = (idx a == idx b) at hu
     have hi : idx a = idx b := eq_of_beq (by simpa using hu.symm)
     rw [← hget a (mem_filter_imp _ ha).1, ← hget b (mem_filter_imp _ hb).1, hi]
-  · simpa [ds] using hbound 0
-  · simpa [ds] using hbound 1
+  · intro S
+    simpa [ds] using hbound S
   · intro e he
     obtain ⟨a, ha, rfl⟩ := List.mem_map.mp he
     have ha' : a ∈ p.inputs := (mem_filter_imp _ ha).1
@@ -359,5 +358,18 @@ theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
     apply Nat.le_trans hfour
     rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter]
     exact List.countP_mono_left (fun w hw hh => decide_eq_true (hshare w hw hh))
+
+theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedges m p.ops p.outputs
+    ∃ ds : List LinVec, ds.Nodup ∧
+      32 ≤ ds.length + traceNonMulQZero 0 m p.ops ∧
+      31 ≤ ds.length + traceNonMulQZero 1 m p.ops ∧
+      ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
+  obtain ⟨ds, hnd, hall, hfreq⟩ := missed_directions_all p hlen_in hpos_in hnd_in hrun hcol
+  exact ⟨ds, hnd, hall 0, hall 1, hfreq⟩
 
 end Matmul4x4.Proofs.UntouchedRank

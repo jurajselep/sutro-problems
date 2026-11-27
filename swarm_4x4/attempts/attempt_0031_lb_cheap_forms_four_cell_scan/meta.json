@@ -1,0 +1,8 @@
+{
+  "attempt_id": 31,
+  "lane": "lb_cheap_forms",
+  "slug": "four_cell_scan",
+  "task": "Last funded proof probe: charge the 4-cell operand cover and full-memory operand cover simultaneously. Integrate on the compiled frequency prototype from attempt 0030. Check the S=4-only relaxation first, then prove the strict bound in a closed ten-minute attempt.",
+  "base_snapshot": "snap_0027_7bf91daf_6b57e7b0",
+  "created_at": "2026-11-27T19:32:34Z"
+}

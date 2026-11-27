@@ -2,7 +2,7 @@ import Matmul4x4.Locked.Spec
 import Matmul4x4.Proofs.LoomisWhitney
 import Matmul4x4.Proofs.CreationCluster
 import Matmul4x4.Proofs.CutwidthM1
-import Matmul4x4.Proofs.FreshForms
+import Matmul4x4.Proofs.CheapForms
 
 namespace Matmul4x4.LowerBound
 
@@ -14,31 +14,17 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-private theorem tier4_joint (p : Program) {finalMem : Mem} {opsCost : Nat}
-    (hlen : p.inputs.length = 32) (hpos : ∀ a ∈ p.inputs, a ≥ 1) (hnd : NoDup p.inputs)
-    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
-    (hout : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
-    let m := List.zip p.inputs (symbolicInputs 4)
-    89 ≤ 3 * traceNonMulQZero 4 m p.ops + traceMulQZero 4 m p.ops +
-      traceCount isQNonZero 4 m p.ops := by
-  dsimp only
-  by_cases hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops ≤ 4
-  · obtain ⟨w₁, w₂, q₂, e, h₁, he, h₂, hq₂, ht⟩ :=
-      LoomisWhitney.two_seg_loomis_whitney 4 5 (by decide) p hlen hpos hnd hrun hout
-    change 20 ≤ 4 + w₁ at h₁
-    have he8 : e ≤ 8 := by omega
-    have hd : 22 ≤ LoomisWhitney.minDimLW (11 - e) + e := by
-      match e, he8 with
-      | 0, _ | 1, _ | 2, _ | 3, _ | 4, _ | 5, _ | 6, _ | 7, _ | 8, _ => decide
-    change LoomisWhitney.minDimLW (11 - e) + e ≤ 4 + q₂ + w₂ at h₂
-    omega
-  · obtain ⟨w₁, w₂, q₂, e, h₁, he, h₂, hq₂, ht⟩ :=
-      LoomisWhitney.two_seg_loomis_whitney 4 13 (by decide) p hlen hpos hnd hrun hout
-    change 32 ≤ 4 + w₁ at h₁
-    omega
+private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod : Nat)
+    (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
+    (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
+    (ht : n₀ + 2*prod + 64 ≤ t₀)
+    (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod) :
+    319 ≤ t₀ + (n₁ + prod + 32) + (n₄ + m₄ + q₄) := by
+  have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
+  omega
 
-/-- The cost lower bound includes repeated input directions in the character count. -/
-def bestLBScore : Nat := 403
+/-- The full operand cover and the four-cell operand cover jointly bound read cost. -/
+def bestLBScore : Nat := 423
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -65,12 +51,8 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
   have hqz_sp0 := traceQZero_eq_nonMul_add_mul 0 p.ops initMem
   have hqz_sp1 := traceQZero_eq_nonMul_add_mul 1 p.ops initMem
   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
-  have hnm04 := traceNonMulQZero_mono (show 0 ≤ 4 by omega) p.ops initMem
-  have hnm14 := traceNonMulQZero_mono (show 1 ≤ 4 by omega) p.ops initMem
-  have h30 := essMulWedges_len_ge_30 p hrun hcol
   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
-  have hjoint := tier4_joint p hlen_in hpos_in hnd_in hrun hcol
   have hqz25 := traceQZeroAbove_ge_sub 25 p hrun hcol
   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
@@ -102,13 +84,24 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     exact hfin_seen _ _ hm hh3
   obtain ⟨hrecs_32, hcost_2n⟩ :=
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
-  have hcw4 := CutwidthM1.cutwidth_tier4_ge_44 p hlen_in hnd_in hrun hcol
-  obtain ⟨frequent, hnd, hc0, hc1, hfreq⟩ :=
-    UntouchedRank.missed_directions p hlen_in hpos_in hnd_in hrun hcol
-  have hnew := FreshForms.frequent_reads p hrun hcol frequent hnd hfreq
-  unfold opsReadsAbove at hnew htier hcw4 hcw9 hcw16
+  obtain ⟨frequent, hnd, htouched, hfreq⟩ :=
+    UntouchedRank.missed_directions_all p hlen_in hpos_in hnd_in hrun hcol
+  have hcheap := CheapForms.cheap_reads 4 p hrun hcol frequent hnd hfreq
+  have hcut := LoomisWhitney.lw_tier4_a4_ge_95 p hlen_in hpos_in hnd_in hrun hcol
+  let prod := (collectEssMulWedges initMem p.ops p.outputs).length
+  have hread₀ : traceNonMulQZero 0 initMem p.ops + 2 * prod + 64 ≤ opsReadsAbove 0 p := by
+    unfold opsReadsAbove
+    dsimp only [prod, initMem] at *
+    omega
+  have hcover : 536 + 5 * frequent.length ≤ 2 * opsReadsAbove 0 p +
+      2 * traceMulQZero 4 initMem p.ops + 4 * prod := by
+    dsimp only [prod, initMem] at *
+    omega
+  have hsmall := small_tiers _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
+    (htouched 4) hcut hread₀ hcover
+  unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
-  dsimp only [initMem] at *
+  dsimp only [prod, initMem] at *
   omega
 
 end Matmul4x4.LowerBound
