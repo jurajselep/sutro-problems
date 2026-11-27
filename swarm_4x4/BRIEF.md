@@ -79,7 +79,7 @@ The dashboard and `GET /api/progress` show the fixed deadline, supervisor heartb
 
 On this workstation `sutro-4x4-renew.timer` checks `sutro-4x4-campaign.service` every minute. The timer adopts a running window and recovers an interrupted one. It records window history, policy and latest certified snapshot in `~/.local/state/sutro-4x4/series.json`. Completed windows retain their individual state and event logs in that directory. Inspect scheduling with `systemctl --user list-timers sutro-4x4-renew.timer` and execution with `journalctl --user -u sutro-4x4-campaign.service`. To suspend both renewal and research deliberately, stop the timer first and then stop the campaign service. Re-enabling the timer resumes from disk.
 
-Keep repeated searches reproducible with source, a seed, final candidates and measured counters. Stream large enumerations or compress reusable search pools as they are produced. Attempts 76 and 79 each generated over 240 MiB of intermediate search data within one wave.
+Keep repeated searches reproducible with source, a seed, final candidates and measured counters. In schedule searches, stream per-seed scores to one log and retain a witness for each improvement or structurally distinct tie that you intend to test. If the next probe needs the entire search pool, append it to a compressed archive with a seed index. Attempts 76 and 79 each generated over 240 MiB of intermediate search data within one wave. Attempt 97 generated over 50,000 individual intermediate files.
 
 ### Fast lower-bound experiments
 

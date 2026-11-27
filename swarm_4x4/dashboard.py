@@ -12,18 +12,22 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import gzip
 import hashlib
 import json
+import heapq
 import math
 import os
 import re
 import sys
+import time
 from collections import Counter
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from itertools import zip_longest
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 SWARM_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SWARM_DIR.parent
@@ -44,10 +48,16 @@ def record_history() -> list[dict[str, Any]]:
     return rows
 
 
+@lru_cache(maxsize=2048)
+def _read_version(path: Path, revision: tuple[int, int, int]) -> str:
+    return path.read_bytes().decode("utf-8")
+
+
 def read_text_safe(p: Path) -> str:
     try:
-        return p.read_text(encoding="utf-8")
-    except Exception:
+        stat = p.stat()
+        return _read_version(p, (stat.st_ino, stat.st_mtime_ns, stat.st_size))
+    except (OSError, UnicodeDecodeError):
         return ""
 
 
@@ -269,6 +279,62 @@ def attempt_contributors(meta: dict, activity: dict, credits: list[dict], summar
                                           "source": "Attempt metadata records the lane only"}]
 
 
+@lru_cache(maxsize=1024)
+def workspace_inventory(workdir: Path, revision: tuple) -> dict:
+    """Cache bounded summaries. Active workspaces refresh at most once per 30 seconds."""
+    groups = {}
+    count = 0
+    short_list = []
+    try:
+        with os.scandir(workdir) as entries:
+            for entry in entries:
+                if entry.name.startswith("."):
+                    continue
+                try:
+                    if not entry.is_file(follow_symlinks=False):
+                        continue
+                    modified = entry.stat(follow_symlinks=False).st_mtime
+                except FileNotFoundError:
+                    continue  # A live worker replaced an artifact during the scan.
+                count += 1
+                if count <= 32:
+                    short_list.append(entry.name)
+                ext = os.path.splitext(entry.name)[1].lower() or "(no extension)"
+                group = groups.setdefault(ext, {"type": ext, "count": 0, "latest": 0, "examples": []})
+                group["count"] += 1
+                group["latest"] = max(group["latest"], modified)
+                examples = group["examples"]
+                if len(examples) < 3 or entry.name < examples[-1]:
+                    examples.append(entry.name)
+                    examples.sort()
+                    del examples[3:]
+    except FileNotFoundError:
+        pass
+    ordered = sorted(groups.values(), key=lambda g: (-g["count"], g["type"]))
+    if len(ordered) > 16:
+        others = ordered[15:]
+        ordered[15:] = [{"type": "Other types", "count": sum(g["count"] for g in others),
+                         "latest": max(g["latest"] for g in others),
+                         "examples": [g["examples"][0] for g in others[:3]]}]
+    for group in ordered:
+        group["latest_modified_at"] = dt.datetime.fromtimestamp(group.pop("latest"), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    names = sorted(short_list) if count <= 32 else [name for g in ordered for name in g["examples"]]
+    return {"count": count, "by_type": ordered, "names": names,
+            "observed_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+
+
+def workfile_page(workdir: Path, after: str, limit: int) -> dict:
+    # Keyset pagination stays usable while workers append files. Only the
+    # requested page and one lookahead name are retained in memory.
+    try:
+        with os.scandir(workdir) as entries:
+            names = heapq.nsmallest(limit + 1, (e.name for e in entries if e.name > after
+                and not e.name.startswith(".") and e.is_file(follow_symlinks=False)))
+    except FileNotFoundError:
+        names = []
+    return {"files": names[:limit], "next_after": names[limit - 1] if len(names) > limit else None}
+
+
 def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: int | None = None) -> list[dict[str, Any]]:
     credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
     log_text = read_text_safe(SWARM_DIR / "ATTEMPTS.log")
@@ -292,8 +358,9 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
         pattern = "attempt_*" if attempt_id is None else f"attempt_{attempt_id:04d}_*"
         for folder in sorted(attempts_dir.glob(pattern)):
             meta_p = folder / "meta.json"
+            meta_text = read_text_safe(meta_p)
             try:
-                meta = json.loads(meta_p.read_text())
+                meta = json.loads(meta_text)
             except (FileNotFoundError, json.JSONDecodeError):
                 continue  # The allocator is still preparing this attempt.
             aid = meta.get("attempt_id")
@@ -306,11 +373,22 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
             logs = log_by_aid.get(aid, [])
             latest = logs[-1] if logs else {}
             activity_path = folder / "activity.json"
-            activity = json.loads(activity_path.read_text()) if activity_path.is_file() else {}
+            activity_text = read_text_safe(activity_path)
+            try:
+                activity = json.loads(activity_text or "{}")
+            except json.JSONDecodeError:
+                activity = {}  # The next poll reads the completed activity update.
+                activity_text = ""
             updated = activity.get("updated_at") or meta.get("created_at")
             stage = activity.get("stage", "PREPARED")
             worker_report = report_txt or read_text_safe(folder / "work" / "REPORT.md")
-            if stage == "WORKING":
+            report_source = "REPORT.md" if report_txt else ("work/REPORT.md" if worker_report else None)
+            source_texts = {"meta.json": meta_text, "activity.json": activity_text}
+            if report_source:
+                source_texts[report_source] = worker_report
+            source_hashes = {name: hashlib.sha256(raw.encode("utf-8")).hexdigest()
+                             for name, raw in source_texts.items() if raw}
+            if stage == "WORKING" and not logs:
                 for path in (folder / "worker.log", folder / "work" / "REPORT.md"):
                     try:
                         stamp = dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -326,20 +404,21 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 events.append({"at": activity.get("updated_at"), "action": activity["detail"]})
             for entry in logs:
                 scores = f" (control {entry['ctrl']}, candidate {entry['cand']})" if entry.get("ctrl") and entry.get("cand") else ""
-                events.append({"at": entry["ts"], "action": f"Harness recorded {entry.get('decision', 'evaluation')}{scores}."})
-            work_files = []
-            artifacts = (folder / "work").glob("*") if workspaces is None or aid in workspaces else ()
-            for artifact in sorted(artifacts):
-                if artifact.is_symlink() or artifact.name.startswith(".") or not artifact.is_file():
-                    continue
-                work_files.append(artifact.name)
-                if meta.get("team_run") and artifact.suffix in (".lean", ".py", ".cpp", ".ir", ".jsonl", ".csv"):
+                events.append({"at": entry["ts"], "action": f"Harness recorded {entry.get('decision', 'evaluation')}{scores}.",
+                               "source": "ATTEMPTS.log", "ledger_entry": entry["raw"]})
+            inventory = None
+            if workspaces is None or aid in workspaces:
+                workdir = folder / "work"
+                # Finished attempts are frozen by the harness. A directory
+                # change invalidates their inventory. Live bursts coalesce.
+                if logs:
                     try:
-                        stamp = dt.datetime.fromtimestamp(artifact.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                        key = ("frozen", workdir.stat().st_mtime_ns, latest.get("ts"))
                     except FileNotFoundError:
-                        continue
-                    if stamp >= meta.get("created_at", ""):
-                        events.append({"at": stamp, "action": f"Workspace updated work/{artifact.name}."})
+                        key = ("absent",)
+                else:
+                    key = ("live", int(time.monotonic() // 30))
+                inventory = workspace_inventory(workdir, key)
             events.sort(key=lambda e: e.get("at") or "")
             if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
                 dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
@@ -354,6 +433,8 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 "campaign_id": meta.get("campaign_id"),
                 "base_snapshot": meta.get("base_snapshot"),
                 "approach_id": meta.get("approach_id"),
+                "approach_title": meta.get("approach_title"),
+                "approach_mechanism": meta.get("approach_mechanism"),
                 "pivot_reason": meta.get("pivot_reason"),
                 "role": meta.get("role") or lane.removeprefix("lb_").removeprefix("ub_").replace("_", " "),
                 "team_parallelism": meta.get("team_parallelism"),
@@ -369,7 +450,8 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 ),
                 "obstacle": fields["obstacle"],
                 "blocker_kind": latest.get("blocker_kind"),
-                "report_source": "REPORT.md" if report_txt else ("work/REPORT.md" if worker_report else None),
+                "report_source": report_source,
+                "source_sha256": source_hashes,
                 "next_lever": fields["next_lever"],
                 "work_summary": fields,
                 "contributors": participants,
@@ -382,7 +464,9 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 "bounds": latest.get("bounds", ""),
                 "note": latest.get("note", latest.get("reason", meta.get("task", ""))),
                 "report": worker_report,
-                "work_files": work_files,
+                "work_files": inventory["names"] if inventory else [],
+                "work_inventory": {k: inventory[k] for k in ("count", "by_type", "observed_at")} if inventory else None,
+                "work_files_url": f"/api/attempts/{aid}/files",
                 "eval_history_count": len(logs),
             })
     return sorted(attempts_out, key=lambda x: x["attempt_id"], reverse=True)
@@ -463,7 +547,9 @@ def verify_hashes_status() -> dict[str, Any]:
 
 def relevant_snapshot(side: str, measured: dict | None, current: dict) -> bool:
     key = "lb_sha256" if side == "LB" else "ir_sha256"
-    return bool(measured and measured.get(key) and measured[key] == current.get(key))
+    score = "lb_score" if side == "LB" else "ub_score"
+    return bool(measured and measured.get(key) and measured[key] == current.get(key)
+                and measured.get(score) == current.get(score))
 
 
 def campaign_blockers(members: list[dict], state: dict, snapshots: list[dict]) -> list[dict]:
@@ -581,7 +667,7 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
     }
 
 
-def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
+def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = False) -> dict[str, Any]:
     snapshots = []
     snap_p = SWARM_DIR / "SNAPSHOTS.jsonl"
     if snap_p.exists():
@@ -590,21 +676,12 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
                 snapshots.append(json.loads(ln))
 
     # Only the harness appends to the certified snapshot ledger.
-    history = record_history()
-    snapshot_dir = SWARM_DIR / "snapshots" / snapshots[-1]["snapshot_id"]
-    ir_info = analyze_ir((snapshot_dir / "best_4x4.ir").read_text(encoding="utf-8"))
-    naive = history[0]["ub"]
     lb_score = snapshots[-1]["lb_score"]
     ub_score = snapshots[-1]["ub_score"]
     bets_data = parse_bets(read_text_safe(SWARM_DIR / "BETS.md"))
     attempts = parse_attempts_and_folders(workspaces)
     campaign = campaign_progress(attempts, snapshots)
     series = series_progress()
-    dead_ends = parse_dead_ends(read_text_safe(SWARM_DIR / "DEAD_ENDS.md"))
-    lean_files = collect_lean_files(snapshot_dir)
-    hashes = verify_hashes_status()
-
-    total_lean_lines = sum(f["lines"] for f in lean_files)
     # Ordered research questions come from the supervisor's ranked portfolio.
     portfolio = [b for b in bets_data["bets"] if re.fullmatch(r"attempt/\d+", b["owner"])]
     by_snapshot = {s["snapshot_id"]: s for s in snapshots}
@@ -640,7 +717,7 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
         blockers = [campaign["service_issue"], *blockers]
     ids = {int(b["owner"].split("/")[1]) for b in portfolio}
     team = [
-        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "approach_id", "pivot_reason", "decision", "activity", "obstacle",
+        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision", "activity", "obstacle",
                            "next_lever", "updated_at", "note", "ctrl", "cand")}
         for i, a in enumerate(attempts) if i < 8 or a["attempt_id"] in ids or a["decision"] in ("WORKING", "EVALUATING", "PENDING_EVAL")
     ]
@@ -653,7 +730,8 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
     current = {a["lane"]: a for a in attempts if run_id and a["team_run"] == run_id}
     other_active = [{"attempt_id": a["attempt_id"], "workers": [c["worker"] for c in a["contributors"]],
                      "lane": a["lane"], "status": a["decision"], "activity": a["activity"],
-                     "approach_id": a["approach_id"], "pivot_reason": a["pivot_reason"]}
+                     "approach_id": a["approach_id"], "approach_title": a["approach_title"],
+                     "approach_mechanism": a["approach_mechanism"], "pivot_reason": a["pivot_reason"]}
                     for a in attempts if (not run_id or a["team_run"] != run_id) and a["decision"] in
                     ("WORKING", "EVALUATING", "PENDING_EVAL")]
     roles = []
@@ -665,7 +743,7 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
                       "workers": [c["worker"] for c in attempt["contributors"]] if attempt else [],
                       "attempt_url": f"/api/attempts/{attempt['attempt_id']}" if attempt else None,
                       **{key: attempt[key] if attempt else None for key in
-                         ("attempt_id", "approach_id", "pivot_reason", "activity", "obstacle", "next_lever", "updated_at")}})
+                         ("attempt_id", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "activity", "obstacle", "next_lever", "updated_at")}})
     timings = None
     report = json.loads(read_text_safe(SWARM_DIR / "scripts" / "extremal_benchmark.json") or "{}")
     sample = report.get("samples", {}).get("cases 430 --exact-tier-one --arrival --operand-charge")
@@ -704,9 +782,8 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
                 "empty_cache_startup_ms": worker["empty_cache_start_and_first_reply_ms"],
             }
 
-    return {
+    state = {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "branch": "swarm/matmul-4x4-lean-bounds",
         "lb": lb_score,
         "ub": ub_score,
         "gap": ub_score - lb_score,
@@ -717,18 +794,28 @@ def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
                      "experiment_timing": timings, "batch_throughput": throughput,
                      "team_parallelism": last_run["team_parallelism"] if last_run else len(roles),
                      "blockers": [dict(b, priority=i) for i, b in enumerate(blockers, 1)]},
+        "snapshots": snapshots,
+    }
+    if progress_only:
+        return state
+    history = record_history()
+    snapshot_dir = SWARM_DIR / "snapshots" / snapshots[-1]["snapshot_id"]
+    lean_files = collect_lean_files(snapshot_dir)
+    naive = history[0]["ub"]
+    return {
+        **state,
+        "branch": "swarm/matmul-4x4-lean-bounds",
         "closed_pct": round(100.0 * lb_score / ub_score, 2) if ub_score else 0.0,
         "ub_gain_vs_naive": round(100.0 * (naive - ub_score) / naive, 2),
-        "hashes": hashes,
-        "ir": ir_info,
+        "hashes": verify_hashes_status(),
+        "ir": analyze_ir((snapshot_dir / "best_4x4.ir").read_text(encoding="utf-8")),
         "historical_ub": history,
-        "snapshots": snapshots,
         "bets": bets_data["bets"],
         "closed_by_measurement": bets_data["closed"],
         "attempts": attempts,
-        "dead_ends": dead_ends,
+        "dead_ends": parse_dead_ends(read_text_safe(SWARM_DIR / "DEAD_ENDS.md")),
         "lean_files": lean_files,
-        "total_lean_lines": total_lean_lines,
+        "total_lean_lines": sum(f["lines"] for f in lean_files),
         "docs": {
             "CONTRACT.md": read_text_safe(SWARM_DIR / "CONTRACT.md"),
             "BRIEF.md": read_text_safe(SWARM_DIR / "BRIEF.md"),
@@ -865,6 +952,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .panel h3 { margin: 0 0 12px; font: 700 19px/1.25 var(--serif); }
     #campaign-progress { margin-bottom: 22px; }
     #other-active, #blocker-list { overflow-wrap: anywhere; }
+    .approach-details { display: block; margin-top: .4rem; overflow-wrap: anywhere; }
     .campaign-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 18px; margin: 16px 0 0; }
     .campaign-stats dt { color: var(--muted); font: 12px var(--mono); }
     .campaign-stats dd { margin: 5px 0 0; font-variant-numeric: tabular-nums; }
@@ -1323,11 +1411,11 @@ HTML_TEMPLATE = r"""<!doctype html>
         return `<tr><td data-label="Role"><span><strong>${esc(r.role)}</strong><br><small>${esc(people || r.lane)}</small></span></td>
           <td data-label="Attempt">${r.attempt_id ? attemptLink(r.attempt_id, 'team-attempt') : '—'}</td>
           <td data-label="Status"><span>${statusBadge(r.status)}<br><small>${esc(r.updated_at ? r.updated_at.slice(11, 19) + ' UTC' : '')}</small></span></td>
-          <td data-label="Latest work">${esc(r.activity || r.task)}${r.approach_id ? `<br><small>Approach <code>${esc(r.approach_id)}</code></small>` : ''}</td><td data-label="Obstacle">${esc(r.obstacle || '—')}</td></tr>`;
+          <td data-label="Latest work">${esc(r.activity || r.task)}${approachDetails(r)}</td><td data-label="Obstacle">${esc(r.obstacle || '—')}</td></tr>`;
       }).join('');
       updateMarkup('team-table', `<table class="attempt-contrib-team"><thead><tr><th>Role and worker</th><th>Attempt</th><th>Status</th><th>Latest work</th><th>Reported obstacle</th></tr></thead><tbody>${teamRows}</tbody></table>`);
       updateMarkup('other-active', (S.progress.other_active || []).map(a =>
-        `<p><a href="#attempt-${Number(a.attempt_id)}">Attempt #${Number(a.attempt_id)}</a> · ${esc(a.workers.join(', '))} · ${statusBadge(a.status)}<br>${esc(a.activity)}</p>`).join(''));
+        `<p><a href="#attempt-${Number(a.attempt_id)}">Attempt #${Number(a.attempt_id)}</a> · ${esc(a.workers.join(', '))} · ${statusBadge(a.status)}<br>${esc(a.activity)}${approachDetails(a)}</p>`).join(''));
       const timing = S.progress.experiment_timing;
       const timingLine = document.getElementById('experiment-timing');
       timingLine.hidden = !timing;
@@ -1347,11 +1435,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById('no-blockers').hidden = S.progress.blockers.length > 0;
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)}</p><p><b>Next</b> ${esc(b.next_probe)}</p>
-          ${b.measurement?.caps ? `<details><summary>Rust and CP-SAT measurements</summary>
-            <table><thead><tr><th>Cost cap</th><th>Tuples</th><th>Rust median</th><th>CP-SAT median</th></tr></thead><tbody>
-            ${Object.entries(b.measurement.caps).map(([cap, row]) => `<tr><td>${esc(cap)}</td><td>${esc(row.rows)}</td>
-              <td>${Number(row.binary_median_ms).toFixed(2)} ms</td><td>${Number(row.reference_median_ms).toFixed(2)} ms</td></tr>`).join('')}</tbody></table>
-            <small>${esc(b.measurement_source)}</small></details>` : ''}
+          ${projectionTable(b)}
           <small>${esc(b.source_label)}${b.attempt_id ? ' · ' + attemptLink(b.attempt_id, 'blocker-attempt') : ''}${b.snapshot_id ? ' · <code>' + esc(b.snapshot_id) + '</code>' : ''}</small></li>`).join(''));
       renderAuditBox(S);
       renderGapTables(S);
@@ -1359,6 +1443,22 @@ HTML_TEMPLATE = r"""<!doctype html>
       renderAttempts(S);
       renderSnapshotsAndDeadEnds(S);
       renderExplorer(S);
+    }
+
+    function projectionTable(blocker) {
+      if (!blocker.measurement?.caps) return '';
+      const caps = Object.entries(blocker.measurement.caps);
+      const hasReadCounts = caps.some(([, row]) => row.r16_plus_r25);
+      const rows = caps.map(([cap, row]) => {
+        const above = row.r16_plus_r25 ? Object.entries(row.r16_plus_r25).reduce(
+          (total, [sum, count]) => total + (Number(sum) >= 29 ? Number(count) : 0), 0) : '—';
+        return `<tr><td>${esc(cap)}</td><td>${esc(row.rows)}</td>${hasReadCounts ? '<td>' + above + '</td>' : ''}
+          <td>${Number(row.binary_median_ms).toFixed(2)} ms</td><td>${Number(row.reference_median_ms).toFixed(2)} ms</td></tr>`;
+      }).join('');
+      return `<details><summary>Rust and CP-SAT measurements</summary><div class="table-wrap">
+        <table><thead><tr><th>Cost cap</th><th>Tuples</th>${hasReadCounts ? '<th>R16 + R25 ≥ 29</th>' : ''}
+        <th>Rust median</th><th>CP-SAT median</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <small>${esc(blocker.measurement_source)}</small></details>`;
     }
 
     function renderCampaign(c, series, lb, ub) {
@@ -1669,6 +1769,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById('attempt-' + id).scrollIntoView({block:'start',behavior:'instant'});
     }
 
+    function approachDetails(a) {
+      if (!a.approach_id && !a.approach_title && !a.approach_mechanism) return '';
+      const title = a.approach_title ? `<strong>${esc(a.approach_title)}</strong>` : '';
+      const id = a.approach_id ? `<code>${esc(a.approach_id)}</code>` : '';
+      const method = a.approach_mechanism ? `<br>${esc(a.approach_mechanism)}` : '';
+      return `<span class="approach-details"><small>Approach ${[title, id].filter(Boolean).join(' · ')}${method}</small></span>`;
+    }
+
     function workPanel(a) {
       const people = a.contributors || [];
       const fields = [['result','Result'], ['change','Change'], ['checks','Checks'], ['obstacle','What did not work'],
@@ -1684,17 +1792,30 @@ HTML_TEMPLATE = r"""<!doctype html>
       }).join('');
       const events = (a.events || []).map(e =>
         `<li><time class="attempt-contrib-secondary">${esc(e.at)}</time> ${esc(e.action)}</li>`).join('');
-      const files = (a.work_files || []).map(f => `<code>${esc(f)}</code>`).join(' ');
+      const inventory = a.work_inventory;
+      let files = '';
+      if (inventory?.count) {
+        if (inventory.count <= 32) {
+          files = (a.work_files || []).map(f => `<code>${esc(f)}</code>`).join(' ');
+        } else {
+          const groups = inventory.by_type.map(g => `<tr><td>${esc(g.type)}</td><td>${esc(g.count)}</td>
+            <td>${g.examples.map(f => '<code>' + esc(f) + '</code>').join(' ')}</td><td>${esc(g.latest_modified_at)}</td></tr>`).join('');
+          files = `<p>${Number(inventory.count).toLocaleString()} work files as of ${esc(inventory.observed_at)}</p>
+            <div class="table-wrap"><table><thead><tr><th>File type</th><th>Count</th><th>Examples</th><th>Last modified (UTC)</th></tr></thead>
+            <tbody>${groups}</tbody></table></div>`;
+        }
+        if (location.protocol !== 'file:') files += `<p><a href="/api/attempts/${Number(a.attempt_id)}/files">Browse file names (JSON)</a></p>`;
+      }
       const names = researcherNames(a);
       const heading = names.length > 1 ? 'Shared attempt report' : 'Attempt report';
       const id = Number(a.attempt_id);
       return `<h4>Assignment</h4><p>${esc(a.task || a.lane)}</p>
-        ${a.approach_id || a.pivot_reason ? `<dl>${a.approach_id ? `<dt>Approach</dt><dd><code>${esc(a.approach_id)}</code></dd>` : ''}
-          ${a.pivot_reason ? `<dt>Reason for approach</dt><dd>${esc(a.pivot_reason)}</dd>` : ''}</dl>` : ''}
+        ${approachDetails(a)}
+        ${a.pivot_reason ? `<dl><dt>Reason for approach</dt><dd>${esc(a.pivot_reason)}</dd></dl>` : ''}
         <h4>Contributors</h4>${contributions ? `<ul>${contributions}</ul>` : `<p>${esc(names.join(', ') || 'Individual worker identity was not recorded.')}</p>`}
         <h4>${heading}</h4>${report ? `<dl>${report}</dl>` : a.report ? `<pre>${esc(a.report)}</pre>` : `<p>${esc(a.activity || 'No report recorded.')}</p>`}
         ${events ? `<h4>Activity</h4><ol>${events}</ol>` : ''}
-        ${files ? `<h4>Work files</h4><p>${files}</p>` : ''}
+        ${files ? `<h4>Work files</h4>${files}` : ''}
         <div class="attempt-contrib-meta"><a id="attempt-permalink-${id}" href="#attempt-${id}">Link to this attempt</a>
         ${location.protocol !== 'file:' ? `<a id="attempt-api-${id}" href="/api/attempts/${id}">Attempt JSON</a>` : ''} <code>${esc(a.folder)}</code></div>`;
     }
@@ -1869,12 +1990,43 @@ class DashboardHandler(BaseHTTPRequestHandler):
     def log_message(self, format: str, *args: Any) -> None:
         return
 
+    def send_payload(self, payload: bytes, content_type: str) -> None:
+        accepts = self.headers.get("Accept-Encoding", "")
+        compressed = len(payload) >= 8192 and re.search(r"(?:^|,)\s*gzip\s*(?:,|$)", accepts, re.I)
+        if compressed:
+            payload = gzip.compress(payload, compresslevel=1, mtime=0)
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Vary", "Accept-Encoding")
+        if compressed:
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
     def do_GET(self) -> None:
         url = urlsplit(self.path)
         path = url.path
         attempt_route = re.fullmatch(r"/api/attempts(?:/([0-9]{1,9}))?/?", path)
-        if path in ("/api/state", "/api/progress") or attempt_route:
-            if attempt_route:
+        file_route = re.fullmatch(r"/api/attempts/([0-9]{1,9})/files/?", path)
+        if path in ("/api/state", "/api/progress") or attempt_route or file_route:
+            if file_route:
+                aid = int(file_route[1])
+                folder = next((SWARM_DIR / "attempts").glob(f"attempt_{aid:04d}_*"), None)
+                if folder is None or not (folder / "meta.json").is_file():
+                    self.send_error(404, "Unknown attempt")
+                    return
+                query = parse_qs(url.query)
+                limit = query.get("limit", ["50"])[0]
+                if not re.fullmatch(r"[0-9]{1,3}", limit) or not 1 <= int(limit) <= 100:
+                    self.send_error(400, "Use a page size between 1 and 100")
+                    return
+                page = workfile_page(folder / "work", query.get("after", [""])[0], int(limit))
+                state = {"attempt_id": aid, "source": f"attempts/{folder.name}/work", **page,
+                         "next_url": path + "?" + urlencode({"after": page["next_after"], "limit": limit})
+                         if page["next_after"] else None}
+            elif attempt_route:
                 if attempt_route[1]:
                     attempts = parse_attempts_and_folders(attempt_id=int(attempt_route[1]))
                     state = next(iter(attempts), None)
@@ -1884,7 +2036,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 else:
                     attempts = parse_attempts_and_folders(set())
                     state = {"count": len(attempts), "attempts": [
-                        {k: a[k] for k in ("attempt_id", "lane", "team_run", "approach_id", "pivot_reason", "decision",
+                        {k: a[k] for k in ("attempt_id", "lane", "team_run", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision",
                                            "updated_at", "contributors", "work_summary")}
                         for a in attempts]}
             else:
@@ -1896,30 +2048,19 @@ class DashboardHandler(BaseHTTPRequestHandler):
                     workspaces = set()
                 elif "workspaces" in query:
                     workspaces = {int(n) for n in query["workspaces"][0].split(",") if re.fullmatch(r"[0-9]{1,9}", n)}
-                state = gather_state(workspaces)
+                state = gather_state(workspaces, progress_only=path == "/api/progress")
             if path == "/api/progress":
                 certificate = state["snapshots"][-1]
                 state = {**{k: state[k] for k in ("generated_at", "lb", "ub", "gap")},
                          "snapshot": certificate["snapshot_id"], "certified_at": certificate["ts"],
                          "evaluator_version": certificate["evaluator_version"],
                          "git_commit": certificate["git_commit"], **state["progress"]}
-            payload = json.dumps(state).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "application/json; charset=utf-8")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(payload)))
-            self.end_headers()
-            self.wfile.write(payload)
+            self.send_payload(json.dumps(state, separators=(",", ":")).encode("utf-8"), "application/json; charset=utf-8")
             return
 
         if path in ("/", "/index.html"):
             payload = render_html(gather_state(set())).encode("utf-8")
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("Content-Length", str(len(payload)))
-            self.end_headers()
-            self.wfile.write(payload)
+            self.send_payload(payload, "text/html; charset=utf-8")
             return
 
         self.send_response(404)
