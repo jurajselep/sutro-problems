@@ -1,0 +1,12 @@
+{
+  "attempt_id": 65,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Start from the frozen candidate IR supplied with this attempt. Use the native schedule search from attempt 0048, with distinct recorded seeds and coupled neutral mutations that move both products and copies. Allow temporary uphill moves. Return the best concrete program if it strictly beats the frozen score. Log wall time, valid proposals and exact read costs.",
+  "base_snapshot": "snap_0056_adeae94f_a2c20a9e",
+  "created_at": "2026-11-27T22:25:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T222501.472661Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}
