@@ -1,0 +1,7 @@
+{
+  "attempt_id": 28,
+  "lane": "lb_overwrite",
+  "slug": "first_low_write",
+  "task": "Test the unconditional disjunction N0>=29 or M4>=1 for valid Sutro 4x4 programs. The limiting relaxation has N0=28, M4=0. There must be four untouched inputs in the four low cells. Just before the first overwrite of such a cell, follow the operand directions and prove or refute that four independent partners can be consumed without any multiplication read above four. Reproduce the BASE/CHAR/BEFORE integer diagnostics in attempt 0024, then formalize a new lemma in your own proof module if possible. Join with any already certified incidence result before proposing. Stop after ten minutes and report exact scope.",
+  "created_at": "2026-11-27T19:28:34Z"
+}
