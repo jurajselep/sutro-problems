@@ -927,6 +927,12 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                 if rep % 2 == 1:
                     order.reverse()
                 for tag, ir_p, ln_p in order:
+                    # One strictly worse pair makes a KEEP impossible. Keep every control
+                    # check for drift and every candidate repeat for a tie or a possible KEEP.
+                    if tag == "cand" and ctrl_scores and cand_scores and beats_control(
+                        is_ub, ctrl_scores, cand_scores
+                    ):
+                        continue
                     res = run_eval(mode, ir_p, ln_p)
                     sc = res["ub"]["ub_score"] if is_ub else res["lb"]["lb_score"]
                     eval_ver = res["evaluator_version"]

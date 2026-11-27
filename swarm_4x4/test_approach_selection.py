@@ -22,7 +22,7 @@ class ApproachSelectionTest(unittest.TestCase):
         shutil.copy(harness.SWARM_DIR / "approaches.json", root)
         for key, name in (("SWARM_DIR", "."), ("SNAPSHOTS_LOG", "snapshots.jsonl"),
                           ("ATTEMPTS_LOG", "attempts.log"), ("ATTEMPTS_DIR", "attempts"),
-                          ("SNAPSHOTS_DIR", "snapshots")):
+                          ("SNAPSHOTS_DIR", "snapshots"), ("LOCK_FILE", "gate.lock")):
             stack.enter_context(patch.object(harness, key, root / name))
         stack.enter_context(patch.object(harness, "git_autocommit"))
         self.cards = json.loads((root / "approaches.json").read_text())
@@ -62,6 +62,35 @@ class ApproachSelectionTest(unittest.TestCase):
                 self.publish(self.lb, 664)
         self.assertEqual({m["approach_id"] for m in issued}, {c["id"] for c in self.cards[self.lane]})
         return [m["attempt_id"] for m in issued]
+
+    def test_strict_loser_saves_rebuilds_but_ties_and_control_drift_are_checked(self):
+        for side, proposed, controls, repeats, decision in (
+            ("lb", 432, [433, 433], 1, "REJECT_NO_GAIN"),
+            ("lb", 433, [433, 433], 2, "REJECT_NO_GAIN"),
+            ("lb", 432, [433, 434], 1, "SUSPECT_CTRL_DRIFT"),
+            ("ub", 666, [665, 665, 665], 1, "REJECT_NO_GAIN"),
+            ("ub", 665, [665, 665, 665], 3, "REJECT_NO_GAIN"),
+        ):
+            with self.subTest(side=side, proposed=proposed, controls=controls):
+                folder, _ = self.dispatch(side + "_probe", explicit=True)
+                (folder / "REPORT.md").write_text("\n".join(harness.REQUIRED_REPORT_KEYS))
+                target = "lean/Matmul4x4/LowerBound.lean" if side == "lb" else "best_4x4.ir"
+                (folder / "candidate" / target).write_text("changed source")
+                seen = []
+                control = iter(controls)
+
+                def evaluate(mode, ir, lean):
+                    path = lean if side == "lb" else ir
+                    frozen_control = path.is_relative_to(harness.SNAPSHOTS_DIR)
+                    seen.append("control" if frozen_control else "candidate")
+                    return {mode: {mode + "_score": next(control) if frozen_control else proposed},
+                            "evaluator_version": "test"}
+
+                with patch.object(harness, "run_eval", side_effect=evaluate):
+                    harness.cmd_evaluate(Namespace(attempt_dir=folder))
+                self.assertEqual(seen.count("control"), len(controls))
+                self.assertEqual(seen.count("candidate"), repeats)
+                self.assertIn("decision=" + decision, harness.ATTEMPTS_LOG.read_text().splitlines()[-1])
 
     def test_open_bet_across_opposite_side_change_and_failed_open(self):
         ids = self.four_methods(other_side_change=True)
