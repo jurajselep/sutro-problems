@@ -271,4 +271,161 @@ theorem covers (S : Nat) (p : Program) {f : Mem} {cf : Nat}
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc hseen
   exact ⟨cc, hmem, by simpa only [opsReadsAbove, show cheap.length = S by simp [cheap]] using hcost⟩
 
+private theorem pair_arrival {S d s t : Nat} {m : Mem} {v w z : Poly} {cheap : List LinVec}
+    (hk : Known (fun a => 0 < a ∧ a ≤ S) cheap m)
+    (hs : 0 < s) (ht : 0 < t)
+    (hm : memGet m s = some v) (hn : memGet m t = some w)
+    (hl : lOfPoly z = vAdd (lOfPoly v) (lOfPoly w)) :
+    ∃ next : List LinVec, cheap ⊆ next ∧
+      Known (fun a => 0 < a ∧ a ≤ S) next (memSet m d z) ∧
+      next.length ≤ cheap.length + readPredCount isQZero 1 m [s,t] +
+        (if isQZero z then readPredCount isQNonZero 1 m [s,t] else 0) := by
+  by_cases hz : isQZero z ∧ lOfPoly z ≠ vZero
+  · have hne : s ≠ t := by
+      intro he
+      subst t
+      rw [hm] at hn
+      cases Option.some.inj hn
+      apply hz.2
+      rw [hl]
+      funext u
+      exact bxor_self (lOfPoly v u)
+    have hread : 1 ≤ readPredCount isQZero 1 m [s,t] +
+        (if isQZero z then readPredCount isQNonZero 1 m [s,t] else 0) := by
+      have hout : 1 < s ∨ 1 < t := by omega
+      rw [if_pos hz.1]
+      unfold readPredCount
+      simp only [sumList_cons, sumList_nil, hm, hn, Nat.add_zero]
+      rcases hout with h | h
+      · by_cases hq : isQZero v
+        · rw [b2n_decide_pos (show s > 1 ∧ isQZero v from ⟨h,hq⟩)]; omega
+        · rw [b2n_decide_pos (show s > 1 ∧ isQNonZero v from ⟨h,hq⟩)]; omega
+      · by_cases hq : isQZero w
+        · rw [b2n_decide_pos (show t > 1 ∧ isQZero w from ⟨h,hq⟩)]; omega
+        · rw [b2n_decide_pos (show t > 1 ∧ isQNonZero w from ⟨h,hq⟩)]; omega
+    exact ⟨recordCheap S d z cheap, recordCheap_subset S d z cheap, write_cheap hk,
+      by have hlen := recordCheap_length S d z cheap; omega⟩
+  · exact ⟨cheap, fun _ h => h, write hk (fun _ h => h) (fun a b => False.elim (hz ⟨a,b⟩)),
+      by omega⟩
+
+private theorem pair_scan (S : Nat) (hS : 1 ≤ S) (ops : List Inst) :
+    ∀ {m f : Mem} {c cf : Nat} (out : List Nat) (cheap : List LinVec),
+      runOps m c ops = some (f,cf) →
+      (∀ a v, memGet m a = some v → ValidDeg v) →
+      Known (fun a => 0 < a ∧ a ≤ S) cheap m →
+      ∃ cc : List LinVec, cheap ⊆ cc ∧
+        (∀ w ∈ collectEssMulWedgesExact m ops out, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+        cc.length ≤ cheap.length + traceMulQZero S m ops +
+          traceNonMulQZero 1 m ops + cancellationReads m ops := by
+  induction ops with
+  | nil =>
+    intro m f c cf out cheap _ _ _
+    exact ⟨cheap, fun _ h => h, by simp [collectEssMulWedgesExact],
+      by simp [traceMulQZero, traceNonMulQZero, cancellationReads]⟩
+  | cons inst rest ih =>
+    intro m f c cf out cheap hr hvd hc
+    unfold runOps at hr
+    cases hs : stepInst m c inst with
+    | none => rw [hs] at hr; cases hr
+    | some mc =>
+      rcases mc with ⟨m', c'⟩
+      rw [hs] at hr
+      obtain ⟨_, hs0⟩ := stepInst_zero_of_some hs
+      have hvd' := stepInst_preserves_validDeg hvd hs
+      have hsrc := (stepInst_srcs_pos hs).2
+      cases inst with
+      | copy d s =>
+        have hpos : 0 < s := (hsrc s (by simp [instSrcs])).1
+        obtain ⟨v, hm, rfl⟩ := stepInst_copy_inv hs
+        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
+          isMulInst, hs0, Bool.false_eq_true, ite_false, Nat.zero_add]
+        by_cases hz : S < s ∧ isQZero v ∧ lOfPoly v ≠ vZero
+        · obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := v) hc)
+          have hlen := recordCheap_length S d v cheap
+          have hread : readPredCount isQZero 1 m (instSrcs (.copy d s)) = 1 := by
+            simp [instSrcs, readPredCount, sumList, hm, hz.2.1, show 1 < s by omega, b2n]
+          exact ⟨cc, (recordCheap_subset S d v cheap).trans hsub, hmem, by omega⟩
+        · have hc' := write hc (ks' := cheap) (d := d) (v := v) (fun _ h => h) (by
+            intro hq hl
+            exact hc s v ⟨hpos, by exact Classical.byContradiction (fun h => hz ⟨by omega,hq,hl⟩)⟩ hm hq hl)
+          obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+          exact ⟨cc, hsub, hmem, by omega⟩
+      | mul d s t =>
+        have hspos := (hsrc s (by simp [instSrcs])).1
+        have htpos := (hsrc t (by simp [instSrcs])).1
+        obtain ⟨v1, v2, p, hm1, hm2, hp, rfl⟩ := stepInst_mul_inv hs
+        obtain ⟨_, hl, hq, hq0⟩ := polyMulChecked_props (hvd s v1 hm1) (hvd t v2 hm2) hp
+        have hc' := write hc (ks' := cheap) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
+        obtain ⟨cc, hcsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
+          isMulInst, hs0, hm1, hm2, memGet_memSet_eq, ite_true, Nat.zero_add]
+        split
+        · rename_i he
+          have hn := (of_decide_eq_true he).2
+          have hw : wedge (lOfPoly v1) (lOfPoly v2) ≠ qZero := hq ▸ hn
+          obtain ⟨hq1,hq2⟩ := hq0 hn
+          have hl1 : lOfPoly v1 ≠ vZero := fun e => hw (e ▸ (zero_wedge _).1)
+          have hl2 : lOfPoly v2 ≠ vZero := fun e => hw (e ▸ (zero_wedge _).2)
+          let extra := outside S s v1 ++ outside S t v2
+          have hx : extra.length = readPredCount isQZero S m (instSrcs (.mul d s t)) := by
+            rw [show extra.length = _ from List.length_append]; exact outside_cost hm1 hm2 hq1 hq2
+          have hold : cc ⊆ extra ++ cc := fun _ h => List.mem_append_right _ h
+          have h1 : lOfPoly v1 ∈ extra ++ cc := by
+            rcases operand_mem hc hspos hm1 hq1 hl1 with h | h
+            · exact List.mem_append_left _ (List.mem_append_left _ h)
+            · exact hold (hcsub h)
+          have h2 : lOfPoly v2 ∈ extra ++ cc := by
+            rcases operand_mem hc htpos hm2 hq2 hl2 with h | h
+            · exact List.mem_append_left _ (List.mem_append_right _ h)
+            · exact hold (hcsub h)
+          refine ⟨extra ++ cc, hcsub.trans hold, ?_, ?_⟩
+          · intro w hm
+            rcases List.mem_cons.mp hm with rfl | h
+            · exact ⟨h1,h2⟩
+            · exact ⟨hold (hmem _ h).1, hold (hmem _ h).2⟩
+          · simp only [List.length_append]
+            omega
+        · exact ⟨cc, hcsub, hmem, by omega⟩
+      | add d s t | sub d s t =>
+        have hspos := (hsrc s (by simp [instSrcs])).1
+        have htpos := (hsrc t (by simp [instSrcs])).1
+        obtain ⟨v,w,hm,hn,rfl⟩ := by
+          first | exact stepInst_add_inv hs | exact stepInst_sub_inv hs
+        first
+        | let z := polyAdd v w
+          change runOps (memSet m d z) c' rest = some (f,cf) at hr
+        | let z := polySub v w
+          change runOps (memSet m d z) c' rest = some (f,cf) at hr
+        have hz : lOfPoly z = vAdd (lOfPoly v) (lOfPoly w) := by
+          first | exact lOfPoly_polyAdd v w | exact lOfPoly_polySub v w
+        change runOps (memSet m d z) c' rest = some (f,cf) at hr
+        change ∀ a p, memGet (memSet m d z) a = some p → ValidDeg p at hvd'
+        obtain ⟨next,hsub,hknown,hlen⟩ := pair_arrival hc hspos htpos hm hn (d := d) hz
+        obtain ⟨cc,hnext,hmem,hcost⟩ := ih out next hr hvd' hknown
+        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
+          isMulInst, hs0, instSrcs, memGet_memSet_eq, Option.map_some, Option.getD_some,
+          Bool.false_eq_true, ite_false, Nat.zero_add, decide_eq_true_eq]
+        refine ⟨cc, hsub.trans hnext, hmem, ?_⟩
+        dsimp only [z] at hcost hlen
+        omega
+
+/-- Both sources are inspected in the pre-write memory. A novel cheap direction
+    needs an above-one nonmultiplication read, including in a quadratic cancellation. -/
+theorem paired_cover (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedgesExact m p.ops p.outputs
+    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+      cc.length ≤ S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops +
+        cancellationReads m p.ops := by
+  let m := List.zip p.inputs (symbolicInputs 4)
+  let cheap := (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
+  have hc : Known (fun a => 0 < a ∧ a ≤ S) cheap m := by
+    intro a v ha hm _ _
+    obtain ⟨_,_⟩ := ha
+    exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by rw [show a-1+1 = a by omega, hm]; rfl⟩
+  obtain ⟨cc, _, hmem, hcost⟩ := pair_scan S hS p.ops p.outputs cheap hr
+    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc
+  exact ⟨cc, hmem, by simpa only [show cheap.length = S by simp [cheap]] using hcost⟩
+
 end Matmul4x4.Proofs.CopyCharge

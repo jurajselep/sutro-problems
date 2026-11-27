@@ -24,6 +24,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
     (hq₁ : prod + 32 ≤ 2 * q₁)
     (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod)
+    (hpaired : 528 + 5*c ≤ 4*(n₁ + m₄ + q₁) + 6*prod)
     (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
     (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
     (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄)
@@ -33,7 +34,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (hcharge₉ : 588 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
       522 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod) :
 
-    375 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+    378 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
@@ -41,7 +42,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, and the four- and nine-cell operand covers jointly bound read cost. -/
-def bestLBScore : Nat := 433
+def bestLBScore : Nat := 436
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -129,6 +130,15 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     rcases hcharge with h | h
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
+  obtain ⟨pairCover, hpairCover, hpairCost⟩ := CopyCharge.paired_cover 4 (by decide) p hrun
+  have hpairInc := FreshForms.frequent_operand_cover _ pairCover frequent
+    (ExactProducts.spans_outputs p hrun hcol) hpairCover hnd hfreq
+  have hreserve := joint_quadratic_reads_reserved p hrun hcol
+  have hapaired : 528 + 5 * frequent.length ≤
+      4 * (traceNonMulQZero 1 initMem p.ops + traceMulQZero 4 initMem p.ops +
+        traceCount isQNonZero 1 initMem p.ops) + 6 * prod := by
+    dsimp only [prod, initMem] at hpairCost hpairInc hreserve ⊢
+    omega
   have hcut3 := LoomisWhitney.lw_tier4_a3_ge_93 p hlen_in hpos_in hnd_in hrun hcol
   have hspill := ResidentCut.exit_or_spill p hrun hcol
   have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
@@ -170,7 +180,7 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
     omega
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
+    (htouched 4) hread₀ hproduct hcover hjoint hcharged hapaired hcut3 hexit4 hspill hoverlap
     hmix hcw9 hcopy4 hcopy9 hcharged9
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore

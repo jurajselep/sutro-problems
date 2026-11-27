@@ -1034,7 +1034,7 @@ theorem single_src_lowPot_le (mem mem' : Mem) (d s : Nat) (vs vd : Poly) (liveAf
     | tail _ harem => exact (hrem_in_after a harem hlow_a).1
 
 /-- Unified single-step telescoping inequality for BOTH `.add` and `.sub` under `stepQLiveExact`. -/
-theorem add_sub_exact_step (mem mem' : Mem) (d s1 s2 : Nat) (v1 v2 vd : Poly)
+theorem add_sub_exact_step_reserved (mem mem' : Mem) (d s1 s2 : Nat) (v1 v2 vd : Poly)
     (liveAfter : List Nat) (seen : List QuadForm)
     (hs1_pos : s1 ≥ 1) (hs2_pos : s2 ≥ 1)
     (hm1 : memGet mem s1 = some v1) (hm2 : memGet mem s2 = some v2) (hmd : memGet mem' d = some vd)
@@ -1049,7 +1049,7 @@ theorem add_sub_exact_step (mem mem' : Mem) (d s1 s2 : Nat) (v1 v2 vd : Poly)
       (if decide (isH3 (qOfPoly vd) ∧ qOfPoly vd ∉ seen) then
          recHighCost ⟨qOfPoly vd, qOfPoly v1, qOfPoly v2⟩
        else 0) ≤
-      lowPot mem' liveAfter + 2 * readPredCount isQNonZero 1 mem [s1, s2] := by
+      lowPot mem' liveAfter + 2 * (if isQZero vd then 0 else readPredCount isQNonZero 1 mem [s1, s2]) := by
   let rem := liveAfter.filter (fun a => decide (a ≠ d))
   let L_after := (dedupNat liveAfter).filter (fun a => decide (isLowCell mem' a))
   have hpot_after : lowPot mem' liveAfter = L_after.length := rfl
@@ -1079,7 +1079,17 @@ theorem add_sub_exact_step (mem mem' : Mem) (d s1 s2 : Nat) (v1 v2 vd : Poly)
   let q := qOfPoly vd
   change lowPot mem (if decide (d ∈ liveAfter) then if decide (isQZero vd) then rem else qnzSrcs mem [s1, s2] ++ rem else liveAfter) +
       (if decide (isH3 q ∧ q ∉ seen) then recHighCost ⟨q, qOfPoly v1, qOfPoly v2⟩ else 0) ≤
-    L_after.length + 2 * readPredCount isQNonZero 1 mem [s1, s2]
+    L_after.length + 2 * (if isQZero vd then 0 else readPredCount isQNonZero 1 mem [s1, s2])
+  by_cases hz : isQZero vd
+  · have hnone : ¬ (isH3 q ∧ q ∉ seen) := by
+      intro h
+      exact h.1 (by dsimp [q]; rw [hz]; exact imDimLe_mono (by decide) imDimLe_zero)
+    rw [if_pos hz, if_neg (show ¬ decide (isH3 q ∧ q ∉ seen) = true from
+      fun h => hnone (of_decide_eq_true h))]
+    by_cases hd : d ∈ liveAfter
+    · simpa [hd, hz] using hrem_le
+    · simpa [hd] using hdead_le hd
+  rw [if_neg hz]
   by_cases hnew : isH3 q ∧ q ∉ seen
   · have hd_new : (decide (isH3 q ∧ q ∉ seen) = true) := decide_eq_true hnew
     rw [if_pos hd_new]
@@ -1221,21 +1231,34 @@ theorem add_sub_exact_step (mem mem' : Mem) (d s1 s2 : Nat) (v1 v2 vd : Poly)
       have hle := hdead_le hd_in
       omega
 
-theorem qLiveExact_joint_telescoping (ops : List Inst) :
+/-- Above-one quadratic reads of an ADD/SUB whose quadratic part cancels. -/
+noncomputable def cancellationReads : Mem → List Inst → Nat
+  | _, [] => 0
+  | mem, inst :: rest =>
+    match stepInst mem 0 inst with
+    | none => 0
+    | some (next, _) =>
+      (match inst with
+       | .add d _ _ | .sub d _ _ =>
+         if ((memGet next d).map (fun v => decide (isQZero v))).getD false then
+           readPredCount isQNonZero 1 mem (instSrcs inst) else 0
+       | _ => 0) + cancellationReads next rest
+
+theorem qLiveExact_joint_telescoping_reserved (ops : List Inst) :
     ∀ (mem finalMem : Mem) (cost finalCost : Nat) (outLive : List Nat) (seen : List QuadForm),
       runOps mem cost ops = some (finalMem, finalCost) →
       (∀ a v, memGet mem a = some v → ValidDeg v) →
       (∀ a v, memGet mem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen) →
       lowPot mem (qLiveExactBefore mem ops outLive) +
         (collectEssMulWedgesExact mem ops outLive).length +
-        sumList recHighCost (buildCreations mem seen ops) ≤
+        sumList recHighCost (buildCreations mem seen ops) + 2 * cancellationReads mem ops ≤
         lowPot finalMem outLive + 2 * traceCount isQNonZero 1 mem ops := by
   induction ops with
   | nil =>
     intro mem finalMem _ _ outLive seen hrun _ _
     simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hrun
     rcases hrun with ⟨rfl, _⟩
-    simp [qLiveExactBefore, collectEssMulWedgesExact, buildCreations, traceCount]
+    simp [qLiveExactBefore, collectEssMulWedgesExact, buildCreations, traceCount, cancellationReads]
   | cons inst rest ih =>
     intro mem finalMem cost finalCost outLive seen hrun hvd hseen
     unfold runOps at hrun
@@ -1248,7 +1271,7 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
       obtain ⟨_, hsrcs⟩ := stepInst_srcs_pos hs
       have hvd' := stepInst_preserves_validDeg hvd hs
       let liveAfter := qLiveExactBefore mem' rest outLive
-      simp only [qLiveExactBefore, collectEssMulWedgesExact, buildCreations, traceCount, hs0]
+      simp only [qLiveExactBefore, collectEssMulWedgesExact, buildCreations, traceCount, cancellationReads, hs0]
       cases inst with
       | mul d s1 s2 =>
         obtain ⟨v1, v2, prod, hm1, hm2, hpm, hmem_eq⟩ := stepInst_mul_inv hs
@@ -1353,9 +1376,9 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
         have hmd : memGet mem' d = some (polyAdd v1 v2) := by rw [hmem_eq]; exact memGet_memSet_eq _ _ _
         have hs1_pos : s1 ≥ 1 := (hsrcs s1 (by simp [instSrcs])).1
         have hs2_pos : s2 ≥ 1 := (hsrcs s2 (by simp [instSrcs])).1
-        have hstep := add_sub_exact_step mem mem' d s1 s2 v1 v2 (polyAdd v1 v2) liveAfter seen
+        have hstep := add_sub_exact_step_reserved mem mem' d s1 s2 v1 v2 (polyAdd v1 v2) liveAfter seen
           hs1_pos hs2_pos hm1 hm2 hmd (fun a had => stepInst_other_eq hs had) (qOfPoly_polyAdd v1 v2) hseen
-        simp only [hm1, hm2, hmd]
+        simp only [hm1, hm2, hmd, Option.map_some, Option.getD_some]
         have hlb_eq : stepQLiveExact mem mem' (.add d s1 s2) liveAfter =
             (if decide (d ∈ liveAfter) then
               if decide (isQZero (polyAdd v1 v2)) then liveAfter.filter (fun a => decide (a ≠ d))
@@ -1381,7 +1404,7 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
           have ihr := ih mem' finalMem cost' finalCost outLive (seen ++ [q]) hrun hvd' hseen'
           simp only [sumList_cons, instSrcs]
           dsimp only [liveAfter, q] at hstep ihr ⊢
-          omega
+          by_cases hz : isQZero (polyAdd v1 v2) <;> simp [hz] at hstep ⊢ <;> omega
         · have hd_new : ¬ (decide (isH3 q ∧ q ∉ seen) = true) := by rw [decide_eq_false hnew]; simp
           rw [if_neg hd_new] at hstep ⊢
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
@@ -1395,15 +1418,15 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
           have ihr := ih mem' finalMem cost' finalCost outLive seen hrun hvd' hseen'
           simp only [instSrcs]
           dsimp only [liveAfter] at hstep
-          omega
+          by_cases hz : isQZero (polyAdd v1 v2) <;> simp [hz] at hstep ⊢ <;> omega
       | sub d s1 s2 =>
         obtain ⟨v1, v2, hm1, hm2, hmem_eq⟩ := stepInst_sub_inv hs
         have hmd : memGet mem' d = some (polySub v1 v2) := by rw [hmem_eq]; exact memGet_memSet_eq _ _ _
         have hs1_pos : s1 ≥ 1 := (hsrcs s1 (by simp [instSrcs])).1
         have hs2_pos : s2 ≥ 1 := (hsrcs s2 (by simp [instSrcs])).1
-        have hstep := add_sub_exact_step mem mem' d s1 s2 v1 v2 (polySub v1 v2) liveAfter seen
+        have hstep := add_sub_exact_step_reserved mem mem' d s1 s2 v1 v2 (polySub v1 v2) liveAfter seen
           hs1_pos hs2_pos hm1 hm2 hmd (fun a had => stepInst_other_eq hs had) (qOfPoly_polySub v1 v2) hseen
-        simp only [hm1, hm2, hmd]
+        simp only [hm1, hm2, hmd, Option.map_some, Option.getD_some]
         have hlb_eq : stepQLiveExact mem mem' (.sub d s1 s2) liveAfter =
             (if decide (d ∈ liveAfter) then
               if decide (isQZero (polySub v1 v2)) then liveAfter.filter (fun a => decide (a ≠ d))
@@ -1429,7 +1452,7 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
           have ihr := ih mem' finalMem cost' finalCost outLive (seen ++ [q]) hrun hvd' hseen'
           simp only [sumList_cons, instSrcs]
           dsimp only [liveAfter, q] at hstep ihr ⊢
-          omega
+          by_cases hz : isQZero (polySub v1 v2) <;> simp [hz] at hstep ⊢ <;> omega
         · have hd_new : ¬ (decide (isH3 q ∧ q ∉ seen) = true) := by rw [decide_eq_false hnew]; simp
           rw [if_neg hd_new] at hstep ⊢
           have hseen' : ∀ a v, memGet mem' a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ seen := by
@@ -1443,17 +1466,18 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
           have ihr := ih mem' finalMem cost' finalCost outLive seen hrun hvd' hseen'
           simp only [instSrcs]
           dsimp only [liveAfter] at hstep
-          omega
+          by_cases hz : isQZero (polySub v1 v2) <;> simp [hz] at hstep ⊢ <;> omega
 
 /-- The final outputs have zero low-rank potential, so the joint potential
     charges both exact essential products and the high-rank creation reads. -/
-theorem joint_quadratic_reads (p : Program) {finalMem : Mem} {opsCost : Nat}
+theorem joint_quadratic_reads_reserved (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
     (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
-    (collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs).length + 32 ≤
+    (collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs).length + 32 +
+      2 * cancellationReads (List.zip p.inputs (symbolicInputs 4)) p.ops ≤
       2 * traceCount isQNonZero 1 (List.zip p.inputs (symbolicInputs 4)) p.ops := by
   let initMem := List.zip p.inputs (symbolicInputs 4)
-  have htel := qLiveExact_joint_telescoping p.ops initMem finalMem 0 opsCost p.outputs [] hrun
+  have htel := qLiveExact_joint_telescoping_reserved p.ops initMem finalMem 0 opsCost p.outputs [] hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
     (fun a v hm hh3 => False.elim (hh3 (by
       rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
@@ -1508,6 +1532,14 @@ theorem joint_quadratic_reads (p : Program) {finalMem : Mem} {opsCost : Nat}
       rw [filter_cons_neg _ _ tl (decide_eq_false hnl)]
       exact ih (fun y hy => hxs y (List.Mem.tail _ hy))
   dsimp only [initMem] at *
+  omega
+
+theorem joint_quadratic_reads (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    (collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs).length + 32 ≤
+      2 * traceCount isQNonZero 1 (List.zip p.inputs (symbolicInputs 4)) p.ops := by
+  have h := joint_quadratic_reads_reserved p hrun hcol
   omega
 
 theorem traceQNonZero_1_ge_31 (p : Program) {finalMem : Mem} {opsCost : Nat}
