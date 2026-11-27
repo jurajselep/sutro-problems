@@ -1,0 +1,15 @@
+{
+  "attempt_id": 104,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "For one discarded quadratic component that appears in a later output, partition traces into retention and recomputation cases. Charge an actual later read or new producing operation and test both branches on the same minimum rows.",
+  "approach_id": "recompute_charge",
+  "approach_title": "Recomputation or retention",
+  "pivot_reason": "Attempt 98 used dependency_paths and ended REJECT_GATE. Switch to recompute_charge, tried 0 times at lb_score 440 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}
