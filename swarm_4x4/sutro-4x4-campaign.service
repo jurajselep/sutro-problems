@@ -1,0 +1,17 @@
+[Unit]
+Description=Sutro 4x4 timed research swarm
+StartLimitIntervalSec=0
+ConditionPathExists=%h/.local/state/sutro-4x4/campaign.json
+
+[Service]
+Type=exec
+WorkingDirectory=%h/Projects/sutro-problems
+Environment="PATH=%h/.local/bin:%h/.cargo/bin:%h/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="SUTRO_CAMPAIGN_STATE=%h/.local/state/sutro-4x4/campaign.json"
+ExecStart=/usr/bin/python3 -u %h/Projects/sutro-problems/swarm_4x4/campaign.py run
+Restart=on-failure
+RestartSec=15s
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

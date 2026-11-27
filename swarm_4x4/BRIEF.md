@@ -57,7 +57,7 @@ python3 swarm_4x4/harness.py run-lane lb_arrival panel_cut --minutes 8 --attempt
   --task 'Test a disjoint arrival cut above address nine, report the relaxation optimum, and prove any gain.'
 ```
 
-The frontend and read-only JSON endpoints are served on the machine's Tailscale address. `GET /api/progress` gives the certified interval, snapshot ID, team updates and ranked blockers. `GET /api/state` includes the detailed ledgers and IR trace. The frontend refreshes every three seconds. Worker notes describe research in progress. Only the harness ledger changes the certified interval. User services `sutro-4x4-tailnet` and `sutro-4x4-loopback` keep the dashboard running for this login. A static copy can be refreshed with `python3 swarm_4x4/dashboard.py --build`.
+The frontend and read-only JSON endpoints are served on the machine's Tailscale address. `GET /api/progress` gives the certified interval, snapshot ID, team updates and ranked blockers. `GET /api/state` includes the detailed ledgers and IR trace. The frontend refreshes every three seconds. Worker notes describe research in progress. Only the harness ledger changes the certified interval. The enabled user services `sutro-4x4-dashboard@100.98.172.40.service` and `sutro-4x4-dashboard@127.0.0.1.service` serve the tailnet and loopback addresses. A static copy can be refreshed with `python3 swarm_4x4/dashboard.py --build`.
 
 The upstream holdout suite imports pytest. Run `uv run --no-project --with pytest python -m pytest -q matmul/test_matmul.py` from the repository root.
 
@@ -68,6 +68,14 @@ Run `python3 swarm_4x4/harness.py run-team --workers 8 --minutes 10` for one bou
 The team section and `GET /api/progress` show the most recent wave. The `roles` list has an entry for every assigned role, including those still queued. `team_run` identifies that wave, and `team_parallelism` gives its worker limit. Worker reports update the activity and obstacle fields. The snapshot ledger supplies the certified bounds.
 
 Open `/#attempt-31` for a shared attempt or search the history by worker, role, lane, or attempt number. `GET /api/attempts` lists all assignments and reported contributions. `GET /api/attempts/31` includes the work summary, attribution sources, activity and individual evaluator decisions. An older run may record only its lane. Its shared report is still available. For work shared by several people, use `harness.py activity` with `--worker NAME` to record a dated update describing that person's contribution.
+
+### Continuous campaigns on the workstation
+
+The November 27 run started at 22:06:55 UTC from **433–666** and searches until November 28 at 22:06:55 UTC. Its supervisor dispatches fresh eight-role waves from the latest certified snapshot. It gives each new worker its lane's recent reports, next suggested experiment and a distinct seed. A strict improvement advances the snapshot and the next wave continues. Equality of the bounds ends research early. At the deadline, workers stop searching and the evaluator finishes checking submitted proposals.
+
+The dashboard and `GET /api/progress` show the fixed deadline, supervisor heartbeat, attempts, wave count, retry reason and certified gains. The supervisor persists its state in `~/.local/state/sutro-4x4/campaign.json` and writes the final interval there. A failed wave backs off and retries. If all workers fail, the supervisor can run a registered native upper-bound experiment while waiting, then try one agent before resuming the full team. The original deadline survives a logout, service restart or reboot. The workstation's user manager has lingering enabled.
+
+On this workstation the enabled unit is `sutro-4x4-campaign.service`. To start a new day after the previous one ends, run `python3 swarm_4x4/campaign.py start --hours 24`. Calling the same command during a campaign keeps its current deadline. To inspect the service log, run `journalctl --user -u sutro-4x4-campaign.service`.
 
 ### Fast lower-bound experiments
 
@@ -97,6 +105,6 @@ for cap in 431 432 433; do
 done | swarm_4x4/scripts/extremal-scan batch
 ```
 
-The counts are 0, 0 and 29. A surviving row describes aggregate read counts. Only a fully scored program supplies an upper bound. Source and reference-check measurements for these flags are in [the joint-tier benchmark](scripts/extremal_joint_benchmark.json).
+The counts are 0, 0 and 29. The optional saturation flag enumerates every admissible operand-cover size for a projected row. Compare distinct parent rows when comparing counts across that flag. A surviving row describes aggregate read counts. Only a fully scored program supplies an upper bound. Source and reference-check measurements for these flags are in [the joint-tier benchmark](scripts/extremal_joint_benchmark.json).
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)

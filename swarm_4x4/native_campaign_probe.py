@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Run one single-core native schedule search while the campaign's AI workers wait."""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+import harness
+
+sys.path.insert(0, str(harness.REPO_ROOT))
+from matmul import _parse, score_4x4
+
+SOURCE = harness.ATTEMPTS_DIR / "attempt_0055_ub_temper_restart_certified_666/work/search.cpp"
+WORKER = "Native fallback"
+TASK = "Search the frozen upper-bound witness with a fresh single-core compound-move trajectory."
+
+
+def compiled_engine(stop):
+    compiler = shutil.which("g++")
+    if not compiler:
+        raise RuntimeError("g++ is unavailable for the native search")
+    flags = ["-std=c++20", "-O3"]
+    version = subprocess.check_output([compiler, "--version"], timeout=2)
+    key = hashlib.sha256(SOURCE.read_bytes() + version + repr(flags).encode()).hexdigest()
+    cache = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "sutro-4x4/native-probe"
+    cache.mkdir(parents=True, exist_ok=True)
+    binary = cache / key
+    if not binary.is_file():
+        with tempfile.TemporaryDirectory(dir=cache) as scratch:
+            built = Path(scratch) / "search"
+            remaining = stop - time.time()
+            if remaining <= 0:
+                raise TimeoutError("Time window expired before compilation")
+            subprocess.run(["timeout", "--kill-after=1s", f"{remaining:.3f}s",
+                            compiler, *flags, str(SOURCE), "-o", str(built)], check=True)
+            built.replace(binary)
+    return binary
+
+
+def search(folder, stop, seed, mode):
+    work = folder / "work"
+    candidate = folder / "candidate/best_4x4.ir"
+    ir = candidate.read_text()
+    baseline = score_4x4(ir)
+    inputs, ops, outputs = _parse(ir)
+    counts = [op for op, _ in ops]
+    addresses = inputs + outputs + [addr for _, operands in ops for addr in operands]
+    if (counts.count("mul") != 64 or counts.count("add") != 48
+            or counts.count("copy") != len(ops) - 112 or len(ops) > 160 or max(addresses) > 60):
+        raise ValueError("The frozen program lies outside this engine's classical 64-product, 48-addition, 60-address model")
+    binary = compiled_engine(stop)
+    # Leave enough time to collect the engine's final counters before the hard deadline.
+    remaining = stop - time.time()
+    if remaining <= 0.25:
+        raise TimeoutError("Time window expired before the native search")
+    prefix = work / "trajectory"
+    log = work / "native.log"
+    with log.open("w") as output:
+        proc = subprocess.run([binary, candidate, str(seed), str(remaining - 0.2), prefix, str(mode)],
+                              stdout=output, stderr=subprocess.STDOUT, timeout=remaining)
+    if proc.returncode:
+        raise RuntimeError(f"Native verifier or search returned exit {proc.returncode}. See work/native.log")
+    raw = log.read_text()
+    footer = re.search(r"^DONE seconds=([\d.e+-]+) checked=(\d+) valid=(\d+) ", raw, re.M)
+    if not footer:
+        raise RuntimeError("The native engine did not record a completed trajectory")
+    elapsed, checked, valid = footer.groups()
+    emitted = prefix.with_suffix(".ir")
+    best = baseline
+    if emitted.exists():
+        best = score_4x4(emitted.read_text())
+        if best < baseline:
+            shutil.copyfile(emitted, candidate)
+    return (f"Frozen program cost {baseline}. Best emitted program cost {best}." if emitted.exists()
+            else f"Frozen program cost {baseline}. The trajectory emitted no changed program.",
+            f"The native engine checked {checked} proposals ({valid} valid) in {elapsed} seconds. "
+            + ("The canonical scorer checked the emitted program." if emitted.exists() else "The frozen program passed the canonical scorer."),
+            f"Only this trajectory and mode were tested. Candidate score after selection is {min(best, baseline)}.")
+
+
+def run(seconds):
+    campaign = harness.campaign_state()
+    if not campaign:
+        raise ValueError("Set SUTRO_CAMPAIGN_STATE to the current campaign state file")
+    start = time.time()
+    stop = min(start + seconds, campaign["deadline_epoch"])
+    if stop - start <= 0.25:
+        return 0
+    args = argparse.Namespace(lane="ub_native_fallback", slug="compound_moves", task=TASK, campaign=campaign)
+    folder = harness.allocate_attempt(args)
+    aid = json.loads((folder / "meta.json").read_text())["attempt_id"]
+    salt = int.from_bytes(hashlib.sha256(campaign["id"].encode()).digest()[:4], "big")
+    seed = (salt << 32) + aid
+    mode = aid % 4
+    allowed = os.sched_getaffinity(0)
+    cpu = min(allowed)
+    action = f"Single-core native compound schedule search on CPU {cpu}, seed {seed}, mode {mode}."
+    harness.set_activity(folder, "WORKING", action, [WORKER])
+    code = 0
+    try:
+        os.sched_setaffinity(0, {cpu})
+        result, checks, limits = search(folder, stop, seed, mode)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as exc:
+        code = 1
+        result = f"Native search could not complete. {str(exc).splitlines()[0][:300]}"
+        checks = "No improving schedule was proposed."
+        limits = result
+    finally:
+        os.sched_setaffinity(0, allowed)
+    report = (f"RESULT       {result}\nCHANGE       {action}\nCHECKS       {checks}\n"
+              f"DID NOT WORK {limits}\nRISKS        This search covers classical contractions inside a bounded neighborhood.\n"
+              "NEXT LEVER   Vary the trajectory or change the arithmetic order and overlapping replica placement.\n")
+    for path in (folder / "work/REPORT.md", folder / "REPORT.md"):
+        path.write_text(report)
+    print(f"{folder.name} | {result} {checks}", flush=True)
+    harness.set_activity(folder, "EVALUATING", "Native work ended. Waiting for the independent evaluator.", [WORKER])
+    harness.cmd_evaluate(argparse.Namespace(attempt_dir=folder))
+    # Harness rejections for a tied score are completed experiments. Surface a
+    # verification error to the supervisor so it can apply operational backoff.
+    row = next((line for line in reversed(harness.ATTEMPTS_LOG.read_text().splitlines())
+                if f" | attempt={aid:04d} |" in line), "")
+    decision = re.search(r"(?:^| \| )decision=([^ |]+)", row)
+    if not decision or decision.group(1) not in {"KEEP", "REJECT_UNCHANGED", "REJECT_NO_GAIN"}:
+        return 1
+    return code
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seconds", type=int, required=True)
+    args = parser.parse_args()
+    if not 1 <= args.seconds <= 600:
+        parser.error("--seconds must be between 1 and 600")
+    sys.exit(run(args.seconds))

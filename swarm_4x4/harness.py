@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
@@ -97,6 +98,72 @@ def tail_lane_attempts(lane: str, n: int = 50) -> str:
     return "\n".join(lines[-n:]) if lines else "(no prior attempts in this lane)"
 
 
+def campaign_state() -> dict | None:
+    state_path = os.environ.get("SUTRO_CAMPAIGN_STATE")
+    if not state_path:
+        return None
+    state = json.loads(Path(state_path).read_text(encoding="utf-8"))
+    if not isinstance(state.get("id"), str) or not state["id"] or not (
+        0 < state["start_epoch"] < state["deadline_epoch"] < float("inf")
+    ):
+        raise ValueError("Campaign state requires an id and an increasing start_epoch and deadline_epoch")
+    return state
+
+
+def campaign_brief(lane: str, snapshot: dict | None, campaign: dict, attempt_id: int) -> str:
+    deadline = dt.datetime.fromtimestamp(campaign["deadline_epoch"], dt.timezone.utc).isoformat()
+    lines = ["", "## Ongoing campaign", f"Campaign {campaign['id']} ends at {deadline}."]
+    if snapshot:
+        lines.append(f"At dispatch the certified interval was [{snapshot['lb_score']}, {snapshot['ub_score']}]. "
+                     f"Latest KEEP was attempt {snapshot['attempt_id']} in {snapshot['lane']} "
+                     f"at frozen snapshot {snapshot['snapshot_id']}.")
+        prior = next(ATTEMPTS_DIR.glob(f"attempt_{snapshot['attempt_id']:04d}_{snapshot['lane']}_*/REPORT.md"), None)
+        if prior:
+            lines.append(f"Read the accepted contribution in {prior.relative_to(SWARM_DIR)}.")
+    lines.append(f"Use {attempt_id} as a distinct seed for stochastic probes. For proofs or deterministic "
+                 "enumeration, choose one distinct constraint, structural case or unsupported proof step. "
+                 "Start with the most recent actionable NEXT LEVER below that is still open at this snapshot. "
+                 "Run a cheap probe first. Explain how this attempt differs from earlier experiments.")
+    history = tail_lane_attempts(lane).splitlines()
+    reports = 0
+    for entry in reversed(history):
+        match = re.search(r"\battempt=(\d+) \|.*?\bdecision=([^ |]+)", entry)
+        if not match:
+            continue
+        number, decision = match.groups()
+        previous = next(ATTEMPTS_DIR.glob(f"attempt_{int(number):04d}_{lane}_*/REPORT.md"), None)
+        if not previous:
+            continue
+        lines.append(f"\nAttempt {number}, harness decision {decision}, report {previous.relative_to(SWARM_DIR)}")
+        report = previous.read_text(encoding="utf-8", errors="replace")
+        for label in ("RESULT", "DID NOT WORK", "NEXT LEVER"):
+            row = re.search(rf"^{label}\b[ :\t]*(.*)$", report, re.MULTILINE)
+            if row:
+                lines.append(f"{label} {row.group(1)[:900]}")
+        reports += 1
+        if reports == 3:
+            break
+    return "\n".join(lines) + "\n"
+
+
+def codex_blocker(log_path: Path, returncode: int) -> tuple[str, str] | None:
+    if returncode in (0, 124, 137, -9):
+        return None
+    # Codex execution errors are terminal diagnostics. Restrict inspection to
+    # the tail and return fixed text so account details stay in the local log.
+    with log_path.open("rb") as stream:
+        stream.seek(max(0, log_path.stat().st_size - 8192))
+        lines = stream.read().decode("utf-8", errors="replace").splitlines()
+    errors = "\n".join(line.lower() for line in lines[-12:] if re.match(r"^(error:|error )", line, re.I))
+    if re.search(r"usage[_ ]limit|rate[_ -]limit|too many requests|quota exceeded|insufficient_quota|"
+                 r"model.{0,50}(?:at capacity|overloaded)|unexpected status 429", errors):
+        return "capacity", "Codex reported a usage or service-capacity limit."
+    if re.search(r"unauthorized|unexpected status 401|refresh token|invalid[_ ]api[_ ]key|"
+                 r"authentication (?:failed|required)|please (?:log|sign) in", errors):
+        return "auth", "Codex authentication failed."
+    return None
+
+
 def cmd_prepare(args: argparse.Namespace) -> None:
     print(allocate_attempt(args))
 
@@ -120,7 +187,8 @@ def allocate_attempt(args: argparse.Namespace) -> Path:
 def prepare_attempt(args: argparse.Namespace) -> Path:
     aid = next_attempt_id()
     history = SNAPSHOTS_LOG.read_text().splitlines() if SNAPSHOTS_LOG.is_file() else []
-    base_snapshot = json.loads(history[-1])["snapshot_id"] if history else None
+    snapshot = json.loads(history[-1]) if history else None
+    base_snapshot = snapshot["snapshot_id"] if snapshot else None
     # A published ledger row names a fully written immutable directory. Workers
     # can copy it while verification of another proposal is in progress.
     base = SNAPSHOTS_DIR / base_snapshot if base_snapshot else BEST_DIR
@@ -158,6 +226,9 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
 {tail_lane_attempts(args.lane, 50)}
 ```
 """
+    campaign = getattr(args, "campaign", None)
+    if campaign:
+        ctx += campaign_brief(args.lane, snapshot, campaign, aid)
     (folder / "TASK_CONTEXT.md").write_text(ctx, encoding="utf-8")
     meta = {
         "attempt_id": aid,
@@ -167,6 +238,8 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
         "base_snapshot": base_snapshot,
         "created_at": utc_now(),
     }
+    if campaign:
+        meta["campaign_id"] = campaign["id"]
     if getattr(args, "team_run", None):
         meta.update(team_run=args.team_run, team_parallelism=args.team_parallelism, role=args.role)
     (folder / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
@@ -196,7 +269,12 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
     for tool in ("codex", "bwrap", "timeout"):
         if not shutil.which(tool):
             raise RuntimeError(f"Missing worker dependency: {tool}")
+    args.campaign = campaign_state()
+    deadline = args.campaign["deadline_epoch"] if args.campaign else float("inf")
     for _ in range(args.attempts):
+        if time.time() >= deadline:
+            print("Campaign deadline reached before dispatch.", flush=True)
+            break
         folder = allocate_attempt(args)
         work = folder / "work"
         print(folder, flush=True)
@@ -209,11 +287,15 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
             "then update it as time permits. The harness imports the report and decides the score. "
             "Use a new implementation or experiment on each retry. No public submission."
         )
+        campaign_bind = []
+        if args.campaign:
+            state_dir = str(Path(os.environ["SUTRO_CAMPAIGN_STATE"]).resolve().parent)
+            campaign_bind = ["--ro-bind", state_dir, state_dir]
         cmd = [
-            "timeout", "--kill-after=5s", f"{args.minutes}m", "bwrap", "--die-with-parent",
+            "bwrap", "--die-with-parent",
             "--unshare-pid", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
             "--ro-bind", str(REPO_ROOT), str(REPO_ROOT),
-            "--bind", str(folder), str(folder),
+            "--bind", str(folder), str(folder), *campaign_bind,
             *[arg for name in ("meta.json", "TASK_CONTEXT.md", "activity.json", "worker.log")
               for arg in ("--ro-bind", str(folder / name), str(folder / name))],
             "--chdir", str(folder), "--", "codex", "-a", "never", "exec", "--ephemeral",
@@ -229,20 +311,36 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
             env["TMPDIR"] = str(scratch)
             for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "RAYON_NUM_THREADS", "LEAN_NUM_THREADS"):
                 env[name] = str(len(args.cpus))
+        env.pop("SUTRO_CAMPAIGN_STATE", None)
         # The runner owns this log, separate from mutable worker reports.
         with (folder / "worker.log").open("w") as log:
-            proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
+            remaining = deadline - time.time()
+            timeout_command = ["timeout", "--kill-after=5s", f"{args.minutes}m"]
+            if remaining <= args.minutes * 60 + 5:
+                # A shortening deadline also caps the grace period. No new
+                # process is started if preparation used up the last second.
+                seconds = max(0.001, min(args.minutes * 60, remaining - 0.1))
+                timeout_command = ["timeout", "--signal=KILL", f"{seconds:.3f}s"]
+            returncode = (subprocess.run(timeout_command + cmd, stdout=log, stderr=subprocess.STDOUT, env=env).returncode
+                          if remaining >= 1 else None)
         report = work / "REPORT.md"
         if report.is_symlink() or not report.is_file():
-            detail = f"Worker exited {proc.returncode} without a report. See worker.log."
+            blocker = codex_blocker(folder / "worker.log", returncode) if returncode is not None else None
+            detail = blocker[1] if blocker else f"Worker exited {returncode} without a report. See worker.log."
+            decision = "WORKER_FAILED"
+            expired = (returncode is None or (returncode in (124, 137, -9) and time.time() >= deadline - 0.5))
+            if expired:
+                detail = "Campaign deadline reached before the worker delivered a report."
+                decision = "CAMPAIGN_EXPIRED"
+            kind = f"blocker_kind={blocker[0]} | " if blocker else ""
             set_activity(folder, "BLOCKED", detail)
             aid = json.loads((folder / "meta.json").read_text())["attempt_id"]
             with open(LOCK_FILE, "a+") as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)
                 record_attempt(f"{utc_now()} | attempt={aid:04d} | lane={args.lane} | slug={args.slug} | "
-                               f"decision=WORKER_FAILED | reason={detail}", folder)
+                               f"decision={decision} | {kind}reason={detail}", folder)
             print(detail, flush=True)
-            return 1
+            return int(not expired)
         shutil.copyfile(report, folder / "REPORT.md")
         set_activity(folder, "EVALUATING", "Report received. Waiting for the evaluator lock.")
         cmd_evaluate(argparse.Namespace(attempt_dir=folder))
@@ -310,13 +408,36 @@ def validate_report(report_path: Path) -> str:
     return lines[0][:160]
 
 
+def append_ledger(path: Path, line: str) -> None:
+    """Publish a whole row to unlocked readers. The caller holds the evaluator lock."""
+    with tempfile.TemporaryDirectory(dir=path.parent, prefix=".ledger-") as scratch:
+        staged = Path(scratch) / path.name
+        if path.exists():
+            shutil.copy2(path, staged)
+        with staged.open("a", encoding="utf-8") as out:
+            out.write(line.rstrip("\n") + "\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(staged, path)
+
+
 def record_attempt(line: str, folder: Path) -> None:
-    with open(ATTEMPTS_LOG, "a", encoding="utf-8") as f:
-        f.write(line.rstrip("\n") + "\n")
+    append_ledger(ATTEMPTS_LOG, line)
     paths = [ATTEMPTS_LOG, SNAPSHOTS_LOG, folder / "meta.json", folder / "TASK_CONTEXT.md"]
     report = folder / "REPORT.md"
     if report.is_file():
         paths.append(report)
+    meta = json.loads((folder / "meta.json").read_text())
+    if meta.get("campaign_id"):
+        # Preserve the proposal and its named activity with the decision. Leave
+        # private solver caches and the worker transcript out of the Git ledger.
+        paths.append(folder / "activity.json")
+        if meta["lane"].startswith("lb_"):
+            modules = folder / "candidate" / "lean" / "Matmul4x4"
+            paths.append(modules / "LowerBound.lean")
+            paths.extend((modules / "Proofs").rglob("*.lean"))
+        else:
+            paths.append(folder / "candidate" / "best_4x4.ir")
     git_autocommit(f"swarm: record {folder.name} decision", [p for p in paths if p.exists()])
 
 
@@ -349,7 +470,7 @@ def unchanged_proposal(candidate: Path, control: Path, relative: str, history: l
         return None
     # A lower-bound module can import the generated upper-witness module. A changed
     # IR therefore changes an input to the Lean build even for identical proof files.
-    if side == "lb" and hashlib.sha256((BEST_DIR / "best_4x4.ir").read_bytes()).hexdigest() != base["ir_sha256"]:
+    if side == "lb" and latest["ir_sha256"] != base["ir_sha256"]:
         return None
     prior = SNAPSHOTS_DIR / base_id / relative
     if not prior.exists() or contents != artifact_contents(prior):
@@ -373,13 +494,13 @@ def unchanged_proposal(candidate: Path, control: Path, relative: str, history: l
 def git_autocommit(msg: str, paths: list[Path]) -> str:
     names = [str(p.relative_to(REPO_ROOT)) for p in paths]
     subprocess.run(["git", "add", "--", *names], cwd=REPO_ROOT, check=True)
-    subprocess.run(
-        ["git", "commit", "--only", "-m", msg, "--", *names],
-        cwd=str(REPO_ROOT),
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+    # A previously interrupted promotion may already have committed these blobs.
+    staged = subprocess.run(["git", "diff", "--cached", "--quiet", "--", *names], cwd=REPO_ROOT)
+    if staged.returncode == 1:
+        subprocess.run(["git", "commit", "--only", "-m", msg, "--", *names],
+                       cwd=REPO_ROOT, capture_output=True, text=True, check=True)
+    else:
+        staged.check_returncode()
     proc = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"],
         cwd=str(REPO_ROOT),
@@ -403,8 +524,6 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
 
     cand_ir = folder / "candidate" / "best_4x4.ir"
     cand_lean = folder / "candidate" / "lean"
-    ctrl_ir = BEST_DIR / "best_4x4.ir"
-    ctrl_lean = BEST_DIR / "lean"
 
     LOCK_FILE.touch(exist_ok=True)
     with open(LOCK_FILE, "r+", encoding="utf-8") as lk, tempfile.TemporaryDirectory(prefix="swarm_proposal_") as frozen:
@@ -413,9 +532,23 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
         # A duplicate queue entry must not turn a promoted proposal into a no-gain result.
         previous = next((s for s in reversed(history) if s["attempt_id"] == aid), None)
         if previous is not None:
+            lines = ATTEMPTS_LOG.read_text().splitlines() if ATTEMPTS_LOG.exists() else []
+            if not any(f" | attempt={aid:04d} |" in row and f" | decision=KEEP | snapshot={previous['snapshot_id']} |" in row
+                       for row in lines):
+                side = "ub_score" if is_ub else "lb_score"
+                index = history.index(previous)
+                control = f"ctrl={history[index - 1][side]} | " if index else ""
+                record_attempt(f"{previous['ts']} | attempt={aid:04d} | lane={lane} | slug={slug} | "
+                               f"{control}cand={previous[side]} | eval=v{previous['evaluator_version']} | "
+                               f"decision=KEEP | snapshot={previous['snapshot_id']} | "
+                               f"bounds=[{previous['lb_score']}, {previous['ub_score']}] | "
+                               "note=Restored from the published snapshot.", folder)
             print(json.dumps({"decision": "KEEP", "snapshot": previous, "already_recorded": True}))
             return
         incumbent = history[-1] if history else None
+        control_dir = SNAPSHOTS_DIR / incumbent["snapshot_id"] if incumbent else BEST_DIR
+        ctrl_ir = control_dir / "best_4x4.ir"
+        ctrl_lean = control_dir / "lean"
 
         # 1. Check REPORT.md format
         try:
@@ -531,11 +664,17 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             ).hexdigest()
             snap_id = f"snap_{aid:04d}_{ir_sha[:8]}_{lb_sha[:8]}"
             snap_dir = SNAPSHOTS_DIR / snap_id
-            snap_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(int_ir, snap_dir / "best_4x4.ir")
-            shutil.copytree(int_lean, snap_dir / "lean")
+            if snap_dir.exists():
+                # A process can stop after freezing the snapshot but before publishing its
+                # ledger row. Only reuse a byte-identical tree after the full gate passes again.
+                if artifact_contents(snap_dir) != artifact_contents(Path(tmp)):
+                    raise RuntimeError(f"Frozen snapshot differs from verified proposal: {snap_id}")
+            else:
+                with tempfile.TemporaryDirectory(dir=SNAPSHOTS_DIR, prefix=".freeze-") as scratch:
+                    staged = shutil.copytree(tmp, Path(scratch) / "snapshot")
+                    staged.rename(snap_dir)
 
-            # Atomically update BEST/ and lean_proj working copy
+            # Refresh the convenient working copies. The frozen control remains authoritative.
             shutil.copy2(int_ir, BEST_DIR / "best_4x4.ir")
             if (BEST_DIR / "lean").exists():
                 shutil.rmtree(BEST_DIR / "lean")
@@ -580,8 +719,7 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                 "evaluator_version": full_res["evaluator_version"],
                 "git_commit": commit_hash,
             }
-            with open(SNAPSHOTS_LOG, "a", encoding="utf-8") as sf:
-                sf.write(json.dumps(snap_entry) + "\n")
+            append_ledger(SNAPSHOTS_LOG, json.dumps(snap_entry))
 
             line = (
                 f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | "

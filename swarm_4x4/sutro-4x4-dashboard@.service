@@ -1,0 +1,13 @@
+[Unit]
+Description=Sutro 4x4 research dashboard on %I
+StartLimitIntervalSec=0
+
+[Service]
+Type=exec
+WorkingDirectory=%h/Projects/sutro-problems
+ExecStart=/usr/bin/python3 %h/Projects/sutro-problems/swarm_4x4/dashboard.py --serve --host %I --port 8765
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=default.target

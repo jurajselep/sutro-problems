@@ -15,13 +15,15 @@ import datetime as dt
 import hashlib
 import json
 import math
+import os
 import re
 import sys
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from itertools import zip_longest
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 SWARM_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SWARM_DIR.parent
@@ -265,7 +267,7 @@ def attempt_contributors(meta: dict, activity: dict, credits: list[dict], summar
                                           "source": "Attempt metadata records the lane only"}]
 
 
-def parse_attempts_and_folders() -> list[dict[str, Any]]:
+def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: int | None = None) -> list[dict[str, Any]]:
     credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
     log_text = read_text_safe(SWARM_DIR / "ATTEMPTS.log")
     log_by_aid: dict[int, list[dict[str, Any]]] = {}
@@ -285,7 +287,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
     attempts_out = []
     attempts_dir = SWARM_DIR / "attempts"
     if attempts_dir.exists():
-        for folder in sorted(attempts_dir.glob("attempt_*")):
+        pattern = "attempt_*" if attempt_id is None else f"attempt_{attempt_id:04d}_*"
+        for folder in sorted(attempts_dir.glob(pattern)):
             meta_p = folder / "meta.json"
             try:
                 meta = json.loads(meta_p.read_text())
@@ -323,7 +326,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 scores = f" (control {entry['ctrl']}, candidate {entry['cand']})" if entry.get("ctrl") and entry.get("cand") else ""
                 events.append({"at": entry["ts"], "action": f"Harness recorded {entry.get('decision', 'evaluation')}{scores}."})
             work_files = []
-            for artifact in sorted((folder / "work").glob("*")):
+            artifacts = (folder / "work").glob("*") if workspaces is None or aid in workspaces else ()
+            for artifact in sorted(artifacts):
                 if artifact.is_symlink() or artifact.name.startswith(".") or not artifact.is_file():
                     continue
                 work_files.append(artifact.name)
@@ -345,6 +349,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "folder": folder.name,
                 "lane": lane,
                 "team_run": meta.get("team_run"),
+                "campaign_id": meta.get("campaign_id"),
+                "role": meta.get("role") or lane.removeprefix("lb_").removeprefix("ub_").replace("_", " "),
                 "team_parallelism": meta.get("team_parallelism"),
                 "slug": slug,
                 "side": "LB" if lane.startswith("lb") else "UB",
@@ -357,6 +363,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                     else activity.get("detail", "")
                 ),
                 "obstacle": fields["obstacle"],
+                "blocker_kind": latest.get("blocker_kind"),
+                "report_source": "REPORT.md" if report_txt else ("work/REPORT.md" if worker_report else None),
                 "next_lever": fields["next_lever"],
                 "work_summary": fields,
                 "contributors": participants,
@@ -448,7 +456,84 @@ def verify_hashes_status() -> dict[str, Any]:
     return {"ok": all_ok, "evaluator_version": manifest.get("evaluator_version", "1.0.0"), "details": details}
 
 
-def gather_state() -> dict[str, Any]:
+def campaign_blockers(members: list[dict], state: dict) -> list[dict]:
+    if state["status"] in {"complete", "optimal"}:
+        return []
+    latest_by_lane = {}
+    for attempt in sorted(members, key=lambda a: (a["updated_at"] or "", a["attempt_id"]), reverse=True):
+        if attempt["obstacle"] and attempt["next_lever"]:
+            latest_by_lane.setdefault(attempt["lane"], attempt)
+    # Alternate sides so a productive proof lane cannot crowd all scheduling questions off the board.
+    reports = list(latest_by_lane.values())
+    if not reports:
+        return []
+    first_side = reports[0]["side"]
+    ordered = [a for pair in zip_longest([a for a in reports if a["side"] == first_side],
+                                         [a for a in reports if a["side"] != first_side])
+               for a in pair if a is not None]
+    return [{"attempt_id": a["attempt_id"], "topic": a["role"], "evidence": a["obstacle"],
+             "next_probe": a["next_lever"], "source": a["folder"] + "/" + a["report_source"],
+             "source_label": "Worker report", "side": a["side"], "lane": a["lane"]} for a in ordered[:4]]
+
+
+def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | None:
+    state_home = Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state")
+    state_path = Path(os.environ.get("SUTRO_CAMPAIGN_STATE") or state_home / "sutro-4x4/campaign.json")
+    try:
+        campaign = json.loads(state_path.read_text(encoding="utf-8"))
+        campaign_id = campaign["id"]
+        start, end = campaign["start_epoch"], campaign["deadline_epoch"]
+        baseline_lb, baseline_ub = campaign["baseline_lb"], campaign["baseline_ub"]
+
+        def utc(epoch: float) -> str:
+            return dt.datetime.fromtimestamp(epoch, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        starts_at, deadline = utc(start), utc(end)
+    except (FileNotFoundError, KeyError, TypeError, ValueError, OverflowError, OSError):
+        return None
+    first = campaign.get("first_attempt_id")
+    # A supervisor can adopt an already running first wave. Subsequent attempts
+    # carry the campaign ID. The time window excludes later, unrelated work.
+    members = [a for a in attempts if a["campaign_id"] == campaign_id]
+    if not members:
+        members = [a for a in attempts if a["campaign_id"] is None and first is not None and a["attempt_id"] >= first
+                   and starts_at <= (a["created_at"] or "") <= deadline]
+    member_ids = {a["attempt_id"] for a in members}
+    kept = [s for s in snapshots if s["attempt_id"] in member_ids]
+    lb = kept[-1]["lb_score"] if kept else baseline_lb
+    ub = kept[-1]["ub_score"] if kept else baseline_ub
+    now = dt.datetime.now(dt.timezone.utc).timestamp()
+    heartbeat = campaign.get("heartbeat_epoch")
+    service_issue = None
+    active_first = campaign.get("active_first_id")
+    last_issue = campaign.get("last_issue") or ""
+    if campaign["status"] not in {"complete", "optimal"}:
+        failure = next((a for a in members if a["blocker_kind"] in {"capacity", "auth"} and (
+            a["blocker_kind"] in last_issue.lower() or active_first is not None and a["attempt_id"] >= active_first)), None)
+        if failure or re.search(r"\b(?:auth|authentication|capacity|quota)\b", last_issue, re.I):
+            service_issue = {"attempt_id": failure["attempt_id"] if failure else None, "topic": "Agent service availability",
+                             "evidence": failure["note"] if failure else last_issue,
+                             "source": "ATTEMPTS.log" if failure else "campaign.json",
+                             "source_label": "Harness decision" if failure else "Campaign supervisor",
+                             "next_probe": "Next retry at " + utc(campaign["next_retry_epoch"])
+                             if campaign.get("next_retry_epoch") else campaign["phase"]}
+    return {
+        **{k: campaign.get(k) for k in ("id", "start_epoch", "deadline_epoch", "status", "phase", "waves_started",
+           "waves_completed", "first_attempt_id", "heartbeat_epoch", "next_retry_epoch", "last_issue")},
+        "starts_at": starts_at, "deadline": deadline,
+        "heartbeat_at": utc(heartbeat) if heartbeat is not None else None,
+        "heartbeat_age_seconds": max(0, int(now - heartbeat)) if heartbeat is not None else None,
+        "next_retry_at": utc(campaign["next_retry_epoch"]) if campaign.get("next_retry_epoch") is not None else None,
+        "seconds_remaining": max(0, int(end - now)),
+        "attempts_started": len(members), "attempts_completed": sum(a["eval_history_count"] > 0 for a in members),
+        "latest_team_run": next((a["team_run"] for a in members if a["team_run"]), None),
+        "kept_attempts": len({s["attempt_id"] for s in kept}),
+        "baseline_lb": baseline_lb, "baseline_ub": baseline_ub, "certified_lb": lb, "certified_ub": ub,
+        "lower_bound_gain": lb - baseline_lb, "upper_bound_gain": baseline_ub - ub,
+        "reported_blockers": campaign_blockers(members, campaign), "service_issue": service_issue,
+    }
+
+
+def gather_state(workspaces: set[int] | None = None) -> dict[str, Any]:
     snapshots = []
     snap_p = SWARM_DIR / "SNAPSHOTS.jsonl"
     if snap_p.exists():
@@ -464,7 +549,8 @@ def gather_state() -> dict[str, Any]:
     lb_score = snapshots[-1]["lb_score"]
     ub_score = snapshots[-1]["ub_score"]
     bets_data = parse_bets(read_text_safe(SWARM_DIR / "BETS.md"))
-    attempts = parse_attempts_and_folders()
+    attempts = parse_attempts_and_folders(workspaces)
+    campaign = campaign_progress(attempts, snapshots)
     dead_ends = parse_dead_ends(read_text_safe(SWARM_DIR / "DEAD_ENDS.md"))
     lean_files = collect_lean_files(snapshot_dir)
     hashes = verify_hashes_status()
@@ -473,6 +559,11 @@ def gather_state() -> dict[str, Any]:
     # Ordered research questions come from the supervisor's ranked portfolio.
     portfolio = [b for b in bets_data["bets"] if re.fullmatch(r"attempt/\d+", b["owner"])]
     priorities = [b for b in portfolio if b["status"] == "open"]
+    blockers = (campaign or {}).get("reported_blockers") or [
+        {"attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"], "evidence": b["bottleneck"],
+         "next_probe": b["probe"], "source": "BETS.md", "source_label": "Research portfolio"} for b in priorities]
+    if campaign and campaign["service_issue"]:
+        blockers = [campaign["service_issue"], *blockers]
     ids = {int(b["owner"].split("/")[1]) for b in portfolio}
     team = [
         {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "decision", "activity", "obstacle",
@@ -482,7 +573,8 @@ def gather_state() -> dict[str, Any]:
     working = sum(a["decision"] == "WORKING" for a in team)
     checking = sum(a["decision"] in ("EVALUATING", "PENDING_EVAL") for a in team)
     roster = json.loads((SWARM_DIR / "team.json").read_text())
-    last_run = next((a for a in attempts if a["team_run"]), None)
+    last_run = next((a for a in attempts if a["team_run"] and
+                     (campaign is None or a["team_run"] == campaign["latest_team_run"])), None)
     run_id = last_run["team_run"] if last_run else None
     current = {a["lane"]: a for a in attempts if run_id and a["team_run"] == run_id}
     other_active = [{"attempt_id": a["attempt_id"], "workers": [c["worker"] for c in a["contributors"]],
@@ -494,7 +586,7 @@ def gather_state() -> dict[str, Any]:
         attempt = current.get(role["lane"])
         roles.append({"role": role["role"], "lane": role["lane"], "task": attempt["task"] if attempt else role["task"],
                       "side": "lower" if role["lane"].startswith("lb_") else "upper",
-                      "status": attempt["decision"] if attempt else ("QUEUED" if run_id else "READY"),
+                      "status": attempt["decision"] if attempt else ("QUEUED" if run_id or campaign and campaign["status"] == "running" else "READY"),
                       "workers": [c["worker"] for c in attempt["contributors"]] if attempt else [],
                       "attempt_url": f"/api/attempts/{attempt['attempt_id']}" if attempt else None,
                       **{key: attempt[key] if attempt else None for key in
@@ -543,13 +635,12 @@ def gather_state() -> dict[str, Any]:
         "lb": lb_score,
         "ub": ub_score,
         "gap": ub_score - lb_score,
-        "progress": {"working_lanes": working, "verification_queue": checking, "team": team,
+        "campaign": campaign,
+        "progress": {"campaign": campaign, "working_lanes": working, "verification_queue": checking, "team": team,
                      "role_count": len(roles), "team_run": run_id, "roles": roles, "other_active": other_active,
                      "experiment_timing": timings, "batch_throughput": throughput,
-                     "team_parallelism": last_run["team_parallelism"] if last_run else len(roles), "blockers": [
-            {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
-             "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
-        ]},
+                     "team_parallelism": last_run["team_parallelism"] if last_run else len(roles),
+                     "blockers": [dict(b, priority=i) for i, b in enumerate(blockers, 1)]},
         "closed_pct": round(100.0 * lb_score / ub_score, 2) if ub_score else 0.0,
         "ub_gain_vs_naive": round(100.0 * (naive - ub_score) / naive, 2),
         "hashes": hashes,
@@ -696,6 +787,11 @@ HTML_TEMPLATE = r"""<!doctype html>
       background: var(--card);
     }
     .panel h3 { margin: 0 0 12px; font: 700 19px/1.25 var(--serif); }
+    #campaign-progress { margin-bottom: 22px; }
+    #other-active, #blocker-list { overflow-wrap: anywhere; }
+    .campaign-stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(150px,100%),1fr)); gap: 18px; margin: 16px 0 0; }
+    .campaign-stats dt { color: var(--muted); font: 12px var(--mono); }
+    .campaign-stats dd { margin: 5px 0 0; font-variant-numeric: tabular-nums; }
 
     /* Badges */
     .badge {
@@ -901,6 +997,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
     <section id="team">
       <h2>Team progress</h2>
+      <div id="campaign-progress" class="panel" hidden></div>
       <p class="sec-lead" id="team-summary"></p>
       <div class="table-wrap" id="team-table"></div>
       <div id="other-active" aria-live="polite"></div>
@@ -1138,6 +1235,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       // Convergence SVG
       renderConvergenceChart(S);
+      renderCampaign(S.progress.campaign);
       const roles = S.progress.roles;
       document.getElementById('team-summary').textContent = `${roles.filter(r => r.side === 'lower').length} lower-bound roles · ${roles.filter(r => r.side === 'upper').length} upper-bound roles · ${S.progress.working_lanes} working · ${S.progress.verification_queue} awaiting verification · Parallel worker limit ${S.progress.team_parallelism}`;
       const byId = new Map(S.attempts.map(a => [a.attempt_id, a]));
@@ -1169,13 +1267,34 @@ HTML_TEMPLATE = r"""<!doctype html>
         batchLine.textContent += ` For ${a.requests} sequential queries to a running worker, median reply time was ${a.median_us.toFixed(1)} µs and p95 was ${a.p95_us.toFixed(1)} µs.`;
       }
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
-        `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)} ${attemptLink(b.attempt_id, 'blocker-attempt')}</p></li>`).join(''));
+        `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)}</p><p><b>Next</b> ${esc(b.next_probe)}</p>
+          <small>${esc(b.source_label)}${b.attempt_id ? ' · ' + attemptLink(b.attempt_id, 'blocker-attempt') : ''}</small></li>`).join(''));
       renderAuditBox(S);
       renderGapTables(S);
       renderBets(S);
       renderAttempts(S);
       renderSnapshotsAndDeadEnds(S);
       renderExplorer(S);
+    }
+
+    function renderCampaign(c) {
+      document.getElementById('campaign-progress').hidden = !c;
+      if (!c) return;
+      const utc = t => t ? t.replace('T',' ').replace('Z',' UTC') : '—';
+      const signed = n => n > 0 ? '+' + n : String(n);
+      const stats = [
+        ['Started', utc(c.starts_at)], ['Search deadline', utc(c.deadline)],
+        ['Waves completed', c.waves_completed + ' of ' + c.waves_started],
+        ['Attempts finished', c.attempts_completed + ' of ' + c.attempts_started + ' · ' + c.kept_attempts + ' kept'],
+        ['Certified interval', c.certified_lb + '–' + c.certified_ub + ' (from ' + c.baseline_lb + '–' + c.baseline_ub + ')'],
+        ['Change in bounds', 'Lower ' + signed(c.lower_bound_gain) + ' · upper ' + signed(-c.upper_bound_gain)],
+        ['Last heartbeat', utc(c.heartbeat_at)]
+      ];
+      if (c.next_retry_at) stats.push(['Next retry', utc(c.next_retry_at)]);
+      const phase = [c.status, c.phase].filter(Boolean).map(esc).join(' · ');
+      updateMarkup('campaign-progress', `<h3>24-hour research run</h3><p>${phase}</p>
+        <dl class="campaign-stats">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
+        ${c.last_issue ? `<p><strong>Last issue</strong> ${esc(c.last_issue)}</p>` : ''}`);
     }
 
     function renderConvergenceChart(S) {
@@ -1430,6 +1549,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         if (location.hash === '#attempt-' + id) history.replaceState(null, '', '#attempts');
       } else {
         expandedAttempts.add(id);
+        if (location.protocol.startsWith('http')) refreshNow();
       }
       renderAttempts(STATE);
     }
@@ -1603,7 +1723,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         return;
       }
       try {
-        const resp = await fetch('/api/state?t=' + Date.now(), {cache: 'no-store'});
+        const resp = await fetch('/api/state?workspaces=' + Array.from(expandedAttempts).join(',') + '&t=' + Date.now(), {cache: 'no-store'});
         if (!resp.ok) throw new Error(String(resp.status));
         STATE = await resp.json();
         renderAll();
@@ -1648,22 +1768,32 @@ class DashboardHandler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self) -> None:
-        path = urlsplit(self.path).path
+        url = urlsplit(self.path)
+        path = url.path
         attempt_route = re.fullmatch(r"/api/attempts(?:/([0-9]{1,9}))?/?", path)
         if path in ("/api/state", "/api/progress") or attempt_route:
             if attempt_route:
-                attempts = parse_attempts_and_folders()
                 if attempt_route[1]:
-                    state = next((a for a in attempts if a["attempt_id"] == int(attempt_route[1])), None)
+                    attempts = parse_attempts_and_folders(attempt_id=int(attempt_route[1]))
+                    state = next(iter(attempts), None)
                     if state is None:
                         self.send_error(404, "Unknown attempt")
                         return
                 else:
+                    attempts = parse_attempts_and_folders(set())
                     state = {"count": len(attempts), "attempts": [
                         {k: a[k] for k in ("attempt_id", "lane", "team_run", "decision", "updated_at", "contributors", "work_summary")}
                         for a in attempts]}
             else:
-                state = gather_state()
+                # Full API responses and static exports retain every workspace.
+                # Browser polling only needs file inventories for expanded rows.
+                query = parse_qs(url.query, keep_blank_values=True)
+                workspaces = None
+                if path == "/api/progress":
+                    workspaces = set()
+                elif "workspaces" in query:
+                    workspaces = {int(n) for n in query["workspaces"][0].split(",") if re.fullmatch(r"[0-9]{1,9}", n)}
+                state = gather_state(workspaces)
             if path == "/api/progress":
                 certificate = state["snapshots"][-1]
                 state = {**{k: state[k] for k in ("generated_at", "lb", "ub", "gap")},
@@ -1680,7 +1810,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         if path in ("/", "/index.html"):
-            payload = render_html(gather_state()).encode("utf-8")
+            payload = render_html(gather_state(set())).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
