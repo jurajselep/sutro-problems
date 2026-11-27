@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.OperandMixing
 import Matmul4x4.Proofs.ResidentCut
 import Matmul4x4.Locked.Spec
 import Matmul4x4.Proofs.LoomisWhitney
@@ -24,11 +25,11 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
     (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
     (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄)
-    (hr₉ : 34 ≤ r₉)
+    (hmix : 196 ≤ t₀ + m₄) (hr₉ : 34 ≤ r₉)
     (hcharge₉ : 588 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
       522 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod) :
 
-    373 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+    374 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
@@ -36,7 +37,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, and the four- and nine-cell operand covers jointly bound read cost. -/
-def bestLBScore : Nat := 431
+def bestLBScore : Nat := 432
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -149,9 +150,14 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     rcases hcharge9 with h | h
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
+  have hmix0 := OperandMixing.reads 4 p hlen_in hrun hcol
+  change 544 + 8 * (buildCreations initMem [] p.ops).length ≤
+    4 * (opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops + 4) at hmix0
+  have hmix : 196 ≤ opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops := by
+    omega
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
     (htouched 4) hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
-    hcw9 hcharged9
+    hmix hcw9 hcharged9
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
