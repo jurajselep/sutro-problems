@@ -1,0 +1,6 @@
+RESULT       The clean locked evaluator returns an unconditional 440 lower bound, 665 upper bound and gap 225. The four-cell Hall constraint eliminates all ten cost-439 rows.
+CHANGE       Started from the certified attempt-89 snapshot, retaining the matching LoomisWhitney and ResidentCut sources. Imported the checked CheapScan.hall_bound with its CleanBasis dependency from attempt 82. A single extra premise in small_tiers advances its summed inequality to 381.
+CHECKS       work/clean.log records the full clean evaluator and both axiom lists. work/sources.txt hashes the merged modules. work/intersection.py replays the actual 14-counter Rust rows with the four-cell Hall, rounded, terminal and nested occupancy projections.
+DID NOT WORK At cap 440 the four-cell Hall leaves 41 of 223 rows. All 41 satisfy attempt 86's rounded bound, attempt 85's terminal implication and attempt 81's common-cut occupancy test.
+RISKS        The rows are scalar projections of executions. The nine-cell Hall specialization in the exploratory replay has yet to be integrated with the formal proof.
+NEXT LEVER   The general Hall cover applied at nine cells leaves 17 of the 41 rows. Each has R16=20, R25=8, N4=28 and P equal to 35 or 36. Couple the nine-cell operand arrivals to the identity of the charged four-cell source. Full survivor rows are in work/intersection.log.

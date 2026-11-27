@@ -38,9 +38,10 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (hreserve₀ : n₀ + 3*prod + 32 + d ≤ t₀)
     (hreserve₁ : prod + 32 + 2*d ≤ 2*q₁)
     (hdual : 960 + 10*c ≤ 4*(n₀+m₄+36) + 16*prod + 8*d)
-    (hpair₉ : 568 + c ≤ 4*(r₉+n₁+d)+8*prod) :
+    (hpair₉ : 568 + c ≤ 4*(r₉+n₁+d)+8*prod)
+    (hhall : 264 ≤ 2*(m₄+n₀+d)+4*prod) :
 
-    380 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+    381 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
@@ -50,7 +51,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
-def bestLBScore : Nat := 439
+def bestLBScore : Nat := 440
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -206,9 +207,10 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
         + 4*r₉ + frequent.length + 4*prod := by
     dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
     omega
+  have hhall := CheapScan.hall_bound p hlen_in hrun hcol
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
     (htouched 4) hread₀ hproduct hcover hjoint hcharged hapaired hcut3 hexit4 hspill hoverlap
-    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9
+    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9 hhall
   unfold opsReadsAbove at hsmall htier hcw9 hcw16 hspill25
   unfold bestLBScore
   dsimp only [prod, initMem] at *

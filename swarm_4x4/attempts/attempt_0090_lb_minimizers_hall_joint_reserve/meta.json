@@ -1,0 +1,9 @@
+{
+  "attempt_id": 90,
+  "lane": "lb_minimizers",
+  "slug": "hall_joint_reserve",
+  "task": "Join the distinct operand matching Hall cut from attempt 82 to the certified joint 439 reserve, check the ten extremal tuples and prove the resulting unconditional lower bound from clean sources.",
+  "base_snapshot": "snap_0089_adeae94f_55cbaa4b",
+  "created_at": "2026-11-27T23:07:52Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
