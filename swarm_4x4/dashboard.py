@@ -1282,8 +1282,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (!c) return;
       const utc = t => t ? t.replace('T',' ').replace('Z',' UTC') : '—';
       const signed = n => n > 0 ? '+' + n : String(n);
+      const minutes = Math.ceil(c.seconds_remaining / 60);
+      const hours = (c.deadline_epoch - c.start_epoch) / 3600;
+      const heading = Number.isInteger(hours) ? hours + '-hour research run' : 'Research run';
       const stats = [
         ['Started', utc(c.starts_at)], ['Search deadline', utc(c.deadline)],
+        ['Time remaining', Math.floor(minutes / 60) + 'h ' + (minutes % 60) + 'm'],
         ['Waves completed', c.waves_completed + ' of ' + c.waves_started],
         ['Attempts finished', c.attempts_completed + ' of ' + c.attempts_started + ' · ' + c.kept_attempts + ' kept'],
         ['Certified interval', c.certified_lb + '–' + c.certified_ub + ' (from ' + c.baseline_lb + '–' + c.baseline_ub + ')'],
@@ -1292,7 +1296,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       ];
       if (c.next_retry_at) stats.push(['Next retry', utc(c.next_retry_at)]);
       const phase = [c.status, c.phase].filter(Boolean).map(esc).join(' · ');
-      updateMarkup('campaign-progress', `<h3>24-hour research run</h3><p>${phase}</p>
+      updateMarkup('campaign-progress', `<h3>${heading}</h3><p>${phase}</p>
         <dl class="campaign-stats">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
         ${c.last_issue ? `<p><strong>Last issue</strong> ${esc(c.last_issue)}</p>` : ''}`);
     }

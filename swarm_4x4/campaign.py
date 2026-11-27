@@ -62,7 +62,7 @@ def start(hours):
             if old:
                 shutil.copy2(STATE, STATE.parent / (old["id"] + ".json"))
             state = dict(id=dt.datetime.fromtimestamp(ts, dt.timezone.utc).strftime("sutro-%Y%m%dT%H%M%SZ"),
-                         start_epoch=ts, deadline_epoch=ts + round(hours * 3600), status="waiting",
+                         start_epoch=ts, deadline_epoch=ts + max(1, round(hours * 3600)), status="waiting",
                          phase="Starting supervisor", waves_started=0, waves_completed=0, waves_failed=0,
                          baseline_lb=base["lb_score"], baseline_ub=base["ub_score"],
                          first_attempt_id=harness.next_attempt_id(), active_first_id=None, active_kind=None,
@@ -217,7 +217,7 @@ def run():
                 dispatch(state, "team", cmd + ["run-team", "--workers", "8", "--minutes", "10"])
         final = snapshot()
         reason = "optimal" if final["lb_score"] == final["ub_score"] else "complete"
-        state.update(status=reason, phase="Optimum certified" if reason == "optimal" else "24-hour search finished",
+        state.update(status=reason, phase="Optimum certified" if reason == "optimal" else "Search and verification finished",
                      finished_epoch=now(), next_retry_epoch=None,
                      final={"lb": final["lb_score"], "ub": final["ub_score"], "snapshot": final["snapshot_id"]})
         save(state)
