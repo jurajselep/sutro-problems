@@ -1,0 +1,7 @@
+{
+  "attempt_id": 25,
+  "lane": "lb_distinct_forms",
+  "slug": "new_operands",
+  "task": "Probe the essential-product equality case. When only 30 essential wedges exist, exploit common-operand compression to count fresh linear operand forms and their noncopy reads. Stack onto 385 if the integer optimum rises; stop after ten minutes.",
+  "created_at": "2026-11-27T19:19:06Z"
+}

@@ -2,7 +2,7 @@ import Matmul4x4.Locked.Spec
 import Matmul4x4.Proofs.LoomisWhitney
 import Matmul4x4.Proofs.CreationCluster
 import Matmul4x4.Proofs.CutwidthM1
-import Matmul4x4.Proofs.UntouchedRank
+import Matmul4x4.Proofs.FreshForms
 
 namespace Matmul4x4.LowerBound
 
@@ -37,9 +37,9 @@ private theorem tier4_joint (p : Program) {finalMem : Mem} {opsCost : Nat}
     change 32 ≤ 4 + w₁ at h₁
     omega
 
-/-- The tier-four cut and the input-versus-wedge dichotomy bound the combined
-    read cost of the first three tiers. -/
-def bestLBScore : Nat := 385
+/-- The tier-four cut, the untouched-input dichotomy, and the cost of new linear
+    operands bound the combined read cost of the first three tiers. -/
+def bestLBScore : Nat := 388
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -105,9 +105,19 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
   have hcw4 := CutwidthM1.cutwidth_tier4_ge_44 p hlen_in hnd_in hrun hcol
   have hdisj := UntouchedRank.input_or_wedge_bound p hlen_in hpos_in hnd_in hrun hcol
-  unfold opsReadsAbove at htier hcw4 hcw9 hcw16
+  have hnew : 31 ≤ (collectEssMulWedges initMem p.ops p.outputs).length ∨
+      180 ≤ opsReadsAbove 0 p := by
+    by_cases hbig : 31 ≤ (collectEssMulWedges initMem p.ops p.outputs).length
+    · exact Or.inl hbig
+    · right
+      have heq : (collectEssMulWedges initMem p.ops p.outputs).length = 30 := by
+        dsimp only [initMem] at *; omega
+      have hr := FreshForms.thirty_reads p hrun hcol heq
+      dsimp only [initMem] at hrecs_32
+      omega
+  unfold opsReadsAbove at hnew htier hcw4 hcw9 hcw16
   unfold bestLBScore
   dsimp only [initMem] at *
-  rcases hdisj with h | h <;> omega
+  rcases hnew with hnew | hnew <;> rcases hdisj with h | h <;> omega
 
 end Matmul4x4.LowerBound
