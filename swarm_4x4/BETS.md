@@ -7,16 +7,16 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
-BET LB-26   Must reads above addresses 16 and 25 total at least 29?
-BOTTLENECK  Rust and independent CP-SAT enumeration agree on all ten cost-439 count tuples. Every tuple has exactly 20 reads above address 16 (R16) and 8 above address 25 (R25). Their sum is 28 in all ten rows. At cap 440, 20 of 223 rows have sum 29. Whether a valid program can attain both minimum counts remains open.
-MECHANISM   Track when the reads above address 25 occur relative to the last two unread inputs in the sixteen-cell argument.
-EXPECTED    A Lean proof that R16 + R25 ≥ 29 for all valid programs would close cost 439. It would leave 20 count tuples at 440, gaining exactly one unit in this projection.
-PROBE       Test whether R16 + R25 ≥ 29 follows from the order of those input reads. Check the proposed inequality against valid traces before attempting a universal proof.
-KILL RULE   A valid trace with R16=20 and R25=8 refutes this proposed universal cut. Retain the measured tuples for other refinements.
-OWNER       attempt/89
-SNAPSHOT    snap_0089_adeae94f_55cbaa4b
-MEASUREMENT scripts/joint_reserve_benchmark.json
-STATUS      open (all ten cap-439 tuples share the pair)
+BET LB-27   Can 20 reads above address 16 and eight above address 25 occur together at cost 440?
+BOTTLENECK  The four-cell Hall bound excludes all ten cost-439 tuples. Its Rust projection leaves 41 tuples at 440, all with R16=20 and R25=8. At cap 441, 82 of 616 tuples have a sum of at least 29. The count tuples omit operand identity and read order.
+MECHANISM   Test whether the last two unread inputs at the sixteen-cell cut force another read above address 16 or 25.
+EXPECTED    A universal proof of R16 + R25 ≥ 29 would exclude all 41 tuples and leave 82 at 441. That would gain one unit in this projection.
+PROBE       Test the paired read counts against a valid program. An exploratory nine-cell Hall condition narrows the 41 tuples to 17. Track which four-cell source pays for each nine-cell arrival in those 17.
+KILL RULE   A valid trace attaining both read counts refutes that proposed universal inequality. A chronology for some projected counts alone does not establish a valid program.
+OWNER       attempt/90
+SNAPSHOT    snap_0090_adeae94f_df67752e
+MEASUREMENT scripts/joint_hall_benchmark.json
+STATUS      open (41 aggregate tuples at 440)
 
 BET UB-13   Can two tier-one captures share a later B[3,0] read?
 BOTTLENECK  Seven native runs tried 79,502,475 valid proposals, including repeated schedules. Exact coloring of 310 distinct fixed traces gave a best score of 665. Two changed programs reached 665 with different addition and copy costs.
@@ -26,7 +26,7 @@ PROBE       Start from the tie with multiplication, addition, copy and exit cost
 KILL RULE   A bounded run ending at 665 closes that set of seeds and copy choices. Record exact costs and tested scope.
 OWNER       attempt/75
 SNAPSHOT    snap_0070_adeae94f_684dbab9
-STATUS      open (same program digest as snapshot 89)
+STATUS      open (same program digest as snapshot 90)
 
 BET UB-14   Can two adjacent outputs both merge early and reach 664?
 BOTTLENECK  Attempt 79 proved that four pinned schedule windows exclude 664. Four wider windows and three windows with flexible cost tiers returned UNKNOWN. One changed schedule with an early C[1,2] merge tied 665.
@@ -39,11 +39,22 @@ SNAPSHOT    snap_0070_adeae94f_684dbab9
 STATUS      open (seven wider cutoffs remain undecided)
 ```
 
-[Attempt 89 report](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md) · [Rust benchmark](scripts/joint_reserve_benchmark.json) · [Independent CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Ten tuples](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.log) · [Attempt 75 timings](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work/run_metrics.tsv) · [Attempt 75 scope and checks](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/REPORT.md) · [Attempt 79 windows](attempts/attempt_0079_ub_outer_schedule_joint_panel_order/REPORT.md)
+[Attempt 90 report](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md) · [Four-cell Hall benchmark](scripts/joint_hall_benchmark.json) · [Exploratory nine-cell intersection](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/work/intersection.log) · [Independent CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Attempt 75 timings](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work/run_metrics.tsv) · [Attempt 75 scope and checks](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/REPORT.md) · [Attempt 79 windows](attempts/attempt_0079_ub_outer_schedule_joint_panel_order/REPORT.md)
 
 ## Historical research priorities
 
 ```text
+BET LB-26   Must reads above addresses 16 and 25 total at least 29?
+BOTTLENECK  Rust and independent CP-SAT enumeration agree on all ten cost-439 count tuples. Every tuple has exactly 20 reads above address 16 (R16) and 8 above address 25 (R25). Their sum is 28 in all ten rows. At cap 440, 20 of 223 rows have sum 29. Whether a valid program can attain both minimum counts remains open.
+MECHANISM   Track when the reads above address 25 occur relative to the last two unread inputs in the sixteen-cell argument.
+EXPECTED    A Lean proof that R16 + R25 ≥ 29 for all valid programs would close cost 439. It would leave 20 count tuples at 440, gaining exactly one unit in this projection.
+PROBE       Test whether R16 + R25 ≥ 29 follows from the order of those input reads. Check the proposed inequality against valid traces before attempting a universal proof.
+KILL RULE   A valid trace with R16=20 and R25=8 refutes this proposed universal cut. Retain the measured tuples for other refinements.
+OWNER       attempt/89
+SNAPSHOT    snap_0089_adeae94f_55cbaa4b
+MEASUREMENT scripts/joint_reserve_benchmark.json
+STATUS      superseded (attempt 90 excluded every cost-439 tuple with its four-cell Hall bound)
+
 BET LB-25   Do all 14 cost-438 rows survive a cheap-cell overwrite?
 BOTTLENECK  Attempt 73 rules out every cost-437 count row. The joint constraints leave 14 rows at 438. Their counts omit when a particular multiplication operand last occupied a cheap cell.
 MECHANISM   Track the last cheap copy of each exact product operand across overwrites.

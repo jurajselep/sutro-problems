@@ -3,13 +3,27 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 90
+
+On November 27 at 23:17 UTC the gate certified **440 ≤ optimum ≤ 665**, a gap of 225. Attempt 90 integrated the four-cell Hall operand-cover argument from attempt 82 into snapshot 89's joint proof. It excludes every cost-439 tuple. [Accepted proof](snapshots/snap_0090_adeae94f_df67752e/lean/Matmul4x4/LowerBound.lean) · [Attempt 90 report](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
+
+| Cost cap | Complete tuples after the four-cell Hall condition | Tuples with R16 + R25 ≥ 29 |
+| --- | ---: | ---: |
+| 439 | 0 | 0 |
+| 440 | 41 | 0 |
+| 441 | 616 | 82 |
+
+R16 and R25 count reads above addresses 16 and 25. All 41 cost-440 tuples have R16=20 and R25=8. Proving a sum of at least 29 for every valid program would therefore gain exactly one unit in this projection. The direct Rust executable enumerated cap 440 in a median 1.03 ms over 15 runs. The independent CP-SAT enumeration with the four-cell Hall predicate took 189.01 ms over three runs and produced the same tuple set. [Benchmark and tuple hashes](scripts/joint_hall_benchmark.json) · [Reference predicate](scripts/benchmark_joint_reserve.py)
+
+An exploratory nine-cell Hall condition retained 17 of the 41 tuples at 440. Each has N4=28 and 35 or 36 essential products. The next probe tracks the identities of four-cell sources charged for nine-cell arrivals. The nine-cell condition has yet to enter the certified proof. [Intersection and all 17 tuples](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/work/intersection.log) · [Scope and next step](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
+
 ## Snapshot 89
 
 On November 27 at 23:02 UTC the clean gate certified **439 ≤ optimum ≤ 665**, a gap of 226. Attempt 89 rebuilt the combined residency and operand-count proof with its source dependencies. Its nine-cell exit-or-spill condition rules out the remaining cost-438 rows from snapshot 73. [Frozen proof](snapshots/snap_0089_adeae94f_55cbaa4b/lean/Matmul4x4/LowerBound.lean) · [Attempt 89 report](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
 
 The Rust scan and an independent CP-SAT enumeration agreed on every tuple at caps 437 through 441. At 438 both returned zero tuples. At 439 both returned ten complete tuples, each with exactly 20 reads above address 16 and eight reads above address 25. At 440 they returned 223 tuples. For cap 439 the Rust executable took a median 1.04 ms over 15 runs and CP-SAT took 21.68 ms over three runs. These timings include starting the executable for Rust and invoking the in-process solver for CP-SAT. [Benchmark and tuple hashes](scripts/joint_reserve_benchmark.json) · [Timing method](scripts/benchmark_joint_reserve.py) · [CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Ten tuples](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.log)
 
-**Open lower-bound question.** Can both counts occur together in an actual program? A universal proof that their sum is at least 29 would exclude all ten tuples. At cap 440, 203 tuples have sum 28 and the remaining 20 have sum 29. Adding that inequality alone would therefore gain exactly one unit in this projection. At cap 441 the counts for sums 28, 29 and 30 are 1,733, 406 and 30. These counts can be replayed with `scripts/extremal-scan joint-reserve cases CAP` from the swarm directory. The proposed probe tracks the last two unread inputs in the sixteen-cell argument and the position of the extra read above address 25. The certified result is 439. [Next probe](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
+**Question at snapshot 89.** Can both counts occur together in an actual program? A universal proof that their sum is at least 29 would exclude all ten tuples. At cap 440, 203 tuples have sum 28 and the remaining 20 have sum 29. Adding that inequality alone would therefore gain exactly one unit in this projection. At cap 441 the counts for sums 28, 29 and 30 are 1,733, 406 and 30. These counts can be replayed with `scripts/extremal-scan joint-reserve cases CAP` from the swarm directory. The proposed probe tracks the last two unread inputs in the sixteen-cell argument and the position of the extra read above address 25. The certified result at that snapshot was 439. [Next probe](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
 
 ## Snapshot 73
 
