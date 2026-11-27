@@ -105,17 +105,17 @@ MECHANISM   Prove in `Proofs/Cutwidth.lean` using stopping time `tau(m)` (`|U(ta
 EXPECTED    LB jump +8 to +11 units (`363 -> 371..374` standalone; stacks orthogonally with LB-6!) with probability 0.90
 PROBE       Verified zero violations across all 13 benchmark & adversarial circuits (`min slack +18..+56`).
 KILL RULE   Ship `m=1` (`+8` pts, `LB=371`) immediately if `m=12` (`+3` pts) exceeds 150 extra LOC.
-OWNER       lane lb_cutwidth (`attempt_0012`)
-STATUS      funded
+OWNER       lane lb_cutwidth_m1 (`attempt_0012` -> restarted cleanly in `attempt_0017`)
+STATUS      kept (LB: 369 -> 378 in snapshot snap_0017 via `CutwidthM1.lean`: `R_{>4}>=44, R_{>9}>=34, R_{>16}>=20` stacked with `FourUse` + `LoomisWhitney` + `CreationCluster`)
 
-BET LB-6    Dual-Threshold (`d=4,6`) Plotkin + `R_ext` & 4-per-Base Rank-2 Cluster on `CreationLog` (`QNZ_0+QNZ_1 >= 105..106`) in Lean 4
-BOTTLENECK  `LB=363` proves `QNZ_0=62, QNZ_1=31` (`sum=93`, vs `161` in `best_667` and `108` coding-theoretic ceiling) because `SpaceTime.lean` only split `ImDim` at `d=2` and `d=4`, ignoring `d=6` (`isH7`) and rank-2 (`ImDim=16`) 4-per-base clustering.
-MECHANISM   Prove in `Proofs/CreationCluster.lean` on `ValidCreationLog`: `d=4` and `d=6` F_16 Plotkin bounds (`4|B34| + 2*TypeS_{>=5} >= 60`, `6|M56| + 8*BB + 4*BM_BH + 2*LM_LH >= 60`) + `R_ext` linear-independence span + rank-2 (`ImDim >= 16` for non-collinear/co-row pairs) 4-per-grandparent cap on 2-step `Out_LM/Out_LH` chains, yielding `QNZ_0 + QNZ_1 >= 105..106` (`QNZ_0 >= 70, QNZ_1 >= 35`).
-EXPECTED    LB jump +12 to +13 units (`363 -> 375` standalone; `+23` combined with LB-5 -> `386+`!) with probability 0.85
-PROBE       Exact MILP over all `b_case in 1..4` proves `QNZ_0+QNZ_1 >= 105..106`; zero violations on all 13 circuits (`min slack +63`).
-KILL RULE   Ship `R_ext` + `d=4,6` Plotkin (`QNZ_0+QNZ_1 >= 96`) if 2-step rank-2 cluster takes >300 LOC; otherwise ship full `105+`.
-OWNER       lane lb_creation_cluster (`attempt_0013`)
-STATUS      funded
+BET LB-6    Dual-Threshold (`d=4,6`) Plotkin + `R_ext` & 4-per-Base Rank-2 Cluster on `CreationLog` (`QNZ_0+QNZ_1 >= 96`) in Lean 4
+BOTTLENECK  `LB=363` proves `QNZ_0=62, QNZ_1=31` (`sum=93`, vs `161` in `best_667`) because `SpaceTime.lean` only split `ImDim` at `d=2` and `d=4`, ignoring `d=4,6` Plotkin + `R_ext` linear independence + `LowQ_0 + HighQ_0 >= 2*recs.length`.
+MECHANISM   Prove in `Proofs/CreationCluster.lean` on `ValidCreationLog`: `d=4,6` F_16 Plotkin + `R_ext` chronological-pivot injection + `buildCreations_lowCost_bound` (`recs.length >= 32`, `LowQ_0 + HighQ_0 >= 64`, `QNZ_1 >= 32`, `QNZ_0 + QNZ_1 >= 96` — exact tight ceiling of `ValidCreationLog`).
+EXPECTED    LB jump +3 units on `S=0,1` (stacks orthogonally with `LoomisWhitney` `+3` on `S=4` -> `LB = 369`!)
+PROBE       Verified exact MILP tightness (`96`) and 0 violations on all 13 circuits.
+KILL RULE   Ship `QNZ_0+QNZ_1 >= 96` (`+3` orthogonal points).
+OWNER       lane lb_creation_cluster (`attempt_0013` + integrated in `attempt_0016`)
+STATUS      kept (LB: 366 -> 369 in integrated snapshot snap_0016_7bf91daf_b09224a2)
 
 BET LB-7    Exterior Loomis-Whitney (`dim(C ∩ Λ²(U)) <= floor(floor(d/4)^2 / 4)`) + `[7,9]` Deduplicated Output-Finalization in Lean 4
 BOTTLENECK  `LB=363` LP sets `M_4 = 0, QNZ_4 = 0, N_4 = 28` (`best_667` has `M_4=58, QNZ_4=16`), pretending 16 outputs can be finalized inside `1..4` with zero quadratic spills and zero `.mul` reads above 4.

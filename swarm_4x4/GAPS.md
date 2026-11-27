@@ -1,7 +1,7 @@
 # Measured Gap Table (`GAPS.md`)
 
 **Date:** 2026-11-27  
-**Current Interval:** `[LB = 363, UB = 667]` (total interval gap = `304`, snapshot `snap_0010_7bf91daf_d017dd4c`; Wave 4 targeting `LB = 400+` in Lean 4 and global constructive UB basin-escape)
+**Current Interval:** `[LB = 378, UB = 667]` (total interval gap = `289`, `56.67%` of `[0, 667]` closed from below; pure-kernel Lean 4 `LB = 378`, exact symbolic `UB = 667`)
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 
@@ -19,13 +19,13 @@ Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 
 
 Because `addrCost(a) = ⌈√a⌉ = 1 + ∑_{t≥1} 1[a > t²]`, ANY valid program's cost equals the sum of reads outside fast scratchpads of sizes `0, 1, 4, 9, 16, 25, 36`:
 
-| Tier Term | Scratchpad Excluded | `best_667` Actual | Current Lean Proved (`302`) | Gap to `best_667` | Wave 3 Target (`attempt_0010`: `363`) |
-| --- | --- | ---: | ---: | ---: | --- |
-| `R_{>0}` | Total reads (`ops + 16 exit`) | `260` | `138` (`60 QZ + 30 LowQ + 32 HighQ + 16 Exit`) | `122` | `138+` (coupled with `R_{>1}` & `R_{>4}` via `N_0 + N_1 + N_4 + M_4 >= 84`) |
-| `R_{>1}` | Outside `addr 1` (1 cell) | `182` | `71` (`31 QZ + 25 QNZ + 15 Exit`) | `111` | `106+` (`M_1 >= 30`, `QNZ_1 >= 31`, plus `N_1 >= N_4` amplification) |
-| `R_{>4}` | Outside `1..4` (4 cells) | `104` | `40` (`28 QZ + 0 QNZ + 12 Exit`) | `64` | `4 * N_4 + M_4 >= 112` (Untouched-Input 4-Read Theorem on 28 inputs `>4`!) |
-| `R_{>9}` | Outside `1..9` (9 cells) | `67` | `30` (`23 QZ + 7 Exit`) | `37` | `30` |
-| `R_{>16}` | Outside `1..16` (16 cells) | `38` | `16` (`16 QZ`) | `22` | `16` |
-| `R_{>25}` | Outside `1..25` (25 cells) | `15` | `7` (`7 QZ`) | `8` | `7` |
-| `R_{>36}` | Outside `1..36` (36 cells) | `1` | `0` | `1` | `0` |
-| **Total** | **`Program.cost`** | **`667`** | **`302`** | **`365`** | **`363+` unconditional in Lean 4** |
+| Tier Term | Scratchpad Excluded | `best_667` Actual | Initial Lean (`302`) | Certified Now (`378`) | Remaining Gap to `best_667` | Key Proved Lean 4 Mechanisms |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| `R_{>0}` | Total reads (`ops + 16 exit`) | `260` | `138` | `167*` | `93` | `M_0 >= 60`, `LowQ_0 + HighQ_0 >= 64` (`CreationCluster`), `Exit_0 >= 16`, `N_0 >= N_4` |
+| `R_{>1}` | Outside `addr 1` (1 cell) | `182` | `71` | `104*` | `78` | `M_1 >= 30`, `QNZ_1 >= 32` (`CreationCluster`), `Exit_1 >= 15`, `N_1 >= N_4` |
+| `R_{>4}` | Outside `1..4` (4 cells) | `104` | `40` | `47*` | `57` | `4*N_4+M_4 >= 112` (`FourUse`), `3*N_4+M_4+3*QNZ_4 >= 93` (`LoomisWhitney`), `R_{>4} >= 44` (`CutwidthM1`) |
+| `R_{>9}` | Outside `1..9` (9 cells) | `67` | `30` | `34` | `33` | `R_{>9} >= 34` (`CutwidthM1`: `m=1` input-arrival + 2-panel `20-(a-2)(b-2)>=16`) |
+| `R_{>16}` | Outside `1..16` (16 cells) | `38` | `16` | `20` | `18` | `R_{>16} >= 20` (`CutwidthM1`: `m=1` live-cell cutwidth) |
+| `R_{>25}` | Outside `1..25` (25 cells) | `15` | `7` | `7` | `8` | `QZ_{25} >= 7` (`SpaceTime` `32 - S` scratchpad span) |
+| `R_{>36}` | Outside `1..36` (36 cells) | `1` | `0` | `0` | `1` | (`best_667` uses 1 Tier-7 spill at `addr 37` to save multi-read Tier 5-6 pressure) |
+| **Total** | **`Program.cost`** | **`667`** | **`302`** | **`378`** | **`289`** | **`∀ p, ValidMatmul4x4 p → p.cost ≥ 378` (`*` coupled via `2*N_4 + R_{>4} ≥ 100` -> exact MILP `378`)** |

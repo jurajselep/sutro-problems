@@ -1,0 +1,7 @@
+{
+  "attempt_id": 17,
+  "lane": "lb_cutwidth_m1",
+  "slug": "clean_m1_cutwidth_lb378",
+  "task": "Prove clean m=1 (u in {1,2}) Input-Arrival Cutwidth (R_{>4}>=44, R_{>9}>=34, R_{>16}>=20) reusing LoomisWhitney echelon -> LB = 378",
+  "created_at": "2026-11-27T16:55:14Z"
+}
