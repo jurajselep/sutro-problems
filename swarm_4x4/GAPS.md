@@ -3,6 +3,27 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 100
+
+On November 27 at 23:37 UTC the independent gate certified **443 ≤ optimum ≤ 665**, a gap of 222. Attempt 100 located the last instruction boundary where the remaining quadratic-free reads span all 32 input directions. At that cut, 32 input coordinates and four contracted output coordinates must come from the live cells and at most one new product. Thus at least 35 cells must supply values. At most 25 can have addresses 1 through 25, forcing at least ten reads above address 25 in every valid program. [Accepted theorem](snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossResult.lean) · [Attempt 100 report](attempts/attempt_0100_lb_quadratic_lifetimes_suffix_rank_separator/REPORT.md)
+
+| Cost cap | Tuples after the proved ten-read bound | Tuples if eleven were proved |
+| --- | ---: | ---: |
+| 441 | 0 | 0 |
+| 442 | 0 | 0 |
+| 443 | 23 | 0 |
+| 444 | 466 | 23 |
+
+The table applies snapshot 99's joint Hall and final-write conditions to the complete Rust projection, then filters the column for reads above 25. At cap 444 this gives 443 tuples with ten such reads and 23 with eleven. A proof of an eleventh read would gain exactly one point in this projection. At cap 443 the Rust executable took a median 1.45 ms, and CP-SAT took 59.26 ms. [Matched tuple hashes and timings](scripts/joint_reserve_rank_loss_benchmark.json) · [Measured runs through 443](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.log) · [Joint predicates](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.py) · [Rust scanner](scripts/joint_reserve.rs)
+
+**Current blocker.** A cost-443 program would have exactly ten reads above address 25. Equality in the rank-loss argument requires exactly 35 live cells there, with all 25 cheap cells live. Each of the ten high cells must supply its value once in the suffix or at exit, leaving zero high reads before the boundary. The frozen 665 witness reaches 35 live cells before instruction 4 and has zero earlier high reads. At that point only 24 cheap cells are live and 11 high cells are live. Its suffix and exits together use 20 high reads. The next probe follows untouched high-address inputs across the cut to see whether all the equalities can hold at once. [Witness IR](snapshots/snap_0100_adeae94f_cd402534/best_4x4.ir) · [Cut replay](attempts/attempt_0098_lb_quadratic_lifetimes_terminal_span/work/rank_loss_cut.py) · [Measured cuts](attempts/attempt_0098_lb_quadratic_lifetimes_terminal_span/work/rank_loss_cut.log)
+
+## Snapshot 99
+
+On November 27 at 23:32 UTC the gate certified **441 ≤ optimum ≤ 665**, a gap of 224. Attempt 99 combined the four- and nine-cell operand covers with the final-write interval from attempt 92. At cap 440 the four-cell cover alone leaves 41 tuples. Adding the nine-cell cover leaves 17, while adding the final-write interval instead leaves four. Enforcing all three leaves zero. [Frozen proof](snapshots/snap_0099_adeae94f_cdc758c2/lean/Matmul4x4/LowerBound.lean) · [Measured intersections](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.log)
+
+At cap 441 all 23 surviving tuples require exactly eight reads above address 25. Twelve use 35 essential products, ten use 36, and one uses 40. This identifies the cost of strengthening the read bound in that projection. Raising it to nine would exclude cap 441 and leave 23 tuples at 442. Raising it to ten would also exclude 442 and leave 23 at 443. [Attempt 99 report](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/REPORT.md) · [Rust and CP-SAT comparison](scripts/joint_reserve_two_final_benchmark.json) · [Projection script](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.py)
+
 ## Snapshot 90
 
 On November 27 at 23:17 UTC the gate certified **440 ≤ optimum ≤ 665**, a gap of 225. Attempt 90 integrated the four-cell Hall operand-cover argument from attempt 82 into snapshot 89's joint proof. It excludes every cost-439 tuple. [Accepted proof](snapshots/snap_0090_adeae94f_df67752e/lean/Matmul4x4/LowerBound.lean) · [Attempt 90 report](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
@@ -15,7 +36,7 @@ On November 27 at 23:17 UTC the gate certified **440 ≤ optimum ≤ 665**, a ga
 
 R16 and R25 count reads above addresses 16 and 25. All 41 cost-440 tuples have R16=20 and R25=8. Proving a sum of at least 29 for every valid program would therefore gain exactly one unit in this projection. The direct Rust executable enumerated cap 440 in a median 1.03 ms over 15 runs. The independent CP-SAT enumeration with the four-cell Hall predicate took 189.01 ms over three runs and produced the same tuple set. [Benchmark and tuple hashes](scripts/joint_hall_benchmark.json) · [Reference predicate](scripts/benchmark_joint_reserve.py)
 
-An exploratory nine-cell Hall condition retained 17 of the 41 tuples at 440. Each has N4=28 and 35 or 36 essential products. The next probe tracks the identities of four-cell sources charged for nine-cell arrivals. The nine-cell condition has yet to enter the certified proof. [Intersection and all 17 tuples](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/work/intersection.log) · [Scope and next step](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
+An exploratory nine-cell Hall condition retained 17 of the 41 tuples at 440. Each has N4=28 and 35 or 36 essential products. The next probe tracks the identities of four-cell sources charged for nine-cell arrivals. Snapshot 99 later incorporated the nine-cell condition alongside the final-write interval. [Intersection and all 17 tuples](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/work/intersection.log) · [Scope and next step](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
 
 ## Snapshot 89
 

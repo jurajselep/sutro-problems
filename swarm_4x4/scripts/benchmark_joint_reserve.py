@@ -14,11 +14,12 @@ import tempfile
 import time
 
 import ortools
+from ortools.sat.python import cp_model
 
 HERE = Path(__file__).resolve().parent
 REFERENCE = HERE.parent / "attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py"
 sys.path.insert(0, str(REFERENCE.parent))
-from joint_439 import enumerate_rows
+from joint_439 import NAMES, enumerate_rows
 
 
 def measured(fn):
@@ -27,16 +28,72 @@ def measured(fn):
     return result, (time.perf_counter_ns() - begin) / 1e6
 
 
-def reference_rows(cap, hall_cover):
+def frontier_rows(cap, rank_loss):
+    """Submit the literal Lean count inequalities to CP-SAT without native loop bounds."""
+    model = cp_model.CpModel()
+    variables = [model.new_int_var(0, cap, name) for name in NAMES]
+    c, n0, n1, n4, m4, q4, t0, p, q1, e4, r9, r16, r25, d = variables
+    arrival = 3*n4 + m4
+    for constraint in (
+        32 <= c+n0, 31 <= c+n1, 28 <= c+n4,
+        n0+2*p+64 <= t0, n0+3*p+32+d <= t0,
+        536+5*c <= 2*t0+2*m4+4*p, p+32+2*d <= 2*q1,
+        528+5*c <= 4*(n1+m4+q1)+6*p, 93 <= arrival+3*q4,
+        12 <= e4, 13 <= e4+q4, 196 <= t0+m4, 34 <= r9,
+        656+3*c <= 2*t0+2*n0+4*m4+4*p, 760 <= 2*t0+2*n0+4*r9+c+4*p,
+        20 <= r16, 8 <= r25, 960+10*c <= 4*(n0+m4+36)+16*p+8*d,
+        568+c <= 4*(r9+n1+d)+8*p, 264 <= 2*(n0+m4+d)+4*p,
+        316 <= 2*(r9+c+n0+d)+4*p,
+        t0+n1+p+q1+n4+m4+q4+e4+r9+r16+r25+31 <= cap,
+    ):
+        model.add(constraint)
+
+    def either(first, second):
+        selector = model.new_bool_var("")
+        model.add(first).only_enforce_if(selector)
+        model.add(second).only_enforce_if(~selector)
+
+    either(538+5*c <= 2*t0+2*m4+4*p, 408+5*c <= 2*n0+2*m4+8*p)
+    either(590+3*c <= 2*t0+2*r9+4*p, 524+3*c <= 2*t0+2*r9+2*p)
+    either(q4 >= 3, 96 <= arrival+2*q4)
+    either(q4 >= 2, 96 <= arrival+q4)
+    for reads, floor in enumerate((43, 42, 39)):
+        either(q4 != reads, n4+m4 >= floor)
+    if rank_loss:
+        model.add(r25 >= 10)
+
+    class Rows(cp_model.CpSolverSolutionCallback):
+        def __init__(self):
+            super().__init__()
+            self.rows = set()
+
+        def on_solution_callback(self):
+            self.rows.add(tuple(self.value(var) for var in variables))
+
+    result = Rows()
+    solver = cp_model.CpSolver()
+    solver.parameters.enumerate_all_solutions = True
+    solver.parameters.num_workers = 1
+    status = solver.solve(model, result)
+    assert status in (cp_model.OPTIMAL, cp_model.INFEASIBLE), solver.status_name(status)
+    return result.rows
+
+
+def reference_rows(cap, mode):
+    if mode in ("two-final", "rank-loss"):
+        return frontier_rows(cap, mode == "rank-loss")
     rows = enumerate_rows(cap, True)
-    if hall_cover:
+    if mode == "hall-cover":
         return {row for row in rows if 2 * (row[1] + row[4] + row[13]) + 4 * row[7] >= 264}
     return rows
 
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--hall-cover", action="store_true", help="Include the disjoint operand count from attempt 82")
+    modes = cli.add_mutually_exclusive_group()
+    for mode in ("hall-cover", "two-final", "rank-loss"):
+        modes.add_argument("--" + mode, action="store_const", dest="mode", const=mode)
+    cli.add_argument("--caps", type=int, nargs="+", help="Override the frontier's default score caps")
     options = cli.parse_args()
     cpu = max(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
@@ -52,17 +109,23 @@ def main():
                   "cold_compile_and_resolve_ms": build_ms, "native_runs": 15, "reference_runs": 3,
                   "source_sha256": hashlib.sha256((HERE / "joint_reserve.rs").read_bytes()).hexdigest(),
                   "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), "caps": {}}
-        flags = ("--hall-cover",) if options.hall_cover else ()
+        flags = ("--" + options.mode,) if options.mode else ()
+        report["mode"] = options.mode or "joint-reserve"
+        if options.mode in ("two-final", "rank-loss"):
+            report["reference_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+        default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444)}
         report["reference_method"] = ("CP-SAT enumeration followed by the independent Hall predicate" if flags
                                       else "CP-SAT enumeration")
-        for cap in (437, 438, 439, 440, 441):
+        if options.mode in ("two-final", "rank-loss"):
+            report["reference_method"] = "CP-SAT enumeration with literal joint constraints and finalization floors"
+        for cap in options.caps or default_caps.get(options.mode, (437, 438, 439, 440, 441)):
             args = ("joint-reserve", "cases", str(cap), *flags)
             expected = None
             timings = {"reference": [], "binary": [], "launcher": []}
             for i in range(report["native_runs"]):
                 if i < report["reference_runs"]:
                     with contextlib.redirect_stdout(io.StringIO()):
-                        rows, ms = measured(lambda: reference_rows(cap, options.hall_cover))
+                        rows, ms = measured(lambda: reference_rows(cap, options.mode))
                     if expected is None:
                         expected = rows
                     assert rows == expected
@@ -76,6 +139,9 @@ def main():
             assert int(output(binary, "joint-reserve", "count", str(cap), *flags)) == len(expected)
             serialized = "".join(" ".join(map(str, row)) + "\n" for row in sorted(expected))
             report["caps"][cap] = dict(rows=len(expected), rows_sha256=hashlib.sha256(serialized.encode()).hexdigest(),
+                                       first_row=min(expected, default=None),
+                                       products=dict(sorted(Counter(row[7] for row in expected).items())),
+                                       r25=dict(sorted(Counter(row[12] for row in expected).items())),
                                        r16_plus_r25=dict(sorted(Counter(row[11] + row[12] for row in expected).items())),
                                        **{k + "_median_ms": statistics.median(v) for k, v in timings.items()})
     print(json.dumps(report, indent=2))

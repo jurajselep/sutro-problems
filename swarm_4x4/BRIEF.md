@@ -113,14 +113,20 @@ The counts are 0, 0 and 29. The optional saturation flag enumerates every admiss
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
 
-For the combined residency and cancellation constraints in attempts 80 and 89, use the joint Rust scan. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
+For the certified frontier through attempt 100, use the joint Rust scan with `--rank-loss`. It includes both Hall conditions, the final-write conditions and the proved ten-read minimum above address 25. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
 
 ```sh
 joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
-"$joint_scan" joint-reserve cases 439
-"$joint_scan" joint-reserve count 440
+"$joint_scan" joint-reserve count 443 --rank-loss
+"$joint_scan" joint-reserve cases 443 --rank-loss
 ```
 
-Complete row sets agreed with the independent CP-SAT model at caps 437 through 441. The counts were 0, 0, 10, 223 and 2,169. At cap 440, emitting all rows took a median 1.18 ms including Rust process startup, 16.94 ms through the resolving launcher, and 191.89 ms with CP-SAT already imported. Compiling and resolving from an empty cache took 385 ms on the measured core. These timings cover the finite experiment. The evaluator separately checks universal claims in Lean. Reproduce from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Measured timings and result hashes](scripts/joint_reserve_benchmark.json)
+Exactly 23 tuples survive at 443. All use ten high-address reads. At 444, 466 survive, including 23 with eleven high-address reads. Rust and the independent CP-SAT enumeration agreed on every tuple at caps 440–444. Listing all cap-444 tuples took 1.58 ms median in the cached Rust binary and 824 ms in CP-SAT. At a later snapshot, count first and intersect with new proved conditions before listing large result sets. [Rank-loss benchmark](scripts/joint_reserve_rank_loss_benchmark.json)
+
+The base scan without flags replays the combined residency and cancellation constraints from attempts 80 and 89. The complete row sets agreed with CP-SAT at caps 437 through 441, with counts of 0, 0, 10, 223 and 2,169. Reproduce the baseline comparison from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Baseline benchmark](scripts/joint_reserve_benchmark.json)
 
 Add `--hall-cover` to either joint scan command to impose attempt 82's four-cell inequality for distinct operand arrivals. For example, `"$joint_scan" joint-reserve cases 440 --hall-cover` prints 41 rows. Each has exactly 20 reads above address 16 and eight above address 25. At cap 441 the scan emits 616 rows. The independent reference filters the complete CP-SAT solution set with the same mathematical inequality. [Hall scan timings and row hashes](scripts/joint_hall_benchmark.json)
+
+Use `--two-final` by itself to reproduce attempt 99's Hall and final-write constraints. This gives 23 tuples at 441. [Two-final benchmark](scripts/joint_reserve_two_final_benchmark.json)
+
+Each supervised worker has 5 GiB of memory for its complete process tree. Save the first measured result to `work/REPORT.md` before starting a larger search. For Lean, split expensive case analyses into independently checked lemmas or build one module at a time. The serialized external verifier has 11 GiB for a clean build.

@@ -1,0 +1,122 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 413.320752,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "b0dd3e35c105c7b8a5c1e3fa46222a1f71c8a29b1d5e40bdda987d8745f65731",
+  "reference_sha256": "a47c2d9593dccad6c8eb975ee3767adf6f86302bd9f20e805508088b54db5080",
+  "caps": {
+    "440": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 3.472558,
+      "binary_median_ms": 1.000696,
+      "launcher_median_ms": 17.114201
+    },
+    "441": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 3.264246,
+      "binary_median_ms": 1.052604,
+      "launcher_median_ms": 17.589205
+    },
+    "442": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 6.146182,
+      "binary_median_ms": 1.168983,
+      "launcher_median_ms": 19.286324
+    },
+    "443": {
+      "rows": 23,
+      "rows_sha256": "fd432eb6d3a35de440b44e25a3cf86f35ab99282ccd7d1a40058a3d6264a307c",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        36,
+        12,
+        40,
+        20,
+        10,
+        2
+      ],
+      "products": {
+        "35": 12,
+        "36": 10,
+        "40": 1
+      },
+      "r25": {
+        "10": 23
+      },
+      "r16_plus_r25": {
+        "30": 23
+      },
+      "reference_median_ms": 59.263864,
+      "binary_median_ms": 1.445357,
+      "launcher_median_ms": 20.140784
+    },
+    "444": {
+      "rows": 466,
+      "rows_sha256": "becf6b1bafa87306c750ecd8f4b7f66798d091df984a19c97881841644dd8c54",
+      "first_row": [
+        0,
+        45,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        37,
+        12,
+        40,
+        20,
+        10,
+        3
+      ],
+      "products": {
+        "34": 14,
+        "35": 198,
+        "36": 193,
+        "37": 11,
+        "38": 25,
+        "39": 4,
+        "40": 20,
+        "41": 1
+      },
+      "r25": {
+        "10": 443,
+        "11": 23
+      },
+      "r16_plus_r25": {
+        "30": 420,
+        "31": 46
+      },
+      "reference_median_ms": 824.364675,
+      "binary_median_ms": 1.580835,
+      "launcher_median_ms": 17.769945
+    }
+  },
+  "mode": "rank-loss",
+  "reference_method": "CP-SAT enumeration with literal joint constraints and finalization floors"
+}

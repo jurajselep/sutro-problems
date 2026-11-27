@@ -1,0 +1,47 @@
+cap 439 Hall4 0 Hall4+9 0 Hall4+interval 0 all 0
+R25 [] P []
+conditional R25 floor 9 0
+conditional R25 floor 10 0
+cap 440 Hall4 41 Hall4+9 17 Hall4+interval 4 all 0
+R25 [] P []
+conditional R25 floor 9 0
+conditional R25 floor 10 0
+rejected440 (0, 46, 31, 28, 14, 1, 186, 36, 34, 12, 39, 20, 8, 0) Hall9 deficit 2
+rejected440 (0, 45, 31, 28, 15, 0, 185, 36, 34, 13, 39, 20, 8, 0) Hall9 deficit 4
+rejected440 (0, 45, 31, 28, 15, 1, 185, 36, 34, 12, 39, 20, 8, 0) Hall9 deficit 4
+rejected440 (0, 46, 32, 28, 14, 1, 186, 36, 34, 12, 38, 20, 8, 0) Hall9 deficit 4
+cap 441 Hall4 616 Hall4+9 310 Hall4+interval 91 all 23
+R25 [(8, 23)] P [(35, 12), (36, 10), (40, 1)]
+conditional R25 floor 9 0
+conditional R25 floor 10 0
+survives441 0 47 31 28 13 2 186 35 36 12 39 20 8 2
+survives441 0 47 31 29 13 1 186 35 36 12 39 20 8 2
+survives441 0 46 31 28 14 1 185 35 36 12 40 20 8 2
+survives441 0 48 32 28 12 2 187 35 36 12 38 20 8 2
+survives441 0 49 33 28 11 2 188 35 36 12 37 20 8 2
+survives441 0 47 31 28 12 2 187 35 37 12 38 20 8 3
+survives441 0 48 32 28 11 2 188 35 37 12 37 20 8 3
+survives441 0 48 31 28 14 1 186 35 35 12 40 20 8 1
+survives441 0 47 31 28 15 0 185 35 35 13 40 20 8 1
+survives441 0 47 31 28 15 1 185 35 35 12 40 20 8 1
+survives441 0 48 32 28 14 1 186 35 35 12 39 20 8 1
+survives441 0 47 31 28 14 1 186 35 36 12 39 20 8 2
+survives441 0 47 31 28 13 2 187 36 34 12 39 20 8 0
+survives441 0 47 31 29 13 1 187 36 34 12 39 20 8 0
+survives441 0 46 31 28 14 1 186 36 34 12 40 20 8 0
+survives441 0 48 32 28 12 2 188 36 34 12 38 20 8 0
+survives441 0 49 33 28 11 2 189 36 34 12 37 20 8 0
+survives441 0 47 31 28 12 2 188 36 35 12 38 20 8 1
+survives441 0 48 32 28 11 2 189 36 35 12 37 20 8 1
+survives441 0 47 31 28 11 2 189 36 36 12 37 20 8 2
+survives441 0 47 31 28 14 1 187 36 34 12 39 20 8 0
+survives441 1 44 30 27 15 1 186 36 36 12 39 20 8 2
+survives441 4 38 27 24 12 3 192 40 38 12 34 20 8 2
+cap 442 Hall4 5126 Hall4+9 2950 Hall4+interval 1083 all 466
+R25 [(8, 443), (9, 23)] P [(34, 14), (35, 198), (36, 193), (37, 11), (38, 25), (39, 4), (40, 20), (41, 1)]
+conditional R25 floor 9 23
+conditional R25 floor 10 0
+cap 443 Hall4 30736 Hall4+9 19567 Hall4+interval 8628 all 4728
+R25 [(8, 4262), (9, 443), (10, 23)] P [(34, 284), (35, 1601), (36, 1832), (37, 292), (38, 419), (39, 85), (40, 201), (41, 14)]
+conditional R25 floor 9 466
+conditional R25 floor 10 23

@@ -6,6 +6,23 @@ use std::io::{self, BufWriter, Write};
 
 type Num = i64;
 
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum Frontier {
+    JointReserve,
+    HallCover,
+    TwoFinal,
+    RankLoss,
+}
+
+fn finalization_floor(q4: Num) -> Num {
+    match q4 {
+        0 => 43,
+        1 => 42,
+        2 => 39,
+        _ => 0,
+    }
+}
+
 fn ceil_div(x: Num, k: Num) -> Num {
     -(-x).div_euclid(k)
 }
@@ -14,12 +31,18 @@ fn ceil_div(x: Num, k: Num) -> Num {
 // stars and bars sums these choices without visiting each output row.
 fn scan(
     cap: Num,
-    hall_cover: bool,
+    frontier: Frontier,
     mut emit: Option<&mut dyn FnMut([Num; 14])>,
 ) -> Result<u128, String> {
     let mut count: u128 = 0;
-    // The constant cost is 31, and E4 >= 12, R9 >= 34, R16 >= 20, R25 >= 8.
-    let free = cap - 105;
+    // The remaining fixed cost is 31 + E4_min + R9_min + R16_min.
+    // The previous cut at 25 charges eight reads. Rank loss raises it to ten.
+    let r25_min = if frontier == Frontier::RankLoss {
+        10
+    } else {
+        8
+    };
+    let free = cap - 97 - r25_min;
     for c in 0..=cap {
         let n0_min = (32 - c).max(0);
         let n1_min = (31 - c).max(0);
@@ -42,7 +65,7 @@ fn scan(
                         .max(ceil_div(816 + 10 * c - 16 * p - 8 * d, 4));
                     // Attempt 82 charges distinct operand arrivals to distinct source
                     // reads: 264 <= 2*(N0 + M4 + D) + 4*P, with Z = N0 + M4.
-                    if hall_cover {
+                    if frontier >= Frontier::HallCover {
                         z_min = z_min.max(132 - d - 2 * p);
                     }
                     if 2 * y + 4 * p < 538 + 5 * c {
@@ -80,8 +103,12 @@ fn scan(
                                 );
                                 let z_start = z_min.max(n0_min + m4).max(z_budget_min);
                                 for z in z_start..=z_max {
-                                    let r9_lo = r9_base
+                                    let mut r9_lo = r9_base
                                         .max(ceil_div(760 - 2 * y - 2 * z + 4 * m4 - c - 4 * p, 4));
+                                    if frontier >= Frontier::TwoFinal {
+                                        // Hall at nine cells uses N0 = Z - M4.
+                                        r9_lo = r9_lo.max(158 - c - (z - m4) - d - 2 * p);
+                                    }
                                     let n4_budget = allowance - (r9_lo - r9_base);
                                     for n4 in n4_min..=n4_budget {
                                         let arrival = 3 * n4 + m4;
@@ -89,6 +116,11 @@ fn scan(
                                         for q4 in q4_min..=n4_budget - n4 {
                                             if (q4 <= 2 && arrival + 2 * q4 < 96)
                                                 || (q4 <= 1 && arrival + q4 < 96)
+                                            {
+                                                continue;
+                                            }
+                                            if frontier >= Frontier::TwoFinal
+                                                && n4 + m4 < finalization_floor(q4)
                                             {
                                                 continue;
                                             }
@@ -123,7 +155,7 @@ fn scan(
                                                                 e4_min + e,
                                                                 r9_lo + r,
                                                                 20 + s,
-                                                                8 + t,
+                                                                r25_min + t,
                                                                 d,
                                                             ]);
                                                         }
@@ -144,13 +176,22 @@ fn scan(
 }
 
 fn run() -> Result<(), String> {
-    const USAGE: &str = "usage: joint-reserve {count|cases} CAP [--hall-cover]";
-    let mut args: Vec<_> = env::args().skip(1).collect();
-    let hall_cover = args.last().is_some_and(|s| s == "--hall-cover");
-    if hall_cover {
-        args.pop();
-    }
-    let [name, mode, cap] = &args[..] else {
+    const USAGE: &str =
+        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss]";
+    let args: Vec<_> = env::args().skip(1).collect();
+    let (args, frontier) = match args.as_slice() {
+        [args @ .., flag] if flag.starts_with("--") => {
+            let frontier = match flag.as_str() {
+                "--hall-cover" => Frontier::HallCover,
+                "--two-final" => Frontier::TwoFinal,
+                "--rank-loss" => Frontier::RankLoss,
+                _ => return Err(USAGE.to_owned()),
+            };
+            (args, frontier)
+        }
+        args => (args, Frontier::JointReserve),
+    };
+    let [name, mode, cap] = args else {
         return Err(USAGE.to_owned());
     };
     if name != "joint-reserve" || (mode != "count" && mode != "cases") {
@@ -164,13 +205,13 @@ fn run() -> Result<(), String> {
     }
     let mut out = BufWriter::new(io::stdout().lock());
     if mode == "count" {
-        let count = scan(cap, hall_cover, None)?;
+        let count = scan(cap, frontier, None)?;
         writeln!(out, "{count}").map_err(|e| e.to_string())?;
     } else {
         let mut status = Ok(());
         scan(
             cap,
-            hall_cover,
+            frontier,
             Some(&mut |row| {
                 if status.is_ok() {
                     let [c, n0, n1, n4, m4, q4, t0, p, q1, e4, r9, r16, r25, d] = row;

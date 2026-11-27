@@ -61,6 +61,35 @@ def utc_now() -> str:
     return dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+class ExperimentMemoryLimit(RuntimeError):
+    pass
+
+
+def run_experiment(role: str, memory: str, cmd: list[str], **options) -> subprocess.CompletedProcess:
+    """Contain a supervised experiment and its descendants, including spawned Lean solvers."""
+    if not (os.environ.get("SUTRO_CAMPAIGN_STATE") and os.environ.get("INVOCATION_ID")):
+        return subprocess.run(cmd, **options)
+    parent = "sutro-4x4-campaign.service"
+    unit = f"sutro-4x4-{role}-{os.getpid()}-{time.monotonic_ns()}.scope"
+    scoped = ["systemd-run", "--user", "--scope", "--quiet", f"--unit={unit}",
+              "-p", f"MemoryMax={memory}", "-p", "MemorySwapMax=256M", "-p", "OOMPolicy=kill",
+              "-p", f"BindsTo={parent}", "-p", f"After={parent}", "-p", f"PartOf={parent}", "--", *cmd]
+    ctl = ["systemctl", "--user"]
+    try:
+        result = subprocess.run(scoped, **options)
+    except subprocess.TimeoutExpired:
+        subprocess.run([*ctl, "stop", unit], capture_output=True)
+        subprocess.run([*ctl, "reset-failed", unit], capture_output=True)
+        raise
+    if result.returncode:
+        # Failed scopes retain their result until reset; successful scopes unload automatically.
+        state = subprocess.run([*ctl, "show", unit, "-p", "Result", "--value"], capture_output=True, text=True)
+        if state.stdout.strip() == "oom-kill":
+            subprocess.run([*ctl, "reset-failed", unit], capture_output=True)
+            raise ExperimentMemoryLimit(f"{role} exceeded its {memory} memory limit. systemd recorded oom-kill.")
+    return result
+
+
 def run_eval(mode: str, ir_path: Path, lean_dir: Path) -> dict:
     cmd = [str(PYTHON_BIN), str(EVALUATOR), "--mode", mode,
            "--ir", str(ir_path), "--lean-dir", str(lean_dir)]
@@ -69,7 +98,7 @@ def run_eval(mode: str, ir_path: Path, lean_dir: Path) -> dict:
             cmd = ["bwrap", "--die-with-parent", "--unshare-pid", "--unshare-net",
                    "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
                    "--bind", scratch, scratch, "--setenv", "TMPDIR", scratch, "--", *cmd]
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+        proc = run_experiment("evaluator", "11G", cmd, capture_output=True, text=True, timeout=180)
     if proc.returncode != 0:
         raise RuntimeError((proc.stderr or proc.stdout or "Evaluator failed").strip()[-2000:])
     return json.loads(proc.stdout.strip().splitlines()[-1])
@@ -484,8 +513,10 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
         if approach["id"] == "same_trace_join":
             method_brief += peer_proof_brief()
         if args.lane == "lb_minimizers" and (SWARM_DIR / "scripts/joint_reserve.rs").is_file():
-            method_brief += ("\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve cases 439` prints complete "
-                             "14-counter rows up to cost 439. Adjust the cap for the current frozen bound.\n")
+            cap = snapshot["lb_score"] if snapshot else 443
+            method_brief += (f"\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve count {cap} --rank-loss` "
+                             "counts the 14-counter tuples satisfying the inequalities through snapshot 100. "
+                             "Use cases for a small result. Include any newer proved cuts in your probe.\n")
 
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)
 
@@ -608,14 +639,25 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
                 # process is started if preparation used up the last second.
                 seconds = max(0.001, min(args.minutes * 60, remaining - 0.1))
                 timeout_command = ["timeout", "--signal=KILL", f"{seconds:.3f}s"]
-            returncode = (subprocess.run(timeout_command + cmd, stdout=log, stderr=subprocess.STDOUT, env=env).returncode
-                          if remaining >= 1 else None)
+            aid = folder.name.split("_")[1]
+            blocker = None
+            try:
+                returncode = (run_experiment(f"worker-{aid}", "5G", timeout_command + cmd,
+                                             stdout=log, stderr=subprocess.STDOUT, env=env).returncode
+                              if remaining >= 1 else None)
+            except ExperimentMemoryLimit as exc:
+                returncode = -9
+                blocker = ("memory", str(exc))
+                print(str(exc), file=log)
+                set_activity(folder, "INTERRUPTED", str(exc))
         report = work / "REPORT.md"
         if report.is_symlink() or not report.is_file():
-            blocker = codex_blocker(folder / "worker.log", returncode) if returncode is not None else None
+            if blocker is None and returncode is not None:
+                blocker = codex_blocker(folder / "worker.log", returncode)
             detail = blocker[1] if blocker else f"Worker exited {returncode} without a report. See worker.log."
             decision = "WORKER_FAILED"
-            expired = (returncode is None or (returncode in (124, 137, -9) and time.time() >= deadline - 0.5))
+            expired = not blocker and (returncode is None or
+                                       (returncode in (124, 137, -9) and time.time() >= deadline - 0.5))
             if expired:
                 detail = "Campaign deadline reached before the worker delivered a report."
                 decision = "CAMPAIGN_EXPIRED"
@@ -894,9 +936,10 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                         cand_scores.append(sc)
         except Exception as e:
             reason = str(e).replace("\n", " ")[-500:]
-            line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=REJECT_GATE | reason={reason}"
+            decision = "EVALUATOR_LIMIT" if isinstance(e, ExperimentMemoryLimit) else "REJECT_GATE"
+            line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision={decision} | reason={reason}"
             record_attempt(line, folder)
-            print(json.dumps({"decision": "REJECT", "reason": reason}))
+            print(json.dumps({"decision": decision if decision == "EVALUATOR_LIMIT" else "REJECT", "reason": reason}))
             return
 
         if match:
@@ -950,9 +993,10 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                         raise ValueError(f"Integrated {other_side} differs from the latest certified snapshot")
             except Exception as e:
                 reason = str(e).replace("\n", " ")[:240]
+                decision = "EVALUATOR_LIMIT" if isinstance(e, ExperimentMemoryLimit) else "REJECT_INTEGRATION"
                 line = (
                     f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | "
-                    f"ctrl={ctrl_scores[0]} | cand={cand_scores[0]} | decision=REJECT_INTEGRATION | reason={reason}"
+                    f"ctrl={ctrl_scores[0]} | cand={cand_scores[0]} | decision={decision} | reason={reason}"
                 )
                 record_attempt(line, folder)
                 print(json.dumps({"decision": "REJECT", "reason": f"Integration failed: {reason}"}))

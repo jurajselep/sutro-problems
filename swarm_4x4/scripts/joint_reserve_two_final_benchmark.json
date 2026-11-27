@@ -1,0 +1,100 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 415.524592,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "b0dd3e35c105c7b8a5c1e3fa46222a1f71c8a29b1d5e40bdda987d8745f65731",
+  "reference_sha256": "a47c2d9593dccad6c8eb975ee3767adf6f86302bd9f20e805508088b54db5080",
+  "caps": {
+    "440": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 5.97128,
+      "binary_median_ms": 1.07293,
+      "launcher_median_ms": 17.316687
+    },
+    "441": {
+      "rows": 23,
+      "rows_sha256": "08d62a879932b0e4a7230474499bfd7ac06f1d262bfa40d2bdc6337fd7c5bc05",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        36,
+        12,
+        40,
+        20,
+        8,
+        2
+      ],
+      "products": {
+        "35": 12,
+        "36": 10,
+        "40": 1
+      },
+      "r25": {
+        "8": 23
+      },
+      "r16_plus_r25": {
+        "28": 23
+      },
+      "reference_median_ms": 48.623263,
+      "binary_median_ms": 1.170843,
+      "launcher_median_ms": 16.872157
+    },
+    "442": {
+      "rows": 466,
+      "rows_sha256": "9e50a2b90c3101d487a9092431f3c93e328a4a52b90e5af32157718ce8e05130",
+      "first_row": [
+        0,
+        45,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        37,
+        12,
+        40,
+        20,
+        8,
+        3
+      ],
+      "products": {
+        "34": 14,
+        "35": 198,
+        "36": 193,
+        "37": 11,
+        "38": 25,
+        "39": 4,
+        "40": 20,
+        "41": 1
+      },
+      "r25": {
+        "8": 443,
+        "9": 23
+      },
+      "r16_plus_r25": {
+        "28": 420,
+        "29": 46
+      },
+      "reference_median_ms": 672.223826,
+      "binary_median_ms": 1.595624,
+      "launcher_median_ms": 17.56892
+    }
+  },
+  "mode": "two-final",
+  "reference_method": "CP-SAT enumeration with literal joint constraints and finalization floors"
+}
