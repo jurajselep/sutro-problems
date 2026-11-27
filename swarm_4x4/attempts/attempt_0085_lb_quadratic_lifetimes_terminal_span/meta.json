@@ -1,0 +1,15 @@
+{
+  "attempt_id": 85,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "At an instruction cut, quotient the target output span by quadratics that can still be produced from the suffix operands. Bound the prefix quadratic information that must survive the cut and test whether it forces an expensive read.",
+  "approach_id": "quotient_output_span",
+  "approach_title": "Quadratic output quotient",
+  "pivot_reason": "First registered approach for this lane. Attempt 77 has no registered method.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:57:42Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T225742.110171Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}
