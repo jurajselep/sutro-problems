@@ -1,0 +1,11 @@
+{
+  "attempt_id": 45,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Use the cached Rust extremal-scan experiment to enumerate the surviving counts near the latest certified floor. Check the flags against the Lean hypotheses in that snapshot and cross-check important survivors against the independent CP-SAT model. Try one justified new cut, then submit a full Lean theorem if it raises the floor.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}

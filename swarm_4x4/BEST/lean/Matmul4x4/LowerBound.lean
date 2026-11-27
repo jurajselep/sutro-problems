@@ -15,26 +15,28 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ : Nat)
+private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉ : Nat)
     (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
-    (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
     (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
     (hq₁ : prod + 32 ≤ 2 * q₁)
     (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod)
     (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
     (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
-    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄) :
+    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄)
+    (hr₉ : 34 ≤ r₉)
+    (hcharge₉ : 588 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
+      522 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod) :
 
-    338 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) := by
+    373 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
-    rcases hcharge with h | h <;> omega
-  · rcases hcharge with h | h <;> omega
+    rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
+  · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
-/-- Essential products, their eventual low-rank reads, and the four-cell operand cover jointly bound read cost. -/
-def bestLBScore : Nat := 430
+/-- Essential products, their eventual low-rank reads, and the four- and nine-cell operand covers jointly bound read cost. -/
+def bestLBScore : Nat := 431
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -97,7 +99,6 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
   obtain ⟨frequent, hnd, htouched, hfreq⟩ :=
     UntouchedRank.missed_directions_exact p hlen_in hpos_in hnd_in hrun hcol
   obtain ⟨hcheap, hcharge⟩ := CheapForms.cheap_reads_exact 4 p hrun hcol frequent hnd hfreq
-  have hcut := LoomisWhitney.lw_tier4_a4_ge_95 p hlen_in hpos_in hnd_in hrun hcol
   let prod := (collectEssMulWedgesExact initMem p.ops p.outputs).length
   have hsub := (ExactProducts.sublist p.ops initMem p.outputs).length_le
   have hjoint := joint_quadratic_reads p hrun hcol
@@ -126,8 +127,31 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
   have hcut3 := LoomisWhitney.lw_tier4_a3_ge_93 p hlen_in hpos_in hnd_in hrun hcol
   have hspill := ResidentCut.exit_or_spill p hrun hcol
   have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
-  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hcut hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
+  -- The nine-cell tier has at least 23 − c nonmultiplication reads and
+  -- seven exit reads, leaving only its remaining budget for product operands.
+  have hexit9 : 7 ≤ exitReadsAbove 9 p := by
+    have h := countGt_ge_sub 9 p.outputs hout_pos hnd_out
+    unfold exitReadsAbove
+    omega
+  have hsplit9 := opsReadsAbove_eq_two_split 9 p.ops hrun
+  have hqz_sp9 := traceQZero_eq_nonMul_add_mul 9 p.ops initMem
+  have hbudget9 : 30 + traceMulQZero 9 initMem p.ops ≤
+      frequent.length + (opsReadsAbove 9 p + exitReadsAbove 9 p) := by
+    have htouch9 := htouched 9
+    unfold opsReadsAbove
+    dsimp only [initMem] at *
+    omega
+  let r₉ := opsReadsAbove 9 p + exitReadsAbove 9 p
+  have hcharged9 : 588 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 4 * prod ∨
+      522 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 2 * prod := by
+    have hcharge9 := (CheapForms.cheap_reads_exact 9 p hrun hcol frequent hnd hfreq).2
+    dsimp only [prod, initMem, r₉] at hcharge9 hbudget9 hproduct hrecs_32 ⊢
+    rcases hcharge9 with h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
+    (htouched 4) hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
+    hcw9 hcharged9
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
