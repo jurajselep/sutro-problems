@@ -1,0 +1,120 @@
+private theorem merged_form {e : LinVec} {w : LinVec × LinVec} (h : w.1 = e ∨ w.2 = e) :
+    ∃ y, wedge w.1 w.2 = wedge e y := by
+  rcases h with h | h
+  · exact ⟨_, by rw [h]⟩
+  · exact ⟨_, by rw [h, wedge_symm]⟩
+
+private theorem merge_two (e f : LinVec) (a b : LinVec × LinVec → Bool)
+    (ws : List (LinVec × LinVec))
+    (ha : ∀ w ∈ ws, a w = true → w.1 = e ∨ w.2 = e)
+    (hb : ∀ w ∈ ws, b w = true → w.1 = f ∨ w.2 = f) (mask : Nat) :
+    ∃ x y q, comb quadXorMod ((ws.map (tagged (fun w => a w || b w))).map Prod.fst) mask =
+        qAdd (wedge e x) (qAdd (wedge f y) q) ∧
+        ImDimLe q (maskWeightedSum (ws.map (tagged (fun w => a w || b w))) mask) := by
+  have assoc (x y z : QuadForm) : qAdd (qAdd x y) z = qAdd x (qAdd y z) := quadXorMod.add_assoc _ _ _
+  induction ws generalizing mask with
+  | nil => exact ⟨e, f, qZero, by rw [wedge_self, wedge_self]; rfl, imDimLe_zero⟩
+  | cons w ws ih =>
+    obtain ⟨x, y, q, hc, hd⟩ := ih (fun v hv => ha v (List.Mem.tail _ hv))
+      (fun v hv => hb v (List.Mem.tail _ hv)) (mask/2)
+    simp only [List.map_cons, comb, tagged, maskWeightedSum_cons]
+    by_cases hbit : (mask % 2 == 1) = true
+    · rw [if_pos hbit, if_pos hbit, hc]
+      by_cases haw : a w = true
+      · obtain ⟨z, hz⟩ := merged_form (ha w (List.Mem.head _) haw)
+        simp only [haw, Bool.true_or, if_true, Nat.zero_add]
+        refine ⟨vAdd z x, y, q, ?_, hd⟩
+        change qAdd (wedge w.1 w.2) _ = _
+        rw [hz, ← assoc, wedge_sum]
+      · by_cases hbw : b w = true
+        · obtain ⟨z, hz⟩ := merged_form (hb w (List.Mem.head _) hbw)
+          simp only [hbw, Bool.or_true, if_true, Nat.zero_add]
+          refine ⟨x, vAdd z y, q, ?_, hd⟩
+          change qAdd (wedge w.1 w.2) _ = _
+          rw [hz, regroup (wedge f z) (wedge e x), ← assoc, wedge_sum]
+        · have hf : (a w || b w) = false := by simp_all
+          simp only [hf, Bool.false_eq_true, if_false]
+          refine ⟨x, y, qAdd (wedge w.1 w.2) q, ?_, imDimLe_add (imDimLe_wedge _ _) hd⟩
+          change qAdd (wedge w.1 w.2) _ = _
+          rw [regroup (wedge w.1 w.2) (wedge e x), regroup (wedge w.1 w.2) (wedge f y)]
+    · rw [if_neg hbit, if_neg hbit, Nat.zero_add]
+      exact ⟨x, y, q, hc, hd⟩
+
+private theorem outside_two_ge_27 (e f : LinVec) (a b : LinVec × LinVec → Bool)
+    (ws : List (LinVec × LinVec))
+    (ha : ∀ w ∈ ws, a w = true → w.1 = e ∨ w.2 = e)
+    (hb : ∀ w ∈ ws, b w = true → w.1 = f ∨ w.2 = f)
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
+    27 + (ws.filter (fun w => a w || b w)).length ≤ ws.length := by
+  let gs := ws.map (tagged (fun w => a w || b w))
+  have hsp : ∀ i j : Fin 4, InSpan quadXorMod (gs.map Prod.fst) (cOut i j) := by
+    simpa [gs, List.map_map, Function.comp_def, tagged] using hspan
+  have hp := weighted_plotkin_f16_allowance gs 4 (by
+    intro mask
+    obtain ⟨x, y, q, hc, hd⟩ := merge_two e f a b ws ha hb mask
+    rw [hc]
+    have h := imDimLe_add (imDimLe_wedge e x) (imDimLe_add (imDimLe_wedge f y) hd)
+    exact imDimLe_mono (by omega) h) hsp
+  have hw := tagged_weight (fun w => a w || b w) ws
+  dsimp only [gs] at hp
+  omega
+
+private theorem count_union {α : Type} (a b : α → Bool) (ws : List α) :
+    (ws.filter a).length + (ws.filter b).length =
+      (ws.filter (fun w => a w && b w)).length + (ws.filter (fun w => a w || b w)).length := by
+  induction ws with
+  | nil => rfl
+  | cons w ws ih =>
+    cases ha : a w <;> cases hb : b w <;> simp [ha, hb, List.filter_cons] at * <;> omega
+
+/-- Two distinct untouched input directions force at least 34 essential products. -/
+theorem two_shared_rank (u v : Fin 32) (huv : u ≠ v) (ws : List (LinVec × LinVec))
+    (hu : ∀ w ∈ ws, hasU u w = true → w.1 = unitVec u ∨ w.2 = unitVec u)
+    (hv : ∀ w ∈ ws, hasU v w = true → w.1 = unitVec v ∨ w.2 = unitVec v)
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
+    34 ≤ ws.length := by
+  let both := fun w => hasU u w && hasU v w
+  by_cases h : (ws.filter both).length ≤ 1
+  · have hu4 := wedges_filter_hasU_ge_4 u ws hspan
+    have hv4 := wedges_filter_hasU_ge_4 v ws hspan
+    have hcount := count_union (hasU u) (hasU v) ws
+    have hout := outside_two_ge_27 _ _ _ _ ws hu hv hspan
+    dsimp only [both] at h
+    omega
+  · let cut := ws.filter (fun w => !(both w))
+    let pivot := (unitVec u, unitVec v)
+    let short := pivot :: cut
+    have hne : unitVec u ≠ unitVec v := by
+      intro h
+      have hh := congrFun h u
+      simp [unitVec, huv] at hh
+    have hcommon : ∀ w ∈ ws, both w = true → wedge w.1 w.2 = wedge pivot.1 pivot.2 := by
+      intro w hm htag
+      obtain ⟨a,b⟩ := Bool.and_eq_true_iff.mp htag
+      rcases hu w hm a with he | he <;> rcases hv w hm b with hf | hf
+      · exact False.elim (hne (he.symm.trans hf))
+      · rw [he,hf]
+      · change wedge w.1 w.2 = wedge (unitVec u) (unitVec v)
+        rw [he,hf,wedge_symm]
+      · exact False.elim (hne (he.symm.trans hf))
+    have hshort : ∀ i j : Fin 4, InSpan quadXorMod (short.map (fun w => wedge w.1 w.2)) (cOut i j) := by
+      intro i j
+      apply inSpan_mono quadXorMod _ _ (hspan i j)
+      intro g hg
+      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hg
+      apply inSpan_mem
+      by_cases hh : both w = true
+      · rw [hcommon w hw hh]
+        exact List.Mem.head _
+      · apply List.Mem.tail
+        exact List.mem_map.mpr ⟨w, List.mem_filter.mpr ⟨hw, by simp [hh]⟩, rfl⟩
+    have h33 := shared_rank u short (by
+      intro w hw htag
+      rcases List.mem_cons.mp hw with rfl | ht
+      · exact Or.inl rfl
+      · exact hu w (List.mem_filter.mp ht).1 htag) hshort
+    have hlen : (ws.filter both).length + cut.length = ws.length := by
+      exact List.length_filter_add_length_filter_not
+    change 33 ≤ cut.length + 1 at h33
+    omega
+

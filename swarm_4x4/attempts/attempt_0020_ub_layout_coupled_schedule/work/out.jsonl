@@ -1,0 +1,8 @@
+{"elapsed": 0.37, "seed_score": 678, "tiers": 7, "total_plans": 248808, "two_hop": true}
+{"elapsed": 0.43, "iteration": 0, "active": 1932, "restricted_lp": 678.0, "full_relaxation_lower_bound": 630.0, "dual_numerator": 645120, "dual_denominator": 1024}
+{"elapsed": 0.49, "iteration": 1, "active": 2026, "restricted_lp": 677.0, "full_relaxation_lower_bound": 639.0, "dual_numerator": 654336, "dual_denominator": 1024}
+{"elapsed": 0.55, "iteration": 2, "active": 2094, "restricted_lp": 675.0, "full_relaxation_lower_bound": 665.0, "dual_numerator": 680960, "dual_denominator": 1024}
+{"elapsed": 0.62, "iteration": 3, "active": 2124, "restricted_lp": 675.0, "full_relaxation_lower_bound": 670.0, "dual_numerator": 686080, "dual_denominator": 1024}
+{"elapsed": 0.68, "iteration": 4, "active": 2148, "restricted_lp": 675.0, "full_relaxation_lower_bound": 675.0, "dual_numerator": 691200, "dual_denominator": 1024}
+{"elapsed": 3.1, "mip_status": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "branches": 1, "mip_objective": 675.0, "active": 2916}
+{"elapsed": 3.1, "verified_score": 675, "output": "out.ir"}

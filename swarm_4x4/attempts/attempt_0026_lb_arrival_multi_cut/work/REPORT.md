@@ -1,0 +1,6 @@
+RESULT       The two-cut arrival/live/exit relaxation has exact optima of 34 reads at S=9 and 20 at S=16, matching the certified tier floors.
+CHANGE       work/two_cut_probe.py reuses attempt 0019's panel transitions and single-cut bound, then minimizes a coupled envelope with shared input homes and exit reads. The same read allocation covers the prefix, middle, and suffix of every pair on each witness path.
+CHECKS       python3 work/two_cut_probe.py exhausted 20,475 states per tier and checked all 136 cut pairs on each witness. work/two_cut_probe.log records both paths and exact budgets. The unchanged private LowerBound.lean compiled against cached modules.
+DID NOT WORK The original panel envelope and the shared-budget refinement give the same optima. The refinement admits 23 slow first arrivals + 7 slow exits + 4 residual reads at S=9 and 16 + 0 + 4 at S=16.
+RISKS        The witnesses are abstract read allocations. Live-count obligations can reuse eligible suffix read events across cuts; the relaxation does not track which intermediate values those reads carry or whether an IR can realize them.
+NEXT LEVER   Track how many pre-cut live values must be consumed in the middle segment, using the panel directions required by newly arrived inputs.

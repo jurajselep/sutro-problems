@@ -1,0 +1,5 @@
+{"elapsed": 0.37, "seed_score": 667, "tiers": 7, "total_plans": 246204, "two_hop": true}
+{"elapsed": 0.4, "iteration": 0, "active": 2016, "restricted_lp": 667.0, "full_relaxation_lower_bound": 654.0}
+{"elapsed": 0.44, "iteration": 1, "active": 2062, "restricted_lp": 667.0, "full_relaxation_lower_bound": 661.0}
+{"elapsed": 0.47, "iteration": 2, "active": 2076, "restricted_lp": 667.0, "full_relaxation_lower_bound": 667.0}
+{"elapsed": 0.47, "result": "integer improvement excluded by pricing bound", "seed_score": 667}

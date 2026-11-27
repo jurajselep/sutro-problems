@@ -1,0 +1,7 @@
+{
+  "attempt_id": 26,
+  "lane": "lb_arrival",
+  "slug": "multi_cut",
+  "task": "Use work/panel_dp.py in attempt 0019 to test a universal bound on reads across two input-arrival cuts for nine or sixteen fast cells. Probe first. Record a counterexample or feasible relaxation optimum if the cut fails. Otherwise formalize in your private candidate. Do not spend more than eight minutes.",
+  "created_at": "2026-11-27T19:19:56Z"
+}

@@ -1,0 +1,76 @@
+/-- At each threshold, at least 31 distinct input addresses need a nonmultiplication read,
+    unless two untouched directions raise the essential multiplication count to 34. -/
+theorem two_input_or_wedge_bound (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    (∀ s : Nat, 31 - s ≤ traceNonMulQZero s m p.ops) ∨
+      34 ≤ (collectEssMulWedges m p.ops p.outputs).length := by
+  let m := List.zip p.inputs (symbolicInputs 4)
+  let hit := fun a => decide (0 < traceNonMulQZHits a m p.ops)
+  let touched := p.inputs.filter hit
+  let missed := p.inputs.filter (fun a => !(hit a))
+  have part : p.inputs.length = touched.length + missed.length :=
+    filter_partition_length hit _ p.inputs (fun _ _ => rfl)
+  change (∀ s : Nat, 31 - s ≤ traceNonMulQZero s m p.ops) ∨ _
+  by_cases ht : 31 ≤ touched.length
+  · left
+    intro s
+    let xs := touched.filter (fun a => decide (a > s))
+    have hnd := noDup_filter hit hnd_in
+    have hcnt := countGt_ge_sub s touched (fun a ha => hpos_in a (List.mem_filter.mp ha).1) hnd
+    have hf := filter_gt_len_eq_countGt s touched
+    have hsum := sumList_le (fun _ : Nat => 1) (fun a => traceNonMulQZHits a m p.ops) xs
+      (fun _ ha => of_decide_eq_true (List.mem_filter.mp (List.mem_filter.mp ha).1).2)
+    rw [sumList_const] at hsum
+    have hup := sumList_nonMulHits_le s p.ops (noDup_filter _ hnd)
+      (fun a (ha : a ∈ xs) => of_decide_eq_true (mem_filter_imp _ ha).2) m
+    dsimp only [xs] at *
+    omega
+  · right
+    have h2 : 2 ≤ missed.length := by omega
+    have hnd : NoDup missed := noDup_filter _ hnd_in
+    have hmiss (a : Nat) (ha : a ∈ missed) : a ∈ p.inputs ∧ traceNonMulQZHits a m p.ops = 0 := by
+      obtain ⟨hm, hhit⟩ := List.mem_filter.mp ha
+      exact ⟨hm, by simpa [hit] using hhit⟩
+    generalize he : missed = ls at h2 hnd
+    cases ls with
+    | nil => simp at h2
+    | cons a rest =>
+      cases rest with
+      | nil => simp at h2
+      | cons b rest =>
+        obtain ⟨ham, haz⟩ := hmiss a (he ▸ List.Mem.head _)
+        obtain ⟨hbm, hbz⟩ := hmiss b (he ▸ List.Mem.tail _ (List.Mem.head _))
+        have hab : a ≠ b := fun hh => hnd.1 (hh ▸ List.Mem.head _)
+        obtain ⟨i, hi, hai⟩ := exists_nthDef_of_mem 0 p.inputs ham
+        obtain ⟨j, hj, hbj⟩ := exists_nthDef_of_mem 0 p.inputs hbm
+        rw [hlen_in] at hi hj
+        let u : Fin 32 := ⟨i, hi⟩
+        let v : Fin 32 := ⟨j, hj⟩
+        have huv : u ≠ v := by
+          intro hh
+          have hij : i = j := congrArg Fin.val hh
+          apply hab
+          rw [← hai, ← hbj, hij]
+        have hvd : ∀ a v, memGet m a = some v → ValidDeg v :=
+          fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+        rw [← hai] at haz
+        rw [← hbj] at hbz
+        have hu := essential_shares u _ p.ops p.outputs hrun hvd (pure_init p.inputs hlen_in u) haz
+        have hv := essential_shares v _ p.ops p.outputs hrun hvd (pure_init p.inputs hlen_in v) hbz
+        apply two_shared_rank u v huv _ hu hv
+        have hsp := essMulWedges_span_outputs p.ops m finalMem 0 opsCost p.outputs [] hrun hvd
+          (fun a _ v hm => by
+            rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
+            exact inSpan_zero quadXorMod [])
+        simp only [List.nil_append] at hsp
+        obtain ⟨hlen_out, _, hnth_out⟩ := collectOutputs_props p.outputs hcol
+        rw [expectedMatmulOutputs4_len] at hlen_out
+        intro k l
+        let pos := 4 * k.val + l.val
+        have hp : pos < p.outputs.length := by rw [hlen_out]; omega
+        rw [← qOfPoly_expected k l]
+        exact hsp (nthDef 0 p.outputs pos) (nthDef_mem 0 p.outputs pos hp) _ (hnth_out pos hp)
+

@@ -1,0 +1,5 @@
+{"elapsed": 0.37, "seed_score": 668, "tiers": 7, "total_plans": 243054, "two_hop": true}
+{"elapsed": 0.42, "iteration": 0, "active": 1806, "restricted_lp": 668.0, "full_relaxation_lower_bound": 651.0, "dual_numerator": 666624, "dual_denominator": 1024}
+{"elapsed": 0.46, "iteration": 1, "active": 1856, "restricted_lp": 668.0, "full_relaxation_lower_bound": 663.0, "dual_numerator": 678912, "dual_denominator": 1024}
+{"elapsed": 0.5, "iteration": 2, "active": 1869, "restricted_lp": 668.0, "full_relaxation_lower_bound": 668.0, "dual_numerator": 684032, "dual_denominator": 1024}
+{"elapsed": 0.5, "result": "integer improvement excluded by pricing bound", "seed_score": 668}

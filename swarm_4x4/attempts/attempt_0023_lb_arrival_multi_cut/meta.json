@@ -1,0 +1,7 @@
+{
+  "attempt_id": 23,
+  "lane": "lb_arrival",
+  "slug": "multi_cut",
+  "task": "Seek a universal read bound at S=9 or S=16 using an earlier arrival cut. Start from the panel_dp.py probe in attempt 0019 and the existing CutwidthM1 Lean proof. Compute or prove a stronger simultaneous bound on two disjoint time intervals. Kill the lever if the exact relaxation admits the incumbent after testing the new cuts. Return the quantitative evidence and a report.",
+  "created_at": "2026-11-27T19:18:42Z"
+}
