@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.TwoFinalCuts
 import Matmul4x4.Proofs.QuadraticReserve
 import Matmul4x4.Proofs.FirstSpill
 import Matmul4x4.Proofs.CleanBasis
@@ -39,19 +40,23 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
     (hreserve₁ : prod + 32 + 2*d ≤ 2*q₁)
     (hdual : 960 + 10*c ≤ 4*(n₀+m₄+36) + 16*prod + 8*d)
     (hpair₉ : 568 + c ≤ 4*(r₉+n₁+d)+8*prod)
-    (hhall : 264 ≤ 2*(m₄+n₀+d)+4*prod) :
+    (hhall : 264 ≤ 2*(m₄+n₀+d)+4*prod)
+    (hhall₉ : 316 ≤ 2*(r₉+c+n₀+d)+4*prod)
+    (htwo : q₄ ≤ 2 → TwoFinalCuts.loss q₄ ≤ n₄+m₄) :
 
-    381 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+    382 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   by_cases hq : q₄ ≤ 2
   · have ho := hoverlap hq
+    have hnew := htwo hq
     have hcases : q₄ = 0 ∨ q₄ = 1 ∨ q₄ = 2 := by omega
     rcases hcases with rfl | rfl | rfl <;>
+      simp [TwoFinalCuts.loss] at hnew <;>
       rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
-def bestLBScore : Nat := 440
+def bestLBScore : Nat := 441
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -208,9 +213,19 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
     omega
   have hhall := CheapScan.hall_bound p hlen_in hrun hcol
+  have htwo (hq : traceCount isQNonZero 4 initMem p.ops ≤ 2) :
+      TwoFinalCuts.loss (traceCount isQNonZero 4 initMem p.ops) ≤
+        traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops := by
+    have h := TwoFinalCuts.small_quadratic_budget p hlen_in hnd_in hrun hcol hq
+    exact hqz_sp4 ▸ h
+  have hhall9 : 316 ≤ 2*(r₉ + frequent.length + traceNonMulQZero 0 initMem p.ops + cancels) + 4*prod := by
+    obtain ⟨cc,hmem,hcost⟩ := CheapScan.hall_cover 9 p hrun
+    obtain ⟨clean,htouch,hfreq'⟩ := CleanBasis.cover p hlen_in hrun hcol cc hmem
+    dsimp only [prod, initMem, cancels, r₉] at hcost htouch hfreq' hbudget9 ⊢
+    omega
   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
     (htouched 4) hread₀ hproduct hcover hjoint hcharged hapaired hcut3 hexit4 hspill hoverlap
-    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9 hhall
+    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9 hhall hhall9 htwo
   unfold opsReadsAbove at hsmall htier hcw9 hcw16 hspill25
   unfold bestLBScore
   dsimp only [prod, initMem] at *
