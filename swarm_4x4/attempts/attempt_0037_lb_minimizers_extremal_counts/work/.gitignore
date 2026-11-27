@@ -1,0 +1,7 @@
+# Local build products and verbose, reproducible trial transcripts.
+*/
+*.err
+/lean-local
+/project-short.json
+/project.json
+/projections.json
