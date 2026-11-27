@@ -1,0 +1,15 @@
+{
+  "attempt_id": 105,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Freeze the boundary values of one expensive arithmetic window and solve its dependency ordering and address coloring jointly by branch-and-bound or CP-SAT. Emit and canonically score any feasible program beating the incumbent.",
+  "approach_id": "window_exact",
+  "approach_title": "Exact large-neighborhood scheduling",
+  "pivot_reason": "Attempt 97 used neutral_bridge and ended REJECT_UNCHANGED. Switch to window_exact, tried 0 times at ub_score 665 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}
