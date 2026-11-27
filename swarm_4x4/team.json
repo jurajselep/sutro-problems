@@ -24,27 +24,27 @@
     "task": "Starting from the accepted exact-product liveness theorem, track an additional quadratic read above four across a cut or explain a schedule that defeats it. Measure the effect with the cached finite scan before a Lean proof."
   },
   {
-    "role": "Algebraic prior art",
-    "lane": "lb_rank_bridge",
-    "slug": "mixed_products",
-    "task": "Investigate a published lower bound or wedge restriction on mixed quadratic operands that adds information beyond the rank-weight code in attempt 0039. Verify the original theorem and its domain. Show what the result does to the latest relaxation and formalize any gain."
+    "role": "Native schedule search",
+    "lane": "ub_outer_tempering",
+    "slug": "incumbent_tempering",
+    "task": "Start from the frozen candidate IR supplied with this attempt. Use the native schedule search from attempt 0048, with distinct recorded seeds and coupled neutral mutations that move both products and copies. Allow temporary uphill moves. Return the best concrete program if it strictly beats the frozen score. Log wall time, valid proposals and exact read costs."
   },
   {
     "role": "Relaxation audit",
     "lane": "lb_minimizers",
     "slug": "extremal_counts",
-    "task": "Use the cached Rust extremal-scan experiment to enumerate the surviving counts near the latest certified floor. Check the flags against the Lean hypotheses in that snapshot and cross-check important survivors against the independent CP-SAT model. Try one justified new cut, then submit a full Lean theorem if it raises the floor."
+    "task": "Read the frozen LowerBound.lean and run the cached Rust batch counter near its certified score. Try the joint-tier option and record which assumptions and tiers the projection includes. Independently cross-check tight cases with CP-SAT. Submit a stronger complete theorem if a new unconditional cut removes the remaining minima."
   },
   {
     "role": "Paired product routing",
     "lane": "ub_paired_routes",
     "slug": "joint_copy_slots",
-    "task": "Vary the paired product route and shared input-copy slots from the 667 incumbent using a different neighborhood than the 5,549 tested trials in attempt 0036. Use exact allocation, emit and score complete programs, and propose a witness if it beats the latest upper bound."
+    "task": "Explore overlapping live copies of an input or partial sum on the frozen incumbent. Attempt 0052 certified the 666 trace for single-live-copy placements. Change a replica use and a copy lifetime together, use compiled pricing to shortlist, exactly recolor contenders, and emit a concrete improving program. Measure complete allocations separately from quick screens."
   },
   {
     "role": "Outer-product scheduling",
     "lane": "ub_outer_schedule",
-    "slug": "early_output",
-    "task": "Start from the independently constructed 667 witness in attempt 0040 work/best_early_outer.ir. Move one output finalization while changing the associated product or copy schedule, then recolor and score the entire IR. Keep the best reproducible witness and submit it if it beats the latest certified upper bound."
+    "slug": "joint_panel_order",
+    "task": "Start from the frozen incumbent. Reorder the product and reduction instructions around two outputs whose live partials compete for cheap addresses. Use attempt 0054 as a Rust screening control, vary the arithmetic or copy topology as part of the move, then allocate promising traces exactly. Return any canonically scored improvement."
   }
 ]

@@ -63,7 +63,7 @@ The upstream holdout suite imports pytest. Run `uv run --no-project --with pytes
 
 ### Running the eight-role team
 
-Run `python3 swarm_4x4/harness.py run-team --workers 8 --minutes 10` for one bounded wave. Six roles work on the lower bound and two search for a cheaper program. The assignments live in [team.json](team.json). Reducing `--workers` queues the remaining roles. Each role receives its own attempt directory, scratch space and CPU allocation. The worker time limit covers proposal work. Independent verification continues after workers finish, one proposal at a time.
+Run `python3 swarm_4x4/harness.py run-team --workers 8 --minutes 10` for one bounded wave. The current roster assigns five roles to the lower bound and three to the search for a cheaper program. The assignments live in [team.json](team.json). Reducing `--workers` queues the remaining roles. Each role receives its own attempt directory, scratch space and CPU allocation. The worker time limit covers proposal work. Independent verification continues after workers finish, one proposal at a time.
 
 The team section and `GET /api/progress` show the most recent wave. The `roles` list has an entry for every assigned role, including those still queued. `team_run` identifies that wave, and `team_parallelism` gives its worker limit. Worker reports update the activity and obstacle fields. The snapshot ledger supplies the certified bounds.
 
@@ -80,3 +80,21 @@ swarm_4x4/scripts/extremal-scan cases 430 --exact-tier-one --arrival --operand-c
 `extremal-scan cycles` checks all four-cycle tags. `--saturation` tests an additional research hypothesis. A result with this flag is conditional until the hypothesis has a program-level proof. The runner caches the optimized binary by source and compiler version. A team launch precompiles it once for all workers. Reproduce the native/Python output comparison and paired wall timings with `python3 swarm_4x4/scripts/benchmark_extremal.py`. Lean and the canonical scorer verify every proposed improvement.
 
 The evaluator queue can reject an unchanged submission by comparing the frozen files byte for byte. When the comparison uses an older dispatch, the harness also checks the evaluator version, Git provenance, scoring inputs and certified direction. An unchanged submission gets a `REJECT_UNCHANGED` decision without a new score. In attempt 38, replaying the identical submission against its 428 control took about 15 ms with this check. The original queue held its lock for 103 seconds to perform four Lean builds. A modified imported lemma goes through the usual verification.
+
+When only the number of survivors matters, use one Rust process for the entire sweep. Feed one cost cap and its flags per line. Counts come back in the same order.
+
+```sh
+printf '%s\n' '430 --exact-tier-one --arrival --operand-charge' '430 --exact-tier-one --arrival --operand-charge --min-products=40' | swarm_4x4/scripts/extremal-scan batch
+```
+
+These queries return 7 and 0. The second assumes at least 40 essential products. Workers can explore hypotheses using `--min-products=N` and `--min-q4=N`. An empty conditional search becomes a bound only after the hypothesis and its application to every valid program have been proved. Use `count` for a single query and `cases` to inspect survivors. Reproduce the pinned, paired throughput benchmark with `python3 swarm_4x4/scripts/benchmark_extremal_batch.py` and an optional available CPU number.
+
+Use `--joint-tiers` to impose the four- and nine-cell operand and mixing inequalities. Use `--copy-charge` to include the additional constraints for copies of pure input directions at both thresholds. It implies `--joint-tiers`. For the current complete projection, use the three base switches as well.
+
+```sh
+for cap in 431 432 433; do
+  echo "$cap --exact-tier-one --arrival --operand-charge --copy-charge"
+done | swarm_4x4/scripts/extremal-scan batch
+```
+
+The counts are 0, 0 and 29. A surviving row describes aggregate read counts. Only a fully scored program supplies an upper bound. Source and reference-check measurements for these flags are in [the joint-tier benchmark](scripts/extremal_joint_benchmark.json).

@@ -2,6 +2,8 @@
 
 Every entry is labeled `[cited]`, `[inferred]`, or `[unverified]` with source and date.
 
+2026-11-27 [cited]. The upstream 4×4 record table listed 667 as its best submission. Attempt 48 produced the local 666 witness from the independent 667 schedule in attempt 40. [Upstream record table](https://github.com/cybertronai/sutro-problems/blob/main/matmul/README.md#4%C3%974-record-history) · [Local witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir)
+
 ## Internal Repository Prior Art (`sutro-problems`)
 
 - `2026-11-25` `[cited]` `matmul/submissions/best_667.ir` & `best_667.md` (@jurajselep, 2026-09-20):

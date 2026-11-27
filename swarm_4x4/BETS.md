@@ -7,6 +7,24 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 The supervisor orders these open questions by expected benefit per local attempt. The attempt ledger supplies the formal decisions.
 
 ```text
+BET LB-24   Can all 433-cost counts occur in the same instruction trace?
+BOTTLENECK  The copy-charge counter retains 29 projected rows at cost 433. Each row omits operand identity and the time at which a cheap cell is occupied.
+MECHANISM   Charge copies and first additions to their actual instruction and tier. Preserve the same exact product list in both inequalities.
+EXPECTED    A stronger universal lower bound if all minimum assignments are excluded.
+PROBE       Test whether the last cheap copy in each of the surviving rows can precede its first required product. Compare any new inequality against a complete program before formalizing it.
+KILL RULE   End the probe when a certified candidate or a surviving count assignment with its exact hypotheses is available.
+OWNER       attempt/51
+STATUS      open (joint copy and tier proof)
+
+BET UB-12   Which arithmetic reorder can take the 666 program to 665?
+BOTTLENECK  For the 666 witness, attempt 52 certifies that the arithmetic order attains at least 666 with one live copy of each value, even with arbitrary copy placement.
+MECHANISM   Exchange two disjoint blocks in one proposal so the reduction in lifetime of one partial sum can pay for the other move.
+EXPECTED    An emitted witness at 665 would lower the upper bound by one.
+PROBE       Screen paired block rotations in Rust, then exactly allocate the lowest-cost survivors.
+KILL RULE   After the bounded run, record the number screened, exact costs and best concrete witness.
+OWNER       attempt/54
+STATUS      open (paired schedule moves)
+
 BET LB-22   Does the saturation condition hold for every valid program?
 BOTTLENECK  Seven projected count rows survive the checked conditions at cost 430. The extra saturation condition removes all seven in the finite scan. The existing proof covers only the scalar reduction and four-cycle calculations.
 MECHANISM   Tie each exact product's operand directions to the field-extension rank constraint for an arbitrary valid trace.
@@ -23,7 +41,7 @@ EXPECTED    A stronger universal result requires excluding every surviving minim
 PROBE       Enumerate the residual counts in the native finite scan and test a lifetime constraint against valid traces before formalization.
 KILL RULE   A feasible minimum for the refined scope closes that particular constraint.
 OWNER       attempt/42
-STATUS      open (next lower-bound question)
+STATUS      investigated (cost 430 excluded by the joint proof)
 
 BET UB-11   Can the independent 667 outer-product schedule improve?
 BOTTLENECK  The outer-product program reached 667 after changing the final reduction trees and product order. Searches over one ending at a time tied 667.
@@ -32,7 +50,7 @@ EXPECTED    A valid complete program scoring 666 or less narrows the interval.
 PROBE       Search a finite window at the two finalizations, then rescore emitted programs with the canonical checker.
 KILL RULE   A closed window at 667 ends only that window; a timeout leaves its optimum open.
 OWNER       attempt/40
-STATUS      open (next upper-bound question)
+STATUS      kept (666 in attempt 48)
 
 BET LB-19   Can the tier-one proof charge each essential product?
 BOTTLENECK  The 425 relaxation permits 38 essential products and 32 quadratic reads above address one. The existing tier-one theorem counts a narrower set of products than the operand-cover argument.

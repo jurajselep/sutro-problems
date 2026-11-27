@@ -271,6 +271,8 @@ def cmd_run_team(args: argparse.Namespace) -> int:
         # Populate the shared binary cache once, before entering worker sandboxes.
         if shutil.which("rustc"):
             subprocess.run([SWARM_DIR / "scripts" / "extremal-scan", "cases", "0"], check=True)
+            subprocess.run([SWARM_DIR / "scripts" / "extremal-scan", "count", "0"],
+                           stdout=subprocess.DEVNULL, check=True)
         print(f"Team {team_run}: {len(roles)} roles, up to {args.workers} active", flush=True)
         failed = False
         with ThreadPoolExecutor(max_workers=args.workers) as pool:

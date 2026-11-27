@@ -1,7 +1,21 @@
 # Measured Gap Table (`GAPS.md`)
 
 **Date:** 2026-11-27  
-The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The table below profiles the 667 witness against the historical 378 proof.
+The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
+
+## The 666 program
+
+The native search in attempt 48 changed the contraction order and the placement of copies on a second, independently found 667 program. The evaluator verified 64 multiplications, 48 additions and 24 copies. Both seven-tier and eight-tier optimal colorings of its fixed trace give 666.
+
+| Read cost | Independent 667 seed | 666 witness | Change |
+| --- | ---: | ---: | ---: |
+| Multiplication | 222 | 228 | +6 |
+| Addition | 267 | 262 | −5 |
+| Copy | 126 | 125 | −1 |
+| Exit | 52 | 51 | −1 |
+| **Total** | **667** | **666** | **−1** |
+
+[Witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir) · [Search and verification](attempts/attempt_0048_ub_outer_tempering_outer_667_tempering/REPORT.md)
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 

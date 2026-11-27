@@ -508,6 +508,29 @@ def gather_state() -> dict[str, Any]:
                    "rounds": len(sample["elapsed_ms"]["python"]),
                    "cold_compile_and_run_ms": report["cold_compile_and_run_ms"]}
 
+    batch = json.loads(read_text_safe(SWARM_DIR / "scripts" / "extremal_batch_benchmark.json") or "{}")
+    throughput = None
+    if batch:
+        suite = batch["suite"]
+        throughput = {
+            "workload": "one lower-bound relaxation row count per cap and flag combination",
+            "distinct_queries": batch["workload"]["distinct_queries"], "rounds": batch["workload"]["rounds"],
+            "previous_per_second": suite["old_launcher_per_query"]["experiments_per_second"],
+            "batch_per_second": suite["batch_launcher"]["experiments_per_second"],
+            "batch_median_ms": suite["batch_launcher"]["median_ms"],
+            "sustained_per_second": batch["sustained"]["median_experiments_per_second"],
+            "sustained_queries": batch["sustained"]["queries_per_run"],
+            "parity_queries": batch["parity"]["baseline_queries"] + batch["parity"]["hypothesis_queries"],
+        }
+        joint = json.loads(read_text_safe(SWARM_DIR / "scripts" / "extremal_joint_benchmark.json") or "{}")
+        if joint:
+            sample = joint["suite"]["caps_429_436_all_16_flag_combinations"]["copy_charge"]
+            throughput["copy_charge"] = {
+                "cap_range": [429, 436], "distinct_queries": 128, "batch_median_ms": sample["median_ms"],
+                "experiments_per_second": sample["experiments_per_second"], "source_sha256": joint["source_sha256"],
+                "reference_queries": joint["parity"]["queries"], "reference_rows": joint["parity"]["original_rows_checked"],
+            }
+
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "branch": "swarm/matmul-4x4-lean-bounds",
@@ -516,7 +539,7 @@ def gather_state() -> dict[str, Any]:
         "gap": ub_score - lb_score,
         "progress": {"working_lanes": working, "verification_queue": checking, "team": team,
                      "role_count": len(roles), "team_run": run_id, "roles": roles, "other_active": other_active,
-                     "experiment_timing": timings,
+                     "experiment_timing": timings, "batch_throughput": throughput,
                      "team_parallelism": last_run["team_parallelism"] if last_run else len(roles), "blockers": [
             {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
              "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
@@ -876,6 +899,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       <div class="table-wrap" id="team-table"></div>
       <div id="other-active" aria-live="polite"></div>
       <p id="experiment-timing" hidden></p>
+      <p id="batch-throughput" hidden></p>
       <p><a href="#attempts">Browse work from every attempt</a></p>
       <h3>Biggest open questions</h3>
       <ol id="blocker-list"></ol>
@@ -1126,6 +1150,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       const timingLine = document.getElementById('experiment-timing');
       timingLine.hidden = !timing;
       if (timing) timingLine.textContent = `Cost-${timing.cost_cap} search · ${timing.median_ms.rust_launcher.toFixed(1)} ms in cached Rust · ${(timing.median_ms.python/1000).toFixed(2)} s in Python. Both produced the same ${timing.rows} rows over ${timing.rounds} paired runs. First Rust build and run took ${Math.round(timing.cold_compile_and_run_ms)} ms.`;
+      const batch = S.progress.batch_throughput;
+      const batchLine = document.getElementById('batch-throughput');
+      batchLine.hidden = !batch;
+      if (batch) batchLine.textContent = `Rust batch search checked ${batch.distinct_queries} distinct lower-bound configurations in ${batch.batch_median_ms.toFixed(1)} ms on one core. Throughput rose from ${batch.previous_per_second.toLocaleString()} to ${batch.batch_per_second.toLocaleString()} experiments/s. Repeating those configurations across ${batch.sustained_queries.toLocaleString()} queries sustained ${Math.round(batch.sustained_per_second).toLocaleString()}/s. All ${batch.parity_queries} reference checks matched.`;
+      if (batch?.copy_charge) {
+        const q = batch.copy_charge;
+        batchLine.textContent += ` With copy charges enabled at costs ${q.cap_range.join('–')}, ${q.distinct_queries} configurations took ${q.batch_median_ms.toFixed(1)} ms (${Math.round(q.experiments_per_second).toLocaleString()}/s).`;
+      }
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)} ${attemptLink(b.attempt_id, 'blocker-attempt')}</p></li>`).join(''));
       renderAuditBox(S);
