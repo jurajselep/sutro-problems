@@ -38,6 +38,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 SWARM_DIR = Path(__file__).resolve().parent
@@ -156,6 +157,8 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
         "base_snapshot": base_snapshot,
         "created_at": utc_now(),
     }
+    if getattr(args, "team_run", None):
+        meta.update(team_run=args.team_run, team_parallelism=args.team_parallelism, role=args.role)
     (folder / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return folder
 
@@ -181,7 +184,7 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
         folder = allocate_attempt(args)
         work = folder / "work"
         print(folder, flush=True)
-        set_activity(folder, "WORKING", args.task, ["Codex worker"])
+        set_activity(folder, "WORKING", args.task, [getattr(args, "role", "Codex worker")])
         prompt = (
             f"Read TASK_CONTEXT.md and its shared files. Your one lever is: {args.task}\n"
             f"Your working budget is {args.minutes} minutes. Use local command-line tools and the cached Lean "
@@ -201,9 +204,18 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
             "--ignore-rules", "--ignore-user-config", "--sandbox", "workspace-write",
             "--skip-git-repo-check", "-C", str(folder), prompt,
         ]
+        env = os.environ.copy()
+        if getattr(args, "cpus", None):
+            cpu_list = ",".join(str(cpu) for cpu in args.cpus)
+            cmd = ["taskset", "--cpu-list", cpu_list, *cmd]
+            scratch = work / "tmp"
+            scratch.mkdir()
+            env["TMPDIR"] = str(scratch)
+            for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "RAYON_NUM_THREADS", "LEAN_NUM_THREADS"):
+                env[name] = str(len(args.cpus))
         # The runner owns this log, separate from mutable worker reports.
         with (folder / "worker.log").open("w") as log:
-            proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+            proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT, env=env)
         report = work / "REPORT.md"
         if report.is_symlink() or not report.is_file():
             detail = f"Worker exited {proc.returncode} without a report. See worker.log."
@@ -219,6 +231,46 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
         set_activity(folder, "EVALUATING", "Report received. Waiting for the evaluator lock.")
         cmd_evaluate(argparse.Namespace(attempt_dir=folder))
     return 0
+
+
+def cmd_run_team(args: argparse.Namespace) -> int:
+    """Start one bounded attempt per role, sharing the single evaluation queue."""
+    roles = json.loads((SWARM_DIR / "team.json").read_text(encoding="utf-8"))
+    if len(roles) != 8 or len({r["lane"] for r in roles}) != 8:
+        raise ValueError("The team roster must have eight distinct lanes")
+    if not shutil.which("taskset"):
+        raise RuntimeError("The team runner needs taskset to cap worker CPU use")
+    cpus = sorted(os.sched_getaffinity(0))
+    width = max(1, min(2, len(cpus) // args.workers))
+    team_run = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%S.%fZ")
+    # Lock the stable directory inode for this checkout. Preparations and evaluations
+    # use their own file lock, also shared with standalone run-lane processes.
+    directory = os.open(SWARM_DIR, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        try:
+            fcntl.flock(directory, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("A team run is already active for this checkout", file=sys.stderr)
+            return 1
+        print(f"Team {team_run}: {len(roles)} roles, up to {args.workers} active", flush=True)
+        failed = False
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            jobs = {}
+            for i, role in enumerate(roles):
+                worker_cpus = [cpus[(i * width + j) % len(cpus)] for j in range(width)]
+                worker = argparse.Namespace(**role, attempts=1, minutes=args.minutes, cpus=worker_cpus,
+                                            team_run=team_run, team_parallelism=args.workers)
+                jobs[pool.submit(cmd_run_lane, worker)] = role["role"]
+            for job in as_completed(jobs):
+                try:
+                    if job.result() != 0:
+                        failed = True
+                except Exception as exc:
+                    print(f"{jobs[job]} failed: {exc}", file=sys.stderr, flush=True)
+                    failed = True
+        return int(failed)
+    finally:
+        os.close(directory)
 
 
 def validate_report(report_path: Path) -> str:
@@ -290,6 +342,13 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
     LOCK_FILE.touch(exist_ok=True)
     with open(LOCK_FILE, "r+", encoding="utf-8") as lk, tempfile.TemporaryDirectory(prefix="swarm_proposal_") as frozen:
         fcntl.flock(lk.fileno(), fcntl.LOCK_EX)
+        history = [json.loads(line) for line in SNAPSHOTS_LOG.read_text().splitlines()] if SNAPSHOTS_LOG.exists() else []
+        # A duplicate queue entry must not turn a promoted proposal into a no-gain result.
+        previous = next((s for s in reversed(history) if s["attempt_id"] == aid), None)
+        if previous is not None:
+            print(json.dumps({"decision": "KEEP", "snapshot": previous, "already_recorded": True}))
+            return
+        incumbent = history[-1] if history else None
 
         # 1. Check REPORT.md format
         try:
@@ -372,6 +431,10 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                 measured = full_res["ub"]["ub_score"] if is_ub else full_res["lb"]["lb_score"]
                 if measured != cand_scores[-1] or full_res["lb"]["ub_score"] != full_res["ub"]["ub_score"]:
                     raise ValueError("Snapshot score differs from its measured candidate or Lean witness")
+                if incumbent:
+                    other_side = "lb" if is_ub else "ub"
+                    if full_res[other_side][f"{other_side}_score"] != incumbent[f"{other_side}_score"]:
+                        raise ValueError(f"Integrated {other_side} differs from the latest certified snapshot")
             except Exception as e:
                 reason = str(e).replace("\n", " ")[:240]
                 line = (
@@ -558,6 +621,13 @@ def main() -> None:
     lane.add_argument("--attempts", type=int, default=1)
     lane.add_argument("--minutes", type=int, default=10)
     lane.set_defaults(func=cmd_run_lane)
+
+    team = sub.add_parser("run-team", help="Run all eight research roles through the shared evaluator")
+    team.add_argument("--workers", type=int, choices=range(1, 9), default=8,
+                      help="Maximum concurrent roles (default 8)")
+    team.add_argument("--minutes", type=int, choices=range(1, 11), default=10,
+                      help="Worker time per role, in minutes (default 10)")
+    team.set_defaults(func=cmd_run_team)
 
     p_eval = sub.add_parser("evaluate")
     p_eval.add_argument("attempt_dir")

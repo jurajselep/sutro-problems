@@ -249,7 +249,10 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
     if attempts_dir.exists():
         for folder in sorted(attempts_dir.glob("attempt_*")):
             meta_p = folder / "meta.json"
-            meta = json.loads(read_text_safe(meta_p)) if meta_p.exists() else {}
+            try:
+                meta = json.loads(meta_p.read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                continue  # The allocator is still preparing this attempt.
             aid = meta.get("attempt_id")
             if aid is None:
                 ps = folder.name.split("_")
@@ -264,6 +267,10 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
             updated = activity.get("updated_at") or meta.get("created_at")
             stage = activity.get("stage", "PREPARED")
             worker_report = report_txt or (read_text_safe(folder / "work" / "REPORT.md") if stage == "WORKING" else "")
+            if stage == "WORKING" and worker_report:
+                mtime = (folder / "work" / "REPORT.md")
+                if mtime.is_file():
+                    updated = dt.datetime.fromtimestamp(mtime.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
             fields = dict(re.findall(r"^(RESULT|DID NOT WORK|NEXT LEVER)\b[: \t]+([^\n]*)", worker_report, re.MULTILINE))
             if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
                 dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
@@ -275,6 +282,8 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "attempt_id": aid,
                 "folder": folder.name,
                 "lane": lane,
+                "team_run": meta.get("team_run"),
+                "team_parallelism": meta.get("team_parallelism"),
                 "slug": slug,
                 "side": "LB" if lane.startswith("lb") else "UB",
                 "created_at": meta.get("created_at", latest.get("ts", "")),
@@ -407,6 +416,18 @@ def gather_state() -> dict[str, Any]:
     ]
     working = sum(a["decision"] == "WORKING" for a in team)
     checking = sum(a["decision"] in ("EVALUATING", "PENDING_EVAL") for a in team)
+    roster = json.loads((SWARM_DIR / "team.json").read_text())
+    last_run = next((a for a in attempts if a["team_run"]), None)
+    run_id = last_run["team_run"] if last_run else None
+    current = {a["lane"]: a for a in attempts if run_id and a["team_run"] == run_id}
+    roles = []
+    for role in roster:
+        attempt = current.get(role["lane"])
+        roles.append({"role": role["role"], "lane": role["lane"], "task": role["task"],
+                      "side": "lower" if role["lane"].startswith("lb_") else "upper",
+                      "status": attempt["decision"] if attempt else ("QUEUED" if run_id else "READY"),
+                      **{key: attempt[key] if attempt else None for key in
+                         ("attempt_id", "activity", "obstacle", "next_lever", "updated_at")}})
 
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -414,7 +435,9 @@ def gather_state() -> dict[str, Any]:
         "lb": lb_score,
         "ub": ub_score,
         "gap": ub_score - lb_score,
-        "progress": {"working_lanes": working, "verification_queue": checking, "team": team, "blockers": [
+        "progress": {"working_lanes": working, "verification_queue": checking, "team": team,
+                     "role_count": len(roles), "team_run": run_id, "roles": roles,
+                     "team_parallelism": last_run["team_parallelism"] if last_run else len(roles), "blockers": [
             {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
              "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
         ]},
@@ -962,11 +985,11 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       // Convergence SVG
       renderConvergenceChart(S);
-      const team = S.progress.team;
-      document.getElementById('team-summary').textContent = `${S.progress.working_lanes} lanes working · ${S.progress.verification_queue} in verification · Updated ${S.generated_at}`;
-      document.getElementById('team-table').innerHTML = `<table><thead><tr><th>Attempt</th><th>Workers and lane</th><th>Status</th><th>Last update</th><th>UTC</th></tr></thead>
-        <tbody>${team.map(a => `<tr><td>#${Number(a.attempt_id)}</td><td><strong>${esc(a.workers.join(', '))}</strong><br>${esc(a.lane)}</td><td>${esc(a.decision)}</td>
-        <td>${esc(a.decision.startsWith('REJECT') || a.decision === 'KEEP' ? a.note : a.activity || a.task)}</td><td>${esc(a.updated_at)}</td></tr>`).join('')}</tbody></table>`;
+      const roles = S.progress.roles;
+      document.getElementById('team-summary').textContent = `${roles.filter(r => r.side === 'lower').length} lower-bound roles · ${roles.filter(r => r.side === 'upper').length} upper-bound roles · ${S.progress.working_lanes} working · ${S.progress.verification_queue} awaiting verification · Parallel worker limit ${S.progress.team_parallelism}`;
+      document.getElementById('team-table').innerHTML = `<table><thead><tr><th>Role</th><th>Attempt</th><th>Status</th><th>Latest result or task</th><th>Worker's reported obstacle</th></tr></thead>
+        <tbody>${roles.map(r => `<tr><td><strong>${esc(r.role)}</strong></td><td>${r.attempt_id ? '#' + Number(r.attempt_id) : '—'}</td><td>${esc(r.status)}</td>
+        <td>${esc(r.activity || r.task)}</td><td>${esc(r.obstacle || '—')}</td></tr>`).join('')}</tbody></table>`;
       document.getElementById('blocker-list').innerHTML = S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)}</p></li>`).join('');
       renderAuditBox(S);

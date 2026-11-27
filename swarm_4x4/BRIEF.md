@@ -60,3 +60,9 @@ python3 swarm_4x4/harness.py run-lane lb_arrival panel_cut --minutes 8 --attempt
 The frontend and read-only JSON endpoints are served on the machine's Tailscale address. `GET /api/progress` gives the certified interval, snapshot ID, team updates and ranked blockers. `GET /api/state` includes the detailed ledgers and IR trace. The frontend refreshes every three seconds. Worker notes describe research in progress. Only the harness ledger changes the certified interval. User services `sutro-4x4-tailnet` and `sutro-4x4-loopback` keep the dashboard running for this login. A static copy can be refreshed with `python3 swarm_4x4/dashboard.py --build`.
 
 The upstream holdout suite imports pytest. Run `uv run --no-project --with pytest python -m pytest -q matmul/test_matmul.py` from the repository root.
+
+### Running the eight-role team
+
+Run `python3 swarm_4x4/harness.py run-team --workers 8 --minutes 10` for one bounded wave. Six roles work on the lower bound and two search for a cheaper program. The assignments live in [team.json](team.json). Reducing `--workers` queues the remaining roles. Each role receives its own attempt directory, scratch space and CPU allocation. The worker time limit covers proposal work. Independent verification continues after workers finish, one proposal at a time.
+
+The team section and `GET /api/progress` show the most recent wave. The `roles` list has an entry for every assigned role, including those still queued. `team_run` identifies that wave, and `team_parallelism` gives its worker limit. Worker reports update the activity and obstacle fields. The snapshot ledger supplies the certified bounds.

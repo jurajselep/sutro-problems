@@ -1,0 +1,50 @@
+[
+  {
+    "role": "Operand co-residence",
+    "lane": "lb_operand_pairs",
+    "slug": "four_cell_pairs",
+    "task": "Track which pairs of independent multiplication operands can be simultaneously present in four cheap cells between writes. Start from the latest snapshot and the product-sensitive 425 relaxation in attempt 0032. Test a chronological inequality against its minimizing counts and valid traces. Prove a strict improvement in the candidate Lean theorem if the inequality survives."
+  },
+  {
+    "role": "Cheap-cell eviction",
+    "lane": "lb_cheap_eviction",
+    "slug": "first_final_output",
+    "task": "Use the first permanent output placed in the four cheapest cells as a cut. Count any extra operand arrival or expensive read forced by its residence. Compare with the product-sensitive integer minimum in attempt 0032 and discharge the new inequality in Lean if it improves the bound."
+  },
+  {
+    "role": "Character incidence",
+    "lane": "lb_pair_incidence",
+    "slug": "shared_pair_masks",
+    "task": "Strengthen the fifteen-character operand count using joint multiplicities of pairs of directions in essential products. Measure the minimum under the proposed incidence constraint and prove it in Lean if it yields a strict unconditional gain. Inspect the relevant cached FreshForms, CharacterCount and CheapForms results."
+  },
+  {
+    "role": "Quadratic lifetimes",
+    "lane": "lb_quadratic_lifetimes",
+    "slug": "terminal_span",
+    "task": "Test the tier-one joint quadratic-read potential from FourUse.qLiveExact_joint_telescoping. Attempt 0032 proves the tier-zero inequality depends on P. Check whether the exact and original essential-product lists agree or rebuild the operand cover for the exact list. A justified 2*Q1 >= P_exact+32 projects 428. Prove the full theorem in Lean if feasible."
+  },
+  {
+    "role": "Algebraic prior art",
+    "lane": "lb_rank_bridge",
+    "slug": "mixed_products",
+    "task": "Investigate one published lower bound on the multiplicative complexity of matrix multiplication that applies to general mixed linear operands. Check its original theorem, field and hypotheses against the Sutro model and supply a precise source. Derive or refute an implication for the product-sensitive relaxation from attempt 0032 and formalize any available improvement in Lean."
+  },
+  {
+    "role": "Relaxation audit",
+    "lane": "lb_minimizers",
+    "slug": "extremal_counts",
+    "task": "Reproduce the attempt 0032 product-sensitive 425 integer relaxation, fix its optimal objective and enumerate or rigorously bound the ranges of its projected tier counts across all minimizers. Pick one unavoidable equality, derive a justified new cut and test its impact. Leave reproducible evidence and promote only through a full Lean theorem."
+  },
+  {
+    "role": "Paired product routing",
+    "lane": "ub_paired_routes",
+    "slug": "joint_copy_slots",
+    "task": "Reoptimize two related products together with their input-copy slots in the incumbent's 667 program, using the measured panels from attempt 0029 to choose a fresh neighborhood. Use exact address allocation and verify the whole emitted IR. Propose a candidate if it beats the frozen upper bound."
+  },
+  {
+    "role": "Outer-product scheduling",
+    "lane": "ub_outer_schedule",
+    "slug": "early_output",
+    "task": "Start from attempt 0029 work/best_moved_outer.ir, the independently constructed 670 outer-product program. Change the point at which an output is finalized so at least one competing live range ends earlier, then recolor and score the whole IR. Keep the best reproducible witness in work and propose a candidate if it beats the frozen upper bound."
+  }
+]
