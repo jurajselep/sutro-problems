@@ -1,0 +1,8 @@
+{
+  "attempt_id": 42,
+  "lane": "lb_integrator",
+  "slug": "resident_exact",
+  "task": "Combine the independently checked resident-output cut from 0035 with the frozen exact operand and arrival theorem from 0041. A combined scalar model attains 430. Submit the strongest complete Lean proof that follows from all three bounds.",
+  "base_snapshot": "snap_0033_7bf91daf_b08b7caa",
+  "created_at": "2026-11-27T19:58:23Z"
+}

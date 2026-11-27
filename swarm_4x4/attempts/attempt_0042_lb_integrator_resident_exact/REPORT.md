@@ -1,0 +1,6 @@
+RESULT       The integrated Lean theorem proves 430 for all valid Sutro 4×4 programs. The private locked gate reports [430,667], a gap of 237. The frozen exact-product parent proves 429 and the output-residency parent proves 426.
+CHANGE       Retained the exact-product operand and tier-one bounds, and charged output finalization in the four cheapest cells. The exit-or-spill inequality forces thirteen exit and quadratic reads above address four in total. With at most two such quadratic reads, the overlap cut further restricts operand arrivals.
+CHECKS       The pinned 46-job Lake build passed the original gate with propext, Classical.choice and Quot.sound. The combined integer probe returned OPTIMAL 430 with 39 exact products. Reproduce with GENERAL=1 SLACK=1 CHEAP=4 and probe.py 0 1 4 9 16 25.
+DID NOT WORK The 429 assignment from the exact-product relaxation has twelve exit reads above four and zero quadratic reads above four. The resident-output inequality excludes that assignment.
+RISKS        The integer assignment at 430 specifies aggregate counts and has no known executable realization.
+NEXT LEVER   Investigate the one quadratic read above four allowed in the 430 relaxation and which partial output must consume it.

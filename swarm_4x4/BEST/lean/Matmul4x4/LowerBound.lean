@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.ResidentCut
 import Matmul4x4.Locked.Spec
 import Matmul4x4.Proofs.LoomisWhitney
 import Matmul4x4.Proofs.CreationCluster
@@ -14,19 +15,26 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ : Nat)
+private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ : Nat)
     (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
     (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
     (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
     (hq₁ : prod + 32 ≤ 2 * q₁)
-    (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod) :
-    325 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄) := by
+    (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod)
+    (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
+    (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
+    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄) :
+
+    338 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
-  rcases hcharge with h | h <;> omega
+  by_cases hq : q₄ ≤ 2
+  · have ho := hoverlap hq
+    rcases hcharge with h | h <;> omega
+  · rcases hcharge with h | h <;> omega
 
 /-- Essential products, their eventual low-rank reads, and the four-cell operand cover jointly bound read cost. -/
-def bestLBScore : Nat := 429
+def bestLBScore : Nat := 430
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -115,8 +123,11 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     rcases hcharge with h | h
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
-  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hcut hread₀ hproduct hcover hjoint hcharged
+  have hcut3 := LoomisWhitney.lw_tier4_a3_ge_93 p hlen_in hpos_in hnd_in hrun hcol
+  have hspill := ResidentCut.exit_or_spill p hrun hcol
+  have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
+  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
+    (htouched 4) hcut hread₀ hproduct hcover hjoint hcharged hcut3 hexit4 hspill hoverlap
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
