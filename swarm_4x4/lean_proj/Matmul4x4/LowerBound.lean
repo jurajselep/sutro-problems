@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.RankLossResult
 import Matmul4x4.Proofs.TwoFinalCuts
 import Matmul4x4.Proofs.QuadraticReserve
 import Matmul4x4.Proofs.FirstSpill
@@ -56,7 +57,7 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉
   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
 
 /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
-def bestLBScore : Nat := 441
+def bestLBScore : Nat := 443
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -84,7 +85,8 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
-  have hspill25 := FirstSpill.tier25_ge_eight p hrun hcol
+  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+    RankLossResult.rank_loss_reads p hv 25
   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=
