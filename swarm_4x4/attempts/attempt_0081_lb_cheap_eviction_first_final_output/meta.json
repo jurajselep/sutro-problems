@@ -1,0 +1,15 @@
+{
+  "attempt_id": 81,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "At one common instruction boundary, count permanent outputs and still-needed operands in cells 1\u20134 and cells 5\u20139 separately. Derive a nested-capacity inequality and test it against the current minimum rows.",
+  "approach_id": "nested_residency",
+  "approach_title": "Nested four- and nine-cell residency",
+  "pivot_reason": "First registered approach for this lane. Attempt 72 has no registered method.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:57:42Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T225742.110171Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}
