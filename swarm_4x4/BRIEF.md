@@ -73,9 +73,13 @@ Open `/#attempt-31` for a shared attempt or search the history by worker, role, 
 
 The first 24-hour window started November 27 at 22:06:55 UTC from **433–666**. Its supervisor dispatches fresh eight-role waves from the latest certified snapshot. On reaching the window deadline, workers finish searching and the evaluator drains submitted proposals. While the certified bounds differ, a user timer opens the next 24-hour window from the latest snapshot after the previous service exits. Equality ends research. The window deadline and all accepted evidence survive a rollover.
 
+Each role has four registered methods. An unsuccessful experiment changes its next assignment. A full cycle without an improvement on that side of the interval funds a fresh hypothesis outside those four methods. The worker records the hypothesis and a cheap way to refute it in `work/APPROACH.md`. The next worker gets the outcome alongside earlier proposals. When a different lane independently proves the same lower bound using different source, the integrator tests whether the two proofs together rule out additional cases. Only the clean evaluator can advance the interval.
+
 The dashboard and `GET /api/progress` show the fixed deadline, supervisor heartbeat, attempts, wave count, retry reason and certified gains. The supervisor persists its state in `~/.local/state/sutro-4x4/campaign.json` and writes the final interval there. A failed wave backs off and retries. If all workers fail, the supervisor can run a registered native upper-bound experiment while waiting, then try one agent before resuming the full team. The original deadline survives a logout, service restart or reboot. The workstation's user manager has lingering enabled.
 
 On this workstation `sutro-4x4-renew.timer` checks `sutro-4x4-campaign.service` every minute. The timer adopts a running window and recovers an interrupted one. It records window history, policy and latest certified snapshot in `~/.local/state/sutro-4x4/series.json`. Completed windows retain their individual state and event logs in that directory. Inspect scheduling with `systemctl --user list-timers sutro-4x4-renew.timer` and execution with `journalctl --user -u sutro-4x4-campaign.service`. To suspend both renewal and research deliberately, stop the timer first and then stop the campaign service. Re-enabling the timer resumes from disk.
+
+Keep repeated searches reproducible with source, a seed, final candidates and measured counters. Stream large enumerations or compress reusable search pools as they are produced. Attempts 76 and 79 each generated over 240 MiB of intermediate search data within one wave.
 
 ### Fast lower-bound experiments
 
@@ -118,3 +122,5 @@ joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
 ```
 
 Complete row sets agreed with the independent CP-SAT model at caps 437 through 441. The counts were 0, 0, 10, 223 and 2,169. At cap 440, emitting all rows took a median 1.18 ms including Rust process startup, 16.94 ms through the resolving launcher, and 191.89 ms with CP-SAT already imported. Compiling and resolving from an empty cache took 385 ms on the measured core. These timings cover the finite experiment. The evaluator separately checks universal claims in Lean. Reproduce from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Measured timings and result hashes](scripts/joint_reserve_benchmark.json)
+
+Add `--hall-cover` to either joint scan command to impose attempt 82's four-cell inequality for distinct operand arrivals. For example, `"$joint_scan" joint-reserve cases 440 --hall-cover` prints 41 rows. Each has exactly 20 reads above address 16 and eight above address 25. At cap 441 the scan emits 616 rows. The independent reference filters the complete CP-SAT solution set with the same mathematical inequality. [Hall scan timings and row hashes](scripts/joint_hall_benchmark.json)

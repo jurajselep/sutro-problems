@@ -1,0 +1,58 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 375.190541,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "ff504b0078104967d3c3aec5bd3f7864047af610bdda9a6d14bfd9a9a7adb978",
+  "reference_sha256": "148c89a630e373c7b8b610659bd11a10df6cdc9521ec800849e0aad36d4db8e1",
+  "caps": {
+    "437": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "r16_plus_r25": {},
+      "reference_median_ms": 2.895586,
+      "binary_median_ms": 0.913118,
+      "launcher_median_ms": 14.82609
+    },
+    "438": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "r16_plus_r25": {},
+      "reference_median_ms": 4.093589,
+      "binary_median_ms": 0.936525,
+      "launcher_median_ms": 15.147008
+    },
+    "439": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "r16_plus_r25": {},
+      "reference_median_ms": 20.902851,
+      "binary_median_ms": 0.974655,
+      "launcher_median_ms": 15.460047
+    },
+    "440": {
+      "rows": 41,
+      "rows_sha256": "1eb70084857bbf975c62398850bf466db528381616427bfe021459cb08196091",
+      "r16_plus_r25": {
+        "28": 41
+      },
+      "reference_median_ms": 189.01373,
+      "binary_median_ms": 1.029164,
+      "launcher_median_ms": 15.224614
+    },
+    "441": {
+      "rows": 616,
+      "rows_sha256": "625dc3177826a7e80cd6484824d9fa05d626ead9a79ec720499da3f37ce42e27",
+      "r16_plus_r25": {
+        "28": 534,
+        "29": 82
+      },
+      "reference_median_ms": 1994.483678,
+      "binary_median_ms": 1.297911,
+      "launcher_median_ms": 15.067254
+    }
+  },
+  "reference_method": "CP-SAT enumeration followed by the independent Hall predicate"
+}

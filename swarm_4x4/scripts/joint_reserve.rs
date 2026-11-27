@@ -12,7 +12,11 @@ fn ceil_div(x: Num, k: Num) -> Num {
 
 // R16, R25, R9 and E4 distribute the final slack. In count mode
 // stars and bars sums these choices without visiting each output row.
-fn scan(cap: Num, mut emit: Option<&mut dyn FnMut([Num; 14])>) -> Result<u128, String> {
+fn scan(
+    cap: Num,
+    hall_cover: bool,
+    mut emit: Option<&mut dyn FnMut([Num; 14])>,
+) -> Result<u128, String> {
     let mut count: u128 = 0;
     // The constant cost is 31, and E4 >= 12, R9 >= 34, R16 >= 20, R25 >= 8.
     let free = cap - 105;
@@ -36,6 +40,11 @@ fn scan(cap: Num, mut emit: Option<&mut dyn FnMut([Num; 14])>) -> Result<u128, S
                     let mut z_min = n0_min
                         .max(ceil_div(656 + 3 * c - 2 * y - 4 * p, 2))
                         .max(ceil_div(816 + 10 * c - 16 * p - 8 * d, 4));
+                    // Attempt 82 charges distinct operand arrivals to distinct source
+                    // reads: 264 <= 2*(N0 + M4 + D) + 4*P, with Z = N0 + M4.
+                    if hall_cover {
+                        z_min = z_min.max(132 - d - 2 * p);
+                    }
                     if 2 * y + 4 * p < 538 + 5 * c {
                         z_min = z_min.max(ceil_div(408 + 5 * c - 8 * p, 2));
                     }
@@ -135,12 +144,17 @@ fn scan(cap: Num, mut emit: Option<&mut dyn FnMut([Num; 14])>) -> Result<u128, S
 }
 
 fn run() -> Result<(), String> {
-    let args: Vec<_> = env::args().skip(1).collect();
+    const USAGE: &str = "usage: joint-reserve {count|cases} CAP [--hall-cover]";
+    let mut args: Vec<_> = env::args().skip(1).collect();
+    let hall_cover = args.last().is_some_and(|s| s == "--hall-cover");
+    if hall_cover {
+        args.pop();
+    }
     let [name, mode, cap] = &args[..] else {
-        return Err("usage: joint-reserve {count|cases} CAP".to_owned());
+        return Err(USAGE.to_owned());
     };
     if name != "joint-reserve" || (mode != "count" && mode != "cases") {
-        return Err("usage: joint-reserve {count|cases} CAP".to_owned());
+        return Err(USAGE.to_owned());
     }
     let cap: Num = cap
         .parse()
@@ -150,12 +164,13 @@ fn run() -> Result<(), String> {
     }
     let mut out = BufWriter::new(io::stdout().lock());
     if mode == "count" {
-        let count = scan(cap, None)?;
+        let count = scan(cap, hall_cover, None)?;
         writeln!(out, "{count}").map_err(|e| e.to_string())?;
     } else {
         let mut status = Ok(());
         scan(
             cap,
+            hall_cover,
             Some(&mut |row| {
                 if status.is_ok() {
                     let [c, n0, n1, n4, m4, q4, t0, p, q1, e4, r9, r16, r25, d] = row;
