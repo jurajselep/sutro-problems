@@ -4,9 +4,56 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 
 ## Current research priorities
 
-The supervisor orders these open questions by expected benefit per local attempt. The attempt ledger supplies the formal decisions.
+These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-26   Must reads above addresses 16 and 25 total at least 29?
+BOTTLENECK  Rust and independent CP-SAT enumeration agree on all ten cost-439 count tuples. Every tuple has exactly 20 reads above address 16 (R16) and 8 above address 25 (R25). Their sum is 28 in all ten rows. At cap 440, 20 of 223 rows have sum 29. Whether a valid program can attain both minimum counts remains open.
+MECHANISM   Track when the reads above address 25 occur relative to the last two unread inputs in the sixteen-cell argument.
+EXPECTED    A Lean proof that R16 + R25 ≥ 29 for all valid programs would close cost 439. It would leave 20 count tuples at 440, gaining exactly one unit in this projection.
+PROBE       Test whether R16 + R25 ≥ 29 follows from the order of those input reads. Check the proposed inequality against valid traces before attempting a universal proof.
+KILL RULE   A valid trace with R16=20 and R25=8 refutes this proposed universal cut. Retain the measured tuples for other refinements.
+OWNER       attempt/89
+SNAPSHOT    snap_0089_adeae94f_55cbaa4b
+MEASUREMENT scripts/joint_reserve_benchmark.json
+STATUS      open (all ten cap-439 tuples share the pair)
+
+BET UB-13   Can two tier-one captures share a later B[3,0] read?
+BOTTLENECK  Seven native runs tried 79,502,475 valid proposals, including repeated schedules. Exact coloring of 310 distinct fixed traces gave a best score of 665. Two changed programs reached 665 with different addition and copy costs.
+MECHANISM   Couple both tier-one copy captures with a later read in the last B[3,0] stage.
+EXPECTED    A verified complete program at 664 would improve the upper bound by one.
+PROBE       Start from the tie with multiplication, addition, copy and exit costs of 226, 265, 123 and 51. Score the complete changed program.
+KILL RULE   A bounded run ending at 665 closes that set of seeds and copy choices. Record exact costs and tested scope.
+OWNER       attempt/75
+SNAPSHOT    snap_0070_adeae94f_684dbab9
+STATUS      open (same program digest as snapshot 89)
+
+BET UB-14   Can two adjacent outputs both merge early and reach 664?
+BOTTLENECK  Attempt 79 proved that four pinned schedule windows exclude 664. Four wider windows and three windows with flexible cost tiers returned UNKNOWN. One changed schedule with an early C[1,2] merge tied 665.
+MECHANISM   Allow the C[2,2] reduction to merge early alongside C[1,2] and adjust the late reads sharing their A inputs.
+EXPECTED    A complete verified program scoring 664 would lower the upper bound by one.
+PROBE       Start from the early C[1,2] merge and change both the neighboring output tree and the two late reads served by the second A copy.
+KILL RULE   Record the best checked program and which tested windows exhausted their finite domains or timed out.
+OWNER       attempt/79
+SNAPSHOT    snap_0070_adeae94f_684dbab9
+STATUS      open (seven wider cutoffs remain undecided)
+```
+
+[Attempt 89 report](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md) · [Rust benchmark](scripts/joint_reserve_benchmark.json) · [Independent CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Ten tuples](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.log) · [Attempt 75 timings](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work/run_metrics.tsv) · [Attempt 75 scope and checks](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/REPORT.md) · [Attempt 79 windows](attempts/attempt_0079_ub_outer_schedule_joint_panel_order/REPORT.md)
+
+## Historical research priorities
+
+```text
+BET LB-25   Do all 14 cost-438 rows survive a cheap-cell overwrite?
+BOTTLENECK  Attempt 73 rules out every cost-437 count row. The joint constraints leave 14 rows at 438. Their counts omit when a particular multiplication operand last occupied a cheap cell.
+MECHANISM   Track the last cheap copy of each exact product operand across overwrites.
+EXPECTED    Excluding all 14 rows in a universal proof would raise the lower bound.
+PROBE       Test the overwrite condition on the 14 remaining rows and check its hypotheses against a valid trace.
+KILL RULE   A valid trace contradicting the proposed overwrite rule ends that rule.
+OWNER       attempt/73
+SNAPSHOT    snap_0073_adeae94f_f19fb804
+STATUS      superseded (the joint proof in attempt 89 excludes every cost-438 row)
+
 BET LB-24   Can all 433-cost counts occur in the same instruction trace?
 BOTTLENECK  The copy-charge counter retains 29 projected rows at cost 433. Each row omits operand identity and the time at which a cheap cell is occupied.
 MECHANISM   Charge copies and first additions to their actual instruction and tier. Preserve the same exact product list in both inequalities.
@@ -32,7 +79,7 @@ EXPECTED    A proof of the missing implication could exclude cost 430. The condi
 PROBE       Replay the native 430 search with and without the saturation flag, then isolate the unrestricted program-to-rank lemma.
 KILL RULE   A valid trace contradicting the implication closes this particular condition.
 OWNER       attempt/38
-STATUS      open (program-level bridge)
+STATUS      historical (attempt 38 measured cap 430, since excluded by the certified proof)
 
 BET LB-21   Which intermediate pays the single quadratic read above four?
 BOTTLENECK  The integrated integer model admits a 430 assignment with 39 essential products, ten multiplication-operand reads above address four, and one quadratic read above four. Its timestamps and intermediate values are unspecified.
@@ -197,7 +244,7 @@ OWNER       attempt/20
 STATUS      measured (671 on the independent seed, control 667)
 ```
 
-## Active Funded Bets — Upper Bound (`UB`, lower is better, control = `667`)
+## Historical upper-bound bets at the 667 baseline
 
 ```text
 BET UB-1    Joint Reduction-Tree (15^16 associative shapes) + Topological Rescheduling + Exact Coloring
@@ -207,7 +254,7 @@ EXPECTED    -2 to -8 cost units (665..659) with probability 0.65
 PROBE       Test all single-output & pair-output reduction-tree switches + topological window rescheduling + exact coloring around `best_667.ir` (3 min).
 KILL RULE   Stop if C++/CP-SAT local+LNS search over trees + topological schedules around `best_667` finds 0 improvements (< 667) after 6 minutes.
 OWNER       lane ub_trees
-STATUS      funded
+STATUS      historical (funded at the 667 baseline)
 
 BET UB-2    C++20 Multi-Threaded Simulated Annealing / Ruin-and-Recreate over Contraction Order + Multi-Hop Input/Sum Relays + Exact Allocation
 BOTTLENECK  `mul` + `copy` + `exit` joint trade-off (489 combined cost): `best_667` only uses 1-hop input copies (plus a single 2-hop on `B[1,0]`) and a specific asymmetric contraction order.
@@ -216,7 +263,7 @@ EXPECTED    -3 to -15 cost units (664..652) with probability 0.60
 PROBE       Verify C++ engine reproduces `<= 667` starting from both `best_675` and `best_667` perturbations within 2 minutes, then run 24-thread LNS/SA.
 KILL RULE   Stop if 24-thread C++ search evaluates >2,000,000 valid schedules + CP-SAT polish without beating 667 within 8 minutes.
 OWNER       lane ub_global_sa
-STATUS      funded
+STATUS      historical (funded at the 667 baseline)
 
 BET UB-3    CP-SAT Joint Micro-Block Contraction + Copy-Insertion Synthesis
 BOTTLENECK  `mul` (319) + `exit` (68): late completion of outputs vs early input death.
@@ -234,7 +281,7 @@ EXPECTED    -2 to -10 cost units (665..657) with probability 0.65
 PROBE       Verify C++ engine scores `best_667.ir` at exact `667` and generates distinct `<= 667` schedules within 30s, then run 12-thread SA + MILP polish (4 min).
 KILL RULE   Stop if >50M exact physical-IR SA evaluations + exact MILP polish do not beat 667.
 OWNER       lane ub_phys_sa
-STATUS      funded
+STATUS      historical (funded at the 667 baseline)
 
 BET UB-5    Generalized 2-Row / 2x2 Micro-Panel Contraction-Order Search + Joint Reduction-Tree & Exact `2t-1` Tier Optimization
 BOTTLENECK  `best_667` keeps all 16 B-inputs live until Row 3 (causing the Tier 5+6 overflow to addr 37!) and uses 2-row B-sharing micro-panels only in Rows 0-2 with `0/16` `(2+2)` trees.
@@ -243,10 +290,10 @@ EXPECTED    -2 to -9 cost units (665..658) with probability 0.60
 PROBE       Reconstruct `best_667` (`667`) from its contraction/capture parameters, then search panel/contraction perturbations + joint tree/tier MILP (4 min).
 KILL RULE   Stop if 2,000+ distinct panel contraction orders evaluated under exact tier coloring + tree optimization fail to beat 667.
 OWNER       lane ub_contraction_milp
-STATUS      funded
+STATUS      historical (funded at the 667 baseline)
 ```
 
-## Active Funded Bets — Lean 4 Lower Bound (`LB`, higher is better, control = `0`)
+## Historical lower-bound bets at the original baseline
 
 ```text
 BET LB-1    Abel Tier Decomposition + Essential Input First-Reads & Distinct Exit-Reads in Lean 4

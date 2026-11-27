@@ -3,6 +3,24 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 89
+
+On November 27 at 23:02 UTC the clean gate certified **439 ≤ optimum ≤ 665**, a gap of 226. Attempt 89 rebuilt the combined residency and operand-count proof with its source dependencies. Its nine-cell exit-or-spill condition rules out the remaining cost-438 rows from snapshot 73. [Frozen proof](snapshots/snap_0089_adeae94f_55cbaa4b/lean/Matmul4x4/LowerBound.lean) · [Attempt 89 report](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
+
+The Rust scan and an independent CP-SAT enumeration agreed on every tuple at caps 437 through 441. At 438 both returned zero tuples. At 439 both returned ten complete tuples, each with exactly 20 reads above address 16 and eight reads above address 25. At 440 they returned 223 tuples. For cap 439 the Rust executable took a median 1.04 ms over 15 runs and CP-SAT took 21.68 ms over three runs. These timings include starting the executable for Rust and invoking the in-process solver for CP-SAT. [Benchmark and tuple hashes](scripts/joint_reserve_benchmark.json) · [Timing method](scripts/benchmark_joint_reserve.py) · [CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Ten tuples](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.log)
+
+**Open lower-bound question.** Can both counts occur together in an actual program? A universal proof that their sum is at least 29 would exclude all ten tuples. At cap 440, 203 tuples have sum 28 and the remaining 20 have sum 29. Adding that inequality alone would therefore gain exactly one unit in this projection. At cap 441 the counts for sums 28, 29 and 30 are 1,733, 406 and 30. These counts can be replayed with `scripts/extremal-scan joint-reserve cases CAP` from the swarm directory. The proposed probe tracks the last two unread inputs in the sixteen-cell argument and the position of the extra read above address 25. The certified result is 439. [Next probe](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
+
+## Snapshot 73
+
+On November 27 at 22:52 UTC the gate certified **438 ≤ optimum ≤ 665**, a gap of 227. Attempt 73 combined simultaneous multiplication-operand counts across the full memory and four cheapest cells with the quadratic cancellation reserve and the nine-cell cover. [Frozen proof](snapshots/snap_0073_adeae94f_f19fb804/lean/Matmul4x4/LowerBound.lean) · [Frozen program](snapshots/snap_0073_adeae94f_f19fb804/best_4x4.ir)
+
+| Side | Measured limit | Remaining question | Evidence |
+| --- | --- | --- | --- |
+| Lower | The joint projection has zero rows at cost 437 and 14 at 438. | Could all required operands still be read after the last cheap copy of one is overwritten? The 14 rows contain counts only. | [Enumeration](attempts/attempt_0073_lb_operand_pairs_four_cell_pairs/work/joint_probe.log) · [Attempt 73 report](attempts/attempt_0073_lb_operand_pairs_four_cell_pairs/REPORT.md) |
+| Upper | The frozen program spends 226 on multiplications, 262 on additions, 126 on copies and 51 at exit. Seven seeds and 310 exact fixed-trace colorings reached 665. | Two schedules tie 665 with different copy costs. Can both tier-one captures share a later B[3,0] read? | [Attempt 75 run metrics](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work/run_metrics.tsv) · [Search scope](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/REPORT.md) |
+| Upper | Four pinned windows excluded cost 664. Four wider windows and three active-tier windows returned UNKNOWN at 664. | Wider route and schedule choices remain open. | [Attempt 79 report](attempts/attempt_0079_ub_outer_schedule_joint_panel_order/REPORT.md) |
+
 ## First gains in the 24-hour run
 
 Attempts 56 and 60 tightened the interval to **436–665**, a 229-unit gap. The proof charges the sources needed to introduce a new multiplication operand into the cheapest four cells, accounting for reads already charged to other operations. The 665 program keeps overlapping copies of one input across different products. Subsequent waves use the latest entry in the snapshot ledger. [Frozen proof and program](snapshots/snap_0056_adeae94f_a2c20a9e) · [Schedule search](attempts/attempt_0060_ub_paired_routes_joint_copy_slots/REPORT.md)
