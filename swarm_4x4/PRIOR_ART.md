@@ -33,3 +33,9 @@ Every entry is labeled `[cited]`, `[inferred]`, or `[unverified]` with source an
   (2) **Degree-1 Multiplicative Annihilation (`ValidDeg`)**: Because `polyMulChecked` produces `lOfPoly prod = vZero`, quadratic forms can never unlock hidden degree-1 directions (`K_tau` invariance), enabling exact Input-Arrival Cutwidth + Dormant-Output bounds (`R_{>4} >= 48, R_{>9} >= 34, R_{>16} >= 20`).
   (3) **Exterior Loomis-Whitney Theorem**: For any subspace `U <= F_2^32` of dimension `d`, `dim(C ∩ Λ²(U)) <= floor(floor(d/4)^2 / 4)` via left/right row-col span projection `4a + 4b <= d => ab <= floor(floor(d/4)^2 / 4)`.
   (4) **Rank-Spectrum & Creation-Cluster Ceiling**: Every nonzero `M in F_2^{4x4}` has `ImDim(omega(M)) = 8 * rank_{F_2}(M)` (`225` at 8, `7350` at 16, `37800` at 24, `20160` at 32); an explicit 40-wedge, 36-gate code achieves `QNZ_0 + QNZ_1 = 108`, while `d=4,6` Plotkin + 4-per-base rank-2 clustering proves `QNZ_0 + QNZ_1 >= 105..106`.
+
+## 2026-11-27 source check
+
+- **Cited.** Upstream commit `2e7514d` lists 1,316 for the naive 4×4 baseline and 667 for the best submitted program. Both scores reproduce locally. [Sutro 4×4 record table](https://github.com/cybertronai/sutro-problems/blob/2e7514dbf44f3c290f50ca043bc85e8ab117adf8/matmul/README.md#44-record-history)
+- **Cited.** Shpilka proves an asymptotic lower bound on product gates in quadratic circuits over the binary field. Obtaining a numerical bound at dimension four requires a finite-dimensional argument and a translation into Sutro read cost. [Lower bounds for matrix product](https://eccc.weizmann.ac.il/eccc-reports/2001/TR01-060/)
+- **Locally verified.** The upper-bound lane scored 249 readable 4×4 IR files from three sibling repositories. The 138 distinct file contents had minimum cost 667. The audit retains file hashes and per-file scores. [Attempt 20 audit](attempts/attempt_0020_ub_layout_coupled_schedule/work/prior_art.json)

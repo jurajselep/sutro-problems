@@ -2,6 +2,138 @@
 
 Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an explicit kill rule.
 
+## Current research priorities
+
+The supervisor orders these open questions by expected benefit per local attempt. The attempt ledger supplies the formal decisions.
+
+```text
+BET LB-18   Can the extreme four-cell read counts coexist in one schedule?
+BOTTLENECK  The four-cell integer relaxation admits 41 essential products, eight multiplication reads above address four, and just one quadratic-nonzero read there. Its counts do not track which intermediate must still be live at each product.
+MECHANISM   Couple the fresh-operand count to operand lifetimes between successive products.
+EXPECTED    Excluding all minimum-cost assignments could strengthen the universal proof.
+PROBE       Trace one extremal assignment through a first overwrite or an output-finalization cut and identify a forced additional read.
+KILL RULE   A chronological witness satisfying the proposed constraints ends that specific refinement.
+OWNER       attempt/31
+STATUS      open (next research question)
+
+BET UB-10   Can two moving products share a cheaper capture schedule?
+BOTTLENECK  A changed reduction tree ties 667 by trading one extra multiplication-read unit for one cheaper exit-read unit. Joint rerouting produced 670 on the separate outer seed.
+MECHANISM   Choose two trees, the product positions and their input-copy slots together.
+EXPECTED    A complete valid witness costing 666 would move the upper bound by one unit.
+PROBE       Use a small joint panel with flexible copy slots and measure its entire program against the 667 control.
+KILL RULE   An exhausted panel with a lower bound of 667 closes only that choice of panel and route set.
+OWNER       attempt/29
+STATUS      open (next research question)
+
+BET LB-17   Can four cheap cells supply all the required operand directions?
+BOTTLENECK  The full-memory proof counts at most 32 initial directions as free. Only four inputs begin in the cheapest four cells. A product using another direction must get it through a write or a more expensive read.
+MECHANISM   Count the directions available across all cells and across the four cheapest cells, charging copies and expensive multiplication reads to the second count.
+EXPECTED    The restricted relaxation projects 417 when the four-cell inequality is added.
+PROBE       Certify the second count for arbitrary valid programs and recompute the integer minimum.
+KILL RULE   End this final funded proof probe after ten minutes and report the strongest kernel-checked result.
+OWNER       attempt/31
+STATUS      kept (423, with the frequency and four-cell constraints)
+
+BET LB-15   Which repeated operands force additional reads?
+BOTTLENECK  The incidence relaxation reaches 400 with 37 essential products. It gives each operand a budget based on multiplicity, even when an untouched input can appear in only fifteen output combinations.
+MECHANISM   Charge the unused appearances of a repeated untouched operand against the total read budget.
+EXPECTED    The single-input refinement projects a lower bound of 403 if proved.
+PROBE       Minimize the two branch costs and establish the tighter count in Lean.
+KILL RULE   End at ten minutes or a feasible mathematical counterexample.
+OWNER       attempt/30
+STATUS      kept (403)
+
+BET LB-16   When must the program overwrite a cheap input cell?
+BOTTLENECK  An extremal relaxation places four untouched inputs in the four cheapest cells and charges zero multiplication reads above them. A tier count alone does not explain how each input gets its four partner directions.
+MECHANISM   Inspect the first write that removes one of those four inputs.
+EXPECTED    A strict gain on this equality case if the chronology rules it out.
+PROBE       Check the first-overwrite disjunction against the finite model and the valid-program semantics.
+KILL RULE   End at ten minutes with a proof, counterexample, or the missing implication.
+OWNER       attempt/28
+STATUS      measured (401 on its branch of development, evaluated against 403)
+
+BET UB-9    Can moving a product and changing its reduction tree save a read?
+BOTTLENECK  The best witness costs 667. The independent 671 witness has a different multiplication order. Neighborhood bounds for fixed arithmetic cannot settle a joint change.
+MECHANISM   Move one product across an output frontier while rebuilding the associated reduction tree and reassigning addresses.
+EXPECTED    A one-point saving relative to 667 would improve the global upper bound.
+PROBE       Run exact symbolic checks on the two seed schedules and on every proposed replacement.
+KILL RULE   Stop this sweep after eight minutes.
+OWNER       attempt/29
+STATUS      measured (667 on a changed tree and 670 on the independent outer seed)
+
+BET LB-14   How many different operands must the full-rank outputs collectively use?
+BOTTLENECK  The exactly-30-product case forces 60 distinct operands. At 31 or more products, the previous argument allows the same operands to be reused freely.
+MECHANISM   Count distinct linear operands across the 15 full-rank binary combinations of outputs and charge their creation.
+EXPECTED    The integer relaxation projects 400 if the incidence inequality holds for all essential-product counts.
+PROBE       Prove the rank requirement for each combination, join it with a count of mask appearances, then check the combined theorem.
+KILL RULE   After ten minutes, report which implication passed the kernel and which implication remains.
+OWNER       attempt/27
+STATUS      kept (400)
+
+BET LB-11   How many new linear forms does a low-product program need?
+BOTTLENECK  The rank argument still permits 30 essential products. If that minimum forces distinct operands, building enough linear forms has its own read cost.
+MECHANISM   Count linear forms first created by binary instructions.
+EXPECTED    At least one unit if this excludes a binding case.
+PROBE       Compare the number of distinct required operands with the 32 initial inputs.
+KILL RULE   Stop at ten minutes or an unchanged relaxation optimum.
+OWNER       attempt/25
+STATUS      kept (388)
+
+BET LB-12   How costly is touching all inputs before multiplication?
+BOTTLENECK  Counting overall nonmultiplication reads loses their addresses. The sole cheapest cell can initially hold only one of the 32 inputs.
+MECHANISM   Charge untouched input directions or their first nonmultiplication reads across additional address tiers.
+EXPECTED    A strict gain on the all-inputs-touched branch.
+PROBE       Test the branch minima with multiple untouched directions and tier-one charges.
+KILL RULE   Stop after ten minutes or a feasible witness for the strengthened relaxation.
+OWNER       attempt/24
+STATUS      conditional (391 in the branch with at least 33 essential products)
+
+BET LB-13   Do two stages of input arrival force additional reads?
+BOTTLENECK  One arrival cut charges 34 reads above address nine. Adding two individually valid bounds risks counting the same read twice.
+MECHANISM   Partition the schedule into disjoint intervals before summing charges.
+EXPECTED    A higher bound if the two intervals force independent reads.
+PROBE       Search the panel-state relaxation for an extremal schedule and try to certify or refute the extra charge.
+KILL RULE   Stop at eight minutes or a counterexample to this relaxation.
+OWNER       attempt/26
+STATUS      measured (the tested two-cut relaxation attains the existing floors 34 and 20)
+
+BET LB-8    What forces more reads above the four cheapest addresses?
+BOTTLENECK  The witness reads above address four 104 times. The 378 proof allows some low-cost schedules because it counts the arrival of inputs and the completion of outputs separately.
+MECHANISM   Couple both counts at several output-finalization cuts.
+EXPECTED    One or more units on the lower bound.
+PROBE       Minimize the integer relaxation across all 17 splits, then prove the binding cuts in Lean.
+KILL RULE   Stop the split sweep when its minimum is attained and the active cuts are characterized.
+OWNER       attempt/18
+STATUS      kept (379)
+
+BET LB-9    How much live data survives when the final inputs arrive?
+BOTTLENECK  At the nine-cell threshold the proof charges 34 reads. The witness needs 67. Counting only the last one or two unread inputs loses information about earlier partial outputs.
+MECHANISM   Strengthen the cut for a larger set of unread inputs or a sharper rank estimate.
+EXPECTED    One or more units if a binding tier improves.
+PROBE       Check the finite panel inequalities at the nine- and sixteen-cell thresholds.
+KILL RULE   End the probe at ten minutes and record any missing lemma or counterexample.
+OWNER       attempt/19
+STATUS      tied (379)
+
+BET LB-10   Can the cheap cells hold enough independent quadratic values?
+BOTTLENECK  The current proof charges at least 64 quadratic operand reads overall and 32 above address one. The creation log forgets which values were simultaneously available.
+MECHANISM   Charge operand use or live values at the equality cases.
+EXPECTED    One or more units if either minimum increases.
+PROBE       Inspect equality cases in the creation-log counting argument, then test a strengthened inequality.
+KILL RULE   Stop after ten minutes or a feasible equality witness for this relaxation.
+OWNER       attempt/21
+STATUS      kept (385)
+
+BET UB-8    Which change to the product order and reduction tree can beat 667?
+BOTTLENECK  The incumbent costs 667. Recoloring its fixed trace has zero measured slack. Delaying additions can save product reads but makes partial sums more expensive.
+MECHANISM   Change the schedule and its allocation together.
+EXPECTED    A one-unit saving would establish an upper bound of 666.
+PROBE       Move products across partial-output boundaries while changing their reduction trees. The independent outer-product schedule reached 671 in attempt 20.
+KILL RULE   End the first search after ten minutes and record the neighborhood tested.
+OWNER       attempt/20
+STATUS      measured (671 on the independent seed, control 667)
+```
+
 ## Active Funded Bets — Upper Bound (`UB`, lower is better, control = `667`)
 
 ```text
@@ -138,6 +270,6 @@ STATUS      killed (667 vs 667; de-novo 0-seed PT + MILP/CP-SAT reached 678 in `
 
 ## Not Funded: Closed by Measurement (Step 3d)
 
-- **Global Winograd 48-mul quadratic scheme (`probe_nonclassical.py`):** 48 `mul`, 120 `add`/`sub` (168 ops). Exact MILP optimal address-coloring cost = **1,226** (`+559` worse than `667`). Closed globally because the +72 extra linear/quadratic additions cost far more than saving 16 `mul`s. (Still theoretically open ONLY if a local 1-pair identity saved `mul`s with ≤0 net ops, which is algebraically impossible for 2-term dot products).
-- **Global 1-level Winograd-Strassen 56-mul block scheme (`probe_nonclassical.py`):** 56 `mul`, 88 `add`/`sub` (144 ops). Exact MILP optimal address-coloring cost = **1,244** (`+577` worse than `667`). Closed globally.
+- **Global Winograd 48-mul quadratic scheme (`probe_nonclassical.py`):** 48 `mul`, 120 `add`/`sub` (168 ops). Exact MILP optimal address-coloring cost = **1,226** (`+559` worse than `667`). The tested schedule spends the savings on extra operand reads. Other schedules and mixed algorithms remain open.
+- **Global 1-level Winograd-Strassen 56-mul block scheme (`probe_nonclassical.py`):** 56 `mul`, 88 `add`/`sub` (144 ops). Exact MILP optimal address-coloring cost = **1,244** (`+577` worse than `667`). This objective is optimal for the tested trace.
 - **Re-coloring `best_667.ir`'s fixed SSA trace (`step3_measure_gaps.py`):** Exact HiGHS MILP over `1..49` addresses proves `667.0` in 1 node (`0` slack). Closed for fixed SSA trace without schedule/tree/copy changes.

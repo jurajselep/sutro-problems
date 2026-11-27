@@ -1,13 +1,13 @@
 # Measured Gap Table (`GAPS.md`)
 
 **Date:** 2026-11-27  
-**Current Interval:** `[LB = 378, UB = 667]` (total interval gap = `289`, `56.67%` of `[0, 667]` closed from below; pure-kernel Lean 4 `LB = 378`, exact symbolic `UB = 667`)
+The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The table below profiles the 667 witness against the historical 378 proof.
 
 ## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
 
 Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 `exit`, 260 total reads, max address `37`):
 
-| Stage | Current Cost (`best_667`) | Measured / Combinatorial Floor | Stage Gap | Mechanism Where Slack Lives |
+| Stage | Current Cost (`best_667`) | Comparison value | Stage Gap | Mechanism Where Slack Lives |
 | --- | ---: | ---: | ---: | --- |
 | Fixed-SSA Address Coloring | `667` | `667` (HiGHS exact MILP) | `0` | Coloring is already exact for `best_667`'s fixed SSA trace; gains require changing trace/trees/copies/order |
 | `mul` operand reads (128 reads) | `319` (`2.492`/read) | `239` (measured in `attempt_0015` `fam_outer_k`!) | `80` | Dual-staged `k`-outer panels reach `mul=239` & `exit=54`, but trade `+88` on `add` (`266` vs `178`) keeping 16 sums live |
@@ -17,15 +17,26 @@ Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 
 
 ## Part 2: Lower Bound (`LB`) Exact Abel Tier Decomposition (`cost = ∑_{t≥0} R_{>t²}`)
 
-Because `addrCost(a) = ⌈√a⌉ = 1 + ∑_{t≥1} 1[a > t²]`, ANY valid program's cost equals the sum of reads outside fast scratchpads of sizes `0, 1, 4, 9, 16, 25, 36`:
+For every valid program, cost is the sum over all square thresholds of the reads above each threshold. The 667 witness uses addresses through 37, so exactly the seven thresholds shown contribute.
 
-| Tier Term | Scratchpad Excluded | `best_667` Actual | Initial Lean (`302`) | Certified Now (`378`) | Remaining Gap to `best_667` | Key Proved Lean 4 Mechanisms |
-| --- | --- | ---: | ---: | ---: | ---: | --- |
-| `R_{>0}` | Total reads (`ops + 16 exit`) | `260` | `138` | `167*` | `93` | `M_0 >= 60`, `LowQ_0 + HighQ_0 >= 64` (`CreationCluster`), `Exit_0 >= 16`, `N_0 >= N_4` |
-| `R_{>1}` | Outside `addr 1` (1 cell) | `182` | `71` | `104*` | `78` | `M_1 >= 30`, `QNZ_1 >= 32` (`CreationCluster`), `Exit_1 >= 15`, `N_1 >= N_4` |
-| `R_{>4}` | Outside `1..4` (4 cells) | `104` | `40` | `47*` | `57` | `4*N_4+M_4 >= 112` (`FourUse`), `3*N_4+M_4+3*QNZ_4 >= 93` (`LoomisWhitney`), `R_{>4} >= 44` (`CutwidthM1`) |
-| `R_{>9}` | Outside `1..9` (9 cells) | `67` | `30` | `34` | `33` | `R_{>9} >= 34` (`CutwidthM1`: `m=1` input-arrival + 2-panel `20-(a-2)(b-2)>=16`) |
-| `R_{>16}` | Outside `1..16` (16 cells) | `38` | `16` | `20` | `18` | `R_{>16} >= 20` (`CutwidthM1`: `m=1` live-cell cutwidth) |
-| `R_{>25}` | Outside `1..25` (25 cells) | `15` | `7` | `7` | `8` | `QZ_{25} >= 7` (`SpaceTime` `32 - S` scratchpad span) |
-| `R_{>36}` | Outside `1..36` (36 cells) | `1` | `0` | `0` | `1` | (`best_667` uses 1 Tier-7 spill at `addr 37` to save multi-read Tier 5-6 pressure) |
-| **Total** | **`Program.cost`** | **`667`** | **`302`** | **`378`** | **`289`** | **`∀ p, ValidMatmul4x4 p → p.cost ≥ 378` (`*` coupled via `2*N_4 + R_{>4} ≥ 100` -> exact MILP `378`)** |
+| Read threshold | 667 witness | Standalone lower bound from the snapshot 17 lemmas | Source of the bound |
+| --- | ---: | ---: | --- |
+| Above 0 | 260 | 140 | At least 60 multiplication-operand reads, 64 quadratic reads and 16 exit reads |
+| Above 1 | 182 | 77 | At least 30 multiplication-operand reads, 32 quadratic reads and 15 exit reads |
+| Above 4 | 104 | 44 | Input-arrival cut |
+| Above 9 | 67 | 34 | Input-arrival cut |
+| Above 16 | 38 | 20 | Input-arrival cut |
+| Above 25 | 15 | 7 | Initially at least seven inputs lie above address 25 |
+| Above 36 | 1 | 0 | The witness uses address 37 |
+
+These individual estimates sum to 322. The historical 378 proof uses additional inequalities that couple read counts across tiers. The proof files under the accepted snapshot identify the full set of constraints.
+
+## What tightened the proof after 378
+
+- **379.** Splitting at five and thirteen completed outputs forces `3 N₄ + M₄ + QNZ₄ ≥ 89`. Attempt 19 independently reached the same bound using a three-output split.
+- **385.** If an input is never read by a nonmultiplication instruction, four essential products share its input direction and at least 29 further products remain. Otherwise all 32 input addresses contribute nonmultiplication reads.
+- **388.** A trace with exactly 30 essential products needs 60 distinct operand directions. At least 28 must be created from the 32 initial inputs. Counting those operations gives a floor of 180 operand reads in that branch.
+- **400.** Fifteen full-rank combinations of the outputs each require 32 active directions. Counting appearances of the same direction across those combinations proves `D + 2P ≥ 120` for an operand cover of size `D` and `P` essential products. Combining this with the creation and address-tier inequalities raises the universal bound.
+- **403.** An untouched input direction participates in at least four products. Its limited number of appearances across the fifteen combinations strengthens the inequality to `480 + 5c ≤ 4D + 8P`, where `c` counts the untouched directions.
+- **423.** Keep two lists of available operand directions. One begins with the 32 inputs, the other with the four lowest-address cells. A new linear form extends both lists. A copy can extend the second, and a product reading an operand above address four pays to reach it. Charging both lists across every valid trace yields the 423 lower bound. The integer relaxation still permits 41 essential products, eight costly multiplication-operand reads above four, and one quadratic-nonzero read above four.
+- **Upper-bound search.** The independent outer-product witness fell from 678 to 671 and then to 670. Attempt 20 found a restricted dual bound of 667 on each of 160 schedule trials around the incumbent. Attempt 29 found a different 667 program that pays one more unit for product reads and one fewer for exit reads. These neighborhood results depend on the arithmetic order and allowed copy placements.

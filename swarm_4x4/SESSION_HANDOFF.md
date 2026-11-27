@@ -1,13 +1,30 @@
 # Session Handoff & Campaign Summary (`SESSION_HANDOFF.md`)
 
-**Updated At:** 2026-11-27T18:30+01:00  
-**Git Branch:** `swarm/matmul-4x4-lean-bounds` (`main` untouched per repository rules)  
-**Certified Interval:** **`[LB = 378, UB = 667]`** (`gap = 289`, `56.67%` of `[0, 667]` closed from below, snapshot `snap_0017_7bf91daf_19a9bb36`, Evaluator `v1.0.0`)  
-**Live Dashboard:** `http://127.0.0.1:8765/` and static `swarm_4x4/index.html`
+The latest verified interval and full worker decisions are in [the snapshot ledger](SNAPSHOTS.jsonl) and [the attempt ledger](ATTEMPTS.log). The active research branch is `swarm/matmul-4x4-lean-bounds`.
+
+Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [the progress API](http://100.98.172.40:8765/api/progress) for a compact JSON response. Both read the harness records on each request. The frontend polls every three seconds.
+
+## Research after snapshot 17
+
+**Verified interval on 2026-11-27: 423 ≤ optimum ≤ 667. The remaining gap is 244 read-cost units.** Snapshot `snap_0031_7bf91daf_1bcd2ed4`, commit `a53773c`, contains the proof and exact program.
+
+| Accepted lower bound | What the proof adds |
+| ---: | --- |
+| 379 | Couples the reads before and after selected output-finalization cuts. |
+| 385 | Charges the extra essential products forced by an untouched input direction. |
+| 388 | Shows that exactly 30 essential products require 60 distinct operand directions. |
+| 400 | Counts operand directions across fifteen full-rank output combinations. |
+| 403 | Tightens that count for repeatedly used, untouched input directions. |
+| 423 | Counts how each required direction reaches the four cheapest cells, charging linear-form creation, copies and expensive operand reads. |
+
+The final integer relaxation permits a cost of 423 at 41 essential products. Whether their operands and partial results can remain available at the required times is open. The upper-bound lane verified a second 667 program and brought an independently constructed outer-product program from 678 to 670. Twelve proposals received score decisions in this wave. Two more worker launches were reissued after a shell setup failure.
+
+The [ranked open questions](BETS.md) and [worker instructions](BRIEF.md) are available to subsequent workers. The compact API reports zero active lanes once a bounded wave has completed. All scores and commits in this wave are local.
+
 
 ---
 
-## 1. Certified Lower Bound Progression (`0 -> 187 -> 285 -> 302 -> 363 -> 366 -> 369 -> 378`)
+## 1. Historical lower-bound progression through snapshot 17 (`0 -> 187 -> 285 -> 302 -> 363 -> 366 -> 369 -> 378`)
 
 Every lower-bound milestone is unconditionally proved in pure-kernel Lean 4 (`∀ p : Program, ValidMatmul4x4 p → p.cost ≥ bestLBScore`, checked by `Locked/CheckGate.lean` using ONLY `[propext, Classical.choice, Quot.sound]`):
 
@@ -21,10 +38,10 @@ Every lower-bound milestone is unconditionally proved in pure-kernel Lean 4 (`�
 
 ---
 
-## 2. Certified Upper Bound & Exhaustive Optimality Evidence (`UB = 667`)
+## 2. Certified upper bound and restricted schedule searches (`UB = 667`)
 
 1. **Formal CP-SAT `INFEASIBLE` Certificate (`attempt_0011`)**: Across all $15^{16} \approx 6.57 \times 10^{18}$ associative binary reduction-tree shapes + exact `2t-1` per-tier coloring at `best_667` step slots, OR-Tools CP-SAT proved `cost <= 666` is formally **`INFEASIBLE`** in `1.561s` (`32,988` branches).
-2. **All Non-Classical & Local Rank-Reduction Families Closed (`probe_nonclassical.py` + `attempt_0011`)**:
+2. **Tested nonclassical and local rank-reduction schedules (`probe_nonclassical.py` + `attempt_0011`)**:
    - Local 1-block `63`-mul Winograd–Strassen (`672` schedules): best = **`744`** (zero-copy chordal floor `858`).
    - Shared-A / Shared-B 2-block `62`-mul (`960` schedules): best = **`781`**.
    - Local Winograd-1968 quadratic (`13` schedules): best = **`800`**.
@@ -38,7 +55,7 @@ Every lower-bound milestone is unconditionally proved in pure-kernel Lean 4 (`�
 ## 3. Reproducibility & Live Web Dashboard
 
 ```bash
-# 1. Verify full locked UB + Lean 4 pure-kernel LB (`[LB = 378, UB = 667]`):
+# 1. Verify full locked UB + Lean 4 pure-kernel LB for the current snapshot:
 /home/mnau/Projects/sutro-problems/swarm_4x4/.venv/bin/python /home/mnau/Projects/sutro-problems/swarm_4x4/.locked_eval/evaluator.py --mode full
 
 # 2. Rebuild static HTML or launch live 3s-polling Auto-Research Dashboard:
