@@ -100,6 +100,40 @@ class RenewalTest(unittest.TestCase):
         self.assertFalse(campaign.belongs_to_dispatch(meta, "same", "probe"))
         self.assertTrue(campaign.belongs_to_dispatch(dict(meta, team_run="wave"), "same", "team"))
 
+    def test_restart_recovers_team_reports_and_leaves_standalone_integrator_running(self):
+        attempts = self.root / "attempts"
+        attempts.mkdir()
+        ledger = self.root / "attempts.log"
+        ledger.touch()
+        for number, team in ((1, True), (2, True), (3, False)):
+            folder = attempts / f"attempt_{number:04}_lb_minimizers_probe"
+            (folder / "work").mkdir(parents=True)
+            meta = dict(campaign_id="day", attempt_id=number, lane="lb_minimizers", slug="probe")
+            if team:
+                meta["team_run"] = "wave"
+            (folder / "meta.json").write_text(json.dumps(meta))
+            if number != 2:
+                (folder / "work/REPORT.md").write_text("recover this report")
+        state = dict(id="day", active_kind="team", active_first_id=1, waves_started=1,
+                     waves_completed=0, waves_failed=0)
+
+        def record(line, _folder):
+            with ledger.open("a") as out:
+                print(line, file=out)
+
+        def evaluate(args):
+            self.assertEqual((args.attempt_dir / "REPORT.md").read_text(), "recover this report")
+            record("UTC | attempt=0001 | decision=REJECT_NO_GAIN", args.attempt_dir)
+
+        with patch.multiple(campaign.harness, ATTEMPTS_DIR=attempts, ATTEMPTS_LOG=ledger,
+                            LOCK_FILE=self.root / "gate.lock", record_attempt=record, cmd_evaluate=evaluate):
+            campaign.recover(state)
+            results = campaign.decisions(1, "day")
+        self.assertEqual(set(results), {1, 2})
+        self.assertIn("decision=WORKER_FAILED", results[2])
+        self.assertFalse((attempts / "attempt_0003_lb_minimizers_probe/REPORT.md").exists())
+        self.assertIsNone(state["active_first_id"])
+
 
 if __name__ == "__main__":
     unittest.main()
