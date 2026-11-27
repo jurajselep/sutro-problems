@@ -1,0 +1,15 @@
+{
+  "attempt_id": 84,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Replace a closed 2\u00d72\u00d72 classical subproduct in the incumbent by a seven-product bilinear identity. Optimize the placement of the additional linear operations in the surrounding live context and score the entire resulting program. Start with one tile and record the net read cost.",
+  "approach_id": "rank_seven_tile",
+  "approach_title": "Replace a classical tile",
+  "pivot_reason": "First registered approach for this lane. Attempt 75 has no registered method.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:57:42Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T225742.110171Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}
