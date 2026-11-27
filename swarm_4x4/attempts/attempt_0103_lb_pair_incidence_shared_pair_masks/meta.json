@@ -1,0 +1,15 @@
+{
+  "attempt_id": 103,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Distinguish even and odd occurrences of each operand tag in the exact expansion over GF(2). Determine whether cancellation forces another direction or product at a surviving minimum. State how repeated and zero directions are treated.",
+  "approach_id": "parity_support",
+  "approach_title": "Parity of operand incidence",
+  "pivot_reason": "Attempt 93 used field_specialization and ended REJECT_NO_GAIN. Switch to parity_support, tried 0 times at lb_score 440 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
