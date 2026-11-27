@@ -1,0 +1,15 @@
+{
+  "attempt_id": 95,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Replace left-linear output reductions with alternative binary expression trees in a shared panel. Jointly schedule their additions using the number of live partial sums as a working signal, then score the complete placed program.",
+  "approach_id": "tree_reassociation",
+  "approach_title": "Reduction-tree reassociation",
+  "pivot_reason": "Attempt 88 used frontier_dp and ended REJECT_UNCHANGED. Switch to tree_reassociation, tried 0 times at ub_score 665 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0089_adeae94f_55cbaa4b",
+  "created_at": "2026-11-27T23:14:34Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T231434.492082Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}
