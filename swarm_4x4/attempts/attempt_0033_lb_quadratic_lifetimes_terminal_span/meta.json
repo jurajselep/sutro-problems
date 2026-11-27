@@ -1,0 +1,11 @@
+{
+  "attempt_id": 33,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Test the tier-one joint quadratic-read potential from FourUse.qLiveExact_joint_telescoping. Attempt 0032 proves the tier-zero inequality depends on P. Check whether the exact and original essential-product lists agree or rebuild the operand cover for the exact list. A justified 2*Q1 >= P_exact+32 projects 428. Prove the full theorem in Lean if feasible.",
+  "base_snapshot": "snap_0032_7bf91daf_54b92a2d",
+  "created_at": "2026-11-27T19:47:14Z",
+  "team_run": "20261127T194520.835437Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}

@@ -46,20 +46,61 @@ private theorem outside_cost {S s t : Nat} {v w : Poly} {m : Mem}
   by_cases h₁ : S < s <;> by_cases h₂ : S < t <;>
     simp [outside, readPredCount, sumList, hs, ht, hz, hw, h₁, h₂, b2n]
 
-private theorem scan (S : Nat) (ops : List Inst) :
+private noncomputable def collect (live : Mem → List Inst → List Nat → List Nat) : Mem → List Inst → List Nat → List (LinVec × LinVec)
+  | _, [], _ => []
+  | mem, inst :: rest, outLive =>
+    match stepInst mem 0 inst with
+    | none => []
+    | some (mem', _) =>
+      let liveAfter := live mem' rest outLive
+      let tail := collect live mem' rest outLive
+      match inst with
+      | .mul d s1 s2 =>
+        match memGet mem s1, memGet mem s2, memGet mem' d with
+        | some v1, some v2, some prod =>
+          if decide (d ∈ liveAfter ∧ qOfPoly prod ≠ qZero) then
+            (lOfPoly v1, lOfPoly v2) :: tail
+          else tail
+        | _, _, _ => tail
+      | _ => tail
+
+
+private theorem collect_original (m : Mem) (ops : List Inst) (out : List Nat) :
+    collect (fun _ => qLiveBefore) m ops out = collectEssMulWedges m ops out := by
+  induction ops generalizing m with
+  | nil => rfl
+  | cons i rest ih =>
+    cases h : stepInst m 0 i with
+    | none => simp only [collect, collectEssMulWedges, h]
+    | some result =>
+      obtain ⟨m', cost⟩ := result
+      cases i <;> simp only [collect, collectEssMulWedges, h, ih] <;> rfl
+
+private theorem collect_exact (m : Mem) (ops : List Inst) (out : List Nat) :
+    collect qLiveExactBefore m ops out = collectEssMulWedgesExact m ops out := by
+  induction ops generalizing m with
+  | nil => rfl
+  | cons i rest ih =>
+    cases h : stepInst m 0 i with
+    | none => simp only [collect, collectEssMulWedgesExact, h]
+    | some result =>
+      obtain ⟨m', cost⟩ := result
+      cases i <;> simp only [collect, collectEssMulWedgesExact, h, ih] <;> rfl
+
+private theorem scan (live : Mem → List Inst → List Nat → List Nat) (S : Nat) (ops : List Inst) :
     ∀ {m f : Mem} {c cf : Nat} (out : List Nat) (seen : List QuadForm) (full cheap : List LinVec),
       runOps m c ops = some (f,cf) →
       (∀ a v, memGet m a = some v → ValidDeg v) → Known (fun _ => True) full m →
       Known (fun a => 0 < a ∧ a ≤ S) cheap m →
       ∃ ff cc : List LinVec, full ⊆ ff ∧ cheap ⊆ cc ∧
-      (∀ w ∈ collectEssMulWedges m ops out, w.1 ∈ ff ∧ w.2 ∈ ff ∧ w.1 ∈ cc ∧ w.2 ∈ cc) ∧
-      2 * ((collectEssMulWedges m ops out).length + (buildCreations m seen ops).length) + ff.length + cc.length ≤
+      (∀ w ∈ collect live m ops out, w.1 ∈ ff ∧ w.2 ∈ ff ∧ w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+      2 * ((collect live m ops out).length + (buildCreations m seen ops).length) + ff.length + cc.length ≤
         sumList (fun i => countGt 0 (instSrcs i)) ops + traceMulQZero S m ops + full.length + cheap.length := by
   induction ops with
   | nil =>
     intro m f c cf out seen full cheap _ _ _ _
-    exact ⟨full, cheap, fun _ h => h, fun _ h => h, by simp [collectEssMulWedges],
-      by simp [collectEssMulWedges, buildCreations, sumList, traceMulQZero]⟩
+    exact ⟨full, cheap, fun _ h => h, fun _ h => h, by simp [collect],
+      by simp [collect, buildCreations, sumList, traceMulQZero]⟩
   | cons inst rest ih =>
     intro m f c cf out seen full cheap hr hvd hf hc
     unfold runOps at hr
@@ -80,8 +121,8 @@ private theorem scan (S : Nat) (ops : List Inst) :
         have hc' := write hc (ks' := lOfPoly v :: cheap) (d := d) (v := v) (sub_cons _ _) (fun _ _ => List.Mem.head _)
         obtain ⟨ff, cc, hfsub, hcsub, hmem, hcost⟩ := ih out seen _ _ hr hvd' hf' hc'
         refine ⟨ff, cc, hfsub, (sub_cons _ _).trans hcsub, ?_, ?_⟩
-        · simpa only [collectEssMulWedges, hs0] using hmem
-        · simp only [collectEssMulWedges, buildCreations, traceMulQZero, isMulInst, hs0, sumList_cons, hreads, Bool.false_eq_true, ite_false, Nat.zero_add]
+        · simpa only [collect, hs0] using hmem
+        · simp only [collect, buildCreations, traceMulQZero, isMulInst, hs0, sumList_cons, hreads, Bool.false_eq_true, ite_false, Nat.zero_add]
           simp only [List.length_cons] at hcost
           omega
       | mul d s t =>
@@ -93,7 +134,7 @@ private theorem scan (S : Nat) (ops : List Inst) :
         have hf' := write hf (ks' := full) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
         have hc' := write hc (ks' := cheap) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
         obtain ⟨ff, cc, hfsub, hcsub, hmem, hcost⟩ := ih out seen _ _ hr hvd' hf' hc'
-        simp only [collectEssMulWedges, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
+        simp only [collect, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
           sumList_cons, show countGt 0 (instSrcs (.mul d s t)) = 2 from hreads, ite_true]
         split
         · rename_i he
@@ -125,7 +166,7 @@ private theorem scan (S : Nat) (ops : List Inst) :
         have hreads := pair_reads s t (hsrc s (by simp [instSrcs])).1 (hsrc t (by simp [instSrcs])).1
         obtain ⟨v1,v2,hm1,hm2,rfl⟩ := stepInst_add_inv hs
         let p := polyAdd v1 v2
-        simp only [collectEssMulWedges, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
+        simp only [collect, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
           sumList_cons, show countGt 0 (instSrcs (.add d s t)) = 2 from hreads, Bool.false_eq_true, ite_false, Nat.zero_add]
         by_cases hz : isQZero p
         · have hn : ¬ (isH3 (qOfPoly p) ∧ qOfPoly p ∉ seen) := by
@@ -153,7 +194,7 @@ private theorem scan (S : Nat) (ops : List Inst) :
         have hreads := pair_reads s t (hsrc s (by simp [instSrcs])).1 (hsrc t (by simp [instSrcs])).1
         obtain ⟨v1,v2,hm1,hm2,rfl⟩ := stepInst_sub_inv hs
         let p := polySub v1 v2
-        simp only [collectEssMulWedges, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
+        simp only [collect, buildCreations, traceMulQZero, isMulInst, hs0, hm1, hm2, memGet_memSet_eq,
           sumList_cons, show countGt 0 (instSrcs (.sub d s t)) = 2 from hreads, Bool.false_eq_true, ite_false, Nat.zero_add]
         by_cases hz : isQZero p
         · have hn : ¬ (isH3 (qOfPoly p) ∧ qOfPoly p ∉ seen) := by
@@ -181,10 +222,10 @@ private theorem scan (S : Nat) (ops : List Inst) :
 /-- The same operation scan pays for a cover from full memory and a cover starting
     with addresses 1 through S. Each essential product source above S can extend
     the latter cover at the cost of its observed multiplication read. -/
-theorem covers (S : Nat) (p : Program) {f : Mem} {cf : Nat}
+private theorem covers_for (live : Mem → List Inst → List Nat → List Nat) (S : Nat) (p : Program) {f : Mem} {cf : Nat}
     (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
     let m := List.zip p.inputs (symbolicInputs 4)
-    let ws := collectEssMulWedges m p.ops p.outputs
+    let ws := collect live m p.ops p.outputs
     ∃ full cheap : List LinVec, (∀ w ∈ ws, w.1 ∈ full ∧ w.2 ∈ full) ∧
       (∀ w ∈ ws, w.1 ∈ cheap ∧ w.2 ∈ cheap) ∧
       2 * (ws.length + (buildCreations m [] p.ops).length) + full.length + cheap.length ≤
@@ -199,9 +240,29 @@ theorem covers (S : Nat) (p : Program) {f : Mem} {cf : Nat}
     intro a v ha hm _ _
     obtain ⟨_,_⟩ := ha
     exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by rw [show a-1+1 = a by omega, hm]; rfl⟩
-  obtain ⟨ff, cc, _, _, hmem, hcost⟩ := scan S p.ops p.outputs [] full cheap hr
+  obtain ⟨ff, cc, _, _, hmem, hcost⟩ := scan live S p.ops p.outputs [] full cheap hr
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hf hc
   refine ⟨ff, cc, fun w h => ⟨(hmem w h).1, (hmem w h).2.1⟩, fun w h => (hmem w h).2.2, ?_⟩
   simpa only [opsReadsAbove, show full.length = 32 from rfl, show cheap.length = S by simp [cheap]] using hcost
+
+theorem covers (S : Nat) (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedges m p.ops p.outputs
+    ∃ full cheap : List LinVec, (∀ w ∈ ws, w.1 ∈ full ∧ w.2 ∈ full) ∧
+      (∀ w ∈ ws, w.1 ∈ cheap ∧ w.2 ∈ cheap) ∧
+      2 * (ws.length + (buildCreations m [] p.ops).length) + full.length + cheap.length ≤
+        opsReadsAbove 0 p + traceMulQZero S m p.ops + 32 + S := by
+  simpa only [collect_original] using covers_for (fun _ => qLiveBefore) S p hr
+
+theorem covers_exact (S : Nat) (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedgesExact m p.ops p.outputs
+    ∃ full cheap : List LinVec, (∀ w ∈ ws, w.1 ∈ full ∧ w.2 ∈ full) ∧
+      (∀ w ∈ ws, w.1 ∈ cheap ∧ w.2 ∈ cheap) ∧
+      2 * (ws.length + (buildCreations m [] p.ops).length) + full.length + cheap.length ≤
+        opsReadsAbove 0 p + traceMulQZero S m p.ops + 32 + S := by
+  simpa only [collect_exact] using covers_for qLiveExactBefore S p hr
 
 end Matmul4x4.Proofs.CheapScan

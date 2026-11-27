@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.ExactProducts
 import Matmul4x4.Proofs.CreationCluster
 
 namespace Matmul4x4.Proofs.UntouchedRank
@@ -280,18 +281,18 @@ private theorem nodup_map_on {α β : Type} (f : α → β) (xs : List α)
 
 /-- A missed input remains a pure basis vector. At least four essential products
     use its direction, and each missed input accounts for one missing tier read. -/
-theorem missed_directions_all (p : Program) {finalMem : Mem} {opsCost : Nat}
+private theorem missed_directions_for (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
     (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
-    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    (ws : List (LinVec × LinVec))
+    (hsub : ws ⊆ collectEssMulWedges (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs)
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
     let m := List.zip p.inputs (symbolicInputs 4)
-    let ws := collectEssMulWedges m p.ops p.outputs
     ∃ ds : List LinVec, ds.Nodup ∧
       (∀ S : Nat, 32 - S ≤ ds.length + traceNonMulQZero S m p.ops) ∧
       ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
   classical
   let m := List.zip p.inputs (symbolicInputs 4)
-  let ws := collectEssMulWedges m p.ops p.outputs
   let miss (a : Nat) := decide (traceNonMulQZHits a m p.ops = 0)
   let missed := p.inputs.filter miss
   let touched := p.inputs.filter (fun a => !(miss a))
@@ -342,22 +343,47 @@ theorem missed_directions_all (p : Program) {finalMem : Mem} {opsCost : Nat}
     have hpure := pure_init p.inputs hlen_in (idx a)
     rw [hget a ha'] at hpure
     have hshare := essential_shares (idx a) a p.ops p.outputs hrun hvd hpure hzero
-    have hsp := essMulWedges_span_outputs p.ops m finalMem 0 opsCost p.outputs [] hrun hvd
-      (fun a _ v hm => by
-        rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
-        exact inSpan_zero quadXorMod [])
-    simp only [List.nil_append] at hsp
-    obtain ⟨hlen_out, _, hnth_out⟩ := collectOutputs_props p.outputs hcol
-    rw [expectedMatmulOutputs4_len] at hlen_out
-    have hfour := wedges_filter_hasU_ge_4 (idx a) ws (by
-      intro i j
-      let pos := 4 * i.val + j.val
-      have hp : pos < p.outputs.length := by rw [hlen_out]; omega
-      rw [← qOfPoly_expected i j]
-      exact hsp (nthDef 0 p.outputs pos) (nthDef_mem 0 p.outputs pos hp) _ (hnth_out pos hp))
+    have hfour := wedges_filter_hasU_ge_4 (idx a) ws hspan
     apply Nat.le_trans hfour
     rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter]
-    exact List.countP_mono_left (fun w hw hh => decide_eq_true (hshare w hw hh))
+    exact List.countP_mono_left (fun w hw hh => decide_eq_true (hshare w (hsub hw) hh))
+
+theorem missed_directions_all (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedges m p.ops p.outputs
+    ∃ ds : List LinVec, ds.Nodup ∧
+      (∀ S : Nat, 32 - S ≤ ds.length + traceNonMulQZero S m p.ops) ∧
+      ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
+  let m := List.zip p.inputs (symbolicInputs 4)
+  apply missed_directions_for p hlen_in hpos_in hnd_in hrun _ (fun _ h => h)
+  have hsp := essMulWedges_span_outputs p.ops m finalMem 0 opsCost p.outputs [] hrun
+    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+    (fun a _ v hm => by
+      rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
+      exact inSpan_zero quadXorMod [])
+  simp only [List.nil_append] at hsp
+  obtain ⟨hlen_out, _, hnth_out⟩ := collectOutputs_props p.outputs hcol
+  rw [expectedMatmulOutputs4_len] at hlen_out
+  intro i j
+  let pos := 4 * i.val + j.val
+  have hp : pos < p.outputs.length := by rw [hlen_out]; omega
+  rw [← qOfPoly_expected i j]
+  exact hsp (nthDef 0 p.outputs pos) (nthDef_mem 0 p.outputs pos hp) _ (hnth_out pos hp)
+
+theorem missed_directions_exact (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedgesExact m p.ops p.outputs
+    ∃ ds : List LinVec, ds.Nodup ∧
+      (∀ S : Nat, 32 - S ≤ ds.length + traceNonMulQZero S m p.ops) ∧
+      ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
+  exact missed_directions_for p hlen_in hpos_in hnd_in hrun _
+    (ExactProducts.sublist p.ops _ p.outputs).subset (ExactProducts.spans_outputs p hrun hcol)
 
 theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)

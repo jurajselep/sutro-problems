@@ -1445,17 +1445,19 @@ theorem qLiveExact_joint_telescoping (ops : List Inst) :
           dsimp only [liveAfter] at hstep
           omega
 
-theorem traceQNonZero_1_ge_31 (p : Program) {finalMem : Mem} {opsCost : Nat}
+/-- The final outputs have zero low-rank potential, so the joint potential
+    charges both exact essential products and the high-rank creation reads. -/
+theorem joint_quadratic_reads (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
     (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
-    traceCount isQNonZero 1 (List.zip p.inputs (symbolicInputs 4)) p.ops ≥ 31 := by
+    (collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs).length + 32 ≤
+      2 * traceCount isQNonZero 1 (List.zip p.inputs (symbolicInputs 4)) p.ops := by
   let initMem := List.zip p.inputs (symbolicInputs 4)
   have htel := qLiveExact_joint_telescoping p.ops initMem finalMem 0 opsCost p.outputs [] hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
     (fun a v hm hh3 => False.elim (hh3 (by
       rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
       exact imDimLe_mono (by omega) imDimLe_zero)))
-  have h30 := essMulWedgesExact_len_ge_30 p hrun hcol
   obtain ⟨hvlog, hfin_seen, _, _⟩ :=
     buildCreations_props p.ops initMem finalMem 0 opsCost [] hrun
       (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
@@ -1506,6 +1508,14 @@ theorem traceQNonZero_1_ge_31 (p : Program) {finalMem : Mem} {opsCost : Nat}
       rw [filter_cons_neg _ _ tl (decide_eq_false hnl)]
       exact ih (fun y hy => hxs y (List.Mem.tail _ hy))
   dsimp only [initMem] at *
+  omega
+
+theorem traceQNonZero_1_ge_31 (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    traceCount isQNonZero 1 (List.zip p.inputs (symbolicInputs 4)) p.ops ≥ 31 := by
+  have hjoint := joint_quadratic_reads p hrun hcol
+  have hproducts := essMulWedgesExact_len_ge_30 p hrun hcol
   omega
 
 /-! ### Master Unconditional Lower Bound (`p.cost ≥ 363`) -/

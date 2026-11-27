@@ -14,17 +14,18 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod : Nat)
+private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ : Nat)
     (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
     (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
-    (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod) :
-    321 ≤ t₀ + (n₁ + prod + 32) + (n₄ + m₄ + q₄) := by
+    (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
+    (hq₁ : prod + 32 ≤ 2 * q₁) :
+    324 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄) := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   omega
 
 /-- Essential products, their eventual low-rank reads, and the four-cell operand cover jointly bound read cost. -/
-def bestLBScore : Nat := 425
+def bestLBScore : Nat := 428
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -85,10 +86,12 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
   obtain ⟨hrecs_32, hcost_2n⟩ :=
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
   obtain ⟨frequent, hnd, htouched, hfreq⟩ :=
-    UntouchedRank.missed_directions_all p hlen_in hpos_in hnd_in hrun hcol
-  have hcheap := CheapForms.cheap_reads 4 p hrun hcol frequent hnd hfreq
+    UntouchedRank.missed_directions_exact p hlen_in hpos_in hnd_in hrun hcol
+  have hcheap := CheapForms.cheap_reads_exact 4 p hrun hcol frequent hnd hfreq
   have hcut := LoomisWhitney.lw_tier4_a4_ge_95 p hlen_in hpos_in hnd_in hrun hcol
-  let prod := (collectEssMulWedges initMem p.ops p.outputs).length
+  let prod := (collectEssMulWedgesExact initMem p.ops p.outputs).length
+  have hsub := (ExactProducts.sublist p.ops initMem p.outputs).length_le
+  have hjoint := joint_quadratic_reads p hrun hcol
   have hread₀ : traceNonMulQZero 0 initMem p.ops + 2 * prod + 64 ≤ opsReadsAbove 0 p := by
     unfold opsReadsAbove
     dsimp only [prod, initMem] at *
@@ -103,8 +106,8 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
       2 * traceMulQZero 4 initMem p.ops + 4 * prod := by
     dsimp only [prod, initMem] at *
     omega
-  have hsmall := small_tiers _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hcut hread₀ hproduct hcover
+  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
+    (htouched 4) hcut hread₀ hproduct hcover hjoint
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *
