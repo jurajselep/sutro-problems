@@ -1,0 +1,15 @@
+{
+  "attempt_id": 91,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Project operand directions modulo those already available at a cut. Bound how many linearly independent new directions must enter the four-cell span before its next product group. Check the resulting rank inequality on every current minimum row.",
+  "approach_id": "quotient_rank",
+  "approach_title": "Rank of resident operands",
+  "pivot_reason": "Attempt 82 used hall_matching and ended REJECT_NO_GAIN. Switch to quotient_rank, tried 0 times at lb_score 439 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0089_adeae94f_55cbaa4b",
+  "created_at": "2026-11-27T23:14:34Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T231434.492082Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence"
+}
