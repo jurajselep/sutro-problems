@@ -1,0 +1,11 @@
+{
+  "attempt_id": 40,
+  "lane": "ub_outer_schedule",
+  "slug": "early_output",
+  "task": "Start from attempt 0029 work/best_moved_outer.ir, the independently constructed 670 outer-product program. Change the point at which an output is finalized so at least one competing live range ends earlier, then recolor and score the whole IR. Keep the best reproducible witness in work and propose a candidate if it beats the frozen upper bound.",
+  "base_snapshot": "snap_0032_7bf91daf_54b92a2d",
+  "created_at": "2026-11-27T19:47:14Z",
+  "team_run": "20261127T194520.835437Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}
