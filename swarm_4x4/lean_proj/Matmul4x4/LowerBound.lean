@@ -2,6 +2,7 @@ import Matmul4x4.Locked.Spec
 import Matmul4x4.Proofs.LoomisWhitney
 import Matmul4x4.Proofs.CreationCluster
 import Matmul4x4.Proofs.CutwidthM1
+import Matmul4x4.Proofs.UntouchedRank
 
 namespace Matmul4x4.LowerBound
 
@@ -36,9 +37,9 @@ private theorem tier4_joint (p : Program) {finalMem : Mem} {opsCost : Nat}
     change 32 ≤ 4 + w₁ at h₁
     omega
 
-/-- The two output splits at five and thirteen finalizations jointly bound the tier-4
-    read counts. Monotonicity charges the same nonmultiplication reads at tiers zero and one. -/
-def bestLBScore : Nat := 379
+/-- The tier-four cut and the input-versus-wedge dichotomy bound the combined
+    read cost of the first three tiers. -/
+def bestLBScore : Nat := 385
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -102,9 +103,11 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     exact hfin_seen _ _ hm hh3
   obtain ⟨hrecs_32, hcost_2n⟩ :=
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
-  unfold opsReadsAbove at htier hcw9 hcw16
+  have hcw4 := CutwidthM1.cutwidth_tier4_ge_44 p hlen_in hnd_in hrun hcol
+  have hdisj := UntouchedRank.input_or_wedge_bound p hlen_in hpos_in hnd_in hrun hcol
+  unfold opsReadsAbove at htier hcw4 hcw9 hcw16
   unfold bestLBScore
   dsimp only [initMem] at *
-  omega
+  rcases hdisj with h | h <;> omega
 
 end Matmul4x4.LowerBound

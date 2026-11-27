@@ -1,0 +1,7 @@
+{
+  "attempt_id": 21,
+  "lane": "lb_creation",
+  "slug": "rank_cluster",
+  "task": "Improve the tier-zero or tier-one creation cost by inspecting the existing CreationCluster tight cases. Try to prove a strict improvement beyond 379 that combines with attempt 0018. Stop this lever after ten minutes.",
+  "created_at": "2026-11-27T19:12:52Z"
+}

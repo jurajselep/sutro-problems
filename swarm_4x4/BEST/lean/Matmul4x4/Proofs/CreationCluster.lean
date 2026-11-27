@@ -553,13 +553,13 @@ def maskWeightedSum : List (QuadForm × Nat) → Nat → Nat
     maskWeightedSum ((q, d) :: rest) mask =
       (if mask % 2 == 1 then d else 0) + maskWeightedSum rest (mask / 2) := rfl
 
-/-- Parametric `F_{16}` Plotkin Double-Counting Bound:
-    If every `cOut i j` lies in the `quadXorMod`-span of `gens.map Prod.fst`, where each
-    `(q, d) ∈ gens` satisfies `ImDimLe q d`, then `60 ≤ sumList Prod.snd gens`. -/
-theorem weighted_plotkin_f16 (gens : List (QuadForm × Nat))
-    (him : ∀ kd ∈ gens, ImDimLe kd.1 kd.2)
+/-- Each of the fifteen invertible masks contributes rank 32. The per-mask
+    allowance is charged fifteen times and each generator is selected at most eight times. -/
+theorem weighted_plotkin_f16_allowance (gens : List (QuadForm × Nat)) (allowance : Nat)
+    (hmask : ∀ mask, ImDimLe (comb quadXorMod (gens.map Prod.fst) mask)
+                    (maskWeightedSum gens mask + allowance))
     (hspan : ∀ i j : Fin 4, InSpan quadXorMod (gens.map Prod.fst) (cOut i j)) :
-    60 ≤ sumList Prod.snd gens := by
+    480 ≤ 8 * sumList Prod.snd gens + 15 * allowance := by
   let gForms := gens.map Prod.fst
   have homega_span : ∀ A : Fin 4 → Fin 4 → Bool, InSpan quadXorMod gForms (omegaMat4 A) := by
     intro A; unfold omegaMat4
@@ -607,38 +607,10 @@ theorem weighted_plotkin_f16 (gens : List (QuadForm × Nat))
     rw [comb_maskXor, comb_maskXor, comb_maskXor,
         hsel _ m0 _ hm0, hsel _ m1 _ hm1, hsel _ m2 _ hm2, hsel _ m3 _ hm3]
     exact (omegaMat4_f16_decomp f).symm
-  have hact_ex : ∀ (gs : List (QuadForm × Nat)),
-      (∀ kd ∈ gs, ImDimLe kd.1 kd.2) →
-      ∀ mask : Nat, ∃ vecs : List LinVec,
-        vecs.length ≤ maskWeightedSum gs mask ∧
-        ∀ r : Fin 32, InSpan linXorMod vecs (iota (comb quadXorMod (gs.map Prod.fst) mask) r) := by
-    intro gs
-    induction gs with
-    | nil =>
-      intro _ _
-      exact ⟨[], Nat.le_refl 0, fun _ => inSpan_zero linXorMod []⟩
-    | cons kd rest ih =>
-      rcases kd with ⟨q, d⟩
-      intro hgs mask
-      obtain ⟨vHead, hlenHead, hspHead⟩ := hgs (q, d) (List.Mem.head _)
-      obtain ⟨vTail, hlenTail, hspTail⟩ := ih (fun x hx => hgs x (List.Mem.tail _ hx)) (mask / 2)
-      simp only [List.map_cons, comb, maskWeightedSum_cons]
-      by_cases hb : (mask % 2 == 1) = true
-      · rw [if_pos hb, if_pos hb]
-        refine ⟨vHead ++ vTail, by simp only [List.length_append]; omega, ?_⟩
-        intro r
-        change InSpan linXorMod (vHead ++ vTail) (vAdd (iota q r) _)
-        apply inSpan_add linXorMod
-        · exact inSpan_mono linXorMod vHead
-            (fun g hg => inSpan_mem linXorMod _ (List.mem_append_left _ hg)) (hspHead r)
-        · exact inSpan_mono linXorMod vTail
-            (fun g hg => inSpan_mem linXorMod _ (List.mem_append_right _ hg)) (hspTail r)
-      · rw [if_neg hb, if_neg hb]
-        exact ⟨vTail, by omega, hspTail⟩
-  have hwt_ge_32 : ∀ f : Fin 16, f.val > 0 → 32 ≤ maskWeightedSum gens (fMask f) := by
+  have hwt_ge_32 : ∀ f : Fin 16, f.val > 0 → 32 ≤ maskWeightedSum gens (fMask f) + allowance := by
     intro f hfpos
     obtain ⟨inv, hAB, hBA⟩ := f16Mat_invertible f hfpos
-    obtain ⟨vecs, hlen_v, hsp_v⟩ := hact_ex gens him (fMask f)
+    obtain ⟨vecs, hlen_v, hsp_v⟩ := hmask (fMask f)
     rw [show gens.map Prod.fst = gForms from rfl, hf_comb f] at hsp_v
     have h32 := invertible_mat4_imDim_32 hAB hBA vecs hsp_v
     omega
@@ -773,10 +745,11 @@ theorem weighted_plotkin_f16 (gens : List (QuadForm × Nat))
       rw [hrhs_cons]
       omega
   have hglen : gForms.length = gens.length := List.length_map _
-  have h480 : 480 ≤ sumList (fun f : Fin 16 => maskWeightedSum gens (fMask f)) (finList 16) := by
-    let g : Fin 16 → Nat := fun f => maskWeightedSum gens (fMask f)
-    change 480 ≤ sumList g (finList 16)
+  have h480 : 480 + allowance ≤ sumList (fun f : Fin 16 => (maskWeightedSum gens (fMask f) + allowance)) (finList 16) := by
+    let g : Fin 16 → Nat := fun f => maskWeightedSum gens (fMask f) + allowance
+    change 480 + allowance ≤ sumList g (finList 16)
     rw [finList16_explicit]
+    have h0 : allowance ≤ g ⟨0, by omega⟩ := Nat.le_add_left _ _
     have h1 : g ⟨1, by omega⟩ ≥ 32 := hwt_ge_32 ⟨1, by omega⟩ (show 1 > 0 by omega)
     have h2 : g ⟨2, by omega⟩ ≥ 32 := hwt_ge_32 ⟨2, by omega⟩ (show 2 > 0 by omega)
     have h3 : g ⟨3, by omega⟩ ≥ 32 := hwt_ge_32 ⟨3, by omega⟩ (show 3 > 0 by omega)
@@ -807,7 +780,46 @@ theorem weighted_plotkin_f16 (gens : List (QuadForm × Nat))
         (finList 16) := by
     dsimp [fMask, selMask]
     rw [hglen]
-  rw [hfMask_eq] at h480
+  rw [sumList_add, sumList_const, show (finList 16).length = 16 by rfl, hfMask_eq] at h480
+  rw [Nat.mul_comm allowance 16] at h480
+  omega
+
+/-- The per-generator dimensional bound is the zero-allowance case. -/
+theorem weighted_plotkin_f16 (gens : List (QuadForm × Nat))
+    (him : ∀ kd ∈ gens, ImDimLe kd.1 kd.2)
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (gens.map Prod.fst) (cOut i j)) :
+    60 ≤ sumList Prod.snd gens := by
+  have hact_ex : ∀ (gs : List (QuadForm × Nat)),
+      (∀ kd ∈ gs, ImDimLe kd.1 kd.2) →
+      ∀ mask : Nat, ∃ vecs : List LinVec,
+        vecs.length ≤ maskWeightedSum gs mask ∧
+        ∀ r : Fin 32, InSpan linXorMod vecs (iota (comb quadXorMod (gs.map Prod.fst) mask) r) := by
+    intro gs
+    induction gs with
+    | nil =>
+      intro _ _
+      exact ⟨[], Nat.le_refl 0, fun _ => inSpan_zero linXorMod []⟩
+    | cons kd rest ih =>
+      rcases kd with ⟨q, d⟩
+      intro hgs mask
+      obtain ⟨vHead, hlenHead, hspHead⟩ := hgs (q, d) (List.Mem.head _)
+      obtain ⟨vTail, hlenTail, hspTail⟩ := ih (fun x hx => hgs x (List.Mem.tail _ hx)) (mask / 2)
+      simp only [List.map_cons, comb, maskWeightedSum_cons]
+      by_cases hb : (mask % 2 == 1) = true
+      · rw [if_pos hb, if_pos hb]
+        refine ⟨vHead ++ vTail, by simp only [List.length_append]; omega, ?_⟩
+        intro r
+        change InSpan linXorMod (vHead ++ vTail) (vAdd (iota q r) _)
+        apply inSpan_add linXorMod
+        · exact inSpan_mono linXorMod vHead
+            (fun g hg => inSpan_mem linXorMod _ (List.mem_append_left _ hg)) (hspHead r)
+        · exact inSpan_mono linXorMod vTail
+            (fun g hg => inSpan_mem linXorMod _ (List.mem_append_right _ hg)) (hspTail r)
+      · rw [if_neg hb, if_neg hb]
+        exact ⟨vTail, by omega, hspTail⟩
+  have h := weighted_plotkin_f16_allowance gens 0 (by
+    intro mask
+    exact hact_ex gens him mask) hspan
   omega
 
 /-- Sublist of `cOutList` linear independence: any `NoDup` list of elements of `cOutList`
