@@ -1,0 +1,46 @@
+# Parity of the exact tagged expansion
+
+Write the ordered exact product list as wedges (w_e=u_e\wedge v_e). Choose one binary witness from ExactProducts.spans_outputs for each of the sixteen outputs. Its coefficient at product slot (e) gives a full tag (T_e\in\mathrm{Mat}_4(\mathbb F_2)). For any coefficient matrix (M) over a characteristic-two extension,
+[
+ \Omega(M)=\sum_e \langle M,T_e\rangle w_e.
+]
+The target is four copies, up to permutation, of the alternating block with off-diagonal blocks (M,M^t), so its rank is (8\operatorname{rank}(M)).
+
+A direction is a semantic binary linear vector. Equal directions use one vertex regardless of addresses or copy history. The exact nonzero wedge test excludes self-pairs and zero endpoints. Full zero coefficient tags carry no algebraic support. Physical product slots are still counted individually. For each binary (M), the effective coefficient of an unordered operand pair is the XOR of its slot coefficients. The pair disappears for an even number of selected occurrences and contributes once for an odd number. Equivalently, at each direction and for each specified neighbor direction, count neighbor occurrences modulo two. Different neighbors remain separate even when the total incident degree is even. This gives the adjacency (G_M) and the factorization \(\Omega(M)=U G_M U^t\), where (U) has the distinct direction columns.
+
+# What equality in the binary count forces
+
+Let (P) be the slot count and (D) the number of distinct directions. Fix any binary four-dimensional matrix space (S) whose nonzero matrices are invertible, for example the matrix representation of multiplication in GF(16), or any of its invertible left/right translates. A vertex of physical degree (d) occurs in at most (4+4d) of the 15 selected-slot supports: at most 8 if (d=1), at most 12 if (d=2), and at most 15 if (d\ge3). Each support has at least 32 vertices since the target has rank 32. At (D+2P=120) the totals coincide. Thus every vertex has degree one or two. At degree one its restricted tag is nonzero, and at degree two its two restricted tags are nonzero and different. Each support has exactly 32 vertices, its direction columns are independent, and its binary adjacency is nonsingular on those vertices.
+
+A pair of parallel edges would be an isolated two-vertex component. Its distinct nonzero restricted tags can be simultaneously selected by a character. Then its adjacency is zero, contradicting nonsingularity. Thus the full graph is a disjoint union of simple paths and cycles. At any nonzero binary character, each maximal active run in a path or proper cycle subset must have odd edge length, since a path with an even number of edges has an odd number of vertices and singular alternating adjacency. A fully active cycle is singular because its row sums vanish.
+
+**Every full path has odd edge length.** Number its tags from 1 at an endpoint. Inductively all odd-indexed tags up to (2j-1) equal the first tag (a). Take any character selecting positions (2j-1) and (2j). Its run through position (2j) starts at an odd index, since every earlier odd position is selected. It must therefore continue to position (2j+1). In particular (2j) cannot be terminal. The implication `a=b=1 ⇒ c=1` for three linear functionals with independent (a,b) forces (c\in\{a,b\}): it annihilates the common kernel, and its value on that affine fiber is 1. Since adjacent tags differ, (c=a). This proves the induction.
+
+# Weighted defect and the cap-440 rows
+
+Use the GF(16) rank-one specialization of attempt 93 within (S\otimes\mathrm{GF}(16)). The coefficient vector in the standard companion basis has binary-independent entries, so every nonzero restricted tag yields nonzero weight. Invertible left/right translates retain these properties. Let (G) be the weighted adjacency and let (\delta=D-\operatorname{rank}G). For binary character (f) let (J_f) be its inactive vertices and (L_f=|J_f|-\dim(\pi_{J_f}\operatorname{im}G)). Projection to (J_f) is injective on \(\ker U\) because the active direction columns form a basis. It follows that \(\dim(\ker U\cap\operatorname{im}G)\le D-32-L_f\). Multiplication by (U) on the left loses that many dimensions at most. By symmetry and \(\operatorname{im}(GU^t)\subseteq\operatorname{im}G\), the second multiplication loses at most the same amount. The target rank of eight therefore implies
+[
+ \delta - (2/15)\sum_{f\ne0} L_f \ge 56-D.
+]
+
+Defects and projection losses sum over components. A path here has full weighted rank, by repeatedly expanding at the endpoint and using the nonzero matching weights. A cycle has defect at most two for even length and at most one for odd length, by taking an even principal path. Triangles are impossible because a character can select adjacent edges and either resulting triangle pattern is singular. For a four-cycle of defect two, impose two homogeneous equations equating the selected bits of the successive two pairs of edges. At least three nonzero characters satisfy the equations, and on each the entire cycle must be inactive: a nonempty paired selection has an even run or is the full cycle. Each such character loses two dimensions there. For a six-cycle of defect two the same argument with three pairs gives at least one character with loss two.
+
+Consequently a cycle with (n) vertices contributes at most (3n/10) to \(\delta-(2/15)\sum L_f\). For (n=4) the bound is (2-12/15=1.2), for (n=6) it is (2-4/15<1.8), for odd (n\ge5) it is at most 1, and for even (n\ge8) it is at most 2. Equality requires a rank-two four-cycle. The number of paths is (D-P), and each uses at least two vertices, so the cycle budget is (2P-D). At ((P,D)=(36,48)), the upper bound is (7.2<8=56-D), a contradiction. At ((35,50)) the bound is (6=56-D). Equality forces fifteen isolated single edges and five four-cycles, and **every** four-cycle must have weighted rank two for **every** invertible left/right translate of the field space.
+
+# Excluding the remaining equality for one four-cycle
+
+A standard rank-one spectral projector of field multiplication over GF(16) has factors (x_0,y_0) whose four coordinates are each binary bases of GF(16). For the fixed companion matrix, the four Frobenius conjugates of a nonzero right eigenvector form an eigenbasis, since the eigenvalues are distinct. A binary linear dependence of its coordinates would then annihilate all four conjugates. The same argument holds for the left eigenvector, and scalar normalizations preserve basis status. Thus left/right translates give all specializations (xy^t) with (x,y) each ordered binary bases of GF(16).
+
+Write the cycle's four full tags in cyclic order (A,B,C,E), using the same full tags for all translates. For any field weights, the four-cycle is bipartite with two-by-two off-diagonal block. Its rank-two condition is equivalent to zero determinant of that block. Hence the polynomial
+[
+ F(x,y)=(x^t A y)(x^t C y)+(x^t B y)(x^t E y)
+]
+vanishes for all ordered basis pairs. Its degree in each coordinate is at most two. For any independent prefix of length (k<4), the next basis entry has (16-2^k\ge8) choices. Successive univariate interpolation from the last coordinate backwards (then through the other basis) proves (F=0) as a polynomial.
+
+Each tag is nonzero, and adjacent full tags are different, by binary saturation. A nonzero bilinear polynomial (x^t T y) is irreducible unless (T) has rank one. Indeed any nonconstant factors have total degree one each, and bihomogeneity forces one to use only (x) and one only (y). Unique factorization in GF(16)[x,y] then implies all four tags have rank one: any irreducible bilinear factor would need to match a factor from the other product, which is an adjacent tag, up to scalar. Binary nonzero matrices proportional over GF(16) are equal.
+
+Factor the four rank-one tags into their binary row and column factors. The two opposite products have identical multisets of factors on each side. If both sides are matched by the same permutation, adjacent tags would be equal. If either side has repeated factors, choose its matching permutation to agree with the other side, with the same contradiction. The only remaining possibility is a rectangle, with two independent row factors and two independent column factors, and the four possible pairings occurring around the cycle. Choose a binary invertible coefficient (M) for which all four pairings are 1. After extending the two pairs to bases this asks for an invertible 4-by-4 matrix with upper-left two-by-two block all ones. The block matrix with rows of blocks `[ones,I; I,0]` works. Every invertible (M) lies in a left translate of the field space (multiply the space on the left by (M), since it contains (I)). Saturation forbids this fully active cycle. Thus the rectangle is impossible and the equality at ((35,50)) is excluded.
+
+# Scope
+
+The frozen scalar projection supplies the cap-440 rows and the operand-cover upper caps from attempt 93. The saturation argument and the strengthened odd-path and four-cycle equality arguments above exclude all those rows mathematically. A kernel-checked integration must still connect the graph structure, extension rank/projected defects and scalar replay to the universal cost theorem.

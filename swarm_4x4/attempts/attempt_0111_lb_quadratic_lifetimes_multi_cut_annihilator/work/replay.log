@@ -1,0 +1,12 @@
+best_4x4.ir 665 R25 20 drops 28 max_width 41 max_floor 19 wide_cuts 13 no_high_read_pairs 48 positive_interval_floors 0
+best_667.ir 667 R25 15 drops 28 max_width 35 max_floor 14 wide_cuts 6 no_high_read_pairs 7 positive_interval_floors 4
+best_675.ir 675 R25 15 drops 28 max_width 35 max_floor 13 wide_cuts 6 no_high_read_pairs 3 positive_interval_floors 4
+hkkk_ilp_4x4.ir 683 R25 15 drops 28 max_width 35 max_floor 14 wide_cuts 6 no_high_read_pairs 6 positive_interval_floors 2
+baseline_4x4.ir 1316 R25 140 drops 28 max_width 35 max_floor 121 wide_cuts 6 no_high_read_pairs 3 positive_interval_floors 4
+outer_product_4x4.ir 800 R25 29 drops 28 max_width 41 max_floor 29 wide_cuts 13 no_high_read_pairs 9 positive_interval_floors 0
+basin_00_fam_outer_k_sc682_cp23_bal5_dA8_dB8.ir 682 R25 17 drops 28 max_width 41 max_floor 17 wide_cuts 13 no_high_read_pairs 78 positive_interval_floors 0
+basin_01_fam_col_hybrid_sc688_cp18_bal1_dA0_dB8.ir 688 R25 17 drops 28 max_width 35 max_floor 16 wide_cuts 6 no_high_read_pairs 2 positive_interval_floors 4
+basin_03_fam_greedy_lookahead_sc691_cp13_bal5_dA8_dB0.ir 691 R25 18 drops 28 max_width 35 max_floor 16 wide_cuts 6 no_high_read_pairs 1 positive_interval_floors 3
+basin_15_fam_morton_2x2_sc734_cp15_bal6_dA5_dB6.ir 734 R25 24 drops 25 max_width 41 max_floor 21 wide_cuts 12 no_high_read_pairs 14 positive_interval_floors 4
+sym_1_strassen.ir 769 R25 24 drops 27 max_width 42 max_floor 22 wide_cuts 12 no_high_read_pairs 19 positive_interval_floors 0
+winograd1_8401.ir 735 R25 22 drops 28 max_width 42 max_floor 21 wide_cuts 13 no_high_read_pairs 46 positive_interval_floors 0

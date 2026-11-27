@@ -18,6 +18,16 @@ SNAPSHOT    snap_0100_adeae94f_cd402534
 MEASUREMENT scripts/joint_reserve_rank_loss_benchmark.json
 STATUS      open (23 count tuples at 443)
 
+BET LB-30   Can the exact parity argument and a repeated-input bound cover all 23 tuples?
+BOTTLENECK  Attempt 103 proposed exclusions for 35 products with exactly 50 distinct operand directions and 36 products with exactly 48. They apply to 21 of the current 23 tuples if proved. The other two have one or four frequent original directions.
+MECHANISM   Complete the kernel proof of the weighted component inequality, then use repeated original directions to charge the remaining two cases.
+EXPECTED    Removing all 23 would raise the lower bound to at least 444.
+PROBE       Replay attempt 103's frontier_443.py. Test one shared read-count inequality on the two remaining rows, which have 36 and 40 essential products.
+KILL RULE   A surviving tuple keeps the 443 frontier open. A failed graph lemma retires only its proposed proof.
+OWNER       attempt/103
+SNAPSHOT    snap_0100_adeae94f_cd402534
+STATUS      open (two exceptional count tuples after conditional exclusions)
+
 BET UB-13   Can two tier-one captures share a later B[3,0] read?
 BOTTLENECK  Seven native runs tried 79,502,475 valid proposals, including repeated schedules. Exact coloring of 310 distinct fixed traces gave a best score of 665. Two changed programs reached 665 with different addition and copy costs.
 MECHANISM   Couple both tier-one copy captures with a later read in the last B[3,0] stage.

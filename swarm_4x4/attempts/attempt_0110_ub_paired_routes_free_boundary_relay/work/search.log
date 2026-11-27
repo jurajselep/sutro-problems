@@ -1,0 +1,8 @@
+progress 1000 {'priced': 697, 'verified_665': 2, 'strict_cutoff': 695, 'unresolved': 0, 'invalid_order': 130} boundary signatures 1
+progress 2000 {'priced': 1347, 'verified_665': 3, 'strict_cutoff': 1344, 'unresolved': 0, 'invalid_order': 185} boundary signatures 1
+progress 3000 {'priced': 1965, 'verified_665': 4, 'strict_cutoff': 1961, 'unresolved': 0, 'invalid_order': 211} boundary signatures 1
+progress 4000 {'priced': 2574, 'verified_665': 4, 'strict_cutoff': 2570, 'unresolved': 0, 'invalid_order': 229} boundary signatures 1
+progress 5000 {'priced': 3176, 'verified_665': 4, 'strict_cutoff': 3172, 'unresolved': 0, 'invalid_order': 237} boundary signatures 1
+progress 6000 {'priced': 3776, 'verified_665': 4, 'strict_cutoff': 3772, 'unresolved': 0, 'invalid_order': 247} boundary signatures 1
+progress 7000 {'priced': 4340, 'verified_665': 4, 'strict_cutoff': 4336, 'unresolved': 0, 'invalid_order': 249} boundary signatures 1
+final 665 {'priced': 4615, 'verified_665': 4, 'strict_cutoff': 4611, 'unresolved': 0, 'invalid_order': 250} paired boundary signatures 1
