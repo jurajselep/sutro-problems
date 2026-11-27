@@ -1,0 +1,6 @@
+'Matmul4x4.LowerBound.matmul_4x4_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.LowerBound.exact_pair_counts_of_cost_le_430' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.LowerBound.lower_bound_431_of_saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PairSaturation.exact_saturated_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PairSaturation.direction_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.FieldSpecialization.target_factored' depends on axioms: [propext, Quot.sound]

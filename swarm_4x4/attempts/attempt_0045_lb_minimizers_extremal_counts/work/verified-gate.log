@@ -1,0 +1,1 @@
+GATE_JSON: {"lb": 431, "ub": 667, "gap": 236, "ub_axioms": "[propext, Classical.choice, Quot.sound]", "lb_axioms": "[propext, Classical.choice, Quot.sound]", "axioms_ok": true}

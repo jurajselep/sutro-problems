@@ -1,0 +1,16 @@
+# Retain source, measurements and witnesses for this attempt.
+*
+!.gitignore
+!*.py
+!*.rs
+!*.cpp
+!*.lean
+!*.sh
+!REPORT.md
+!README.md
+!pairs.ir
+!control.ir
+!pairs.log
+!full.log
+!wide.log
+!gap_order.log

@@ -1,0 +1,14 @@
+# Retain source, measurements and witnesses for this attempt.
+*
+!.gitignore
+!*.py
+!*.rs
+!*.cpp
+!*.lean
+!*.sh
+!REPORT.md
+!README.md
+!*.ir
+!*.log
+!*.npz
+!*.json

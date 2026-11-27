@@ -1,0 +1,11 @@
+{
+  "attempt_id": 47,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Construct a new Rust or compiled copy-lifetime topology search around the independent outer 667. Split/coalesce or move TWO input or partial-result copies jointly, including moving the FIRST read of an input that begins high. Prune cheaply, recolor promising schedules exactly using the existing evaluator and emit a full witness if below 667. Count and time meaningful distinct schedules.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}

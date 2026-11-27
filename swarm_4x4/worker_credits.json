@@ -154,5 +154,75 @@
       "actions": ["Generalized the backward read bound to retain the number of essential products.", "Combined disjoint low- and high-rank reads and checked the 425 theorem and integer relaxation."],
       "source": "lookahead completion handoff, 2026-11-27 19:45:13 UTC, and attempt 0032 REPORT.md and SpaceTime.lean"
     }
+  ],
+  "51": [
+    {
+      "worker": "Copy accounting",
+      "role": "Copy and operand cost proof",
+      "actions": [
+        "Proved the cost of covering every exact multiplication operand while charging each pure copy and quadratic-zero ADD/SUB read."
+      ],
+      "source": "work/cost/Matmul4x4/Proofs/CopyCharge.lean and CopyChargeCounts.lean"
+    },
+    {
+      "worker": "Basis incidence",
+      "role": "Isolated inputs and proof integration",
+      "actions": [
+        "Proved that an isolated input occurs in at least four exact products. Applied the copy charge at four and nine cells and built the 433 theorem."
+      ],
+      "source": "work/basis/CleanBasis.lean, LowerBound.lean and work/basis/gate.log"
+    },
+    {
+      "worker": "Proof integrator",
+      "role": "Research hypothesis and relaxation",
+      "actions": [
+        "Proposed tracking copies of unmixed inputs separately from first ADD/SUB uses and tested the predicted improvement with CP-SAT."
+      ],
+      "source": "work/copy_probe.py and the attempt brief"
+    }
+  ],
+  "53": [
+    {
+      "worker": "Proof integrator",
+      "role": "Cross-tier lower bound",
+      "actions": [
+        "Combined the operand-mixing and nine-cell inequalities on the same trace and compiled the resulting 432 theorem."
+      ],
+      "source": "work/sources.txt and candidate/lean/Matmul4x4/LowerBound.lean"
+    },
+    {
+      "worker": "Codex #0043",
+      "role": "Operand co-residence",
+      "actions": [
+        "Supplied the four-cell operand-mixing theorem reused from attempt 43."
+      ],
+      "source": "attempt 43 REPORT.md and work/sources.txt"
+    },
+    {
+      "worker": "Codex #0045",
+      "role": "Relaxation audit",
+      "actions": [
+        "Supplied the nine-cell operand-cover inequality reused from attempt 45."
+      ],
+      "source": "attempt 45 REPORT.md and work/sources.txt"
+    }
+  ],
+  "54": [
+    {
+      "worker": "Rust schedule screening",
+      "role": "Native screening and shortlist evaluation",
+      "actions": [
+        "Ran eight Rust pricing passes on the certified 666 trace and validated the 192 shortlisted orders with the allocation LP."
+      ],
+      "source": "work/search.log and work/run/checks.jsonl"
+    },
+    {
+      "worker": "Dual screen",
+      "role": "Algorithm design",
+      "actions": [
+        "Implemented the Rust evaluator for paired block rotations and the loop that learns prices from independently evaluated orders."
+      ],
+      "source": "work/screen.rs, work/dual.py and work/campaign.py"
+    }
   ]
 }

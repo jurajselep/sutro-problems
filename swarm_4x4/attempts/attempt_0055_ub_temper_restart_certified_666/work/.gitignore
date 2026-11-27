@@ -1,0 +1,9 @@
+*
+!.gitignore
+!*.py
+!*.sh
+!*.cpp
+!*.log
+!*.ir
+!REPORT.md
+!results.json

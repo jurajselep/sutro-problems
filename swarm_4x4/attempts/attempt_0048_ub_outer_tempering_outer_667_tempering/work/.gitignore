@@ -1,0 +1,15 @@
+# Retain source, measurements and witnesses for this attempt.
+*
+!.gitignore
+!*.py
+!*.rs
+!*.cpp
+!*.lean
+!*.sh
+!REPORT.md
+!README.md
+!seed*.ir
+!candidate_666_check.log
+!winner_analysis.log
+!postwin_polish.log
+!stage_d.log

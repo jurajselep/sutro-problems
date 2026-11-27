@@ -1,0 +1,37 @@
+48-stride-0 20:21:09
+seed hint 666
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/certify.py:71: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(c, **model)
+{"certificate": "48-stride-0.npz", "replay": false, "dual_numerator": 666000000, "denominator": 1000000, "integer_lower_bound": 666}
+{"vars": 4480, "rows": 4403, "lp": 666.0, "fractional": 0}
+wall 0.44 s; peak 103128 KiB
+seed hint 666
+{"certificate": "48-stride-0.npz", "replay": true, "dual_numerator": 666000000, "denominator": 1000000, "integer_lower_bound": 666}
+40-stride-0 20:21:09
+seed hint 667
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/certify.py:71: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(c, **model)
+{"certificate": "40-stride-0.npz", "replay": false, "dual_numerator": 667000000, "denominator": 1000000, "integer_lower_bound": 667}
+{"vars": 4494, "rows": 4418, "lp": 667.0, "fractional": 0}
+wall 0.43 s; peak 103116 KiB
+seed hint 667
+{"certificate": "40-stride-0.npz", "replay": true, "dual_numerator": 667000000, "denominator": 1000000, "integer_lower_bound": 667}
+48-stride-4 20:21:10
+seed hint 666
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/certify.py:71: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(c, **model)
+{"certificate": "48-stride-4.npz", "replay": false, "dual_numerator": 665999955, "denominator": 1000000, "integer_lower_bound": 666}
+{"vars": 21434, "rows": 22568, "lp": 666.000000000005, "fractional": 0}
+wall 17.52 s; peak 211064 KiB
+seed hint 666
+{"certificate": "48-stride-4.npz", "replay": true, "dual_numerator": 665999955, "denominator": 1000000, "integer_lower_bound": 666}
+40-stride-4 20:21:28
+seed hint 667
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/certify.py:71: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(c, **model)
+{"certificate": "40-stride-4.npz", "replay": false, "dual_numerator": 666999951, "denominator": 1000000, "integer_lower_bound": 667}
+{"vars": 21714, "rows": 22868, "lp": 667.0000000000001, "fractional": 0}
+wall 19.98 s; peak 212828 KiB
+seed hint 667
+{"certificate": "40-stride-4.npz", "replay": true, "dual_numerator": 666999951, "denominator": 1000000, "integer_lower_bound": 667}
+48-stride-2 20:21:48

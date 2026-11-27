@@ -1,0 +1,6 @@
+cheap=3 score=865 E4=13 Q4=0 P=64
+  cheap final writes {1: 98, 2: 105, 3: 112} above-four quadratic reads []
+cheap=4 score=871 E4=12 Q4=1 P=64
+  cheap final writes {1: 91, 2: 98, 3: 113, 4: 112} above-four quadratic reads [(113, 'copy', 53, 4)]
+cheap=4 score=860 E4=12 Q4=1 P=64
+  cheap final writes {1: 112, 2: 91, 3: 98, 4: 110} above-four quadratic reads [(112, 'add', 53, 3)]

@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.ResidentCut
+#check List.Nodup.map
+#check List.nodup_map_iff_injective
+#check List.nodup_map_on
+#check List.length_finRange
+#check List.nodup_finRange
+#check List.nodup_filter
+#check Matmul4x4.Proofs.Algebra.finList
+#check Matmul4x4.Proofs.Pigeonhole.noDup_sublist_le
+#check Matmul4x4.Proofs.FourUse.wedges_filter_hasU_ge_4

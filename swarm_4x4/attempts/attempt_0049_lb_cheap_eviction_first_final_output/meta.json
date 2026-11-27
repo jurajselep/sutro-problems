@@ -1,0 +1,11 @@
+{
+  "attempt_id": 49,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Track the first permanently resident output and the next quadratic read above address four. Use the residency lemma from attempt 0035, then apply a specific additional cut to the surviving count rows and discharge it in Lean.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}

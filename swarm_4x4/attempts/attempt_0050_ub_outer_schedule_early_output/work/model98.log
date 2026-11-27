@@ -1,0 +1,34 @@
+satisfaction model '': (model_fingerprint: 0x6bbfeb0ddb852cc3)
+#Variables: 3'018 (2'507 primary variables)
+  - 1'777 Booleans in [0,1]
+  - 569 in [0,7]
+  - 581 in [0,146]
+  - 90 in [99,145]
+  - 1 constants in {1} 
+#kBoolAnd: 349 (#enforced: 349) (#literals: 698)
+#kBoolOr: 4 (#enforced: 4) (#literals: 4)
+#kCumulative: 7 (#intervals: 1'540, #optional: 1'540, #variable_sizes: 854)
+#kInterval: 1'630 (#enforced: 1'630)
+#kLinMax: 110 (#expressions: 353)
+#kLinear1: 880 (#enforced: 868)
+#kLinear2: 1'001 (#enforced: 933)
+#kLinear3: 90 (#enforced: 78)
+#kLinearN: 524 (#terms: 4'242)
+#kNoOverlap: 1 (#intervals: 90, #optional: 90)
+CpSolverResponse summary:
+status: UNKNOWN
+objective: 0
+best_bound: 0
+integers: 1191
+booleans: 3407
+conflicts: 34760
+branches: 159522
+propagations: 15435317
+integer_propagations: 16106002
+restarts: 74
+lp_iterations: 8
+walltime: 115.067
+usertime: 115.067
+deterministic_time: 241.469
+gap_integral: 0
+

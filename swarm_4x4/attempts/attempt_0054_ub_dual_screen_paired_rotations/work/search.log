@@ -1,0 +1,18 @@
+seed LP 666.0 rational bound 666.0
+moves=1905 duals=1 pairs=1594109 survivors=1145217 cutoff=665 best_surviving_dual=647 seconds=0.033258 pairs_per_second=47931009
+cycle=0 checks=24 min_full_LP=675.0 price_vectors_added=3
+moves=1905 duals=4 pairs=1594109 survivors=1090184 cutoff=665 best_surviving_dual=651 seconds=0.079725 pairs_per_second=19995163
+cycle=1 checks=48 min_full_LP=670.0 price_vectors_added=3
+moves=1905 duals=7 pairs=1594109 survivors=1060956 cutoff=665 best_surviving_dual=653 seconds=0.120279 pairs_per_second=13253386
+cycle=2 checks=72 min_full_LP=672.0 price_vectors_added=3
+moves=1905 duals=10 pairs=1594109 survivors=1029802 cutoff=665 best_surviving_dual=653 seconds=0.162931 pairs_per_second=9783957
+cycle=3 checks=96 min_full_LP=671.0 price_vectors_added=3
+moves=1905 duals=13 pairs=1594109 survivors=1006124 cutoff=665 best_surviving_dual=653 seconds=0.198207 pairs_per_second=8042659
+cycle=4 checks=120 min_full_LP=667.0 price_vectors_added=3
+moves=1905 duals=16 pairs=1594109 survivors=915700 cutoff=665 best_surviving_dual=655 seconds=0.256473 pairs_per_second=6215512
+cycle=5 checks=144 min_full_LP=672.0 price_vectors_added=3
+moves=1905 duals=19 pairs=1594109 survivors=891285 cutoff=665 best_surviving_dual=655 seconds=0.266564 pairs_per_second=5980220
+cycle=6 checks=168 min_full_LP=669.0 price_vectors_added=3
+moves=1905 duals=22 pairs=1594109 survivors=875916 cutoff=665 best_surviving_dual=655 seconds=0.299500 pairs_per_second=5322563
+cycle=7 checks=192 min_full_LP=668.0000000000008 price_vectors_added=3
+wall_s=11.026 independent_LPs=192

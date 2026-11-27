@@ -1,0 +1,23 @@
+# Retain source, measurements and witnesses for this attempt.
+*
+!.gitignore
+!*.py
+!*.rs
+!*.cpp
+!*.lean
+!*.sh
+!REPORT.md
+!README.md
+!basis/
+basis/*
+!basis/*.lean
+!basis/*.py
+!basis/*.log
+!cost/
+cost/*
+!cost/Matmul4x4/
+cost/Matmul4x4/*
+!cost/Matmul4x4/Proofs/
+cost/Matmul4x4/Proofs/*
+!cost/Matmul4x4/Proofs/*.lean
+!cost/audit.log

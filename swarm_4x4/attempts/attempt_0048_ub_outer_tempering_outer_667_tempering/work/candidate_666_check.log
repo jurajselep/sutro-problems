@@ -1,0 +1,4 @@
+{"evaluator_version": "1.0.0", "ir_sha256": "ee3356ccb878f9005b17f5b3c8f11fb160abe9cf62f751fc2fa66887078dac85", "max_addr": 44, "ok": true, "op_counts": {"add": 48, "copy": 24, "mul": 64}, "ops": 136, "ub_score": 666}
+Canonical score: 666
+Emitted work/UpperBound.lean with cost=666
+'Matmul4x4.UpperBound.matmul_4x4_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

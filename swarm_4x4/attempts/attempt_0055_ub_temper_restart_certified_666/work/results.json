@@ -1,0 +1,45 @@
+{
+  "seeds": {
+    "seed.ir": 666,
+    "seed-alternate.ir": 666,
+    "seed-dual.ir": 666
+  },
+  "runs": {
+    "cool": {
+      "seconds": "140.001",
+      "checked": "32971498",
+      "valid": "32971498",
+      "valid_per_second": "235509",
+      "accepted": "4007272",
+      "neutral_compounds": "677389",
+      "copies": "21..26",
+      "distinct": "666",
+      "locked_score": 666,
+      "different_arithmetic_positions": 2
+    },
+    "hot": {
+      "seconds": "140.003",
+      "checked": "30681371",
+      "valid": "30681371",
+      "valid_per_second": "219147",
+      "accepted": "2575834",
+      "neutral_compounds": "287229",
+      "copies": "17..31",
+      "distinct": "666",
+      "locked_score": 666,
+      "different_arithmetic_positions": 2
+    },
+    "pt": {
+      "seconds": "140.019",
+      "checked": "27705827",
+      "valid": "27705827",
+      "valid_per_second": "197872",
+      "swaps": "332",
+      "neutral_compounds": "267131",
+      "copies": "5..27",
+      "best": "666",
+      "locked_score": 666,
+      "different_arithmetic_positions": 0
+    }
+  }
+}

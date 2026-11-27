@@ -1,0 +1,6 @@
+seed hint 666
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/certify.py:71: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  result = linprog(c, **model)
+{"certificate": "48-stride-4.npz", "replay": false, "dual_numerator": 665999955, "denominator": 1000000, "integer_lower_bound": 666}
+{"vars": 21434, "rows": 22568, "lp": 666.000000000005, "fractional": 0}
+wall 17.52 s; peak 211064 KiB

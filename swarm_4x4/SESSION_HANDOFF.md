@@ -4,9 +4,15 @@ The latest verified interval and full worker decisions are in [the snapshot ledg
 
 Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [the progress API](http://100.98.172.40:8765/api/progress) for a compact JSON response. Both read the harness records on each request. The frontend polls every three seconds.
 
+## Rust experiments and the 666 program
+
+A resident Rust worker replies to each count query as it arrives. The 640-query adaptive benchmark measured 45.6 µs median, 273.6 µs p95, and 15.1 ms median with a new cached process for every query. The 128-query batch including copy charges at costs 429–436 took 29.5 ms end to end. The independent scanner matched the optimized counts in 732 cross-checks. [Adaptive latency](scripts/extremal_worker_benchmark.json) · [Batch throughput](scripts/extremal_joint_benchmark.json)
+
+Attempt 48 reached 666 by changing product order, addition order and copy placement on the independent 667 trace. Attempt 52 then certified optimality of 666 for that fixed arithmetic trace with a single live copy of each semantic value. The subsequent 91,358,696 native proposals tied it. The next UB search can reorder the arithmetic or use overlapping copies. [Witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir) · [Restricted certificate](attempts/attempt_0052_ub_joint_migration_all_values/REPORT.md)
+
 ## Research after snapshot 17
 
-**Verified interval on 2026-11-27: 430 ≤ optimum ≤ 667. The remaining gap is 237 read-cost units.** Snapshot `snap_0042_7bf91daf_4a5b4db6`, commit `ba9cf1b`, contains the proof and exact program.
+The preceding wave established 430 ≤ optimum ≤ 667, with a gap of 237 read-cost units. Snapshot `snap_0042_7bf91daf_4a5b4db6`, commit `ba9cf1b`, contains the proof and exact program.
 
 | Accepted lower bound | What the proof adds |
 | ---: | --- |

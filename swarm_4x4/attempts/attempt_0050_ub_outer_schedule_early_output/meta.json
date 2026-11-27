@@ -1,0 +1,11 @@
+{
+  "attempt_id": 50,
+  "lane": "ub_outer_schedule",
+  "slug": "early_output",
+  "task": "Search the late competing final-k products from the independent 667 outer IR in attempt 0040. Optimize a concrete multi-output window jointly: tree association, product order and copy placement. Try a beam or Rust incremental enumerator if exact joint modeling stalls. Re-score every contender with the canonical verifier, submit a concrete program if below 667.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}

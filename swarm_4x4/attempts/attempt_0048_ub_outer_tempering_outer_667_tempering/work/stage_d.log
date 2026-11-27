@@ -1,0 +1,3 @@
+seed cost=667 ops=137 copies=25
+distinct cost=667 copies=25 time=0.000688593
+DONE seconds=160.001 checked=12520567 valid=12520567 valid_per_second=78253.1 accepted=1046202 neutral_compounds=116967 copies=18..30 distinct=667

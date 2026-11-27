@@ -1,0 +1,6 @@
+RESULT       The private locked Lean gate returns a universal lower bound of 433 and upper bound of 667. The attempt started from 430 and integrates the intervening nine-cell and mixing results from attempt 53, which proves 432.
+CHANGE       A basis direction that has supplied no quadratic-zero ADD/SUB operand remains isolated under copies. Its four or more essential products force slack in any operand list covering the exact products. A scan charges each cheap copy separately from ADD/SUB reads. Applying both inequalities at the four- and nine-cell thresholds excludes total cost 432.
+CHECKS       work/basis/gate.log records the locked signature, [433,667], gap 234, and exactly propext, Classical.choice and Quot.sound. work/basis/num.py independently minimizes the reduced integer constraints and returns 433 with the two new thresholds.
+DID NOT WORK A complete numerical check across four thresholds still admits aggregate counts of cost 433. The numerical assignment gives no executable witness.
+RISKS        The gate certifies only the presented lower-bound theorem. An improved theorem or a lower-cost IR could narrow the gap.
+NEXT LEVER   Examine which cheap COPY or ADD/SUB consumes the last available occurrence in a projected 433-cost trace, keeping tier-specific address and lifetime constraints.

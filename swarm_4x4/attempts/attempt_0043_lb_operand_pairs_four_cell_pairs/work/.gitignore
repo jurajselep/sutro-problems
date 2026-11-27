@@ -1,0 +1,13 @@
+# Retain source, measurements and witnesses for this attempt.
+*
+!.gitignore
+!*.py
+!*.rs
+!*.cpp
+!*.lean
+!*.sh
+!REPORT.md
+!README.md
+!incumbent_transitions.csv
+!rows*.txt
+!gate.log

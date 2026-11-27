@@ -1,0 +1,8 @@
+{
+  "attempt_id": 52,
+  "lane": "ub_joint_migration",
+  "slug": "all_values",
+  "task": "Optimize tier migrations for all input and partial sums jointly on the 666 trace. Exact lower bound per fixed trace; verify and emit any strictly cheaper IR.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:19:37Z"
+}

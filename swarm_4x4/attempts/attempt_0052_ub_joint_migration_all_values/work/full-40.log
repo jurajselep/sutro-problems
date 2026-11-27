@@ -1,0 +1,6 @@
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/full_gaps.py:102: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+LP 665.0 fractional tier assignments 0
+{"vars": 55790, "rows": 32239, "replay": false, "dual_numerator": 664999207, "denominator": 1000000, "integer_lower_bound": 665}
+wall 3.46 s; peak 154776 KiB
+{"vars": 55790, "rows": 32239, "replay": true, "dual_numerator": 664999207, "denominator": 1000000, "integer_lower_bound": 665}

@@ -1,0 +1,12 @@
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/boundaries.py:122: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+LP 666.0 fractional tier assignments 0
+{"vars": 57134, "rows": 33679, "replay": false, "dual_numerator": 665999629, "denominator": 1000000, "integer_lower_bound": 666}
+wall 3.79 s; peak 161160 KiB
+{"vars": 57134, "rows": 33679, "replay": true, "dual_numerator": 665999629, "denominator": 1000000, "integer_lower_bound": 666}
+/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0052_ub_joint_migration_all_values/work/boundaries.py:122: OptimizeWarning: Unrecognized options detected: {'threads': 1}. These will be passed to HiGHS verbatim.
+  res = linprog(
+LP 667.0 fractional tier assignments 0
+{"vars": 57358, "rows": 33807, "replay": false, "dual_numerator": 666998934, "denominator": 1000000, "integer_lower_bound": 667}
+wall 3.76 s; peak 163424 KiB
+{"vars": 57358, "rows": 33807, "replay": true, "dual_numerator": 666998934, "denominator": 1000000, "integer_lower_bound": 667}

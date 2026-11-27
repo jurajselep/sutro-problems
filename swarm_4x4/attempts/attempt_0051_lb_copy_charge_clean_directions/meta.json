@@ -1,0 +1,8 @@
+{
+  "attempt_id": 51,
+  "lane": "lb_copy_charge",
+  "slug": "clean_directions",
+  "task": "Separate pure-linear COPY events from add/sub source reads. An original basis direction that has never supplied an add/sub as a pure quadratic-zero operand stays isolated even across copies. Count these frequent directions and combine them with the number of copies needed for the four-cell cover. Derive and prove a stronger universal bound from the 430 snapshot.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:16:29Z"
+}

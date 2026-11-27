@@ -1,0 +1,12 @@
+Matmul4x4/LowerBound.lean:27:5: warning: Variable name `hcut3` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hcut3
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Matmul4x4/LowerBound.lean:30:5: warning: Variable name `hmix` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hmix
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
