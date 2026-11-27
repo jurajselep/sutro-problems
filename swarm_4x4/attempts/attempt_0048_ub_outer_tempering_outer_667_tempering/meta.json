@@ -1,0 +1,11 @@
+{
+  "attempt_id": 48,
+  "lane": "ub_outer_tempering",
+  "slug": "outer_667_tempering",
+  "task": "Apply a native physical-IR local search to the independent 667 outer-product seed from attempt 0040. Previous billion-step experiments predate this seed. Reuse or extend the C++ physical search from attempts 0007/0009/0015 or write a Rust mutation engine. Check compatibility with the longer trace, allow variable copies, inject neutral multi-step moves and run several distinct seeds. Record measured schedules/second and exact, independently scoreable IR for the best distinct program. Goal 666 or less.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}
