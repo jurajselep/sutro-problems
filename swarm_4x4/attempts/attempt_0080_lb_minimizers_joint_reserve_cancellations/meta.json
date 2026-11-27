@@ -1,0 +1,9 @@
+{
+  "attempt_id": 80,
+  "lane": "lb_minimizers",
+  "slug": "joint_reserve_cancellations",
+  "task": "Combine the verified nine-cell exit-or-spill lemma from #72 with the cancellation and operand-cover estimates from #73, testing their simultaneous relaxation and Lean theorem at 439.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:53:12Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
