@@ -164,13 +164,19 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
 
 
 def set_activity(folder: Path, stage: str, detail: str, workers: list[str] | None = None) -> None:
-    activity_path = folder / "activity.json"
-    if workers is None:
-        workers = json.loads(activity_path.read_text()).get("workers", []) if activity_path.exists() else []
-    with tempfile.NamedTemporaryFile(mode="w", dir=folder, delete=False) as tmp:
-        json.dump({"updated_at": utc_now(), "stage": stage, "detail": detail, "workers": workers}, tmp)
-        tmp.write("\n")
-    os.replace(tmp.name, activity_path)
+    with (folder / "meta.json").open() as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        activity_path = folder / "activity.json"
+        previous = json.loads(activity_path.read_text()) if activity_path.exists() else {}
+        assigned = list(dict.fromkeys(previous.get("workers", []) + (workers or [])))
+        events = previous.get("events", [])
+        timestamp = utc_now()
+        events.append({"at": timestamp, "stage": stage, "workers": workers or [], "action": detail})
+        with tempfile.NamedTemporaryFile(mode="w", dir=folder, delete=False) as tmp:
+            json.dump({"updated_at": timestamp, "stage": stage, "detail": detail,
+                       "workers": assigned, "events": events}, tmp)
+            tmp.write("\n")
+        os.replace(tmp.name, activity_path)
 
 
 def cmd_run_lane(args: argparse.Namespace) -> int:

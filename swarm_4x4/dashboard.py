@@ -228,7 +228,44 @@ def parse_bets(md_text: str) -> dict[str, Any]:
     return {"bets": bets, "closed": closed}
 
 
+REPORT_FIELDS = {"RESULT": "result", "CHANGE": "change", "CHECKS": "checks", "DID NOT WORK": "obstacle",
+                 "RISKS": "risks", "NEXT LEVER": "next_lever"}
+
+
+def report_fields(report: str) -> dict[str, str]:
+    fields = {key: "" for key in REPORT_FIELDS.values()}
+    sections = re.split(r"^(RESULT|CHANGE|CHECKS|DID NOT WORK|RISKS|NEXT LEVER)\b[ \t:]*", report, flags=re.M)
+    for label, body in zip(sections[1::2], sections[2::2]):
+        fields[REPORT_FIELDS[label]] = body.strip()
+    return fields
+
+
+def attempt_contributors(meta: dict, activity: dict, credits: list[dict], summary: dict) -> list[dict]:
+    participants = {c["worker"]: dict(c, actions=list(c["actions"])) for c in credits}
+    reported = activity.get("workers", [])
+    role = meta.get("role") or meta.get("lane", "").replace("_", " ")
+    for name in reported:
+        if any(name == c["role"] for c in credits):
+            continue  # Some older activity records identified the worker by role.
+        if name not in participants:
+            display = f"Codex #{meta['attempt_id']:04d}" if name in ("Codex worker", meta.get("role")) else name
+            participants[name] = {"worker": display, "role": role, "actions": [], "source": "Harness assignment"}
+    for event in activity.get("events", []):
+        # An explicit update by a sole participant is attributable to that person.
+        names = event.get("workers", [])
+        if len(names) == 1 and names[0] in participants and event["stage"] == "WORKING" and event["action"] != meta.get("task"):
+            participants[names[0]]["actions"].append(event["action"])
+    if len(participants) == 1 and summary["change"]:
+        person = next(iter(participants.values()))
+        if not person["actions"]:
+            person["actions"].append(summary["change"])
+            person["source"] = "Worker report and harness assignment"
+    return list(participants.values()) or [{"worker": "Identity unrecorded", "role": role, "actions": [],
+                                          "source": "Attempt metadata records the lane only"}]
+
+
 def parse_attempts_and_folders() -> list[dict[str, Any]]:
+    credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
     log_text = read_text_safe(SWARM_DIR / "ATTEMPTS.log")
     log_by_aid: dict[int, list[dict[str, Any]]] = {}
     for ln in log_text.splitlines():
@@ -266,18 +303,42 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
             activity = json.loads(activity_path.read_text()) if activity_path.is_file() else {}
             updated = activity.get("updated_at") or meta.get("created_at")
             stage = activity.get("stage", "PREPARED")
-            worker_report = report_txt or (read_text_safe(folder / "work" / "REPORT.md") if stage == "WORKING" else "")
-            if stage == "WORKING" and worker_report:
-                mtime = (folder / "work" / "REPORT.md")
-                if mtime.is_file():
-                    updated = dt.datetime.fromtimestamp(mtime.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-            fields = dict(re.findall(r"^(RESULT|DID NOT WORK|NEXT LEVER)\b[: \t]+([^\n]*)", worker_report, re.MULTILINE))
+            worker_report = report_txt or read_text_safe(folder / "work" / "REPORT.md")
+            if stage == "WORKING":
+                for path in (folder / "worker.log", folder / "work" / "REPORT.md"):
+                    try:
+                        stamp = dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    except FileNotFoundError:
+                        continue
+                    updated = max(updated or "", stamp)
+            fields = report_fields(worker_report)
+            participants = attempt_contributors(meta, activity, credits.get(str(aid), []), fields)
+            events = [{"at": meta.get("created_at"), "action": "Harness prepared the attempt workspace."}]
+            if activity.get("events"):
+                events.extend(activity["events"])
+            elif activity.get("detail"):
+                events.append({"at": activity.get("updated_at"), "action": activity["detail"]})
+            for entry in logs:
+                scores = f" (control {entry['ctrl']}, candidate {entry['cand']})" if entry.get("ctrl") and entry.get("cand") else ""
+                events.append({"at": entry["ts"], "action": f"Harness recorded {entry.get('decision', 'evaluation')}{scores}."})
+            work_files = []
+            for artifact in sorted((folder / "work").glob("*")):
+                if artifact.is_symlink() or artifact.name.startswith(".") or not artifact.is_file():
+                    continue
+                work_files.append(artifact.name)
+                if meta.get("team_run") and artifact.suffix in (".lean", ".py", ".cpp", ".ir", ".jsonl", ".csv"):
+                    try:
+                        stamp = dt.datetime.fromtimestamp(artifact.stat().st_mtime, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+                    except FileNotFoundError:
+                        continue
+                    if stamp >= meta.get("created_at", ""):
+                        events.append({"at": stamp, "action": f"Workspace updated work/{artifact.name}."})
+            events.sort(key=lambda e: e.get("at") or "")
             if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
                 dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
             ).total_seconds() > 900:
                 stage = "STALE"
             decision = latest.get("decision") or (stage if stage in ("EVALUATING", "BLOCKED") or not report_txt else "PENDING_EVAL")
-            work_files = sorted([p.name for p in (folder / "work").glob("*") if p.is_file()][:12]) if (folder / "work").exists() else []
             attempts_out.append({
                 "attempt_id": aid,
                 "folder": folder.name,
@@ -291,11 +352,14 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "decision": decision,
                 "updated_at": latest.get("ts") or updated,
                 "activity": latest.get("note") or latest.get("reason") or (
-                    f"Worker report: {fields['RESULT']}" if stage == "WORKING" and "RESULT" in fields
+                    f"Worker report: {fields['result']}" if stage == "WORKING" and fields["result"]
                     else activity.get("detail", "")
                 ),
-                "obstacle": fields.get("DID NOT WORK", ""),
-                "next_lever": fields.get("NEXT LEVER", ""),
+                "obstacle": fields["obstacle"],
+                "next_lever": fields["next_lever"],
+                "work_summary": fields,
+                "contributors": participants,
+                "events": events,
                 "workers": activity.get("workers", []),
                 "task": meta.get("task", ""),
                 "ctrl": latest.get("ctrl", "—"),
@@ -303,7 +367,7 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "snapshot": latest.get("snapshot", ""),
                 "bounds": latest.get("bounds", ""),
                 "note": latest.get("note", latest.get("reason", meta.get("task", ""))),
-                "report": report_txt,
+                "report": worker_report,
                 "work_files": work_files,
                 "eval_history_count": len(logs),
             })
@@ -471,18 +535,25 @@ HTML_TEMPLATE = r"""<!doctype html>
   <title>Sutro 4×4 Matmul — Agent Swarm Auto-Research Dashboard</title>
   <style>
     :root {
-      --ink: #10223c;
-      --ink-2: #2d3f58;
-      --paper: #f6f2e9;
-      --paper-2: #fffaf1;
-      --card: rgba(255, 255, 255, 0.80);
-      --blue: #155f77;
-      --orange: #b63e1e;
-      --gold: #c98a18;
-      --green: #16735f;
-      --purple: #5b3e82;
-      --line: rgba(16, 34, 60, 0.15);
-      --muted: #58677a;
+      color-scheme: dark;
+      --paper: #08090a;
+      --paper-2: #181b1d;
+      --card: #111315;
+      --inset: #0b0d0e;
+      --ink: #f1f3f4;
+      --ink-2: #c7ccd1;
+      --muted: #a4abb2;
+      --line: #32363a;
+      --control-edge: #636a70;
+      --blue: #8acbea;
+      --orange: #ffab82;
+      --gold: #eec875;
+      --green: #7cdeb0;
+      --purple: #cab2fd;
+      --blue-bg: #172a34;
+      --green-bg: #162d23;
+      --orange-bg: #36241c;
+      --gold-bg: #312a1d;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       --serif: Georgia, "Times New Roman", serif;
       --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -492,36 +563,34 @@ HTML_TEMPLATE = r"""<!doctype html>
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(circle at 86% 3%, rgba(182, 62, 30, 0.13), transparent 32rem),
-        radial-gradient(circle at 8% 24%, rgba(21, 95, 119, 0.11), transparent 36rem),
-        var(--paper);
+      background: var(--paper);
       font: 16px/1.6 var(--sans);
     }
     code, pre, .mono { font-family: var(--mono); }
-    code { padding: .1em .35em; border-radius: 5px; background: rgba(21,95,119,.09); font-size: .9em; }
+    code { padding: .1em .35em; border-radius: 5px; background: var(--paper-2); color: var(--ink); font-size: .9em; }
     a { color: var(--blue); text-decoration-thickness: 1px; text-underline-offset: 3px; }
     a:hover { color: var(--orange); }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
     .wrap { width: min(1280px, calc(100% - 36px)); margin: 0 auto; }
 
     /* Top bar */
     .topbar {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(12px);
-      background: rgba(246, 242, 233, 0.90);
+      background: rgb(8 9 10 / 95%);
       border-bottom: 1px solid var(--line);
       padding: 11px 0;
     }
     .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .brand { font: 700 12px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(22,115,95,.18); display: inline-block; }
-    .live-dot.static { background: var(--gold); box-shadow: 0 0 0 4px rgba(201,138,24,.18); }
+    .live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-bg); display: inline-block; }
+    .live-dot.static { background: var(--gold); box-shadow: 0 0 0 4px var(--gold-bg); }
     nav { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
     nav a { color: var(--ink-2); font: 600 12.5px var(--mono); text-decoration: none; }
     nav a:hover { color: var(--orange); }
     .btn-sm {
-      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line);
-      background: white; color: var(--ink); font: 700 11px var(--mono);
+      padding: 5px 11px; border-radius: 999px; border: 1px solid var(--control-edge);
+      background: var(--paper-2); color: var(--ink); font: 700 11px var(--mono);
       cursor: pointer; text-transform: uppercase; letter-spacing: .06em;
     }
     .btn-sm:hover { border-color: var(--blue); color: var(--blue); }
@@ -537,7 +606,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     @media (max-width: 980px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi {
       padding: 20px; border: 1px solid var(--line); border-radius: 18px;
-      background: var(--card); box-shadow: 0 12px 34px rgba(16,34,60,.05);
+      background: var(--card);
     }
     .kpi.lb-card { border-top: 4px solid var(--green); }
     .kpi.ub-card { border-top: 4px solid var(--orange); }
@@ -548,27 +617,27 @@ HTML_TEMPLATE = r"""<!doctype html>
 
     /* Interval Ruler */
     .ruler-box {
-      padding: 24px 26px; border-radius: 20px; background: var(--ink); color: #fffaf1;
-      margin-bottom: 34px; box-shadow: 0 18px 46px rgba(16,34,60,.14);
+      padding: 24px 26px; border-radius: 20px; background: var(--card); color: var(--ink);
+      margin-bottom: 34px; border: 1px solid var(--line);
     }
     .ruler-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
-    .ruler-head h3 { margin: 0; font: 700 20px var(--serif); color: #fffaf1; }
+    .ruler-head h3 { margin: 0; font: 700 20px var(--serif); color: var(--ink); }
     .ruler-track {
       position: relative; height: 38px; border-radius: 10px;
-      background: rgba(255,255,255,.09); overflow: hidden; border: 1px solid rgba(255,255,255,.18);
+      background: var(--inset); overflow: hidden; border: 1px solid var(--line);
     }
-    .zone-lb { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(22,115,95,.65), rgba(30,158,130,.88)); }
+    .zone-lb { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #18432f, #286448); }
     .zone-gap {
       position: absolute; top: 0; bottom: 0;
-      background: repeating-linear-gradient(-45deg, rgba(255,189,141,.18), rgba(255,189,141,.18) 8px, rgba(255,255,255,.05) 8px, rgba(255,255,255,.05) 16px);
-      border-left: 3px solid #5fe3c3; border-right: 3px solid #ff9c73;
+      background: repeating-linear-gradient(-45deg, #33383d 0 8px, #212529 8px 16px);
+      border-left: 3px solid var(--green); border-right: 3px solid var(--orange);
     }
-    .zone-elim { position: absolute; top: 0; bottom: 0; right: 0; background: rgba(182,62,30,.34); }
-    .ruler-ticks { position: relative; height: 30px; margin-top: 8px; font: 600 11px var(--mono); color: rgba(255,255,255,.76); }
+    .zone-elim { position: absolute; top: 0; bottom: 0; right: 0; background: #583723; }
+    .ruler-ticks { position: relative; height: 30px; margin-top: 8px; font: 600 11px var(--mono); color: var(--ink-2); }
     .tick { position: absolute; transform: translateX(-50%); white-space: nowrap; }
 
     /* Sections */
-    section { padding: 38px 0; border-top: 1px solid var(--line); }
+    section { scroll-margin-top: 64px; padding: 38px 0; border-top: 1px solid var(--line); }
     h2 { margin: 0 0 8px; font: 700 clamp(24px, 3vw, 36px)/1.12 var(--serif); letter-spacing: -.03em; }
     .sec-lead { margin: 0 0 22px; color: var(--muted); max-width: 860px; }
 
@@ -579,7 +648,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .panel {
       min-width: 0; overflow-wrap: anywhere;
       padding: 22px; border: 1px solid var(--line); border-radius: 18px;
-      background: var(--card); box-shadow: 0 8px 26px rgba(16,34,60,.035);
+      background: var(--card);
     }
     .panel h3 { margin: 0 0 12px; font: 700 19px/1.25 var(--serif); }
 
@@ -588,39 +657,40 @@ HTML_TEMPLATE = r"""<!doctype html>
       display: inline-block; padding: 3px 8px; border-radius: 999px;
       font: 700 10.5px/1.2 var(--mono); letter-spacing: .05em; text-transform: uppercase;
     }
-    .badge.keep, .badge.kept, .badge.pass { color: #0c5c4b; background: rgba(22,115,95,.15); }
-    .badge.funded, .badge.live { color: #124e63; background: rgba(21,95,119,.14); }
-    .badge.reject, .badge.killed { color: #962f14; background: rgba(182,62,30,.14); }
-    .badge.pending { color: #7d5600; background: rgba(201,138,24,.18); }
-    .badge.lb { color: #0c5c4b; background: rgba(22,115,95,.13); border: 1px solid rgba(22,115,95,.3); }
-    .badge.ub { color: #962f14; background: rgba(182,62,30,.12); border: 1px solid rgba(182,62,30,.3); }
+    .badge.keep, .badge.kept, .badge.pass { color: var(--green); background: var(--green-bg); }
+    .badge.funded, .badge.live { color: var(--blue); background: var(--blue-bg); }
+    .badge.reject, .badge.killed { color: var(--orange); background: var(--orange-bg); }
+    .badge.pending { color: var(--gold); background: var(--gold-bg); }
+    .badge.lb { color: var(--green); background: var(--green-bg); border: 1px solid #376149; }
+    .badge.ub { color: var(--orange); background: var(--orange-bg); border: 1px solid #674737; }
 
     /* Tables */
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.68); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-    th { background: rgba(16,34,60,.045); color: var(--muted); font: 700 10.5px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    th { background: var(--paper-2); color: var(--muted); font: 700 10.5px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
     tr:last-child td { border-bottom: 0; }
     td.num, th.num { text-align: right; white-space: nowrap; }
-    tr.row-keep td { background: rgba(22,115,95,.065); }
+    tr.row-keep td { background: #142219; }
     tr.clickable { cursor: pointer; }
-    tr.clickable:hover td { background: rgba(21,95,119,.06); }
+    tr.clickable:hover td { background: #1c2830; }
 
     /* Filter Pills */
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .pill-btn {
-      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line);
-      background: rgba(255,255,255,.7); color: var(--ink-2); font: 700 11.5px var(--mono);
+      padding: 6px 13px; border-radius: 999px; border: 1px solid var(--control-edge);
+      background: var(--paper-2); color: var(--ink-2); font: 700 11.5px var(--mono);
       cursor: pointer;
     }
-    .pill-btn.active { background: var(--ink); color: #fffaf1; border-color: var(--ink); }
+    .pill-btn:hover { color: var(--ink); border-color: var(--blue); }
+    .pill-btn.active { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
 
     /* Bet Cards */
     .bets-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     @media (max-width: 920px) { .bets-grid { grid-template-columns: 1fr; } }
     .bet-card {
       padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px;
-      background: rgba(255,255,255,.82); display: flex; flex-direction: column; gap: 8px;
+      background: var(--card); display: flex; flex-direction: column; gap: 8px;
     }
     .bet-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .bet-card h4 { margin: 2px 0; font: 700 16.5px/1.3 var(--serif); }
@@ -640,7 +710,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
     .checklist-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     @media (max-width: 980px) { .checklist-grid { grid-template-columns: repeat(2, 1fr); } }
-    .chk-box { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.7); }
+    .chk-box { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper-2); }
     .chk-box h4 { margin: 0 0 8px; font: 700 12px var(--mono); text-transform: uppercase; color: var(--orange); }
     .chk-item { font-size: 12.5px; margin: 5px 0; color: var(--ink-2); }
     .chk-item::before { content: "✓ "; color: var(--green); font-weight: 800; }
@@ -649,7 +719,7 @@ HTML_TEMPLATE = r"""<!doctype html>
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
     pre.code-view {
-      margin: 0; padding: 16px; border-radius: 13px; background: #101d2f; color: #e8eef7;
+      margin: 0; padding: 16px; border-radius: 13px; background: var(--inset); color: var(--ink-2);
       font: 12.5px/1.55 var(--mono); overflow-x: auto; max-height: 540px;
     }
     .ir-grid { max-height: 480px; overflow-y: auto; }
@@ -657,13 +727,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       display: inline-block; min-width: 24px; text-align: center; padding: 1px 6px;
       border-radius: 5px; font: 700 11px var(--mono);
     }
-    .t1 { background: #d4f4e8; color: #09523c; }
-    .t2 { background: #dceefb; color: #0f4c75; }
-    .t3 { background: #e8e6fb; color: #392f75; }
-    .t4 { background: #fef0d5; color: #7a4f08; }
-    .t5 { background: #fde2d2; color: #8c310d; }
-    .t6 { background: #f9d0d0; color: #821c1c; }
-    .t7 { background: #7f1d1d; color: #ffffff; }
+    ::selection { background: #345966; color: var(--ink); }
+    .t1 { background: var(--green-bg); color: var(--green); }
+    .t2 { background: var(--blue-bg); color: var(--blue); }
+    .t3 { background: #292338; color: var(--purple); }
+    .t4 { background: var(--gold-bg); color: var(--gold); }
+    .t5 { background: var(--orange-bg); color: var(--orange); }
+    .t6 { background: #351f26; color: #f6aaba; }
+    .t7 { background: #362133; color: #ecb5de; }
 
     footer { padding: 36px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
     @media (max-width: 600px) {
@@ -671,6 +742,34 @@ HTML_TEMPLATE = r"""<!doctype html>
       .arch-flow, .checklist-grid, .bets-grid { grid-template-columns: minmax(0, 1fr); }
       .bet-card, .arch-node, .chk-box { overflow-wrap: anywhere; min-width: 0; }
       .brand { flex-wrap: wrap; }
+    }
+    .attempt-contrib-search { display:grid; gap:.3rem; margin-bottom:1rem; max-width:28rem; }
+    .attempt-contrib-search label { font-weight:650; }
+    .attempt-contrib-search input { width:100%; border:1px solid var(--line); border-radius:6px; background:var(--paper-2); color:var(--ink); padding:.5rem .65rem; font:inherit; }
+    .attempt-contrib-count,.attempt-contrib-secondary { font-size:.85rem; color:var(--muted); }
+    .attempt-contrib-item { border-top:1px solid var(--line); scroll-margin-top:6rem; min-width:0; }
+    .attempt-contrib-toggle { width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto; align-items:start; gap:.5rem 1rem; padding:.85rem .5rem; border:0; color:var(--ink); background:transparent; font:inherit; text-align:left; cursor:pointer; }
+    .attempt-contrib-toggle:hover,.attempt-contrib-toggle[aria-expanded="true"] { background:var(--paper-2); }
+    .attempt-contrib-toggle span,.attempt-contrib-team td { overflow-wrap:anywhere; }
+    .attempt-contrib-toggle small,.attempt-contrib-summary { display:block; margin-top:.2rem; }
+    .attempt-contrib-score { text-align:right; }
+    .attempt-contrib-panel { border-left:2px solid var(--blue); margin:.25rem .5rem 1.25rem; padding:0 1rem; overflow-wrap:anywhere; }
+    .attempt-contrib-panel h4 { margin:1rem 0 .3rem; }
+    .attempt-contrib-panel ul,.attempt-contrib-panel ol { padding-left:1.25rem; margin:.3rem 0 .7rem; }
+    .attempt-contrib-panel p,.attempt-contrib-panel dl { margin:.3rem 0; }
+    .attempt-contrib-panel dt { font-weight:650; margin-top:.6rem; }
+    .attempt-contrib-panel dd { margin:0; white-space:pre-wrap; }
+    .attempt-contrib-panel pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:.8rem; }
+    .attempt-contrib-meta { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin-top:1rem; }
+    @media (max-width:700px) {
+      .attempt-contrib-toggle { grid-template-columns:minmax(0,1fr) auto; }
+      .attempt-contrib-toggle > :nth-child(2) { grid-row:2; grid-column:1/-1; }
+      .attempt-contrib-team thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+      .attempt-contrib-team, .attempt-contrib-team tbody, .attempt-contrib-team tr { display:block; }
+      .attempt-contrib-team tr { border-bottom:1px solid var(--line); padding:.5rem; }
+      .attempt-contrib-team td { display:grid; grid-template-columns:6.2rem minmax(0,1fr); gap:.5rem; padding:.25rem; border:0; }
+      .attempt-contrib-team td::before { content:attr(data-label); font-size:.8rem; color:var(--muted); }
+      .attempt-contrib-item { scroll-margin-top:1rem; }
     }
   </style>
 </head>
@@ -737,7 +836,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       <div class="ruler-box">
         <div class="ruler-head">
           <h3>Certified read cost and the naive baseline</h3>
-          <span class="mono" style="font-size:12.5px;color:#ffbd8d" id="ruler-caption"></span>
+          <span class="mono" style="font-size:12.5px;color:var(--ink-2)" id="ruler-caption"></span>
         </div>
         <div class="ruler-track" id="ruler-track"></div>
         <div class="ruler-ticks" id="ruler-ticks"></div>
@@ -759,6 +858,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       <h2>Team progress</h2>
       <p class="sec-lead" id="team-summary"></p>
       <div class="table-wrap" id="team-table"></div>
+      <p><a href="#attempts">Browse work from every attempt</a></p>
       <h3>Biggest open questions</h3>
       <ol id="blocker-list"></ol>
       <a href="/api/progress">Progress API (JSON)</a>
@@ -853,15 +953,20 @@ HTML_TEMPLATE = r"""<!doctype html>
     </section>
 
     <section id="attempts">
-      <h2>Worker Attempt Ledger (<code>ATTEMPTS.log</code>) &amp; <code>REPORT.md</code> Inspector</h2>
-      <p class="sec-lead">Click any attempt row to expand the worker's structured <code>REPORT.md</code> (<code>RESULT</code>, <code>CHANGE</code>, <code>CHECKS</code>, <code>DID NOT WORK</code>, <code>RISKS</code>, <code>NEXT LEVER</code>) and solver artifacts.</p>
-      <div class="filters">
+      <h2>Attempt history</h2>
+      <div class="attempt-contrib-search">
+        <label for="attempt-query">Find a worker, role or lane</label>
+        <input id="attempt-query" type="search" list="attempt-options" autocomplete="off" oninput="renderAttempts(STATE)">
+        <datalist id="attempt-options"></datalist>
+      </div>
+      <div class="filters" id="attempt-filters">
         <button class="pill-btn active" onclick="setAttemptFilter('ALL', this)">All Attempts</button>
         <button class="pill-btn" onclick="setAttemptFilter('KEEP', this)">Kept Only</button>
         <button class="pill-btn" onclick="setAttemptFilter('LB', this)">LB Attempts</button>
         <button class="pill-btn" onclick="setAttemptFilter('UB', this)">UB Attempts</button>
       </div>
-      <div class="table-wrap" id="attempts-table"></div>
+      <p class="attempt-contrib-count" id="attempt-count" role="status"></p>
+      <div id="attempts-table"></div>
     </section>
 
     <section id="snapshots">
@@ -973,8 +1078,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       const marks = [
         {v: 0, lbl: '0'},
         {v: 187, lbl: '187'},
-        {v: S.lb, lbl: `LB=${S.lb}`, hi: '#5fe3c3'},
-        {v: S.ub, lbl: `UB=${S.ub}`, hi: '#ff9c73'},
+        {v: S.lb, lbl: `LB=${S.lb}`, hi: 'var(--green)'},
+        {v: S.ub, lbl: `UB=${S.ub}`, hi: 'var(--orange)'},
         {v: maxScale, lbl: String(maxScale)}
       ];
       document.getElementById('ruler-ticks').innerHTML = marks.map(m => {
@@ -987,11 +1092,18 @@ HTML_TEMPLATE = r"""<!doctype html>
       renderConvergenceChart(S);
       const roles = S.progress.roles;
       document.getElementById('team-summary').textContent = `${roles.filter(r => r.side === 'lower').length} lower-bound roles · ${roles.filter(r => r.side === 'upper').length} upper-bound roles · ${S.progress.working_lanes} working · ${S.progress.verification_queue} awaiting verification · Parallel worker limit ${S.progress.team_parallelism}`;
-      document.getElementById('team-table').innerHTML = `<table><thead><tr><th>Role</th><th>Attempt</th><th>Status</th><th>Latest result or task</th><th>Worker's reported obstacle</th></tr></thead>
-        <tbody>${roles.map(r => `<tr><td><strong>${esc(r.role)}</strong></td><td>${r.attempt_id ? '#' + Number(r.attempt_id) : '—'}</td><td>${esc(r.status)}</td>
-        <td>${esc(r.activity || r.task)}</td><td>${esc(r.obstacle || '—')}</td></tr>`).join('')}</tbody></table>`;
-      document.getElementById('blocker-list').innerHTML = S.progress.blockers.map(b =>
-        `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)}</p></li>`).join('');
+      const byId = new Map(S.attempts.map(a => [a.attempt_id, a]));
+      const teamRows = roles.map(r => {
+        const a = byId.get(r.attempt_id);
+        const people = a ? researcherNames(a).join(', ') : '';
+        return `<tr><td data-label="Role"><span><strong>${esc(r.role)}</strong><br><small>${esc(people || r.lane)}</small></span></td>
+          <td data-label="Attempt">${r.attempt_id ? attemptLink(r.attempt_id, 'team-attempt') : '—'}</td>
+          <td data-label="Status"><span>${statusBadge(r.status)}<br><small>${esc(r.updated_at ? r.updated_at.slice(11, 19) + ' UTC' : '')}</small></span></td>
+          <td data-label="Latest work">${esc(r.activity || r.task)}</td><td data-label="Obstacle">${esc(r.obstacle || '—')}</td></tr>`;
+      }).join('');
+      updateMarkup('team-table', `<table class="attempt-contrib-team"><thead><tr><th>Role and worker</th><th>Attempt</th><th>Status</th><th>Latest work</th><th>Reported obstacle</th></tr></thead><tbody>${teamRows}</tbody></table>`);
+      updateMarkup('blocker-list', S.progress.blockers.map(b =>
+        `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)} ${attemptLink(b.attempt_id, 'blocker-attempt')}</p></li>`).join(''));
       renderAuditBox(S);
       renderGapTables(S);
       renderBets(S);
@@ -1019,12 +1131,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       let grid = '';
       [0, 300, 600, 900, 1200].forEach(yv => {
         const yy = sy(yv).toFixed(1);
-        grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(16,34,60,0.1)" stroke-dasharray="3,3"/>`;
-        grid += `<text x="${padL-8}" y="${Number(yy)+4}" text-anchor="end" font-family="monospace" font-size="10" fill="#58677a">${yv}</text>`;
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="var(--line)" stroke-dasharray="3,3"/>`;
+        grid += `<text x="${padL-8}" y="${Number(yy)+4}" text-anchor="end" font-family="monospace" font-size="10" fill="var(--muted)">${yv}</text>`;
       });
 
-      const ubDots = ubPts.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4" fill="#b63e1e"><title>${esc(p.lbl)}</title></circle>`).join('');
-      const lbDots = lbPts.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.5" fill="#16735f"><title>${esc(p.lbl)}</title></circle>`).join('');
+      const ubDots = ubPts.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4" fill="var(--orange)"><title>${esc(p.lbl)}</title></circle>`).join('');
+      const lbDots = lbPts.map(p => `<circle cx="${sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="4.5" fill="var(--green)"><title>${esc(p.lbl)}</title></circle>`).join('');
 
       const lastUb = ubPts[ubPts.length - 1];
       const lastLb = lbPts[lbPts.length - 1];
@@ -1032,12 +1144,12 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById('conv-chart').innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img">
           ${grid}
-          <path d="${ubPath}" fill="none" stroke="#b63e1e" stroke-width="2.6"/>
-          <path d="${lbPath}" fill="none" stroke="#16735f" stroke-width="2.8"/>
+          <path d="${ubPath}" fill="none" stroke="var(--orange)" stroke-width="2.6"/>
+          <path d="${lbPath}" fill="none" stroke="var(--green)" stroke-width="2.8"/>
           ${ubDots}${lbDots}
-          <text x="${sx(lastUb.x)-6}" y="${sy(lastUb.y)-10}" text-anchor="end" font-family="monospace" font-weight="700" font-size="11" fill="#b63e1e">UB = ${lastUb.y}</text>
-          <text x="${sx(lastLb.x)-6}" y="${sy(lastLb.y)+16}" text-anchor="end" font-family="monospace" font-weight="700" font-size="11" fill="#16735f">LB = ${lastLb.y}</text>
-          <text x="${(padL+W-padR)/2}" y="${H-6}" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#58677a">Historical Priors (0..${baseIdx}) → Certified Swarm Snapshots</text>
+          <text x="${sx(lastUb.x)-6}" y="${sy(lastUb.y)-10}" text-anchor="end" font-family="monospace" font-weight="700" font-size="11" fill="var(--orange)">UB = ${lastUb.y}</text>
+          <text x="${sx(lastLb.x)-6}" y="${sy(lastLb.y)+16}" text-anchor="end" font-family="monospace" font-weight="700" font-size="11" fill="var(--green)">LB = ${lastLb.y}</text>
+          <text x="${(padL+W-padR)/2}" y="${H-6}" text-anchor="middle" font-family="monospace" font-size="10.5" fill="var(--muted)">Historical Priors (0..${baseIdx}) → Certified Swarm Snapshots</text>
         </svg>
       `;
     }
@@ -1116,7 +1228,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           const pct = Math.min(100, (cnt / 90) * 100);
           return `<div style="display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12px">
             <span class="tier-chip t${ti.t}" style="width:78px">T${ti.t} (${ti.rng})</span>
-            <div style="flex:1;height:12px;background:rgba(16,34,60,.07);border-radius:6px;overflow:hidden">
+            <div style="flex:1;height:12px;background:var(--line);border-radius:6px;overflow:hidden">
               <div style="width:${pct}%;height:100%;background:var(--blue)"></div>
             </div>
             <span class="mono" style="width:92px;text-align:right">${cnt} × ${ti.t} = <b>${cnt*ti.t}</b></span>
@@ -1158,12 +1270,12 @@ HTML_TEMPLATE = r"""<!doctype html>
         document.getElementById('liveness-chart').innerHTML = `
           <div style="font:700 11px var(--mono);color:var(--muted);text-transform:uppercase;margin-bottom:4px">Live SSA Values Across Steps 1..${lc.length} (Peak = ${S.ir.max_live}; Tier-6 Cap = 36)</div>
           <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto">
-            <line x1="${pL}" y1="${y36}" x2="${W-pR}" y2="${y36}" stroke="#b63e1e" stroke-dasharray="4,3"/>
-            <text x="${W-pR-4}" y="${Number(y36)-4}" text-anchor="end" font-family="monospace" font-size="9.5" fill="#b63e1e">Tier 6 Cap (36 addrs)</text>
-            <path d="${pts}" fill="none" stroke="#155f77" stroke-width="2"/>
-            <text x="${pL-5}" y="${sy(36)+3}" text-anchor="end" font-family="monospace" font-size="9.5" fill="#58677a">36</text>
-            <text x="${pL-5}" y="${sy(24)+3}" text-anchor="end" font-family="monospace" font-size="9.5" fill="#58677a">24</text>
-            <text x="${(pL+W-pR)/2}" y="${H-4}" text-anchor="middle" font-family="monospace" font-size="9.5" fill="#58677a">Instruction Step (0 → ${lc.length})</text>
+            <line x1="${pL}" y1="${y36}" x2="${W-pR}" y2="${y36}" stroke="var(--orange)" stroke-dasharray="4,3"/>
+            <text x="${W-pR-4}" y="${Number(y36)-4}" text-anchor="end" font-family="monospace" font-size="9.5" fill="var(--orange)">Tier 6 Cap (36 addrs)</text>
+            <path d="${pts}" fill="none" stroke="var(--blue)" stroke-width="2"/>
+            <text x="${pL-5}" y="${sy(36)+3}" text-anchor="end" font-family="monospace" font-size="9.5" fill="var(--muted)">36</text>
+            <text x="${pL-5}" y="${sy(24)+3}" text-anchor="end" font-family="monospace" font-size="9.5" fill="var(--muted)">24</text>
+            <text x="${(pL+W-pR)/2}" y="${H-4}" text-anchor="middle" font-family="monospace" font-size="9.5" fill="var(--muted)">Instruction Step (0 → ${lc.length})</text>
           </svg>
         `;
       }
@@ -1202,59 +1314,128 @@ HTML_TEMPLATE = r"""<!doctype html>
         .map(c => `<li style="margin:6px 0;font-size:13.5px">${esc(c)}</li>`).join('');
     }
 
+    function updateMarkup(id, markup) {
+      const el = document.getElementById(id);
+      if (el._rendered === markup) return;
+      const active = el.contains(document.activeElement) ? document.activeElement.id : '';
+      el.innerHTML = markup;
+      el._rendered = markup;
+      if (active) document.getElementById(active)?.focus({preventScroll:true});
+    }
+
+    function attemptLink(id, prefix) {
+      const n = Number(id);
+      return Number.isSafeInteger(n) && n > 0 ? `<a id="${prefix}-${n}" href="#attempt-${n}">#${n}</a>` : '';
+    }
+
+    function statusBadge(raw) {
+      const status = String(raw || 'UNKNOWN');
+      const states = {KEEP:['keep','Kept'], WORKING:['live','Working'], EVALUATING:['live','Verifying'],
+        PENDING_EVAL:['pending','Awaiting verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
+        PREPARED:['pending','Prepared'], STALE:['pending','Stale'], BLOCKED:['reject','Blocked'],
+        WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'],
+        REJECT_GATE:['reject','Failed verification'], REJECT_REPORT:['reject','Incomplete report'],
+        REJECT_INTEGRATION:['reject','Integration failed'], SUSPECT_CTRL_DRIFT:['pending','Control drift']};
+      const [css, text] = states[status] || ['pending', status.replaceAll('_', ' ').toLowerCase()];
+      return `<span class="badge ${css}">${esc(text)}</span>`;
+    }
+
+    function researcherNames(a) {
+      const names = a.contributors?.length ? a.contributors.map(c => c.worker) : (a.workers || []);
+      return [...new Set(names.filter(Boolean))];
+    }
+
+    function participantLabels(a) {
+      return [...new Set([...(a.contributors || []).map(c => c.role), ...researcherNames(a), a.lane].filter(Boolean))];
+    }
+
     function setAttemptFilter(f, btn) {
       attemptFilter = f;
-      btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+      document.querySelectorAll('#attempt-filters .pill-btn').forEach(b => {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn);
+      });
       renderAttempts(STATE);
     }
 
-    function toggleAttempt(aid) {
-      if (expandedAttempts.has(aid)) expandedAttempts.delete(aid);
-      else expandedAttempts.add(aid);
+    function toggleAttempt(id) {
+      if (expandedAttempts.has(id)) {
+        expandedAttempts.delete(id);
+        if (location.hash === '#attempt-' + id) history.replaceState(null, '', '#attempts');
+      } else {
+        expandedAttempts.add(id);
+      }
       renderAttempts(STATE);
+    }
+
+    function revealLinkedAttempt() {
+      const match = /^#attempt-(\d+)$/.exec(location.hash);
+      if (!match) return;
+      const id = Number(match[1]);
+      if (!STATE.attempts.some(a => a.attempt_id === id)) return;
+      expandedAttempts.add(id);
+      if (!document.getElementById('attempt-' + id)) {
+        document.getElementById('attempt-query').value = '';
+        setAttemptFilter('ALL', document.querySelector('#attempt-filters button'));
+      } else renderAttempts(STATE);
+      const button = document.getElementById('attempt-toggle-' + id);
+      button.focus({preventScroll:true});
+      document.getElementById('attempt-' + id).scrollIntoView({block:'start',behavior:'instant'});
+    }
+
+    function workPanel(a) {
+      const people = a.contributors || [];
+      const fields = [['result','Result'], ['change','Change'], ['checks','Checks'], ['obstacle','What did not work'],
+                      ['risks','Risks'], ['next_lever','Next step']];
+      const report = fields.filter(([key]) => a.work_summary?.[key]).map(([key,label]) =>
+        `<dt>${label}</dt><dd>${esc(a.work_summary[key])}</dd>`).join('');
+      const contributions = people.map(person => {
+        const name = person.worker || person.role || 'Unnamed worker';
+        const role = person.role && person.role !== name ? ` <small class="attempt-contrib-secondary">· ${esc(person.role)}</small>` : '';
+        const actions = (person.actions || []).map(action => `<li>${esc(action)}</li>`).join('');
+        const source = person.source ? `<small class="attempt-contrib-secondary">${esc(person.source)}</small>` : '';
+        return `<li><b>${esc(name)}</b>${role}${actions ? `<ul>${actions}</ul>` : ' '}${source}</li>`;
+      }).join('');
+      const events = (a.events || []).map(e =>
+        `<li><time class="attempt-contrib-secondary">${esc(e.at)}</time> ${esc(e.action)}</li>`).join('');
+      const files = (a.work_files || []).map(f => `<code>${esc(f)}</code>`).join(' ');
+      const names = researcherNames(a);
+      const heading = names.length > 1 ? 'Shared attempt report' : 'Attempt report';
+      const id = Number(a.attempt_id);
+      return `<h4>Assignment</h4><p>${esc(a.task || a.lane)}</p>
+        <h4>Contributors</h4>${contributions ? `<ul>${contributions}</ul>` : `<p>${esc(names.join(', ') || 'Individual worker identity was not recorded.')}</p>`}
+        <h4>${heading}</h4>${report ? `<dl>${report}</dl>` : a.report ? `<pre>${esc(a.report)}</pre>` : `<p>${esc(a.activity || 'No report recorded.')}</p>`}
+        ${events ? `<h4>Activity</h4><ol>${events}</ol>` : ''}
+        ${files ? `<h4>Work files</h4><p>${files}</p>` : ''}
+        <div class="attempt-contrib-meta"><a id="attempt-permalink-${id}" href="#attempt-${id}">Link to this attempt</a>
+        ${location.protocol !== 'file:' ? `<a id="attempt-api-${id}" href="/api/attempts/${id}">Attempt JSON</a>` : ''} <code>${esc(a.folder)}</code></div>`;
     }
 
     function renderAttempts(S) {
-      const list = (S.attempts || []).filter(a => {
-        if (attemptFilter === 'ALL') return true;
-        if (attemptFilter === 'KEEP') return a.decision === 'KEEP';
-        return a.side === attemptFilter;
+      const attempts = S.attempts || [];
+      const tokens = document.getElementById('attempt-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      const labels = [...new Set(attempts.flatMap(participantLabels))].sort();
+      updateMarkup('attempt-options', labels.map(s => `<option>${esc(s)}</option>`).join(''));
+      const matches = attempts.filter(a => {
+        const labels = participantLabels(a).join(' ').toLowerCase();
+        return (attemptFilter === 'ALL' || attemptFilter === a.side || attemptFilter === a.decision) &&
+          tokens.every(word => labels.includes(word));
       });
-      let rows = '';
-      list.forEach(a => {
-        const isKeep = a.decision === 'KEEP';
-        const open = expandedAttempts.has(a.attempt_id);
-        rows += `
-          <tr class="clickable ${isKeep?'row-keep':''}" onclick="toggleAttempt(${a.attempt_id})">
-            <td><code>#${String(a.attempt_id).padStart(4,'0')}</code></td>
-            <td><span class="badge ${a.side.toLowerCase()}">${esc(a.side)}</span> <code>${esc(a.lane)}</code></td>
-            <td><b>${esc(a.slug)}</b></td>
-            <td class="num">${esc(a.ctrl)} → <b>${esc(a.cand)}</b></td>
-            <td><span class="badge ${badgeClass(a.decision)}">${esc(a.decision)}</span></td>
-            <td style="font-size:12.5px;color:var(--ink-2)">${esc(String(a.note).slice(0,115))} ${open?'▴':'▾'}</td>
-          </tr>
-        `;
-        if (open) {
-          rows += `
-            <tr>
-              <td colspan="6" style="background:#101d2f;color:#e8eef7;padding:16px">
-                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;font:600 11.5px var(--mono);color:#9fb3c8">
-                  <span>Folder: swarm_4x4/attempts/${esc(a.folder)}</span>
-                  <span>Work artifacts: ${esc(a.work_files.join(', ') || 'none')}</span>
-                </div>
-                <pre style="margin:0;white-space:pre-wrap;font:12px/1.55 var(--mono);background:none;color:#e8eef7;padding:0">${esc(a.report || '(Attempt workspace prepared — worker/evaluator execution in progress)')}</pre>
-              </td>
-            </tr>
-          `;
-        }
-      });
-      document.getElementById('attempts-table').innerHTML = `
-        <table>
-          <thead><tr><th>ID</th><th>Lane</th><th>Lever Slug</th><th class="num">Ctrl → Cand</th><th>Verdict</th><th>Summary (Click for REPORT.md)</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-      `;
+      document.getElementById('attempt-count').textContent = `${matches.length} of ${attempts.length} attempts`;
+      const rows = matches.map(a => {
+        const id = Number(a.attempt_id);
+        const open = expandedAttempts.has(id);
+        const people = participantLabels(a).filter(name => name !== a.lane);
+        const measured = a.ctrl !== '—' && a.cand !== '—' && a.ctrl != null && a.cand != null;
+        return `<article id="attempt-${id}" class="attempt-contrib-item">
+          <button id="attempt-toggle-${id}" type="button" class="attempt-contrib-toggle" aria-expanded="${open}" aria-controls="attempt-work-${id}" onclick="toggleAttempt(${id})">
+            <span><b>#${id} · ${esc(a.slug.replaceAll('_',' '))}</b><small class="attempt-contrib-secondary">${esc(a.lane)}</small></span>
+            <span>${esc(people.join(' · ') || 'Worker identity unrecorded')}<small class="attempt-contrib-summary">${esc(a.work_summary?.result || a.activity || a.note || a.task)}</small></span>
+            <span class="attempt-contrib-score">${statusBadge(a.decision)}<small>${measured ? `${esc(a.ctrl)} → ${esc(a.cand)} · ` : ''}${open ? 'Collapse ▴' : 'Details ▾'}</small></span>
+          </button><div id="attempt-work-${id}" class="attempt-contrib-panel" ${open ? '' : 'hidden'}>${open ? workPanel(a) : ''}</div>
+        </article>`;
+      }).join('');
+      updateMarkup('attempts-table', rows || '<p>No attempts match these filters.</p>');
     }
 
     function renderSnapshotsAndDeadEnds(S) {
@@ -1277,7 +1458,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       `;
 
       document.getElementById('dead-ends-box').innerHTML = (S.dead_ends || []).map(d => `
-        <div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.76)">
+        <div style="padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper-2)">
           <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px">
             <b style="font-size:13.5px">${esc(d.idea)}</b>
             <span class="badge reject">${esc(d.result.slice(0,26))}</span>
@@ -1368,7 +1549,17 @@ HTML_TEMPLATE = r"""<!doctype html>
       }
     }
 
+    document.querySelectorAll('#attempt-filters .pill-btn').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
+    window.addEventListener('hashchange', revealLinkedAttempt);
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="#attempt-"]');
+      if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        revealLinkedAttempt();
+      }
+    });
     renderAll();
+    revealLinkedAttempt();
     if (location.protocol.startsWith('http')) {
       refreshNow();
       setInterval(refreshNow, 3000);
@@ -1392,8 +1583,21 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:
         path = urlsplit(self.path).path
-        if path in ("/api/state", "/api/progress"):
-            state = gather_state()
+        attempt_route = re.fullmatch(r"/api/attempts(?:/([0-9]{1,9}))?/?", path)
+        if path in ("/api/state", "/api/progress") or attempt_route:
+            if attempt_route:
+                attempts = parse_attempts_and_folders()
+                if attempt_route[1]:
+                    state = next((a for a in attempts if a["attempt_id"] == int(attempt_route[1])), None)
+                    if state is None:
+                        self.send_error(404, "Unknown attempt")
+                        return
+                else:
+                    state = {"count": len(attempts), "attempts": [
+                        {k: a[k] for k in ("attempt_id", "lane", "team_run", "decision", "updated_at", "contributors", "work_summary")}
+                        for a in attempts]}
+            else:
+                state = gather_state()
             if path == "/api/progress":
                 certificate = state["snapshots"][-1]
                 state = {**{k: state[k] for k in ("generated_at", "lb", "ub", "gap")},

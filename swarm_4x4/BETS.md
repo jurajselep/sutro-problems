@@ -7,6 +7,24 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 The supervisor orders these open questions by expected benefit per local attempt. The attempt ledger supplies the formal decisions.
 
 ```text
+BET LB-19   Can the tier-one proof charge each essential product?
+BOTTLENECK  The 425 relaxation permits 38 essential products and 32 quadratic reads above address one. The existing tier-one theorem counts a narrower set of products than the operand-cover argument.
+MECHANISM   Use the same backward liveness definition for the operand cover and the quadratic-read potential.
+EXPECTED    The proposed tier-one inequality projects 428 in the integer relaxation.
+PROBE       Prove the operand-cover and untouched-direction estimates for the exact product list, then check the combined certificate.
+KILL RULE   End the ten-minute probe with a checked theorem or the first unproved implication.
+OWNER       attempt/33
+STATUS      open (assigned to the quadratic-lifetimes role)
+
+BET LB-20   Can an optimal count assignment fit four physical cells?
+BOTTLENECK  A 425 assignment uses 14 multiplication-operand reads above address four and zero quadratic reads there. The totals omit the relative times of product uses and permanent output writes.
+MECHANISM   Track operand co-residence and the first permanent output occupying a cheap cell across a chronological cut.
+EXPECTED    A strict proof improvement if every minimum assignment violates that cut.
+PROBE       Enumerate the minimum assignments, then check which are excluded by the four-cell chronology.
+KILL RULE   An explicit feasible minimum for the refined constraints ends that version of the cut.
+OWNER       attempt/34
+STATUS      open (assigned to the co-residence, eviction and relaxation roles)
+
 BET LB-18   Can the extreme four-cell read counts coexist in one schedule?
 BOTTLENECK  The four-cell integer relaxation admits 41 essential products, eight multiplication reads above address four, and just one quadratic-nonzero read there. Its counts do not track which intermediate must still be live at each product.
 MECHANISM   Couple the fresh-operand count to operand lifetimes between successive products.
@@ -14,7 +32,7 @@ EXPECTED    Excluding all minimum-cost assignments could strengthen the universa
 PROBE       Trace one extremal assignment through a first overwrite or an output-finalization cut and identify a forced additional read.
 KILL RULE   A chronological witness satisfying the proposed constraints ends that specific refinement.
 OWNER       attempt/31
-STATUS      open (next research question)
+STATUS      superseded (the 425 proof already excludes every 423-point assignment)
 
 BET UB-10   Can two moving products share a cheaper capture schedule?
 BOTTLENECK  A changed reduction tree ties 667 by trading one extra multiplication-read unit for one cheaper exit-read unit. Joint rerouting produced 670 on the separate outer seed.

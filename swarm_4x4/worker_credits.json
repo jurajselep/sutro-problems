@@ -1,0 +1,158 @@
+{
+  "18": [
+    {
+      "worker": "tier",
+      "role": "Cross-tier lower bound",
+      "actions": ["Combined two output-finalization cuts to prove a four-cell inequality.", "Compiled the 379 candidate and minimized its integer relaxation."],
+      "source": "tier completion handoff, 2026-11-27 19:12:25 UTC, and attempt 0018 REPORT.md"
+    }
+  ],
+  "19": [
+    {
+      "worker": "cutwidth",
+      "role": "Output-finalization cuts",
+      "actions": ["Proved a second 379 bound using the cut after the third finalized output.", "Checked all 17 two-segment cuts and audited the Lean theorem's axioms."],
+      "source": "cutwidth completion handoff, 2026-11-27 19:16:05 UTC, and attempt 0019 REPORT.md"
+    }
+  ],
+  "20": [
+    {
+      "worker": "upper",
+      "role": "Program layout and scheduling",
+      "actions": ["Improved the independently generated outer-product program from 678 to 671.", "Scored 138 distinct existing programs and tested 160 schedule reorderings."],
+      "source": "upper completion handoff, 2026-11-27 19:18:08 UTC, and attempt 0020 REPORT.md"
+    }
+  ],
+  "21": [
+    {
+      "worker": "creation",
+      "role": "Untouched-input rank",
+      "actions": ["Used the four products forced by an untouched input direction to bound the essential product count.", "Combined the resulting disjunction with the four-cell cut and checked the 385 theorem."],
+      "source": "creation completion handoff, 2026-11-27 19:19:56 UTC, and attempt 0021 REPORT.md"
+    }
+  ],
+  "22": [
+    {
+      "worker": "Codex worker",
+      "role": "Arrival-cut probe",
+      "actions": ["Retried workspace access with different shells, directories, and PTY settings. The process failed to start."],
+      "source": "attempt 0022 worker.log, final worker message"
+    }
+  ],
+  "23": [
+    {
+      "worker": "Codex worker",
+      "role": "Arrival-cut probe",
+      "actions": ["Retried the command from a temporary directory and tested a direct write. Read-only workspace setup blocked the probe."],
+      "source": "attempt 0023 worker.log, final worker message"
+    }
+  ],
+  "24": [
+    {
+      "worker": "two_inputs",
+      "role": "Two-input rank bound",
+      "actions": ["Proved that two untouched input directions force at least 34 essential products.", "Verified a conditional cost bound of 391 and an unconditional bound of 388."],
+      "source": "two_inputs completion handoff, 2026-11-27 19:26:24 UTC, and attempt 0024 REPORT.md"
+    }
+  ],
+  "25": [
+    {
+      "worker": "distinct",
+      "role": "Operand creation cost",
+      "actions": ["Charged for creating at least 28 new linear forms in the 30-product case.", "Integrated this read bound and checked the 388 theorem in Lean."],
+      "source": "distinct completion handoff, 2026-11-27 19:24:53 UTC, and attempt 0025 FreshForms.lean and LowerBound.lean"
+    },
+    {
+      "worker": "distinct/operands",
+      "role": "Distinct operand proof",
+      "actions": ["Proved the 60 operands are distinct when there are exactly 30 essential products.", "Compiled the operand-list and cover lemmas and passed their signatures to the integrator."],
+      "source": "distinct/operands completion handoff, 2026-11-27 19:22:38 UTC, and attempt 0025 DistinctOperandList.lean"
+    }
+  ],
+  "26": [
+    {
+      "worker": "Codex worker",
+      "role": "Two-cut arrival bounds",
+      "actions": ["Exhausted 20,475 relaxation states at each of two thresholds.", "Checked 136 cut pairs on each witness path and reproduced tier floors of 34 and 20."],
+      "source": "attempt 0026 worker.log, final worker message, and REPORT.md"
+    }
+  ],
+  "27": [
+    {
+      "worker": "incidence",
+      "role": "Operand incidence counting",
+      "actions": ["Counted the operand directions used by fifteen character selections.", "Combined the count with creation costs and checked the 400 theorem."],
+      "source": "incidence completion handoff, 2026-11-27 19:29:31 UTC, and attempt 0027 CharacterCount.lean, FreshForms.lean and LowerBound.lean"
+    },
+    {
+      "worker": "character_rows",
+      "role": "Character row construction",
+      "actions": ["Implemented and compiled CharacterRows.rows_exist, which supplies the product selections for the counting proof."],
+      "source": "character_rows completion handoff, 2026-11-27 19:27:14 UTC, and attempt 0027 CharacterRows.lean"
+    }
+  ],
+  "28": [
+    {
+      "worker": "Codex worker",
+      "role": "First cheap-cell overwrite",
+      "actions": ["Proved a constraint on the first write into four cheap cells.", "Checked the 401 candidate and measured how its constraint combines with operand incidence."],
+      "source": "attempt 0028 worker.log, final worker message, and REPORT.md"
+    }
+  ],
+  "29": [
+    {
+      "worker": "Codex worker",
+      "role": "Product moves and reduction trees",
+      "actions": ["Produced a different 667 program by moving a product and changing its reduction tree.", "Rerouted inputs after two product moves to improve the independent 671 program to 670."],
+      "source": "attempt 0029 worker.log, final worker message, and REPORT.md"
+    }
+  ],
+  "30": [
+    {
+      "worker": "frequency",
+      "role": "Operand-frequency integration",
+      "actions": ["Charged repeated operand use against total operation reads.", "Combined the frequency and untouched-input lemmas and checked the 403 theorem and integer relaxation."],
+      "source": "frequency completion handoff, 2026-11-27 19:33:14 UTC, and attempt 0030 FreshForms.lean and LowerBound.lean"
+    },
+    {
+      "worker": "incidence",
+      "role": "Character frequency inequality",
+      "actions": ["Proved CharacterCount.incidence_frequent, which accounts for directions used in at least four products."],
+      "source": "incidence completion handoff, 2026-11-27 19:32:29 UTC, and attempt 0030 CharacterCount.lean"
+    },
+    {
+      "worker": "character_rows",
+      "role": "Untouched-direction counting",
+      "actions": ["Constructed a duplicate-free list of untouched directions and proved each occurs in at least four essential products.", "Bounded the read deficits at thresholds zero and one using the list length."],
+      "source": "character_rows completion handoff, 2026-11-27 19:31:39 UTC, and attempt 0030 UntouchedRank.lean"
+    }
+  ],
+  "31": [
+    {
+      "worker": "cheap_forms",
+      "role": "Four-cell operand tracking",
+      "actions": ["Implemented the execution scan that tracks which directions reach cheap cells through writes or expensive product reads.", "Ran the private proof gate and documented the extremal 41-product assignment."],
+      "source": "cheap_forms work on CheapScan.lean at 19:35:38 UTC and completion handoff at 19:37:44 UTC on 2026-11-27, plus attempt 0031 REPORT.md"
+    },
+    {
+      "worker": "frequency",
+      "role": "Tier integration and minimization",
+      "actions": ["Integrated the four-cell bound in LowerBound.lean.", "Checked by CP-SAT that adding all tested thresholds and the first-overwrite constraint still permits 423."],
+      "source": "frequency completion handoff, 2026-11-27 19:37:53 UTC, and attempt 0031 LowerBound.lean and work/cheap-probe.log"
+    },
+    {
+      "worker": "character_rows",
+      "role": "Operand cover and threshold lemmas",
+      "actions": ["Combined both operand covers with the frequency inequality in CheapForms.cheap_reads.", "Generalized the untouched-direction count across thresholds and checked both lemmas' axioms."],
+      "source": "character_rows completion handoff, 2026-11-27 19:36:46 UTC, and attempt 0031 CheapForms.lean and UntouchedRank.lean"
+    }
+  ],
+  "32": [
+    {
+      "worker": "lookahead",
+      "role": "Quadratic-read proof",
+      "actions": ["Generalized the backward read bound to retain the number of essential products.", "Combined disjoint low- and high-rank reads and checked the 425 theorem and integer relaxation."],
+      "source": "lookahead completion handoff, 2026-11-27 19:45:13 UTC, and attempt 0032 REPORT.md and SpaceTime.lean"
+    }
+  ]
+}
