@@ -14,7 +14,7 @@ EXPECTED    A stronger universal lower bound if all minimum assignments are excl
 PROBE       Test whether the last cheap copy in each of the surviving rows can precede its first required product. Compare any new inequality against a complete program before formalizing it.
 KILL RULE   End the probe when a certified candidate or a surviving count assignment with its exact hypotheses is available.
 OWNER       attempt/51
-STATUS      open (joint copy and tier proof)
+STATUS      kept (attempt 56 excluded all cost-433 executions and proved 436)
 
 BET UB-12   Which arithmetic reorder can take the 666 program to 665?
 BOTTLENECK  For the 666 witness, attempt 52 certifies that the arithmetic order attains at least 666 with one live copy of each value, even with arbitrary copy placement.
@@ -23,7 +23,7 @@ EXPECTED    An emitted witness at 665 would lower the upper bound by one.
 PROBE       Screen paired block rotations in Rust, then exactly allocate the lowest-cost survivors.
 KILL RULE   After the bounded run, record the number screened, exact costs and best concrete witness.
 OWNER       attempt/54
-STATUS      open (paired schedule moves)
+STATUS      superseded (attempts 60 and 62 found different 665 witnesses)
 
 BET LB-22   Does the saturation condition hold for every valid program?
 BOTTLENECK  Seven projected count rows survive the checked conditions at cost 430. The extra saturation condition removes all seven in the finite scan. The existing proof covers only the scalar reduction and four-cycle calculations.

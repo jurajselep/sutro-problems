@@ -3,9 +3,13 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
-## Current interval
+## First gains in the 24-hour run
 
-The shared evaluator verified 433 ≤ optimum ≤ 666. The gap fell from 237 to 233 units this wave. The lower proof charges copies of isolated input directions at the four- and nine-cell thresholds. The Rust count relaxation admits 29 aggregate rows at 433 and none at 432. Whether any of those 29 assignments occurs in a valid execution remains open. [Certified snapshot](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
+Attempts 56 and 60 tightened the interval to **436–665**, a 229-unit gap. The proof charges the sources needed to introduce a new multiplication operand into the cheapest four cells, accounting for reads already charged to other operations. The 665 program keeps overlapping copies of one input across different products. Subsequent waves use the latest entry in the snapshot ledger. [Frozen proof and program](snapshots/snap_0056_adeae94f_a2c20a9e) · [Schedule search](attempts/attempt_0060_ub_paired_routes_joint_copy_slots/REPORT.md)
+
+## Snapshot 51
+
+The shared evaluator verified 433 ≤ optimum ≤ 666. The gap fell from 237 to 233 units this wave. The lower proof charges copies of isolated input directions at the four- and nine-cell thresholds. The Rust count relaxation admits 29 aggregate rows at 433 and none at 432. The later proof in attempt 56 excludes every cost-433 execution. [Certified snapshot](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
 
 ## The 666 program
 

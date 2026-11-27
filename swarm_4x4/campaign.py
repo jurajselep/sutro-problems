@@ -168,7 +168,7 @@ def dispatch(state, kind, cmd):
             state["failure_streak"] += 1
             all_failed = not submitted
             delay = 300 if blocked else min(300, 30 * 2 ** min(4, state["failure_streak"] - 1))
-            state.update(last_issue=f"{kind} returned {rc}; {len(submitted)} submitted reports, "
+            state.update(last_issue=f"{kind} returned {rc} with {len(submitted)} submitted reports, "
                          f"{len(rows) - len(submitted)} worker failures" + (f" ({blocked})" if blocked else ""),
                          probe_after_failure=all_failed, next_retry_epoch=now() + delay)
         else:

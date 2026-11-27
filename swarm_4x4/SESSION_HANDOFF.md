@@ -4,9 +4,13 @@ The latest verified interval and full worker decisions are in [the snapshot ledg
 
 Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [the progress API](http://100.98.172.40:8765/api/progress) for a compact JSON response. Both read the harness records on each request. The frontend polls every three seconds.
 
+## Continuous run, November 27–28
+
+The service launched at 22:06:55 UTC with a 24-hour search budget and eight roles. The first wave raised the lower bound to 436 and lowered the upper bound to 665. Read the dashboard or the last snapshot-ledger entry for later improvements. [Campaign status](http://100.98.172.40:8765/api/progress) · [First combined certificate](snapshots/snap_0056_adeae94f_a2c20a9e)
+
 ## Rust experiments and the 666 program
 
-**The certified interval is 433 ≤ optimum ≤ 666, a gap of 233 read-cost units.** The shared evaluator accepted snapshot `snap_0051_ee3356cc_94a34d28` at commit `49ca4f0`. The first improvement to 431 used the nine-cell operand cover. Its combination with the four-cell operand-mixing proof gave 432. Counting when a copied input first participates in addition or subtraction raised the floor to 433. The Rust projection retains 29 aggregate cases at that cost. [Frozen proof](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
+The pilot finished with **433 ≤ optimum ≤ 666**, a gap of 233 read-cost units. The shared evaluator accepted snapshot `snap_0051_ee3356cc_94a34d28` at commit `49ca4f0`. The first improvement to 431 used the nine-cell operand cover. Its combination with the four-cell operand-mixing proof gave 432. Counting when a copied input first participates in addition or subtraction raised the floor to 433. The Rust projection retains 29 aggregate cases at that cost. [Frozen proof](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
 
 A resident Rust worker replies to each count query as it arrives. The 640-query adaptive benchmark measured 45.6 µs median, 273.6 µs p95, and 15.1 ms median with a new cached process for every query. The 128-query batch including copy charges at costs 429–436 took 29.5 ms end to end. The independent scanner matched the optimized counts in 732 cross-checks. [Adaptive latency](scripts/extremal_worker_benchmark.json) · [Batch throughput](scripts/extremal_joint_benchmark.json)
 

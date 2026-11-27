@@ -505,6 +505,12 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
     heartbeat = campaign.get("heartbeat_epoch")
     service_issue = None
     active_first = campaign.get("active_first_id")
+    phase = campaign.get("phase")
+    if campaign["status"] == "running" and active_first is not None:
+        current = [a["decision"] for a in members if a["attempt_id"] >= active_first]
+        checking = sum(s in {"EVALUATING", "PENDING_EVAL"} for s in current)
+        if checking and "WORKING" not in current:
+            phase = f"Verifying submitted proposals ({checking} pending). The next wave starts when the queue clears."
     last_issue = campaign.get("last_issue") or ""
     if campaign["status"] not in {"complete", "optimal"}:
         failure = next((a for a in members if a["blocker_kind"] in {"capacity", "auth"} and (
@@ -517,8 +523,9 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
                              "next_probe": "Next retry at " + utc(campaign["next_retry_epoch"])
                              if campaign.get("next_retry_epoch") else campaign["phase"]}
     return {
-        **{k: campaign.get(k) for k in ("id", "start_epoch", "deadline_epoch", "status", "phase", "waves_started",
+        **{k: campaign.get(k) for k in ("id", "start_epoch", "deadline_epoch", "status", "waves_started",
            "waves_completed", "first_attempt_id", "heartbeat_epoch", "next_retry_epoch", "last_issue")},
+        "phase": phase,
         "starts_at": starts_at, "deadline": deadline,
         "heartbeat_at": utc(heartbeat) if heartbeat is not None else None,
         "heartbeat_age_seconds": max(0, int(now - heartbeat)) if heartbeat is not None else None,
