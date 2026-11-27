@@ -1,0 +1,15 @@
+{
+  "attempt_id": 83,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use exact rational dual multipliers to combine the individual character-rank inequalities with nonuniform weights. Produce a checked integer combination excluding a current minimum or an explicit assignment surviving all multipliers tried.",
+  "approach_id": "weighted_characters",
+  "approach_title": "Weighted character count",
+  "pivot_reason": "First registered approach for this lane. Attempt 74 has no registered method.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:57:42Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T225742.110171Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
