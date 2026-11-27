@@ -2249,7 +2249,7 @@ theorem hybQuad_sumUnits_inSpan (hyb : List (QuadForm × LinVec)) (ls : List (Fi
     Starting from `mem_mid` with `written1 := writtenAfter [] seg1`, decomposes all cells modified
     in `seg2` into hybrid external reads (`H ≤ S + QNZ_S(seg2)`), `QZero` linear reads (`qzAll`),
     and `seg2` `.mul` wedges, then eliminates the `.mul`-operand kernel via `buildEchelon H`! -/
-theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
+theorem seg2_hybrid_span_with_scratch (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
     {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
     (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
     (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
@@ -2258,14 +2258,16 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
     let inGtS := inputs.filter (fun a => decide (a > S))
     let g2 (a : Nat) : Nat :=
       b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
-    let Q2 := traceCount isQNonZero S mem_mid seg2
+    let Q2 := (collectSeg2Hyb S mem_mid [] seg2).length
     let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
     ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
       q_eff ≤ S + Q2 ∧
       qs2.length = q_eff ∧
       gs2.length + q_eff ≤ S + Q2 + W2 ∧
-      (∀ a v, memGet finalMem a = some v → a ∈ seg2.map instDst →
-        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) := by
+      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
+        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
+      (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
+        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext)) := by
   let initMem := List.zip inputs (symbolicInputs 4)
   let written1 := writtenAfter [] seg1
   let inGtS := inputs.filter (fun a => decide (a > S))
@@ -2285,10 +2287,9 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
       cases hx : g2Pred x
       · rw [filter_cons_neg _ x tl hx, sumList_cons, hx, b2n_false, Nat.zero_add, ih]
       · rw [filter_cons_pos _ x tl hx, List.length_cons, sumList_cons, hx, b2n_true, ih]; omega
-  have hH_le : H ≤ S + traceCount isQNonZero S mem_mid seg2 := by
+  have hH_le : H ≤ S + (collectSeg2Hyb S mem_mid [] seg2).length := by
     dsimp [H, hyb]; rw [List.length_append]
     have h1 := scratchInitHyb_len_le S mem_mid
-    have h2 := collectSeg2Hyb_len_le S seg2 mem_mid []
     omega
   have hqz_le : qzAll.length ≤ sumList (fun a => b2n (g2Pred a)) inGtS +
       traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2 := by
@@ -2307,7 +2308,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
       (∀ uv ∈ mulWedges2,
         (∃ μ1 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.1 (hybLin hyb μ1))) ∧
         (∃ μ2 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.2 (hybLin hyb μ2)))) ∧
-      (∀ a v, memGet finalMem a = some v → a ∈ seg2.map instDst →
+      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
         ∃ μ, SuppLt H μ ∧
           InSpan quadXorMod (mulWedges2.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) := by
     suffices ∀ (ops : List Inst) (mem : Mem) (cost : Nat) (wTot w2 : List Nat)
@@ -2333,7 +2334,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
           (∀ uv ∈ mulWedges2,
             (∃ μ1 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.1 (hybLin hyb μ1))) ∧
             (∃ μ2 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.2 (hybLin hyb μ2)))) ∧
-          (∀ a v, memGet finalMem a = some v → a ∈ w2 ++ ops.map instDst →
+          (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 ++ ops.map instDst) →
             ∃ μ, SuppLt H μ ∧
               InSpan quadXorMod (mulWedges2.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) by
       obtain ⟨mw, mk, h1, h2, h3⟩ := this seg2 mem_mid cost_mid written1 [] [] [] hrun2 hvd_mid hunw_mid
@@ -2364,7 +2365,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
       refine ⟨wedges, kerMasks, hker, hwedges, ?_⟩
       intro a v hm haw2
       simp only [List.map_nil, List.append_nil] at haw2
-      obtain ⟨μ, hs, _, hq⟩ := hcell a v hm (Or.inr haw2)
+      obtain ⟨μ, hs, _, hq⟩ := hcell a v hm haw2
       exact ⟨μ, hs, hq⟩
     | cons inst rest ih =>
       intro mem cost wTot w2 wedges kerMasks hrun hvd hunw_eq hhyb_sub hwr_sub hunw_lift hker hwedges hcell
@@ -2466,7 +2467,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
               exact hcell a v hm' hsw0
           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
             hrun hvd' hunw_eq' hhyb_sub' hwr_sub' hunw_lift' hker hwedges hcell'
-          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (hw_mem_adapt ha)⟩
+          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (ha.imp_right hw_mem_adapt)⟩
         | add dst s1 s2 =>
           obtain ⟨v1, v2, hm1, hm2, hmem_eq⟩ := stepInst_add_inv hs
           obtain ⟨μ1, hsup1, hl1, hq1⟩ := hsrc_decomp s1 (by simp [instSrcs]) v1 hm1
@@ -2496,7 +2497,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
               exact hcell a v hm' hsw0
           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
             hrun hvd' hunw_eq' hhyb_sub' hwr_sub' hunw_lift' hker hwedges hcell'
-          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (hw_mem_adapt ha)⟩
+          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (ha.imp_right hw_mem_adapt)⟩
         | sub dst s1 s2 =>
           obtain ⟨v1, v2, hm1, hm2, hmem_eq⟩ := stepInst_sub_inv hs
           obtain ⟨μ1, hsup1, hl1, hq1⟩ := hsrc_decomp s1 (by simp [instSrcs]) v1 hm1
@@ -2526,7 +2527,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
               exact hcell a v hm' hsw0
           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
             hrun hvd' hunw_eq' hhyb_sub' hwr_sub' hunw_lift' hker hwedges hcell'
-          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (hw_mem_adapt ha)⟩
+          exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (ha.imp_right hw_mem_adapt)⟩
         | mul dst s1 s2 =>
           obtain ⟨v1, v2, prod, hm1, hm2, hpm, hmem_eq⟩ := stepInst_mul_inv hs
           obtain ⟨_, hlz, hqw, hqz_imp⟩ := polyMulChecked_props (hvd s1 v1 hm1) (hvd s2 v2 hm2) hpm
@@ -2550,7 +2551,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
                 exact hcell a v hm' hsw0
             obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
               hrun hvd' hunw_eq' hhyb_sub' hwr_sub' hunw_lift' hker hwedges hcell'
-            exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (hw_mem_adapt ha)⟩
+            exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (ha.imp_right hw_mem_adapt)⟩
           · obtain ⟨hqv1, hqv2⟩ := hqz_imp hqpz
             rw [hqv1, zero_qAdd_lw] at hq1
             rw [hqv2, zero_qAdd_lw] at hq2
@@ -2604,7 +2605,7 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
                 exact ⟨μ, hs_m, hl_m, hmono_w hq_m⟩
             obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges' kerMasks'
               hrun hvd' hunw_eq' hhyb_sub' hwr_sub' hunw_lift' hker' hwedges' hcell'
-            exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (hw_mem_adapt ha)⟩
+            exact ⟨mw, mk, r1, r2, fun a v hm ha => r3 a v hm (ha.imp_right hw_mem_adapt)⟩
   -- Now apply `buildEchelon H` on `mulKerMasks`:
   obtain ⟨mulWedges2, mulKerMasks, hker_sp, hwedges_sp, hfin_sp⟩ := htrace2
   let P_ker (μ : NatVec) : Prop := μ ∈ mulKerMasks
@@ -2699,26 +2700,21 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
     · rw [hybQuad_zero]; intro _; exact inSpan_zero linXorMod gs2
     · intro x y hx hy; rw [hybQuad_add]; exact imInSpan_qAdd hx hy
     · intro μ hμ; exact hspan_wedges_im (hker_sp μ hμ).2
-  refine ⟨q_eff, gs2, qs2, ?_, by simp [qs2, q_eff], ?_, ?_⟩
-  · omega
-  · have hgslen : gs2.length = kerBasis.length + qzAll.length := by simp [gs2]
-    dsimp [q_eff, H, g2Pred, inGtS, written1, initMem] at hpart_H hH_le hqz_le hgslen ⊢
-    omega
-  · intro a v hm ha_dst
-    obtain ⟨μ, hμ_supp, hq_sp⟩ := hfin_sp a v hm ha_dst
-    have him1 : ImInSpan gs2 (qAdd (qOfPoly v) (hybQuad hyb μ)) := hspan_wedges_im hq_sp
+  have hreduce (q : QuadForm) (μ : NatVec) (hμ_supp : SuppLt H μ)
+      (him1 : ImInSpan gs2 (qAdd q (hybQuad hyb μ))) :
+      ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext) := by
     let proj := projBasis kerPivs kerBasis μ
     let rem := nvAdd μ proj
     have him_proj : ImInSpan gs2 (hybQuad hyb proj) :=
       projBasis_subspace (by rw [hybQuad_zero]; intro _; exact inSpan_zero linXorMod gs2)
         (fun x y hx hy => by rw [hybQuad_add]; exact imInSpan_qAdd hx hy)
         kerPivs kerBasis hkerBasis_im μ
-    have hq_rearr : qAdd (qAdd (qOfPoly v) (hybQuad hyb μ)) (hybQuad hyb proj) =
-                    qAdd (qOfPoly v) (hybQuad hyb rem) := by
+    have hq_rearr : qAdd (qAdd q (hybQuad hyb μ)) (hybQuad hyb proj) =
+                    qAdd q (hybQuad hyb rem) := by
       dsimp [rem]; rw [hybQuad_add]
       funext x y; dsimp [qAdd]
-      cases qOfPoly v x y <;> cases hybQuad hyb μ x y <;> cases hybQuad hyb proj x y <;> rfl
-    have him_rem : ImInSpan gs2 (qAdd (qOfPoly v) (hybQuad hyb rem)) := by
+      exact bxor_assoc _ _ _
+    have him_rem : ImInSpan gs2 (qAdd q (hybQuad hyb rem)) := by
       rw [← hq_rearr]; exact imInSpan_qAdd him1 him_proj
     have hrem_supp : SuppLt H rem := suppLt_add hμ_supp
       (projBasis_subspace (suppLt_zero H) (fun _ _ hx hy => suppLt_add hx hy) kerPivs kerBasis hd_ker.2.2.2.1 μ)
@@ -2735,6 +2731,46 @@ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
     refine ⟨hybQuad hyb rem, ?_, him_rem⟩
     rw [hrem_sum]
     exact hybQuad_sumUnits_inSpan hyb nonPivs rem
+
+  refine ⟨q_eff, gs2, qs2, ?_, by simp [qs2, q_eff], ?_, ?_, ?_⟩
+  · omega
+  · have hgslen : gs2.length = kerBasis.length + qzAll.length := by simp [gs2]
+    dsimp [q_eff, H, g2Pred, inGtS, written1, initMem] at hpart_H hH_le hqz_le hgslen ⊢
+    omega
+  · intro a v hm ha_dst
+    obtain ⟨μ, hμ_supp, hq_sp⟩ := hfin_sp a v hm ha_dst
+    exact hreduce (qOfPoly v) μ hμ_supp (hspan_wedges_im hq_sp)
+  · intro q l h
+    have hh : (q,l) ∈ hyb := List.mem_append_right _ h
+    obtain ⟨k, hk, heq⟩ := exists_nthDef_of_mem (qZero, vZero) hyb hh
+    obtain ⟨hq, _⟩ := hyb_unit hyb k hk
+    rw [heq] at hq
+    apply hreduce q (nvUnit k) (suppLt_unit hk)
+    rw [hq, qAdd_self_lw]
+    intro j
+    exact inSpan_zero linXorMod gs2
+
+theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
+    {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
+    (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
+    (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
+    let initMem := List.zip inputs (symbolicInputs 4)
+    let written1 := writtenAfter [] seg1
+    let inGtS := inputs.filter (fun a => decide (a > S))
+    let g2 (a : Nat) : Nat :=
+      b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
+    let Q2 := traceCount isQNonZero S mem_mid seg2
+    let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
+    ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
+      q_eff ≤ S + Q2 ∧
+      qs2.length = q_eff ∧
+      gs2.length + q_eff ≤ S + Q2 + W2 ∧
+      (∀ a v, memGet finalMem a = some v → a ∈ seg2.map instDst →
+        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) := by
+  obtain ⟨q, gs, qs, hq, hqs, hgs, hspan, _⟩ :=
+    seg2_hybrid_span_with_scratch S inputs seg1 seg2 hrun1 hrun2
+  have hb := collectSeg2Hyb_len_le S seg2 mem_mid []
+  exact ⟨q, gs, qs, by omega, hqs, by omega, fun a v hv ha => hspan a v hv (Or.inr ha)⟩
 
 /-! ### Part 5: Concrete Tier Inequalities (`S = 4` and `S = 1`) & Master Bound (`p.cost ≥ 366`) -/
 
