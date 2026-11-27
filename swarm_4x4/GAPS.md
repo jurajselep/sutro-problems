@@ -3,6 +3,10 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Current interval
+
+The shared evaluator verified 433 ≤ optimum ≤ 666. The gap fell from 237 to 233 units this wave. The lower proof charges copies of isolated input directions at the four- and nine-cell thresholds. The Rust count relaxation admits 29 aggregate rows at 433 and none at 432. Whether any of those 29 assignments occurs in a valid execution remains open. [Certified snapshot](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
+
 ## The 666 program
 
 The native search in attempt 48 changed the contraction order and the placement of copies on a second, independently found 667 program. The evaluator verified 64 multiplications, 48 additions and 24 copies. Both seven-tier and eight-tier optimal colorings of its fixed trace give 666.
