@@ -1,0 +1,12 @@
+{
+  "attempt_id": 58,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Test the provisional saturation condition from attempt 0038 using the native scanner, then bridge its character and rank hypotheses to the exact-product list for all valid programs. A conditional or finite result should name the missing program-level implication.",
+  "base_snapshot": "snap_0051_ee3356cc_94a34d28",
+  "created_at": "2026-11-27T22:06:55Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T220655.610069Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
