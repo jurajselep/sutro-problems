@@ -1,0 +1,114 @@
+{
+  "command": "python3 swarm_4x4/scripts/benchmark_extremal_batch.py 23",
+  "cpu_affinity": [
+    23
+  ],
+  "cpu_model": "12th Gen Intel(R) Core(TM) i9-12900K",
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "baseline_commit": "81d2663dafbf13bb93cdf3cdef23601f0ba008a5",
+  "row_source_sha256": "796cecd8e7fec7c19fc0ca06fc648bf385d90988e3aea639c1d863cf51343712",
+  "count_source_sha256": "e43e3f8d34f4d594a0f45ef9ea13c9dee81bbd166a48d7023398ea1ca20cce02",
+  "launcher_sha256": "90af1f1e9f7bc68dda904f770a6df42724a35539e1945c3fd1ca54fed42cc8de",
+  "comparison": "Every experiment returns the exact row count for one cap/flag combination. Legacy modes stream all rows to the caller, who counts newlines. Count modes analytically sum T0 intervals. All timed calls include process startup, request creation and output consumption.",
+  "workload": {
+    "caps": [
+      424,
+      425,
+      426,
+      427,
+      428,
+      429,
+      430,
+      431
+    ],
+    "all_subsets_of": [
+      "--exact-tier-one",
+      "--arrival",
+      "--operand-charge",
+      "--saturation"
+    ],
+    "distinct_queries": 128,
+    "rounds": 5,
+    "shuffle_seed": 430
+  },
+  "cold_compile_and_one_query_ms": {
+    "old_row_launcher": 298.704,
+    "batch_launcher": 460.549
+  },
+  "parity": {
+    "baseline_queries": 256,
+    "counts_sha256": "e4929ea50e52f9c3b5d87c640c3cf521084b296a384bc5411f052c6a934e13a7",
+    "hypothesis_queries": 450,
+    "hypothesis_counts_sha256": "c83f8cd7d0315f8305e2184e82ab1013cece526ab29ce8309a388a7c4d357320"
+  },
+  "suite": {
+    "old_launcher_per_query": {
+      "ms": [
+        2032.768,
+        2071.476,
+        2001.047,
+        2017.739,
+        2016.663
+      ],
+      "median_ms": 2017.739,
+      "experiments_per_second": 63.4
+    },
+    "old_binary_per_query": {
+      "ms": [
+        120.34,
+        121.17,
+        119.582,
+        119.421,
+        123.817
+      ],
+      "median_ms": 120.34,
+      "experiments_per_second": 1063.7
+    },
+    "count_binary_per_query": {
+      "ms": [
+        79.311,
+        80.529,
+        81.509,
+        80.218,
+        81.247
+      ],
+      "median_ms": 80.529,
+      "experiments_per_second": 1589.5
+    },
+    "batch_launcher": {
+      "ms": [
+        18.617,
+        18.854,
+        18.191,
+        18.98,
+        19.106
+      ],
+      "median_ms": 18.854,
+      "experiments_per_second": 6789.0
+    },
+    "batch_binary": {
+      "ms": [
+        3.711,
+        3.718,
+        3.371,
+        3.903,
+        3.5
+      ],
+      "median_ms": 3.711,
+      "experiments_per_second": 34493.8
+    }
+  },
+  "sustained": {
+    "queries_per_run": 4096,
+    "distinct_queries": 128,
+    "query_memoization": false,
+    "batch_launcher_ms": [
+      107.297,
+      105.3,
+      105.86,
+      105.755,
+      105.396
+    ],
+    "median_experiments_per_second": 38731.1
+  }
+}

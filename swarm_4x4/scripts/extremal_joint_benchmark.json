@@ -1,0 +1,218 @@
+{
+  "command": "python3 swarm_4x4/scripts/benchmark_joint_tiers.py 23",
+  "host": "x86_64",
+  "cpu_affinity": [
+    23
+  ],
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "source_sha256": "27554745eccab0d4bd72c01be0ac96b6725925f32cbdfa401675e3dd1d4b88d5",
+  "reference_rows_sha256": "796cecd8e7fec7c19fc0ca06fc648bf385d90988e3aea639c1d863cf51343712",
+  "oracle": "Frozen Rust cases rows; Python searches N0 and M9 witnesses for the mixing, nine-cell and 0051 inequalities. For 0051 it checks 672 <= 2*T0 + 2*N0 + 4*M_S + 4*S + 4*P at each tier. Counts include all projected survivors.",
+  "timing": "Five shuffled warmed launcher batches per 128-query workload on one CPU, including subprocess startup, request serialization and complete stdout consumption.",
+  "compile_and_first_count_ms": 477.548,
+  "parity": {
+    "queries": 732,
+    "original_rows_checked": 4326694,
+    "counts_sha256": "6c1d4655d8c3458fc2b275eaca2b69ceca12e2db2e9d384cc50392f6373a0061"
+  },
+  "with_checked_flags": {
+    "424": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "425": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "426": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "427": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "428": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "429": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "430": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "431": {
+      "joint_tiers": 0,
+      "copy_charge": 0
+    },
+    "432": {
+      "joint_tiers": 8,
+      "copy_charge": 0,
+      "joint_rows_c_p_n4_m4_q4_t0_dmax": [
+        [
+          0,
+          36,
+          28,
+          8,
+          2,
+          189,
+          48
+        ],
+        [
+          0,
+          36,
+          28,
+          9,
+          2,
+          188,
+          48
+        ],
+        [
+          0,
+          36,
+          28,
+          10,
+          1,
+          187,
+          48
+        ],
+        [
+          0,
+          36,
+          28,
+          10,
+          1,
+          188,
+          49
+        ],
+        [
+          0,
+          36,
+          29,
+          7,
+          1,
+          190,
+          48
+        ],
+        [
+          0,
+          36,
+          29,
+          8,
+          1,
+          189,
+          48
+        ],
+        [
+          0,
+          36,
+          29,
+          9,
+          0,
+          188,
+          48
+        ],
+        [
+          1,
+          38,
+          28,
+          10,
+          1,
+          186,
+          46
+        ]
+      ]
+    },
+    "433": {
+      "joint_tiers": 110,
+      "copy_charge": 29
+    },
+    "434": {
+      "joint_tiers": 553,
+      "copy_charge": 211
+    },
+    "435": {
+      "joint_tiers": 1750,
+      "copy_charge": 823
+    },
+    "436": {
+      "joint_tiers": 4239,
+      "copy_charge": 2312
+    }
+  },
+  "suite": {
+    "caps_424_431_all_16_flag_combinations": {
+      "baseline": {
+        "wall_ms": [
+          19.935,
+          19.755,
+          21.125,
+          20.849,
+          19.713
+        ],
+        "median_ms": 19.935,
+        "experiments_per_second": 6420.8
+      },
+      "joint_tiers": {
+        "wall_ms": [
+          18.965,
+          19.346,
+          19.57,
+          19.514,
+          19.251
+        ],
+        "median_ms": 19.346,
+        "experiments_per_second": 6616.2
+      },
+      "copy_charge": {
+        "wall_ms": [
+          18.338,
+          19.655,
+          18.433,
+          19.422,
+          19.782
+        ],
+        "median_ms": 19.422,
+        "experiments_per_second": 6590.6
+      }
+    },
+    "caps_429_436_all_16_flag_combinations": {
+      "baseline": {
+        "wall_ms": [
+          39.974,
+          39.919,
+          40.0,
+          39.687,
+          40.089
+        ],
+        "median_ms": 39.974,
+        "experiments_per_second": 3202.1
+      },
+      "joint_tiers": {
+        "wall_ms": [
+          31.39,
+          32.045,
+          32.09,
+          32.106,
+          32.489
+        ],
+        "median_ms": 32.09,
+        "experiments_per_second": 3988.7
+      },
+      "copy_charge": {
+        "wall_ms": [
+          29.667,
+          29.549,
+          29.74,
+          29.09,
+          27.683
+        ],
+        "median_ms": 29.549,
+        "experiments_per_second": 4331.7
+      }
+    }
+  }
+}

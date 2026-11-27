@@ -1,0 +1,21 @@
+#!/bin/sh
+# Keep one compiled scanner alive for adaptive request/reply experiments.
+set -eu
+case "$#" in
+    0) exec "$(dirname "$(readlink -f "$0")")/extremal-scan" batch ;;
+    1)
+        case "$1" in
+            -h|--help)
+                cat <<'HELP'
+Usage: extremal-worker
+Send one cost cap and its flags per line on stdin. Flush your write, then read
+one decimal count plus newline from stdout. The next request can depend on that
+answer. Close stdin to stop the worker. A malformed request exits with an error.
+Example request: 433 --exact-tier-one --arrival --operand-charge --copy-charge
+Expected reply: 29
+HELP
+                exit 0 ;;
+        esac ;;
+esac
+echo 'Usage: extremal-worker [--help]' >&2
+exit 2

@@ -339,7 +339,7 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
             ).total_seconds() > 900:
                 stage = "STALE"
-            decision = latest.get("decision") or (stage if stage in ("EVALUATING", "BLOCKED") or not report_txt else "PENDING_EVAL")
+            decision = latest.get("decision") or ("PENDING_EVAL" if stage == "PREPARED" and report_txt else stage)
             attempts_out.append({
                 "attempt_id": aid,
                 "folder": folder.name,
@@ -529,6 +529,12 @@ def gather_state() -> dict[str, Any]:
                 "cap_range": [429, 436], "distinct_queries": 128, "batch_median_ms": sample["median_ms"],
                 "experiments_per_second": sample["experiments_per_second"], "source_sha256": joint["source_sha256"],
                 "reference_queries": joint["parity"]["queries"], "reference_rows": joint["parity"]["original_rows_checked"],
+            }
+        worker = json.loads(read_text_safe(SWARM_DIR / "scripts" / "extremal_worker_benchmark.json") or "{}")
+        if worker:
+            throughput["adaptive_round_trip"] = {
+                **worker["resident_round_trip"], "fresh_process_median_us": worker["fresh_cached_launcher_per_query"]["median_us"],
+                "empty_cache_startup_ms": worker["empty_cache_start_and_first_reply_ms"],
             }
 
     return {
@@ -1157,6 +1163,10 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (batch?.copy_charge) {
         const q = batch.copy_charge;
         batchLine.textContent += ` With copy charges enabled at costs ${q.cap_range.join('–')}, ${q.distinct_queries} configurations took ${q.batch_median_ms.toFixed(1)} ms (${Math.round(q.experiments_per_second).toLocaleString()}/s).`;
+      }
+      if (batch?.adaptive_round_trip) {
+        const a = batch.adaptive_round_trip;
+        batchLine.textContent += ` For ${a.requests} sequential queries to a running worker, median reply time was ${a.median_us.toFixed(1)} µs and p95 was ${a.p95_us.toFixed(1)} µs.`;
       }
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)} ${attemptLink(b.attempt_id, 'blocker-attempt')}</p></li>`).join(''));

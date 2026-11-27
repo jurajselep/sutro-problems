@@ -2,7 +2,12 @@
 # Each concurrent worker can reuse an optimized binary for this source/toolchain.
 set -eu
 umask 077
-src=$(dirname "$(readlink -f "$0")")/extremal_scan.rs
+directory=$(dirname "$(readlink -f "$0")")
+case ${1:-} in
+    count|batch) src=$directory/extremal_batch.rs ;;
+    --help|-h) printf '%s\n' 'For counts, use extremal-scan count CAP [FLAGS...] or pipe CAP/flag lines to extremal-scan batch.'; src=$directory/extremal_scan.rs ;;
+    *) src=$directory/extremal_scan.rs ;;
+esac
 cache=${XDG_CACHE_HOME:-"$HOME/.cache"}/sutro-4x4/extremal-scan
 mkdir -p "$cache"
 key=$({ rustc -vV; cat "$src"; } | sha256sum | cut -d ' ' -f 1)

@@ -98,3 +98,5 @@ done | swarm_4x4/scripts/extremal-scan batch
 ```
 
 The counts are 0, 0 and 29. A surviving row describes aggregate read counts. Only a fully scored program supplies an upper bound. Source and reference-check measurements for these flags are in [the joint-tier benchmark](scripts/extremal_joint_benchmark.json).
+
+For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
