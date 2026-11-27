@@ -1,0 +1,15 @@
+{
+  "attempt_id": 82,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Build a bipartite graph between required exact-product operand uses and events capable of supplying them from four cheap cells. Test Hall deficits on the current minimum rows. To claim an unconditional deficit, prove every valid trace yields a matching in the proposed relaxation.",
+  "approach_id": "hall_matching",
+  "approach_title": "Operand matching",
+  "pivot_reason": "First registered approach for this lane. Attempt 73 has no registered method.",
+  "base_snapshot": "snap_0073_adeae94f_f19fb804",
+  "created_at": "2026-11-27T22:57:42Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T225742.110171Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence"
+}
