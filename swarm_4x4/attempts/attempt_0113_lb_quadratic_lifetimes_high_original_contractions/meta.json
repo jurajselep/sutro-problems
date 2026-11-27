@@ -1,0 +1,8 @@
+{
+  "attempt_id": 113,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "high_original_contractions",
+  "task": "Prove the conditional zero contraction at untouched high-original coordinates around a critical rank-loss multiplication, and count feasible seven-to-ten-input placements for a one-sided annihilator flag. Report placement restrictions and any remaining cases without claiming 444.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-27T23:50:06Z"
+}
