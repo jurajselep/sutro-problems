@@ -1,0 +1,11 @@
+{
+  "attempt_id": 43,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Use the latest accepted exact-product and four-cell operand bounds. Track both operands between one product and the next, and test which surviving count rows would force another expensive read. Prove a strict improvement in the candidate Lean theorem if justified.",
+  "base_snapshot": "snap_0042_7bf91daf_4a5b4db6",
+  "created_at": "2026-11-27T20:13:14Z",
+  "team_run": "20261127T201314.515212Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence"
+}
