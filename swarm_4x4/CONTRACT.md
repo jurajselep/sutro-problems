@@ -10,7 +10,11 @@ GOAL        1) Upper Bound (UB): Find a valid 4x4 matmul v0 IR with score_4x4(ir
             2) Lower Bound (LB): Prove the largest possible unconditional lower bound
                `∀ p : Program, ValidMatmul4x4 p → p.cost ≥ LB` in Lean 4 with pure kernel
                axioms only.
-            Check command:
+            The ongoing campaign prioritizes the lower bound and searches until the certified
+            bounds agree. The original upper-bound target is its first construction milestone.
+            Check the certified interval from the current immutable snapshot:
+              tail -n 1 swarm_4x4/SNAPSHOTS.jsonl | python3 -c 'import json,sys; s=json.load(sys.stdin); l,u=s["lb_score"],s["ub_score"]; print("CLOSED" if l==u else "OPEN", l, u)'
+            Reproduce the current artifacts from source:
               swarm_4x4/.venv/bin/python swarm_4x4/.locked_eval/evaluator.py --mode full
 
 SCORE       Two exact integer metrics tracked jointly, closing the interval [LB, UB]:
@@ -54,6 +58,8 @@ BUDGET      Local workstation (24-thread i9-12900K, 62 GiB RAM, RTX 3080); per-a
 PERMISSIONS Real-scorer / snapshot promotion: `harness.py` only.
             Evaluator changes: Supervisor only, with version bump and full re-calibration.
 
-STOP        Both UB < 667 achieved AND LB pushed as close to UB as tractable within session budget,
-            or exact mathematical proof establishes LB == UB (provable global optimality!).
+STOP        Owner update, 2026-11-27: run successive 24-hour windows until the independently
+            certified lower and upper bounds agree. At each window boundary the supervisor
+            finishes submitted checks, then opens the next window while the gap is positive.
+            Switch research methods after unsuccessful attempts and retain their reports.
 ```

@@ -13,6 +13,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 
 import harness
@@ -22,6 +23,7 @@ STATE = Path(os.environ.get("SUTRO_CAMPAIGN_STATE") or
              Path(os.environ.get("XDG_STATE_HOME") or Path.home() / ".local/state") / "sutro-4x4/campaign.json")
 SERVICE = "sutro-4x4-campaign.service"
 CLOSED = {"complete", "optimal"}
+HEARTBEAT_SECONDS = 15
 
 
 def now():
@@ -82,6 +84,24 @@ def start(hours):
     print(STATE.read_text())
 
 
+def latest_service_oom(since):
+    """Read systemd's confirmed OOM record for the campaign unit."""
+    try:
+        raw = subprocess.check_output([
+            "journalctl", "--user", "-u", SERVICE, "--since", f"@{since}",
+            "--grep=process of this unit has been killed by the OOM killer",
+            "-n", "1", "--no-pager", "--output=json", "--output-fields=MESSAGE,USER_UNIT",
+        ], text=True, stderr=subprocess.DEVNULL, timeout=4)
+        row = json.loads(raw)
+        if row.get("USER_UNIT") == SERVICE:
+            return {"kind": "oom", "epoch": int(row["__REALTIME_TIMESTAMP"]) // 1_000_000,
+                    "message": row["MESSAGE"], "source": "systemd user journal", "unit": SERVICE,
+                    "journal_cursor": row["__CURSOR"]}
+    except (OSError, KeyError, ValueError, subprocess.SubprocessError):
+        pass
+    return None
+
+
 def renew():
     """Adopt a live window, recover its service, or open the next window after it drains."""
     STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -120,6 +140,11 @@ def renew():
                 base = snapshot()
         closed = base["lb_score"] == base["ub_score"]
         draining = window and now() >= window["deadline_epoch"]
+        checked = now()
+        incident = latest_service_oom(series.get("incident_checked_epoch", series["started_epoch"]))
+        if incident:
+            series["last_service_oom"] = incident
+        series["incident_checked_epoch"] = checked
         series.update(current_window=len(series["windows"]), latest_lb=base["lb_score"],
                       latest_ub=base["ub_score"], latest_snapshot=base["snapshot_id"],
                       heartbeat_epoch=now(), status="optimal" if closed else
@@ -165,6 +190,7 @@ def recover(state):
     """After a process or machine restart, finish reports from this campaign's interrupted dispatch."""
     first = state["active_first_id"]
     known = decisions(first, state["id"], state["active_kind"])
+    pending = []
     for folder in sorted(harness.ATTEMPTS_DIR.glob("attempt_*")):
         number = folder.name.split("_")[1]
         if not number.isdecimal() or int(number) < first or int(number) in known:
@@ -172,14 +198,37 @@ def recover(state):
         meta = attempt_metadata(folder / "meta.json")
         if not belongs_to_dispatch(meta, state["id"], state["active_kind"]):
             continue
+        pending.append((meta, folder))
+    prior = state.get("recovery") or {}
+    recovery = {"first_attempt_id": first, "wave": state["waves_started"],
+                "started_epoch": prior.get("started_epoch", now()),
+                "attempt_ids": sorted([*known, *(m["attempt_id"] for m, _ in pending)]),
+                "missing_report_ids": [aid for aid, line in known.items() if "Supervisor restarted before the worker saved a report." in line],
+                "current_attempt_id": None}
+    state.update(recovery=recovery, phase="Recovering previous wave reports")
+    save(state)
+    for meta, folder in pending:
         aid = meta["attempt_id"]
         report = folder / "REPORT.md"
         working_report = folder / "work/REPORT.md"
         if not report.exists() and working_report.is_file() and not working_report.is_symlink():
             shutil.copyfile(working_report, report)
         if report.is_file():
-            harness.cmd_evaluate(argparse.Namespace(attempt_dir=folder))
+            recovery["current_attempt_id"] = aid
+            save(state)
+            finished = threading.Event()
+            def heartbeat():
+                while not finished.wait(HEARTBEAT_SECONDS):
+                    save(state)
+            thread = threading.Thread(target=heartbeat, daemon=True)
+            thread.start()
+            try:
+                harness.cmd_evaluate(argparse.Namespace(attempt_dir=folder))
+            finally:
+                finished.set()
+                thread.join()
         else:
+            recovery["missing_report_ids"].append(aid)
             detail = "Supervisor restarted before the worker saved a report."
             harness.set_activity(folder, "BLOCKED", detail)
             with harness.LOCK_FILE.open("a+") as lock:
@@ -190,8 +239,10 @@ def recover(state):
     if state["active_kind"] == "team":
         state["waves_completed"] += int(bool(rows))
         state["waves_failed"] += int(len(rows) != 8 or any("decision=WORKER_FAILED" in r for r in rows.values()))
-    event(state, "dispatch_recovered", kind_recovered=state["active_kind"], decisions=len(rows))
-    state.update(active_first_id=None, active_kind=None)
+    recovery.update(finished_epoch=now(), current_attempt_id=None, decisions=len(rows))
+    event(state, "dispatch_recovered", kind_recovered=state["active_kind"], decisions=len(rows),
+          missing_report_ids=recovery["missing_report_ids"])
+    state.update(active_first_id=None, active_kind=None, last_recovery=state.pop("recovery"))
     save(state)
 
 
@@ -200,7 +251,7 @@ def run_command(state, cmd):
     with subprocess.Popen(cmd, cwd=SWARM.parent, env=env) as process:
         while True:
             try:
-                return process.wait(timeout=15)
+                return process.wait(timeout=HEARTBEAT_SECONDS)
             except subprocess.TimeoutExpired:
                 if now() >= state["deadline_epoch"]:
                     state.update(status="draining", phase="Search deadline reached. Finishing submitted checks.")

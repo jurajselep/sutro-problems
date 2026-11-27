@@ -12,6 +12,10 @@ ExecStart=/usr/bin/python3 -u %h/Projects/sutro-problems/swarm_4x4/campaign.py r
 Restart=on-failure
 RestartSec=15s
 KillMode=control-group
+# The eight 5G worker scopes and one 11G verification scope are siblings.
+# This cap covers the supervisor, the native fallback and recovery helpers.
+MemoryMax=8G
+MemorySwapMax=512M
 
 [Install]
 WantedBy=default.target

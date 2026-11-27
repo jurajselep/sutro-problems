@@ -125,7 +125,7 @@ Exactly 23 tuples survive at 443. All use ten high-address reads. At 444, 466 su
 
 The base scan without flags replays the combined residency and cancellation constraints from attempts 80 and 89. The complete row sets agreed with CP-SAT at caps 437 through 441, with counts of 0, 0, 10, 223 and 2,169. Reproduce the baseline comparison from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Baseline benchmark](scripts/joint_reserve_benchmark.json)
 
-Add `--hall-cover` to either joint scan command to impose attempt 82's four-cell inequality for distinct operand arrivals. For example, `"$joint_scan" joint-reserve cases 440 --hall-cover` prints 41 rows. Each has exactly 20 reads above address 16 and eight above address 25. At cap 441 the scan emits 616 rows. The independent reference filters the complete CP-SAT solution set with the same mathematical inequality. [Hall scan timings and row hashes](scripts/joint_hall_benchmark.json)
+For the historical four-cell scan, use `--hall-cover` on its own to impose attempt 82's four-cell inequality for distinct operand arrivals. For example, `"$joint_scan" joint-reserve cases 440 --hall-cover` prints 41 rows. Each has exactly 20 reads above address 16 and eight above address 25. At cap 441 the scan emits 616 rows. The independent reference filters the complete CP-SAT solution set with the same mathematical inequality. [Hall scan timings and row hashes](scripts/joint_hall_benchmark.json)
 
 Use `--two-final` by itself to reproduce attempt 99's Hall and final-write constraints. This gives 23 tuples at 441. [Two-final benchmark](scripts/joint_reserve_two_final_benchmark.json)
 

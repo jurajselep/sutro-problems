@@ -1,0 +1,5 @@
+cap 443 rows: 23
+rows passing the mandatory seven nonmultiplication source occurrences: 23
+N4 range: 24 29
+essential-product counts: [(35, 12), (36, 10), (40, 1)]
+R25 counts: [(10, 23)]

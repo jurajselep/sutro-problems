@@ -336,6 +336,12 @@ def workfile_page(workdir: Path, after: str, limit: int) -> dict:
 
 
 def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: int | None = None) -> list[dict[str, Any]]:
+    try:
+        campaign = json.loads(read_text_safe(campaign_state_path()) or "{}")
+    except ValueError:
+        campaign = {}
+    recovering = (campaign.get("phase") or "").startswith("Recovering previous wave")
+    recovery = campaign.get("recovery") or {}
     credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
     log_text = read_text_safe(SWARM_DIR / "ATTEMPTS.log")
     log_by_aid: dict[int, list[dict[str, Any]]] = {}
@@ -425,6 +431,13 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
             ).total_seconds() > 900:
                 stage = "STALE"
             decision = latest.get("decision") or ("PENDING_EVAL" if stage == "PREPARED" and report_txt else stage)
+            display_status = decision
+            if (recovering and not logs and campaign.get("active_first_id") is not None
+                    and aid >= campaign["active_first_id"] and meta.get("campaign_id") == campaign.get("id")
+                    and (aid in recovery.get("attempt_ids", []) or
+                         not recovery and campaign.get("active_kind") == "team" and meta.get("team_run"))):
+                display_status = ("EVALUATING" if recovery.get("current_attempt_id") == aid else
+                                  "RECOVERY_PENDING" if worker_report else "INTERRUPTED")
             attempts_out.append({
                 "attempt_id": aid,
                 "folder": folder.name,
@@ -443,6 +456,7 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 "created_at": meta.get("created_at", latest.get("ts", "")),
                 "eval_ts": latest.get("ts", ""),
                 "decision": decision,
+                "display_status": display_status,
                 "updated_at": latest.get("ts") or updated,
                 "activity": latest.get("note") or latest.get("reason") or (
                     f"Worker report: {fields['result']}" if stage == "WORKING" and fields["result"]
@@ -599,8 +613,11 @@ def series_progress() -> dict | None:
         state = json.loads(campaign_state_path().with_name("series.json").read_text(encoding="utf-8"))
         if state["policy"] != "until_equal" or not isinstance(state["windows"], list):
             return None
-        return {k: state.get(k) for k in ("policy", "window_hours", "status", "windows", "current_window",
+        view = {k: state.get(k) for k in ("policy", "window_hours", "status", "windows", "current_window",
                 "latest_lb", "latest_ub", "latest_snapshot", "heartbeat_epoch", "started_epoch")}
+        if state.get("last_service_oom"):
+            view["last_service_oom"] = state["last_service_oom"]
+        return view
     except (KeyError, TypeError, ValueError, OSError):
         return None
 
@@ -633,12 +650,39 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
     service_issue = None
     active_first = campaign.get("active_first_id")
     phase = campaign.get("phase")
-    if campaign["status"] == "running" and active_first is not None:
+    recovering = (phase or "").startswith("Recovering previous wave")
+    recovery = campaign.get("recovery")
+    if recovering and active_first is not None:
+        recovery = dict(recovery or {})
+        affected = [a for a in members if a["attempt_id"] in recovery.get("attempt_ids", []) or
+                    not recovery.get("attempt_ids") and a["attempt_id"] >= active_first and
+                    campaign.get("active_kind") == "team" and a.get("team_run")]
+        recovery.update(attempt_ids=[a["attempt_id"] for a in affected],
+                        saved_report_ids=[a["attempt_id"] for a in affected if a["report_source"]],
+                        missing_report_ids=[a["attempt_id"] for a in affected if not a["report_source"]],
+                        decisions=sum(bool(a["eval_history_count"]) for a in affected),
+                        latest_decision_at=max((a["eval_ts"] for a in affected if a["eval_ts"]), default=None))
+    elif campaign["status"] == "running" and active_first is not None:
         current = [a["decision"] for a in members if a["attempt_id"] >= active_first]
         checking = sum(s in {"EVALUATING", "PENDING_EVAL"} for s in current)
         if checking and "WORKING" not in current:
             phase = f"Verifying submitted proposals ({checking} pending). The next wave starts when the queue clears."
     last_issue = campaign.get("last_issue") or ""
+    last_recovery = campaign.get("last_recovery")
+    if last_recovery is None and re.fullmatch(r"[a-zA-Z0-9_-]+", campaign_id):
+        # Older supervisors recorded the recovered wave only in the event log.
+        lines = read_text_safe(campaign_state_path().with_name(campaign_id + ".jsonl")).splitlines()
+        for line in reversed(lines):
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("event") == "dispatch_recovered":
+                last_recovery = {"wave": row["wave"], "finished_epoch": row["epoch"], "decisions": row["decisions"],
+                                 "source": campaign_id + ".jsonl"}
+                if "missing_report_ids" in row:
+                    last_recovery["missing_report_ids"] = row["missing_report_ids"]
+                break
     if campaign["status"] not in {"complete", "optimal"}:
         failure = next((a for a in members if a["blocker_kind"] in {"capacity", "auth"} and (
             a["blocker_kind"] in last_issue.lower() or active_first is not None and a["attempt_id"] >= active_first)), None)
@@ -653,6 +697,7 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
         **{k: campaign.get(k) for k in ("id", "start_epoch", "deadline_epoch", "status", "waves_started",
            "waves_completed", "first_attempt_id", "heartbeat_epoch", "next_retry_epoch", "last_issue")},
         "phase": phase,
+        "recovery": recovery, "last_recovery": last_recovery,
         "starts_at": starts_at, "deadline": deadline,
         "heartbeat_at": utc(heartbeat) if heartbeat is not None else None,
         "heartbeat_age_seconds": max(0, int(now - heartbeat)) if heartbeat is not None else None,
@@ -717,19 +762,19 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
         blockers = [campaign["service_issue"], *blockers]
     ids = {int(b["owner"].split("/")[1]) for b in portfolio}
     team = [
-        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision", "activity", "obstacle",
+        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision", "display_status", "activity", "obstacle",
                            "next_lever", "updated_at", "note", "ctrl", "cand")}
         for i, a in enumerate(attempts) if i < 8 or a["attempt_id"] in ids or a["decision"] in ("WORKING", "EVALUATING", "PENDING_EVAL")
     ]
-    working = sum(a["decision"] == "WORKING" for a in team)
-    checking = sum(a["decision"] in ("EVALUATING", "PENDING_EVAL") for a in team)
+    working = sum(a["display_status"] == "WORKING" for a in team)
+    checking = sum(a["display_status"] in ("EVALUATING", "PENDING_EVAL", "RECOVERY_PENDING") for a in team)
     roster = json.loads((SWARM_DIR / "team.json").read_text())
     last_run = next((a for a in attempts if a["team_run"] and
                      (campaign is None or a["team_run"] == campaign["latest_team_run"])), None)
     run_id = last_run["team_run"] if last_run else None
     current = {a["lane"]: a for a in attempts if run_id and a["team_run"] == run_id}
     other_active = [{"attempt_id": a["attempt_id"], "workers": [c["worker"] for c in a["contributors"]],
-                     "lane": a["lane"], "status": a["decision"], "activity": a["activity"],
+                     "lane": a["lane"], "status": a["display_status"], "activity": a["activity"],
                      "approach_id": a["approach_id"], "approach_title": a["approach_title"],
                      "approach_mechanism": a["approach_mechanism"], "pivot_reason": a["pivot_reason"]}
                     for a in attempts if (not run_id or a["team_run"] != run_id) and a["decision"] in
@@ -739,7 +784,7 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
         attempt = current.get(role["lane"])
         roles.append({"role": role["role"], "lane": role["lane"], "task": attempt["task"] if attempt else role["task"],
                       "side": "lower" if role["lane"].startswith("lb_") else "upper",
-                      "status": attempt["decision"] if attempt else ("QUEUED" if run_id or campaign and campaign["status"] == "running" else "READY"),
+                      "status": attempt["display_status"] if attempt else ("QUEUED" if run_id or campaign and campaign["status"] == "running" else "READY"),
                       "workers": [c["worker"] for c in attempt["contributors"]] if attempt else [],
                       "attempt_url": f"/api/attempts/{attempt['attempt_id']}" if attempt else None,
                       **{key: attempt[key] if attempt else None for key in
@@ -1448,15 +1493,18 @@ HTML_TEMPLATE = r"""<!doctype html>
     function projectionTable(blocker) {
       if (!blocker.measurement?.caps) return '';
       const caps = Object.entries(blocker.measurement.caps);
-      const hasReadCounts = caps.some(([, row]) => row.r16_plus_r25);
+      const rankLoss = blocker.measurement.mode === 'rank-loss';
+      const key = rankLoss ? 'r25' : 'r16_plus_r25';
+      const threshold = rankLoss ? 11 : 29;
+      const hasReadCounts = caps.some(([, row]) => row[key]);
       const rows = caps.map(([cap, row]) => {
-        const above = row.r16_plus_r25 ? Object.entries(row.r16_plus_r25).reduce(
-          (total, [sum, count]) => total + (Number(sum) >= 29 ? Number(count) : 0), 0) : '—';
+        const above = row[key] ? Object.entries(row[key]).reduce(
+          (total, [n, count]) => total + (Number(n) >= threshold ? Number(count) : 0), 0) : '—';
         return `<tr><td>${esc(cap)}</td><td>${esc(row.rows)}</td>${hasReadCounts ? '<td>' + above + '</td>' : ''}
           <td>${Number(row.binary_median_ms).toFixed(2)} ms</td><td>${Number(row.reference_median_ms).toFixed(2)} ms</td></tr>`;
       }).join('');
       return `<details><summary>Rust and CP-SAT measurements</summary><div class="table-wrap">
-        <table><thead><tr><th>Cost cap</th><th>Tuples</th>${hasReadCounts ? '<th>R16 + R25 ≥ 29</th>' : ''}
+        <table><thead><tr><th>Cost cap</th><th>Tuples</th>${hasReadCounts ? '<th>' + (rankLoss ? 'R25 ≥ 11' : 'R16 + R25 ≥ 29') + '</th>' : ''}
         <th>Rust median</th><th>CP-SAT median</th></tr></thead><tbody>${rows}</tbody></table></div>
         <small>${esc(blocker.measurement_source)}</small></details>`;
     }
@@ -1474,7 +1522,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       if (series) {
         const matched = series.windows.findIndex(w => w.id === c?.id);
         const window = matched >= 0 ? matched + 1 : series.current_window;
-        stats.push(['Series started', epoch(series.started_epoch)], ['Window', window], ['Series status', series.status]);
+        stats.push(['Series started', epoch(series.started_epoch)], ['Window', window], ['Series status', series.status],
+          ['Renewal checked', epoch(series.heartbeat_epoch)]);
         updateMarkup('series-window-list', series.windows.map(w => `<li>${esc(epoch(w.start_epoch))} to ${esc(epoch(w.deadline_epoch))}
           · Starting bounds ${esc(w.baseline_lb)}–${esc(w.baseline_ub)}</li>`).join(''));
       }
@@ -1486,15 +1535,31 @@ HTML_TEMPLATE = r"""<!doctype html>
         ['Attempts finished', c.attempts_completed + ' of ' + c.attempts_started + ' · ' + c.kept_attempts + ' kept'],
         ['Certified interval', c.certified_lb + '–' + c.certified_ub + ' (from ' + c.baseline_lb + '–' + c.baseline_ub + ')'],
         ['Change in bounds', 'Lower ' + signed(c.lower_bound_gain) + ' · upper ' + signed(-c.upper_bound_gain)],
-        ['Last heartbeat', utc(c.heartbeat_at)]
+        ['Supervisor heartbeat', utc(c.heartbeat_at)]
       );
       if (c?.next_retry_at) stats.push(['Next retry', utc(c.next_retry_at)]);
+      const recovery = c?.recovery;
+      if (recovery?.attempt_ids) {
+        stats.push(['Interrupted attempts', recovery.attempt_ids.length],
+          ['Saved reports', recovery.saved_report_ids.length + ' of ' + recovery.attempt_ids.length],
+          ['Recovery decisions', recovery.decisions + ' of ' + recovery.attempt_ids.length]);
+        if (recovery.current_attempt_id) stats.push(['Checking saved report', '#' + recovery.current_attempt_id]);
+        if (recovery.latest_decision_at) stats.push(['Latest recovery decision', utc(recovery.latest_decision_at)]);
+        if (recovery.missing_report_ids.length) stats.push(['Missing reports', recovery.missing_report_ids.map(n => '#' + n).join(', ')]);
+      } else if (c?.last_recovery?.finished_epoch) {
+        const r = c.last_recovery;
+        stats.push(['Last recovered wave', r.wave + ' · ' + r.decisions + ' decisions · ' + epoch(r.finished_epoch)]);
+        if (r.missing_report_ids?.length) stats.push(['Missing reports at recovery', r.missing_report_ids.map(n => '#' + n).join(', ')]);
+      }
+      const oom = series?.last_service_oom;
+      const incident = oom ? `<p><strong>Last service interruption</strong> ${esc(epoch(oom.epoch))} ·
+        The out-of-memory killer terminated a process in the campaign service. <small>${esc(oom.source)} · ${esc(oom.unit)}</small></p>` : '';
       const phase = [c?.status, c?.phase].filter(Boolean).map(esc).join(' · ');
       const renewal = !series ? '' : (lb === ub ? `The certified bounds meet at ${esc(lb)}.` :
         `The supervisor renews each ${esc(series.window_hours)}-hour window until the certified bounds meet.`);
       updateMarkup('campaign-progress', `<h3>${heading}</h3>${renewal ? `<p>${renewal}</p>` : ''}${phase ? `<p>${phase}</p>` : ''}
         <dl class="campaign-stats">${stats.map(([label, value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
-        ${c?.last_issue ? `<p><strong>Last issue</strong> ${esc(c.last_issue)}</p>` : ''}`);
+        ${incident}${c?.last_issue ? `<p><strong>Last issue</strong> ${esc(c.last_issue)}</p>` : ''}`);
     }
 
     function renderConvergenceChart(S) {
@@ -1716,10 +1781,12 @@ HTML_TEMPLATE = r"""<!doctype html>
     function statusBadge(raw) {
       const status = String(raw || 'UNKNOWN');
       const states = {KEEP:['keep','Kept'], WORKING:['live','Working'], EVALUATING:['live','Verifying'],
+        RECOVERY_PENDING:['pending','Saved report awaiting recovery'], INTERRUPTED:['pending','Interrupted'],
         PENDING_EVAL:['pending','Awaiting verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
         PREPARED:['pending','Prepared'], STALE:['pending','Stale'], BLOCKED:['reject','Blocked'],
         WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'], REJECT_UNCHANGED:['pending','Unchanged'],
-        REJECT_GATE:['reject','Failed verification'], REJECT_REPORT:['reject','Incomplete report'],
+        EVALUATOR_LIMIT:['reject','Evaluator memory limit'],
+        REJECT_GATE:['reject','Failed verification'], EVALUATOR_LIMIT:['pending','Verifier memory limit'], REJECT_REPORT:['reject','Incomplete report'],
         REJECT_INTEGRATION:['reject','Integration failed'], SUSPECT_CTRL_DRIFT:['pending','Control drift']};
       const [css, text] = states[status] || ['pending', status.replaceAll('_', ' ').toLowerCase()];
       return `<span class="badge ${css}">${esc(text)}</span>`;
@@ -1840,7 +1907,7 @@ HTML_TEMPLATE = r"""<!doctype html>
           <button id="attempt-toggle-${id}" type="button" class="attempt-contrib-toggle" aria-expanded="${open}" aria-controls="attempt-work-${id}" onclick="toggleAttempt(${id})">
             <span><b>#${id} · ${esc(a.slug.replaceAll('_',' '))}</b><small class="attempt-contrib-secondary">${esc(a.lane)}</small></span>
             <span>${esc(people.join(' · ') || 'Worker identity unrecorded')}<small class="attempt-contrib-summary">${esc(a.work_summary?.result || a.activity || a.note || a.task)}</small></span>
-            <span class="attempt-contrib-score">${statusBadge(a.decision)}<small>${measured ? `${esc(a.ctrl)} → ${esc(a.cand)} · ` : ''}${open ? 'Collapse ▴' : 'Details ▾'}</small></span>
+            <span class="attempt-contrib-score">${statusBadge(a.display_status || a.decision)}<small>${measured ? `${esc(a.ctrl)} → ${esc(a.cand)} · ` : ''}${open ? 'Collapse ▴' : 'Details ▾'}</small></span>
           </button><div id="attempt-work-${id}" class="attempt-contrib-panel" ${open ? '' : 'hidden'}>${open ? workPanel(a) : ''}</div>
         </article>`;
       }).join('');
@@ -2036,7 +2103,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 else:
                     attempts = parse_attempts_and_folders(set())
                     state = {"count": len(attempts), "attempts": [
-                        {k: a[k] for k in ("attempt_id", "lane", "team_run", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision",
+                        {k: a[k] for k in ("attempt_id", "lane", "team_run", "approach_id", "approach_title", "approach_mechanism", "pivot_reason", "decision", "display_status",
                                            "updated_at", "contributors", "work_summary")}
                         for a in attempts]}
             else:
