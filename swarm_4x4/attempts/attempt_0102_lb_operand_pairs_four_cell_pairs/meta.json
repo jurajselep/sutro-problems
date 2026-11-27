@@ -1,0 +1,15 @@
+{
+  "attempt_id": 102,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Partition a product order into intervals in which an operand must remain available. Look for five distinct overlapping obligations with only four cheap cells. Handle recomputation explicitly when lifting any finite obstruction to a valid-program lemma.",
+  "approach_id": "disjoint_intervals",
+  "approach_title": "Overlapping operand lifetimes",
+  "pivot_reason": "Attempt 91 used quotient_rank and ended REJECT_NO_GAIN. Switch to disjoint_intervals, tried 0 times at lb_score 440 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence"
+}
