@@ -1,0 +1,7 @@
+{
+  "attempt_id": 29,
+  "lane": "ub_frontier",
+  "slug": "product_tree",
+  "task": "Generate and test a product move across a partial-output boundary together with a local reduction-tree rewrite and reallocation. Use the exact 667 incumbent, plus the 671 outer-product seed in attempt 0020. Reuse its solver where useful. Report the best actual witness, same-job control and explored neighborhood; stop after eight minutes. Propose a strictly better IR only when the canonical local symbolic scorer verifies it.",
+  "created_at": "2026-11-27T19:28:51Z"
+}
