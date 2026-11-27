@@ -1,0 +1,27 @@
+{
+  "attempt_id": 107,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 92,
+      "source_sha256": "a549251e4c1a2a8779518b7614c29a695c54bbb6692bcbd73a8a2b114ba91a30",
+      "base_snapshot": "snap_0089_adeae94f_55cbaa4b",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/TwoFinalCuts.lean"
+      ],
+      "report": "attempts/attempt_0092_lb_cheap_eviction_first_final_output/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 440. Compare their constraints against frozen incumbent snap_0090_adeae94f_df67752e.",
+  "base_snapshot": "snap_0090_adeae94f_df67752e",
+  "created_at": "2026-11-27T23:30:22Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T233022.244156Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
