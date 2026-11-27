@@ -18,13 +18,13 @@ private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod : Nat)
     (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
     (hcut : 95 ≤ 3*n₄ + m₄ + 4*q₄)
     (ht : n₀ + 2*prod + 64 ≤ t₀)
-    (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod) :
-    319 ≤ t₀ + (n₁ + prod + 32) + (n₄ + m₄ + q₄) := by
+    (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod) :
+    321 ≤ t₀ + (n₁ + prod + 32) + (n₄ + m₄ + q₄) := by
   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
   omega
 
-/-- The full operand cover and the four-cell operand cover jointly bound read cost. -/
-def bestLBScore : Nat := 423
+/-- Essential products, their eventual low-rank reads, and the four-cell operand cover jointly bound read cost. -/
+def bestLBScore : Nat := 425
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -93,12 +93,18 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     unfold opsReadsAbove
     dsimp only [prod, initMem] at *
     omega
+  have hlive := traceLowQAbove_0_ge_essential_products p hrun hcol
+  have hh := (creation_hierarchy_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs).2
+  have hproduct : traceNonMulQZero 0 initMem p.ops + 3 * prod + 32 ≤ opsReadsAbove 0 p := by
+    unfold opsReadsAbove
+    dsimp only [prod, initMem] at *
+    omega
   have hcover : 536 + 5 * frequent.length ≤ 2 * opsReadsAbove 0 p +
       2 * traceMulQZero 4 initMem p.ops + 4 * prod := by
     dsimp only [prod, initMem] at *
     omega
   have hsmall := small_tiers _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hcut hread₀ hcover
+    (htouched 4) hcut hread₀ hproduct hcover
   unfold opsReadsAbove at hsmall htier hcw9 hcw16
   unfold bestLBScore
   dsimp only [prod, initMem] at *

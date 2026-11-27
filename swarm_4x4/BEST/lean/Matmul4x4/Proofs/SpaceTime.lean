@@ -1234,14 +1234,14 @@ theorem lowPot_step_telescoping (ops : List Inst) :
       rw [hpot_a] at ihr
       omega
 
-theorem traceLowQAbove_0_ge_30 (p : Program) {finalMem : Mem} {opsCost : Nat}
+theorem traceLowQAbove_0_ge_essential_products (p : Program) {finalMem : Mem} {opsCost : Nat}
     (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
     (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
-    traceCount isLowQ 0 (List.zip p.inputs (symbolicInputs 4)) p.ops ≥ 30 := by
+    traceCount isLowQ 0 (List.zip p.inputs (symbolicInputs 4)) p.ops ≥
+      (collectEssMulWedges (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs).length := by
   let initMem := List.zip p.inputs (symbolicInputs 4)
   have htel := lowPot_step_telescoping p.ops initMem finalMem 0 opsCost p.outputs hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
-  have h30 := essMulWedges_len_ge_30 p hrun hcol
   have hpot_init : lowPot initMem (qLiveBefore p.ops p.outputs) = 0 := by
     unfold lowPot
     suffices ∀ xs : List Nat, xs.filter (fun a => decide (isLowCell initMem a)) = [] by
@@ -1290,6 +1290,12 @@ theorem traceLowQAbove_0_ge_30 (p : Program) {finalMem : Mem} {opsCost : Nat}
       exact ih (fun y hy => hxs y (List.Mem.tail _ hy))
   dsimp [initMem] at *
   omega
+
+theorem traceLowQAbove_0_ge_30 (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    traceCount isLowQ 0 (List.zip p.inputs (symbolicInputs 4)) p.ops ≥ 30 :=
+  Nat.le_trans (essMulWedges_len_ge_30 p hrun hcol) (traceLowQAbove_0_ge_essential_products p hrun hcol)
 
 /-! ### Part 5: Forward `H_3` Creation Hierarchy (`traceHighQAbove 0 ≥ 32` & `traceQNonZeroAbove 1 ≥ 25`) -/
 
