@@ -1,0 +1,178 @@
+{
+  "lb_operand_pairs": [
+    {
+      "id": "hall_matching",
+      "title": "Operand matching",
+      "task": "Build a bipartite graph between required exact-product operand uses and events capable of supplying them from four cheap cells. Test Hall deficits on the current minimum rows. To claim an unconditional deficit, prove every valid trace yields a matching in the proposed relaxation."
+    },
+    {
+      "id": "quotient_rank",
+      "title": "Rank of resident operands",
+      "task": "Project operand directions modulo those already available at a cut. Bound how many linearly independent new directions must enter the four-cell span before its next product group. Check the resulting rank inequality on every current minimum row."
+    },
+    {
+      "id": "disjoint_intervals",
+      "title": "Overlapping operand lifetimes",
+      "task": "Partition a product order into intervals in which an operand must remain available. Look for five distinct overlapping obligations with only four cheap cells. Handle recomputation explicitly when lifting any finite obstruction to a valid-program lemma."
+    },
+    {
+      "id": "reentry_potential",
+      "title": "Cost of operand re-entry",
+      "task": "Define a potential for an operand that was cheap, lost its last cheap copy, and is required again by an exact product. Charge one later expensive use or an actual re-entry event, then test whether any minimum assignments force this situation."
+    }
+  ],
+  "lb_cheap_eviction": [
+    {
+      "id": "nested_residency",
+      "title": "Nested four- and nine-cell residency",
+      "task": "At one common instruction boundary, count permanent outputs and still-needed operands in cells 1–4 and cells 5–9 separately. Derive a nested-capacity inequality and test it against the current minimum rows."
+    },
+    {
+      "id": "two_disjoint_cuts",
+      "title": "Disjoint finalization intervals",
+      "task": "Split the trace at two distinct permanent output writes. Count only operand obligations entering each of the disjoint intervals to avoid double charging. Search the two cut positions and try to prove the strongest surviving inequality."
+    },
+    {
+      "id": "reverse_overwrite",
+      "title": "Last read before overwrite",
+      "task": "Scan the trace backwards from final addresses and track the last read of a displaced live value. Test whether a necessary expensive read follows from the first overwrite of a still-needed cheap value."
+    },
+    {
+      "id": "resident_automaton",
+      "title": "Abstract residency automaton",
+      "task": "Build a small finite-state relaxation with transitions for final writes, operand reads and evictions. Preserve ordering and record which final-cell subsets are occupied. Test the minimum rows and prove that every concrete event maps to an allowed transition before using exclusions."
+    }
+  ],
+  "lb_pair_incidence": [
+    {
+      "id": "weighted_characters",
+      "title": "Weighted character count",
+      "task": "Use exact rational dual multipliers to combine the individual character-rank inequalities with nonuniform weights. Produce a checked integer combination excluding a current minimum or an explicit assignment surviving all multipliers tried."
+    },
+    {
+      "id": "field_specialization",
+      "title": "Extension-field specialization",
+      "task": "Target the missing rank implication in the characteristic-two field extension for the exact product list. Specialize one nontrivial family of output coefficients, verify the rank identity exactly, and identify or prove its transfer to arbitrary valid traces."
+    },
+    {
+      "id": "parity_support",
+      "title": "Parity of operand incidence",
+      "task": "Distinguish even and odd occurrences of each operand tag in the exact expansion over GF(2). Determine whether cancellation forces another direction or product at a surviving minimum. State how repeated and zero directions are treated."
+    },
+    {
+      "id": "subspace_intersection",
+      "title": "Intersections of character subspaces",
+      "task": "For two distinct output characters, exploit the dimension of the intersection of their active operand spans. Try to bound the number of directions counted twice more sharply than separate rank estimates, and test against the existing count relaxation."
+    }
+  ],
+  "lb_quadratic_lifetimes": [
+    {
+      "id": "quotient_output_span",
+      "title": "Quadratic output quotient",
+      "task": "At an instruction cut, quotient the target output span by quadratics that can still be produced from the suffix operands. Bound the prefix quadratic information that must survive the cut and test whether it forces an expensive read."
+    },
+    {
+      "id": "dependency_paths",
+      "title": "Disjoint producer-to-output paths",
+      "task": "Model information flow from prefix quadratic producers to independent suffix outputs. Seek a cut or vertex-disjoint path bound that exceeds the cheap-cell capacity. A certificate must allow copy and recomputation in the original program."
+    },
+    {
+      "id": "recompute_charge",
+      "title": "Recomputation or retention",
+      "task": "For one discarded quadratic component that appears in a later output, partition traces into retention and recomputation cases. Charge an actual later read or new producing operation and test both branches on the same minimum rows."
+    },
+    {
+      "id": "partial_rank",
+      "title": "Rank of unfinished outputs",
+      "task": "Group unfinished outputs at a finalization cut by the rank of their residual bilinear forms. Bound the minimum cheap and expensive quadratic operand reads needed to complete that residual map."
+    }
+  ],
+  "lb_minimizers": [
+    {
+      "id": "same_trace_join",
+      "title": "Integrate compatible proved lemmas",
+      "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness."
+    },
+    {
+      "id": "integer_hull",
+      "title": "Integer rounding cuts",
+      "task": "Search small nonnegative integer combinations of already proved inequalities whose rounded coefficients cut off a tight integer assignment. Retain a rational or integer certificate, test the resulting minimum, and translate any strict gain into Lean."
+    },
+    {
+      "id": "tier_differences",
+      "title": "Disaggregate adjacent address tiers",
+      "task": "Use read counts in disjoint address bands rather than only cumulative thresholds. Impose the same instruction-category counts across adjacent bands. Produce a checked projection inequality or a minimum assignment that lifts through the proposed band model."
+    },
+    {
+      "id": "extremal_signature",
+      "title": "Exclude a complete minimum signature",
+      "task": "Select one attained minimum signature and propagate all equalities required to hit its cost back to the actual trace events. Test the first incompatible event against valid example traces and check whether the argument excludes every remaining minimum."
+    }
+  ],
+  "ub_outer_tempering": [
+    {
+      "id": "rank_seven_tile",
+      "title": "Replace a classical tile",
+      "task": "Replace a closed 2×2×2 classical subproduct in the incumbent by a seven-product bilinear identity. Optimize the placement of the additional linear operations in the surrounding live context and score the entire resulting program. Start with one tile and record the net read cost."
+    },
+    {
+      "id": "neutral_bridge",
+      "title": "Bridge ties between schedules",
+      "task": "Construct a graph of distinct equal-cost native schedules and their legal compound moves. Search for an exit to a cheaper schedule from a component that the incumbent cannot reach by a single improving move. Deduplicate by arithmetic order and score each emitted IR."
+    },
+    {
+      "id": "window_exact",
+      "title": "Exact large-neighborhood scheduling",
+      "task": "Freeze the boundary values of one expensive arithmetic window and solve its dependency ordering and address coloring jointly by branch-and-bound or CP-SAT. Emit and canonically score any feasible program beating the incumbent."
+    },
+    {
+      "id": "adjoint_trace",
+      "title": "Transposed arithmetic trace",
+      "task": "Construct the bilinear adjoint along one input/output leg of the incumbent contraction, then regenerate its copy topology for the transposed arithmetic. Use a different arithmetic trace from an input relabeling and score the complete result in the canonical evaluator."
+    }
+  ],
+  "ub_paired_routes": [
+    {
+      "id": "fork_columns",
+      "title": "Column generation for replica routes",
+      "task": "Treat each feasible forked route for a single frequently read value as a column in a joint capacity model. Price new columns using shortest paths through use times, select compatible integral routes, and emit a physically allocated program for verification."
+    },
+    {
+      "id": "fork_sat",
+      "title": "Bounded fork placement",
+      "task": "Fix the incumbent arithmetic order and choose copy births, ends and consumer assignments for a bounded group of overlapping replicas with CP-SAT. Compare the fixed incumbent against the best concretely emitted full schedule in that model."
+    },
+    {
+      "id": "relay_chain",
+      "title": "Multi-tier relay copies",
+      "task": "Explore a two-hop replica path through an intermediate address tier before a later group of operand reads. Change the partition of uses among the original, relay and final copy, then exactly reallocate the corresponding full traces."
+    },
+    {
+      "id": "replica_coalescing",
+      "title": "Coalesce replica branches",
+      "task": "Start from a legal trace with two overlapping copies of one value. Enumerate opportunities to coalesce their consumers into a shorter-lived copy and spend the freed cheap slot on a competing value. Verify the concrete whole-program score."
+    }
+  ],
+  "ub_outer_schedule": [
+    {
+      "id": "frontier_dp",
+      "title": "Dynamic programming over ready operations",
+      "task": "Take an arithmetic window with a fixed boundary and enumerate dependency-ready operations by dynamic programming. Key states by the live frontier and keep undominated storage costs; replay promising orders as normal Sutro programs."
+    },
+    {
+      "id": "tree_reassociation",
+      "title": "Reduction-tree reassociation",
+      "task": "Replace left-linear output reductions with alternative binary expression trees in a shared panel. Jointly schedule their additions using the number of live partial sums as a working signal, then score the complete placed program."
+    },
+    {
+      "id": "panel_interchange",
+      "title": "Interchange contraction panels",
+      "task": "Construct a mixed row-, column- or inner-index panel traversal that releases a heavily used input earlier than the incumbent. Keep one panel-boundary change per probe and exactly recolor or score the resulting full trace."
+    },
+    {
+      "id": "separator_schedule",
+      "title": "Separate a producer-consumer subgraph",
+      "task": "Identify a small separator of live values in the multiply-add dependency DAG. Move a connected producer-consumer region across that separator to shorten a long-lived partial sum. Test the changed schedule with an exact allocation and canonical scoring."
+    }
+  ]
+}

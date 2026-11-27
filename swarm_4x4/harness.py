@@ -27,6 +27,7 @@ Responsibilities (and ONLY responsibilities — zero AI judgment):
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 import datetime as dt
 import fcntl
 import glob
@@ -110,6 +111,257 @@ def campaign_state() -> dict | None:
     return state
 
 
+def decision_fields(line: str) -> dict:
+    # Only the evaluator's fields describe a decision. A worker's free-text note may contain pipes.
+    header = line.partition(" | note=")[0].partition(" | reason=")[0]
+    return dict(part.strip().split("=", 1) for part in header.split(" | ")[1:] if "=" in part)
+
+
+def open_claim(folder: Path) -> dict:
+    note = folder / "work" / "APPROACH.md"
+    if not note.is_file() or note.is_symlink():
+        return {}
+    with note.open("rb") as f:
+        raw = f.read(8192).decode("utf-8", "replace")
+    claim = {}
+    for field, limit in (("title", 180), ("mechanism", 700)):
+        match = re.search(rf"^{field.upper()}\b[ :\t]*(.+)$", raw, re.M)
+        if match and match[1].strip():
+            claim[field] = match[1].strip()[:limit]
+    return claim
+
+
+def method_report(record: dict) -> tuple[str, str]:
+    """Read bounded worker-authored notes; evaluator decisions come from the ledger."""
+    folder = record["folder"]
+    title = record["title"]
+    path = folder / "REPORT.md"
+    details = []
+    if path.is_file():
+        with path.open("rb") as f:
+            raw = f.read(32000).decode("utf-8", "replace")
+        for label in ("RESULT", "DID NOT WORK", "NEXT LEVER"):
+            line = re.search(rf"^{label}\b[ :\t]*(.*)$", raw, re.M)
+            if line:
+                details.append(f"{label} {line[1].strip()[:350]}")
+    if record.get("mechanism"):
+        details.insert(0, f"MECHANISM {record['mechanism']}")
+    return title, f"#{record['aid']} {title} ({record['decision']}) — {path}\n" + "\n".join(details)
+
+
+def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[dict, str]:
+    """Select, revisit or open a method using the lane's independently decided experiments."""
+    cards = json.loads((SWARM_DIR / "approaches.json").read_text(encoding="utf-8"))[lane]
+    by_id = {card["id"]: card for card in cards}
+    if len(by_id) != len(cards) or len(cards) < 2:
+        raise ValueError(f"Expected multiple distinct registered approaches for {lane}")
+
+    # A cheaper program leaves the existing lower-bound proof and its failed probes intact.
+    metric = "lb_score" if lane.startswith("lb_") else "ub_score"
+    snapshots = map(json.loads, SNAPSHOTS_LOG.read_text().splitlines()) if SNAPSHOTS_LOG.is_file() else []
+    scores = {snap["snapshot_id"]: snap[metric] for snap in snapshots}
+    bound = scores.get(base_id, base_id)
+    methods = {}
+    for path in ATTEMPTS_DIR.glob(f"attempt_*_{lane}_*/meta.json"):
+        try:
+            meta = json.loads(path.read_text(encoding="utf-8"))
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        method = meta.get("approach_id") or ""
+        if meta.get("lane") == lane and (method in by_id or method.startswith("open_")):
+            base = meta.get("base_snapshot")
+            methods[meta["attempt_id"]] = dict(method=method, title=meta.get("approach_title", method),
+                mechanism=meta.get("approach_mechanism", ""), folder=path.parent,
+                base=scores.get(base, base), task=meta.get("task", ""))
+
+    decisions = {}
+    if ATTEMPTS_LOG.is_file():
+        for line in ATTEMPTS_LOG.read_text(encoding="utf-8").splitlines():
+            if f" | lane={lane} | " in line:
+                row = decision_fields(line)
+                if row.get("attempt", "").isdigit() and row.get("decision"):
+                    decisions[int(row["attempt"])] = row
+    records = [dict(methods[aid], aid=aid, decision=row["decision"], blocker=row.get("blocker_kind"))
+               for aid, row in decisions.items() if aid in methods]
+    if not records:
+        before = f" Attempt {next(reversed(decisions))} has no registered method." if decisions else ""
+        return cards[0], f"First registered approach for this lane.{before}"
+
+    last = records[-1]
+    previous = last["method"]
+    if last["blocker"] in ("capacity", "auth"):
+        card = dict(by_id.get(previous) or dict(id=previous, title=method_report(last)[0],
+                                                task=last["task"], mechanism=last["mechanism"]))
+        card["memory"] = f"Read the interrupted research assignment in {last['folder']}/TASK_CONTEXT.md."
+        return card, f"Retry {previous} after the {last['blocker']} interruption in attempt {last['aid']}."
+
+    scored_decisions = {"KEEP", "REJECT_NO_GAIN", "REJECT_UNCHANGED", "REJECT_INTEGRATION", "REJECT_GATE"}
+    scored = [r for r in records if r["decision"] in scored_decisions]
+    same_bound = [r for r in scored if r["base"] == bound]
+    cycle = {}
+    past_open = {}
+    for r in records:
+        is_open = r["method"].startswith("open_")
+        if r["blocker"] in ("capacity", "auth") or r["decision"] == "CAMPAIGN_EXPIRED":
+            continue
+        if is_open:
+            past_open[r["method"]] = r
+        if r["base"] == bound:
+            if r["decision"] == "KEEP" or is_open:
+                cycle.clear()
+            elif r["decision"] in scored_decisions and (r["folder"] / "REPORT.md").is_file():
+                cycle[r["method"]] = r
+
+    # A KEEP gets a follow-up at the new incumbent. Name the original worker proposal
+    # again for an open discovery so the follow-up tests an identifiable mechanism.
+    if last["decision"] == "KEEP":
+        if previous in by_id:
+            card = by_id[previous]
+        else:
+            title, report = method_report(last)
+            card = dict(id=previous, title=title, task=f"Follow up the accepted open method {title}. "
+                        "Read its original mechanism and evaluate one extension on the new control.",
+                        mechanism=last["mechanism"], memory=report)
+        return card, f"Extend the improvement accepted in attempt {last['aid']} using {previous}."
+
+    if set(cycle) >= set(by_id):
+        selection = dict(id=f"open_{lane}_{attempt_id:04d}", title=f"Open research in {lane.replace('_', ' ')}",
+            task="Propose and test one mathematical mechanism outside this lane's four registered methods. "
+                 "Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md "
+                 "if a related result could supply the mechanism. Before the probe, write work/APPROACH.md "
+                 "with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from "
+                 "each relevant prior approach. State a cheap test that can refute it, run it, and report a "
+                 "concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.")
+        selection["memory"] = "Completed methods on this bound:\n" + "\n".join(method_report(cycle[m])[1] for m in by_id)
+        reason = f"All {len(cards)} methods returned unsuccessful results at {metric} {bound}. Fund one new hypothesis."
+    else:
+        candidates = [c for c in cards if c["id"] != previous]
+        counts = Counter(r["method"] for r in scored)
+        on_bound = Counter(r["method"] for r in same_bound)
+        # Prefer finishing a fresh set after each open bet, even if lifetime counts are uneven.
+        selected = min(candidates, key=lambda c: (c["id"] in cycle, on_bound[c["id"]], counts[c["id"]]))
+        integration_due = (lane == "lb_minimizers" and previous != "same_trace_join"
+                           and len(scored) >= 3 and all(r["method"] != "same_trace_join" for r in scored[-3:]))
+        if integration_due:
+            selected = by_id["same_trace_join"]
+        selection = dict(selected)
+        method = selection["id"]
+        reason = (f"Attempt {last['aid']} used {previous} and ended {last['decision']}. "
+                  f"Switch to {method}, tried {on_bound[method]} times at {metric} {bound} "
+                  f"and {counts[method]} times across decided experiments.")
+        if integration_due:
+            reason += " Three decided probes have elapsed since the last cross-lane integration scan."
+        prior = next((r for r in reversed(scored) if r["method"] == method), None)
+        if prior:
+            selection["memory"] = ("Previous experiment using this method. Change the mathematical case, lemma, "
+                                   "or search neighborhood; identify the difference in your report.\n" + method_report(prior)[1])
+    if past_open:
+        # Keep a compact pointer for every open proposal; the full reports preserve the evidence.
+        prior_reports = []
+        for r in past_open.values():
+            title, report = method_report(r)
+            next_step = next((ln for ln in report.splitlines() if ln.startswith("NEXT LEVER")), "NEXT LEVER unrecorded")
+            prior_reports.append(f"#{r['aid']} {title} ({r['decision']}). {next_step}. {r['folder']}/REPORT.md")
+        selection["memory"] = selection.get("memory", "") + "\nEarlier open proposals:\n" + "\n".join(prior_reports)
+    return selection, reason
+
+
+def peer_proof_brief() -> str:
+    """Locate independently scored source changes from different lanes sharing a frozen control."""
+    peers = {}
+    if ATTEMPTS_LOG.exists():
+        for line in reversed(ATTEMPTS_LOG.read_text(encoding="utf-8").splitlines()[-96:]):
+            row = decision_fields(line)
+            lane = row.get("lane", "")
+            if not lane.startswith("lb_") or lane == "lb_minimizers" or row.get("decision") not in ("KEEP", "REJECT_NO_GAIN"):
+                continue
+            if not row.get("attempt", "").isdigit():
+                continue
+            folder = next(ATTEMPTS_DIR.glob(f"attempt_{int(row['attempt']):04d}_{lane}_*"), None)
+            if not folder or not (folder / "REPORT.md").is_file() or not (folder / "meta.json").is_file():
+                continue
+            try:
+                meta = json.loads((folder / "meta.json").read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                continue
+            base = meta.get("base_snapshot")
+            if not base or not row.get("cand", "").isdigit():
+                continue
+            score = int(row["cand"])
+            if lane in peers.get(base, {}) and score <= peers[base][lane][0]:
+                continue
+            root = folder / "candidate/lean/Matmul4x4"
+            old = SNAPSHOTS_DIR / base / "lean/Matmul4x4"
+            if not root.is_dir() or not old.is_dir():
+                continue
+            changed = []
+            for rel in sorted({p.relative_to(base_dir) for base_dir in (old, root) for p in base_dir.rglob("*.lean")}):
+                current, parent = root / rel, old / rel
+                if not current.is_file() or not parent.is_file() or current.read_bytes() != parent.read_bytes():
+                    changed.append(str(rel))
+            if changed:
+                report = folder / "REPORT.md"
+                result = next((ln for ln in report.read_text(errors="replace").splitlines() if ln.startswith("RESULT")), "")
+                description = (f"Attempt {row['attempt']} ({lane}, {row['decision']}, candidate {score}). {result[:380]}\n"
+                               f"Read {report.relative_to(SWARM_DIR)}. Source changes relative to the base: {', '.join(changed)}.")
+                peers.setdefault(base, {})[lane] = (score, description)
+    if not peers:
+        return "\nNo independently scored peer source changes were found for comparison.\n"
+    base = max(peers, key=lambda name: (min(2, len(peers[name])), max(r[0] for r in peers[name].values())))
+    best = sorted(peers[base].values(), key=lambda item: item[0], reverse=True)[:4]
+    return (f"\n## Peer proof sources\nShared frozen base: snapshots/{base}/lean/Matmul4x4.\n" +
+            "\n".join(description for _, description in best) + "\n")
+
+
+def fresh_peer_ties(snapshot: dict) -> list[dict]:
+    """Find verified ties whose distinct proof sources have not been assigned to an integrator."""
+    def sources(tree: Path) -> dict:
+        return {p.relative_to(tree): p.read_bytes() for p in tree.rglob("*.lean") if p.is_file()}
+
+    bound = str(snapshot["lb_score"])
+    consumed_ids = set()
+    signatures = set()
+    for path in ATTEMPTS_DIR.glob("attempt_*_lb_minimizers_*/meta.json"):
+        for peer in json.loads(path.read_text()).get("approach_peer_ties", []):
+            consumed_ids.add(peer["attempt_id"])
+            signatures.add(peer["source_sha256"])
+    peers = []
+    incumbent = None
+    for line in reversed(ATTEMPTS_LOG.read_text().splitlines() if ATTEMPTS_LOG.exists() else []):
+        row = decision_fields(line)
+        lane = row.get("lane", "")
+        if (not lane.startswith("lb_") or lane == "lb_minimizers" or row.get("decision") != "REJECT_NO_GAIN"
+                or row.get("cand") != bound or row.get("ctrl") != bound or not row.get("attempt", "").isdigit()):
+            continue
+        aid = int(row["attempt"])
+        if aid in consumed_ids:
+            continue
+        folder = next(ATTEMPTS_DIR.glob(f"attempt_{aid:04d}_{lane}_*"), None)
+        if not folder or not (folder / "meta.json").is_file() or not (folder / "REPORT.md").is_file():
+            continue
+        base = json.loads((folder / "meta.json").read_text()).get("base_snapshot")
+        root = folder / "candidate/lean/Matmul4x4"
+        old = SNAPSHOTS_DIR / (base or "") / "lean/Matmul4x4"
+        if not base or not root.is_dir() or not old.is_dir():
+            continue
+        if incumbent is None:
+            incumbent = sources(SNAPSHOTS_DIR / snapshot["snapshot_id"] / "lean/Matmul4x4")
+        current = sources(root)
+        baseline = sources(old)
+        files = sorted(str(p) for p in current.keys() | baseline.keys() if current.get(p) != baseline.get(p))
+        if not files or current == incumbent:
+            continue
+        digest = hashlib.sha256()
+        for path, content in sorted(current.items()):
+            digest.update(str(path).encode() + b"\0" + hashlib.sha256(content).digest())
+        signature = digest.hexdigest()
+        if signature not in signatures:
+            signatures.add(signature)
+            peers.append(dict(attempt_id=aid, source_sha256=signature, base_snapshot=base, changed_files=files,
+                              report=str((folder / "REPORT.md").relative_to(SWARM_DIR))))
+    return peers
+
+
 def campaign_brief(lane: str, snapshot: dict | None, campaign: dict, attempt_id: int) -> str:
     deadline = dt.datetime.fromtimestamp(campaign["deadline_epoch"], dt.timezone.utc).isoformat()
     lines = ["", "## Ongoing campaign", f"Campaign {campaign['id']} ends at {deadline}."]
@@ -122,7 +374,7 @@ def campaign_brief(lane: str, snapshot: dict | None, campaign: dict, attempt_id:
             lines.append(f"Read the accepted contribution in {prior.relative_to(SWARM_DIR)}.")
     lines.append(f"Use {attempt_id} as a distinct seed for stochastic probes. For proofs or deterministic "
                  "enumeration, choose one distinct constraint, structural case or unsupported proof step. "
-                 "Start with the most recent actionable NEXT LEVER below that is still open at this snapshot. "
+                 "Use earlier NEXT LEVER suggestions when they support the assigned method. "
                  "Run a cheap probe first. Explain how this attempt differs from earlier experiments.")
     history = tail_lane_attempts(lane).splitlines()
     reports = 0
@@ -201,6 +453,40 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
     shutil.copy2(base / "best_4x4.ir", cand / "best_4x4.ir")
     shutil.copytree(base / "lean", cand / "lean")
 
+    campaign = getattr(args, "campaign", None)
+    task = args.task
+    approach_meta = {}
+    method_brief = ""
+    if getattr(args, "team_run", None):
+        approach, reason = choose_approach(args.lane, base_snapshot, aid)
+        if snapshot and args.lane == "lb_minimizers" and not approach["id"].startswith("open_"):
+            ties = fresh_peer_ties(snapshot)
+            if ties:
+                cards = json.loads((SWARM_DIR / "approaches.json").read_text())[args.lane]
+                _, marker, earlier_open = approach.get("memory", "").partition("Earlier open proposals:\n")
+                approach = dict(next(c for c in cards if c["id"] == "same_trace_join"))
+                approach_meta["approach_peer_ties"] = ties
+                reason = (f"Peer proof sources independently tied the current lower bound {snapshot['lb_score']}. "
+                          f"Compare their constraints against frozen incumbent {base_snapshot}.")
+                approach["memory"] = "\n".join(
+                    f"Attempt #{p['attempt_id']} • {p['report']} • base {p['base_snapshot']} • "
+                    f"changed sources {', '.join(p['changed_files'])}" for p in ties)
+                if marker:
+                    approach["memory"] += "\n" + marker + earlier_open
+        task = approach["task"]
+        approach_meta.update(approach_id=approach["id"], approach_title=approach["title"], pivot_reason=reason)
+        if approach.get("mechanism"):
+            approach_meta["approach_mechanism"] = approach["mechanism"]
+        method_brief = (f"\n## Selected approach\n{approach['title']} (`{approach['id']}`)\n\n"
+                        f"Selection reason — {reason}\n")
+        if approach.get("memory"):
+            method_brief += "\n" + approach["memory"] + "\n"
+        if approach["id"] == "same_trace_join":
+            method_brief += peer_proof_brief()
+        if args.lane == "lb_minimizers" and (SWARM_DIR / "scripts/joint_reserve.rs").is_file():
+            method_brief += ("\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve cases 439` prints complete "
+                             "14-counter rows up to cost 439. Adjust the cap for the current frozen bound.\n")
+
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)
 
 - **Created:** {utc_now()}
@@ -211,8 +497,8 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
 - **Scratch/Solver Dir:** `{work}`
 
 ## Assigned Single-Lever Task
-{args.task}
-
+{task}
+{method_brief}
 ## Shared Memory Files to Read First
 1. `{SWARM_DIR / 'CONTRACT.md'}`
 2. `{SWARM_DIR / 'BRIEF.md'}`
@@ -226,7 +512,6 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
 {tail_lane_attempts(args.lane, 50)}
 ```
 """
-    campaign = getattr(args, "campaign", None)
     if campaign:
         ctx += campaign_brief(args.lane, snapshot, campaign, aid)
     (folder / "TASK_CONTEXT.md").write_text(ctx, encoding="utf-8")
@@ -234,7 +519,8 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
         "attempt_id": aid,
         "lane": args.lane,
         "slug": args.slug,
-        "task": args.task,
+        "task": task,
+        **approach_meta,
         "base_snapshot": base_snapshot,
         "created_at": utc_now(),
     }
@@ -278,9 +564,10 @@ def cmd_run_lane(args: argparse.Namespace) -> int:
         folder = allocate_attempt(args)
         work = folder / "work"
         print(folder, flush=True)
-        set_activity(folder, "WORKING", args.task, [getattr(args, "role", "Codex worker")])
+        assignment = json.loads((folder / "meta.json").read_text())["task"]
+        set_activity(folder, "WORKING", assignment, [getattr(args, "role", "Codex worker")])
         prompt = (
-            f"Read TASK_CONTEXT.md and its shared files. Your one lever is: {args.task}\n"
+            f"Read TASK_CONTEXT.md and its shared files. Your one lever is: {assignment}\n"
             f"Your working budget is {args.minutes} minutes. Use local command-line tools and the cached Lean "
             "modules. Write proposals only to candidate/ and scratch files to work/. "
             "As soon as you have a first result, write work/REPORT.md using all six keys in BRIEF.md, "
@@ -371,6 +658,9 @@ def cmd_run_team(args: argparse.Namespace) -> int:
             subprocess.run([SWARM_DIR / "scripts" / "extremal-scan", "cases", "0"], check=True)
             subprocess.run([SWARM_DIR / "scripts" / "extremal-scan", "count", "0"],
                            stdout=subprocess.DEVNULL, check=True)
+            if (SWARM_DIR / "scripts/joint_reserve.rs").is_file():
+                subprocess.run([SWARM_DIR / "scripts/extremal-scan", "joint-reserve", "count", "0"],
+                               stdout=subprocess.DEVNULL, check=True)
         print(f"Team {team_run}: {len(roles)} roles, up to {args.workers} active", flush=True)
         failed = False
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -422,12 +712,24 @@ def append_ledger(path: Path, line: str) -> None:
 
 
 def record_attempt(line: str, folder: Path) -> None:
+    meta_path = folder / "meta.json"
+    meta = json.loads(meta_path.read_text())
+    method = meta.get("approach_id", "")
+    if method.startswith("open_"):
+        claim = open_claim(folder)
+        if claim:
+            meta.update({f"approach_{key}": value for key, value in claim.items()})
+            # Promote the bounded proposal description into the harness-owned record.
+            with tempfile.TemporaryDirectory(dir=folder, prefix=".claim-") as staging:
+                staged = Path(staging) / "meta.json"
+                staged.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+                os.replace(staged, meta_path)
+        line = line.replace(" | decision=", f" | approach={method} | decision=", 1)
     append_ledger(ATTEMPTS_LOG, line)
-    paths = [ATTEMPTS_LOG, SNAPSHOTS_LOG, folder / "meta.json", folder / "TASK_CONTEXT.md"]
+    paths = [ATTEMPTS_LOG, SNAPSHOTS_LOG, meta_path, folder / "TASK_CONTEXT.md"]
     report = folder / "REPORT.md"
     if report.is_file():
         paths.append(report)
-    meta = json.loads((folder / "meta.json").read_text())
     if meta.get("campaign_id"):
         # Preserve the proposal and its named activity with the decision. Leave
         # private solver caches and the worker transcript out of the Git ledger.
