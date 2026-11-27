@@ -1,0 +1,15 @@
+{
+  "attempt_id": 93,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Target the missing rank implication in the characteristic-two field extension for the exact product list. Specialize one nontrivial family of output coefficients, verify the rank identity exactly, and identify or prove its transfer to arbitrary valid traces.",
+  "approach_id": "field_specialization",
+  "approach_title": "Extension-field specialization",
+  "pivot_reason": "Attempt 83 used weighted_characters and ended REJECT_NO_GAIN. Switch to field_specialization, tried 0 times at lb_score 439 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0089_adeae94f_55cbaa4b",
+  "created_at": "2026-11-27T23:14:34Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T231434.492082Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
