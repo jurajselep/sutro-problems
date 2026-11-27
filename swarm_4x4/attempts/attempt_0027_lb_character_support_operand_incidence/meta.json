@@ -1,0 +1,7 @@
+{
+  "attempt_id": 27,
+  "lane": "lb_character_support",
+  "slug": "operand_incidence",
+  "task": "Generalize the fresh-operand count beyond exactly 30 wedges via the 15 full-rank binary masks. Prove D + 2P >= 120 for D distinct operand directions and P essential wedges, or a sufficient weaker inequality for 31. Ten minutes, compare the integer relaxation first.",
+  "created_at": "2026-11-27T19:24:15Z"
+}

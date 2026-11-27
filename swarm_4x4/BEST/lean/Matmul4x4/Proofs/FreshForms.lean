@@ -1,4 +1,6 @@
 import Matmul4x4.Proofs.DistinctOperandList
+import Matmul4x4.Proofs.CharacterCount
+import Matmul4x4.Proofs.CharacterRows
 
 namespace Matmul4x4.Proofs.FreshForms
 
@@ -169,6 +171,68 @@ theorem thirty_reads (p : Program) {f : Mem} {cf : Nat}
   have hks : ks.length = 32 := rfl
   rw [hlen] at hcost
   unfold opsReadsAbove
+  omega
+
+
+private theorem char_single_all :
+    (finList 16).all (fun a => decide (sumList (fun f => b2n (CharacterRows.charBit f a)) (finList 16) ≤ 8)) = true := by decide
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 4000000 in
+private theorem char_pair_all :
+    (finList 16).all (fun a => (finList 16).all (fun b => decide
+      (sumList (fun f => b2n (CharacterRows.charBit f a || CharacterRows.charBit f b)) (finList 16) ≤ 12))) = true := by decide
+
+/-- Any list containing every operand direction must cover all fifteen
+    full-rank character selections. -/
+theorem operand_cover (ws : List (LinVec × LinVec)) (ks : List LinVec)
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j))
+    (hk : ∀ w ∈ ws, w.1 ∈ ks ∧ w.2 ∈ ks) : 120 ≤ ks.length + 2 * ws.length := by
+  obtain ⟨rows, hm, hfull⟩ := CharacterRows.rows_exist ws hspan
+  have hl : rows.length = ws.length := by rw [← hm, List.length_map]
+  have hb := CharacterCount.incidence CharacterRows.charBit
+    (fun a => of_decide_eq_true (forall_fin_of_all _ char_single_all a))
+    (fun a b => of_decide_eq_true (forall_fin_of_all _ (forall_fin_of_all _ char_pair_all a) b))
+    rows CharacterRows.Row.u CharacterRows.Row.v CharacterRows.Row.tag ks (by
+      intro r hr
+      apply hk (r.u, r.v)
+      rw [← hm]
+      exact List.mem_map.mpr ⟨r, hr, rfl⟩) hfull
+  omega
+
+/-- The number of ordinary operation reads plus twice the essential product
+    count is at least 176 plus twice the number of high-rank creations. -/
+theorem general_reads (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    176 + 2 * (buildCreations m [] p.ops).length ≤
+      opsReadsAbove 0 p + 2 * (collectEssMulWedges m p.ops p.outputs).length := by
+  let m := List.zip p.inputs (symbolicInputs 4)
+  let ks := (symbolicInputs 4).map lOfPoly
+  let ws := collectEssMulWedges m p.ops p.outputs
+  have hk : Known ks m := by
+    intro a v hm _ _
+    exact List.mem_map.mpr ⟨v, memGet_zip_mem hm, rfl⟩
+  have hvd : ∀ a v, memGet m a = some v → ValidDeg v :=
+    fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+  obtain ⟨added, hcost, hmem⟩ := form_scan p.ops p.outputs [] ks hr hvd hk
+  have hsp := essMulWedges_span_outputs p.ops m f 0 cf p.outputs [] hr hvd
+    (fun a _ v hm => by
+      rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
+      exact inSpan_zero quadXorMod [])
+  simp only [List.nil_append] at hsp
+  obtain ⟨hlen_out, _, hnth_out⟩ := collectOutputs_props p.outputs hc
+  rw [expectedMatmulOutputs4_len] at hlen_out
+  have hspan (i j : Fin 4) : InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j) := by
+    let idx := 4 * i.val + j.val
+    have hidx : idx < p.outputs.length := by rw [hlen_out]; omega
+    rw [← qOfPoly_expected i j]
+    exact hsp (nthDef 0 p.outputs idx) (nthDef_mem 0 p.outputs idx hidx) _ (hnth_out idx hidx)
+  have hd := operand_cover ws (ks ++ added) hspan (fun w hw => (hmem w hw).2)
+  rw [List.length_append, show ks.length = 32 from rfl] at hd
+  change 2 * (ws.length + (buildCreations m [] p.ops).length + added.length) ≤ opsReadsAbove 0 p at hcost
+  change 176 + 2 * (buildCreations m [] p.ops).length ≤ opsReadsAbove 0 p + 2 * ws.length
   omega
 
 end Matmul4x4.Proofs.FreshForms
