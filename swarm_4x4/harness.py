@@ -33,6 +33,7 @@ import glob
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -58,21 +59,14 @@ def utc_now() -> str:
 
 
 def run_eval(mode: str, ir_path: Path, lean_dir: Path) -> dict:
-    proc = subprocess.run(
-        [
-            str(PYTHON_BIN),
-            str(EVALUATOR),
-            "--mode",
-            mode,
-            "--ir",
-            str(ir_path),
-            "--lean-dir",
-            str(lean_dir),
-        ],
-        capture_output=True,
-        text=True,
-        timeout=180,
-    )
+    cmd = [str(PYTHON_BIN), str(EVALUATOR), "--mode", mode,
+           "--ir", str(ir_path), "--lean-dir", str(lean_dir)]
+    with tempfile.TemporaryDirectory(prefix="sutro_gate_") as scratch:
+        if shutil.which("bwrap"):
+            cmd = ["bwrap", "--die-with-parent", "--unshare-pid", "--unshare-net",
+                   "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+                   "--bind", scratch, scratch, "--setenv", "TMPDIR", scratch, "--", *cmd]
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=180)
     if proc.returncode != 0:
         raise RuntimeError((proc.stderr or proc.stdout or "Evaluator failed").strip()[-2000:])
     return json.loads(proc.stdout.strip().splitlines()[-1])
@@ -103,7 +97,22 @@ def tail_lane_attempts(lane: str, n: int = 50) -> str:
 
 
 def cmd_prepare(args: argparse.Namespace) -> None:
+    print(allocate_attempt(args))
+
+
+def allocate_attempt(args: argparse.Namespace) -> Path:
+    if not re.fullmatch(r"(lb|ub)_[a-z0-9_]+", args.lane) or not re.fullmatch(r"[a-z0-9_]+", args.slug):
+        raise ValueError("Use lowercase letters, digits and underscores for lane and slug")
+    with open(LOCK_FILE, "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        folder = prepare_attempt(args)
+    return folder
+
+
+def prepare_attempt(args: argparse.Namespace) -> Path:
     aid = next_attempt_id()
+    history = SNAPSHOTS_LOG.read_text().splitlines() if SNAPSHOTS_LOG.is_file() else []
+    base_snapshot = json.loads(history[-1])["snapshot_id"] if history else None
     folder = ATTEMPTS_DIR / f"attempt_{aid:04d}_{args.lane}_{args.slug}"
     cand = folder / "candidate"
     work = folder / "work"
@@ -116,6 +125,7 @@ def cmd_prepare(args: argparse.Namespace) -> None:
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)
 
 - **Created:** {utc_now()}
+- **Base snapshot:** {base_snapshot or "initial baseline"}
 - **Attempt Folder (WRITE ONLY HERE):** `{folder}`
 - **Candidate IR:** `{cand / 'best_4x4.ir'}`
 - **Candidate Lean Dir:** `{cand / 'lean'}`
@@ -143,17 +153,79 @@ def cmd_prepare(args: argparse.Namespace) -> None:
         "lane": args.lane,
         "slug": args.slug,
         "task": args.task,
+        "base_snapshot": base_snapshot,
         "created_at": utc_now(),
     }
     (folder / "meta.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    print(str(folder))
+    return folder
+
+
+def set_activity(folder: Path, stage: str, detail: str, workers: list[str] | None = None) -> None:
+    activity_path = folder / "activity.json"
+    if workers is None:
+        workers = json.loads(activity_path.read_text()).get("workers", []) if activity_path.exists() else []
+    with tempfile.NamedTemporaryFile(mode="w", dir=folder, delete=False) as tmp:
+        json.dump({"updated_at": utc_now(), "stage": stage, "detail": detail, "workers": workers}, tmp)
+        tmp.write("\n")
+    os.replace(tmp.name, activity_path)
+
+
+def cmd_run_lane(args: argparse.Namespace) -> int:
+    """Run a bounded series of fresh local workers. Only the evaluator can promote."""
+    if args.attempts < 1 or not 1 <= args.minutes <= 10:
+        raise ValueError("A lane needs a positive attempt count and 1 to 10 minutes per worker")
+    for tool in ("codex", "bwrap", "timeout"):
+        if not shutil.which(tool):
+            raise RuntimeError(f"Missing worker dependency: {tool}")
+    for _ in range(args.attempts):
+        folder = allocate_attempt(args)
+        work = folder / "work"
+        print(folder, flush=True)
+        set_activity(folder, "WORKING", args.task, ["Codex worker"])
+        prompt = (
+            f"Read TASK_CONTEXT.md and its shared files. Your one lever is: {args.task}\n"
+            f"Your working budget is {args.minutes} minutes. Use local command-line tools and the cached Lean "
+            "modules. Write proposals only to candidate/ and scratch files to work/. "
+            "As soon as you have a first result, write work/REPORT.md using all six keys in BRIEF.md, "
+            "then update it as time permits. The harness imports the report and decides the score. "
+            "Use a new implementation or experiment on each retry. No public submission."
+        )
+        cmd = [
+            "timeout", "--kill-after=5s", f"{args.minutes}m", "bwrap", "--die-with-parent",
+            "--unshare-pid", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+            "--ro-bind", str(REPO_ROOT), str(REPO_ROOT),
+            "--bind", str(folder), str(folder),
+            *[arg for name in ("meta.json", "TASK_CONTEXT.md", "activity.json", "worker.log")
+              for arg in ("--ro-bind", str(folder / name), str(folder / name))],
+            "--chdir", str(folder), "--", "codex", "-a", "never", "exec", "--ephemeral",
+            "--ignore-rules", "--ignore-user-config", "--sandbox", "workspace-write",
+            "--skip-git-repo-check", "-C", str(folder), prompt,
+        ]
+        # The runner owns this log, separate from mutable worker reports.
+        with (folder / "worker.log").open("w") as log:
+            proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT)
+        report = work / "REPORT.md"
+        if report.is_symlink() or not report.is_file():
+            detail = f"Worker exited {proc.returncode} without a report. See worker.log."
+            set_activity(folder, "BLOCKED", detail)
+            aid = json.loads((folder / "meta.json").read_text())["attempt_id"]
+            with open(LOCK_FILE, "a+") as lock:
+                fcntl.flock(lock, fcntl.LOCK_EX)
+                record_attempt(f"{utc_now()} | attempt={aid:04d} | lane={args.lane} | slug={args.slug} | "
+                               f"decision=WORKER_FAILED | reason={detail}", folder)
+            print(detail, flush=True)
+            return 1
+        shutil.copyfile(report, folder / "REPORT.md")
+        set_activity(folder, "EVALUATING", "Report received. Waiting for the evaluator lock.")
+        cmd_evaluate(argparse.Namespace(attempt_dir=folder))
+    return 0
 
 
 def validate_report(report_path: Path) -> str:
     if not report_path.exists():
         raise ValueError("Missing REPORT.md in attempt directory")
     lines = report_path.read_text(encoding="utf-8").splitlines()
-    if len(lines) > 45:
+    if len(lines) > 40:
         raise ValueError(f"REPORT.md exceeds 40-line cap ({len(lines)} lines)")
     text = "\n".join(lines)
     for k in REQUIRED_REPORT_KEYS:
@@ -165,19 +237,29 @@ def validate_report(report_path: Path) -> str:
     return lines[0][:160]
 
 
-def record_attempt(line: str) -> None:
+def record_attempt(line: str, folder: Path) -> None:
     with open(ATTEMPTS_LOG, "a", encoding="utf-8") as f:
         f.write(line.rstrip("\n") + "\n")
+    paths = [ATTEMPTS_LOG, SNAPSHOTS_LOG, folder / "meta.json", folder / "TASK_CONTEXT.md"]
+    report = folder / "REPORT.md"
+    if report.is_file():
+        paths.append(report)
+    git_autocommit(f"swarm: record {folder.name} decision", [p for p in paths if p.exists()])
 
 
-def git_autocommit(msg: str) -> str:
-    subprocess.run(["git", "add", "swarm_4x4"], cwd=str(REPO_ROOT), check=False)
+def beats_control(is_ub: bool, candidate: list[int], control: list[int]) -> bool:
+    return max(candidate) < min(control) if is_ub else min(candidate) > max(control)
+
+
+def git_autocommit(msg: str, paths: list[Path]) -> str:
+    names = [str(p.relative_to(REPO_ROOT)) for p in paths]
+    subprocess.run(["git", "add", "--", *names], cwd=REPO_ROOT, check=True)
     subprocess.run(
-        ["git", "commit", "-m", msg],
+        ["git", "commit", "--only", "-m", msg, "--", *names],
         cwd=str(REPO_ROOT),
         capture_output=True,
         text=True,
-        check=False,
+        check=True,
     )
     proc = subprocess.run(
         ["git", "rev-parse", "--short", "HEAD"],
@@ -214,11 +296,12 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             summary = validate_report(folder / "REPORT.md")
         except Exception as e:
             line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=REJECT_REPORT | reason={e}"
-            record_attempt(line)
+            record_attempt(line, folder)
             print(json.dumps({"decision": "REJECT", "reason": str(e)}))
             return
 
         mode = "ub" if is_ub else "lb"
+        set_activity(folder, "EVALUATING", "Independent evaluator is comparing the candidate with the current snapshot.")
         ctrl_scores = []
         cand_scores = []
 
@@ -240,30 +323,25 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
         except Exception as e:
             reason = str(e).replace("\n", " ")[-500:]
             line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=REJECT_GATE | reason={reason}"
-            record_attempt(line)
+            record_attempt(line, folder)
             print(json.dumps({"decision": "REJECT", "reason": reason}))
             return
 
         # 3. Verify zero control drift (A/A band = 0)
         if len(set(ctrl_scores)) != 1:
             line = f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | decision=SUSPECT_CTRL_DRIFT | ctrl={ctrl_scores}"
-            record_attempt(line)
+            record_attempt(line, folder)
             print(json.dumps({"decision": "REJECT", "reason": "Control score drifted"}))
             return
 
         # 4. Keep Rule
-        if is_ub:
-            provisional_keep = max(cand_scores) < min(ctrl_scores)
-        else:
-            provisional_keep = min(cand_scores) > max(ctrl_scores)
-
-        if not provisional_keep:
+        if not beats_control(is_ub, cand_scores, ctrl_scores):
             line = (
                 f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | "
                 f"ctrl={ctrl_scores[0]} | cand={cand_scores[0]} | eval=v{eval_ver} | "
                 f"decision=REJECT_NO_GAIN | note={summary}"
             )
-            record_attempt(line)
+            record_attempt(line, folder)
             print(
                 json.dumps(
                     {
@@ -284,13 +362,16 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             shutil.copytree(cand_lean if is_lb else ctrl_lean, int_lean)
             try:
                 full_res = run_eval("full", int_ir, int_lean)
+                measured = full_res["ub"]["ub_score"] if is_ub else full_res["lb"]["lb_score"]
+                if measured != cand_scores[-1] or full_res["lb"]["ub_score"] != full_res["ub"]["ub_score"]:
+                    raise ValueError("Snapshot score differs from its measured candidate or Lean witness")
             except Exception as e:
                 reason = str(e).replace("\n", " ")[:240]
                 line = (
                     f"{utc_now()} | attempt={aid:04d} | lane={lane} | slug={slug} | "
                     f"ctrl={ctrl_scores[0]} | cand={cand_scores[0]} | decision=REJECT_INTEGRATION | reason={reason}"
                 )
-                record_attempt(line)
+                record_attempt(line, folder)
                 print(json.dumps({"decision": "REJECT", "reason": f"Integration failed: {reason}"}))
                 return
 
@@ -332,7 +413,10 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
             ub_sc = full_res["ub"]["ub_score"]
             lb_sc = full_res["lb"]["lb_score"]
             commit_hash = git_autocommit(
-                f"swarm({lane}): KEEP attempt {aid:04d} ({slug}) -> [LB={lb_sc}, UB={ub_sc}]"
+                f"swarm({lane}): KEEP attempt {aid:04d} ({slug}) -> [LB={lb_sc}, UB={ub_sc}]",
+                [snap_dir, BEST_DIR, SWARM_DIR / "lean_proj" / "Matmul4x4" / "LowerBound.lean",
+                 SWARM_DIR / "lean_proj" / "Matmul4x4" / "UpperBound.lean", proj_proofs,
+                 folder / "REPORT.md", folder / "meta.json", folder / "TASK_CONTEXT.md"],
             )
             snap_entry = {
                 "ts": utc_now(),
@@ -356,7 +440,7 @@ def cmd_evaluate(args: argparse.Namespace) -> None:
                 f"ctrl={ctrl_scores[0]} | cand={cand_scores[0]} | eval=v{full_res['evaluator_version']} | "
                 f"decision=KEEP | snapshot={snap_id} | bounds=[{lb_sc}, {ub_sc}] | note={summary}"
             )
-            record_attempt(line)
+            record_attempt(line, folder)
             print(json.dumps({"decision": "KEEP", "snapshot": snap_entry}))
 
 
@@ -385,10 +469,14 @@ def cmd_selftest(_args: argparse.Namespace) -> None:
     assert len(set(aa_scores)) == 1
     print(f"[PASS] 2c. A/A noise band across 6 runs: min={min(aa_scores)}, max={max(aa_scores)}, spread=0.")
 
+    for is_ub in (True, False):
+        assert not beats_control(is_ub, aa_scores, aa_scores)
+    print("[PASS] Identical scores rejected in both bound directions.")
+
     # 2e. Deliberately broken UB and LB artifacts MUST be rejected
     with tempfile.TemporaryDirectory(prefix="selftest_") as tmp:
         tdir = Path(tmp)
-        good_ir = (BEST_DIR / "best_4x4.ir").read_text(encoding="utf-8")
+        good_ir = (REPO_ROOT / "matmul" / "submissions" / "best_667.ir").read_text(encoding="utf-8")
         broken_irs = {
             "wrong_op": good_ir.replace("add 34,1,4", "sub 34,1,4", 1),
             "degree_gt_2": good_ir.replace("add 34,1,4", "mul 34,1,4", 1),
@@ -456,15 +544,30 @@ def main() -> None:
     p_prep.add_argument("--task", required=True)
     p_prep.set_defaults(func=cmd_prepare)
 
+    lane = sub.add_parser("run-lane", help="Run fresh workers from the latest snapshot, then evaluate each")
+    lane.add_argument("lane")
+    lane.add_argument("slug")
+    lane.add_argument("--task", required=True)
+    lane.add_argument("--attempts", type=int, default=1)
+    lane.add_argument("--minutes", type=int, default=10)
+    lane.set_defaults(func=cmd_run_lane)
+
     p_eval = sub.add_parser("evaluate")
     p_eval.add_argument("attempt_dir")
     p_eval.set_defaults(func=cmd_evaluate)
+
+    p_activity = sub.add_parser("activity", help="Record an operational update without changing a score")
+    p_activity.add_argument("attempt_dir", type=Path)
+    p_activity.add_argument("stage", choices=("WORKING", "EVALUATING", "BLOCKED", "REISSUED"))
+    p_activity.add_argument("detail")
+    p_activity.add_argument("--worker", action="append", help="Worker name, repeat for a shared proof")
+    p_activity.set_defaults(func=lambda a: set_activity(a.attempt_dir, a.stage, a.detail, a.worker))
 
     p_self = sub.add_parser("selftest")
     p_self.set_defaults(func=cmd_selftest)
 
     args = parser.parse_args()
-    args.func(args)
+    sys.exit(args.func(args))
 
 
 if __name__ == "__main__":

@@ -20,11 +20,9 @@ DO NOT      - Judge your own change as kept or write to shared ledgers.
             - Use `sorry`, `axiom`, `native_decide`, `unsafe`, or `@[implemented_by]` in Lean 4.
 
 YOU MAY     Write Python scripts, C++20/Rust solvers (`work/`), and Lean 4 proofs (`candidate/lean/`).
-            IMPORTANT EXECUTION RULE: Subagent `run_command` calls hit a 60s interactive prompt timeout!
-            Therefore, DO NOT call `run_command` inside a worker subagent. Write your complete solver
-            script or Lean 4 proof files + preliminary `REPORT.md` using `read_file`/`write_file`/`edit_file`
-            and return immediately — the Harness executes `work/` jobs and `lake build` non-interactively
-            and feeds back exact compiler/solver logs if repairs are needed!
+            Run local probes and compile private Lean sources against the pinned project.
+            Keep compiler products in work/ or a private temporary directory. For a clean
+            build, copy the project scaffolding into work/, then overlay candidate/lean/.
 
 DELIVER     1. For UB lanes (`ub_*`): updated `<attempt_dir>/candidate/best_4x4.ir` (plus any
                reproducer script in `<attempt_dir>/work/`).
@@ -49,3 +47,16 @@ STANDING RULES
   2026-11-25 rule-exact-per-tier-cap: Cumulative prefix capacities `<= t^2` are NOT sufficient for interval coloring (prefix-list counterexample); ALWAYS use exact per-tier capacities `|{v live at g : tier(v) == t}| <= 2*t - 1` (`1,3,5,7,9,11,13`), which are necessary and sufficient and colorable per-tier by birth order into `(t-1)^2+1..t^2`.
   2026-11-25 rule-matmul-import: `matmul` is a package (`matmul/__init__.py`); use `matmul.score_4x4(ir)` for scoring and `from matmul import matmul as mm; mm._parse(ir)` if calling `_parse`.
 ```
+
+### Running and observing a lane
+
+`harness.py run-lane` starts a fresh Codex process for each attempt on this Linux workstation. Each process sees a read-only project and can write inside its assigned folder. The launcher uses the local Codex login, Bubblewrap and GNU timeout. The default is one ten-minute worker. Set a finite count for additional attempts. The evaluator runs after each proposal, and the next worker receives the latest accepted snapshot. A worker started by this command writes its report to `work/REPORT.md`. The launcher imports it after the worker exits.
+
+```sh
+python3 swarm_4x4/harness.py run-lane lb_arrival panel_cut --minutes 8 --attempts 1 \
+  --task 'Test a disjoint arrival cut above address nine, report the relaxation optimum, and prove any gain.'
+```
+
+The frontend and read-only JSON endpoints are served on the machine's Tailscale address. `GET /api/progress` gives the certified interval, snapshot ID, team updates and ranked blockers. `GET /api/state` includes the detailed ledgers and IR trace. The frontend refreshes every three seconds. Worker notes describe research in progress. Only the harness ledger changes the certified interval. User services `sutro-4x4-tailnet` and `sutro-4x4-loopback` keep the dashboard running for this login. A static copy can be refreshed with `python3 swarm_4x4/dashboard.py --build`.
+
+The upstream holdout suite imports pytest. Run `uv run --no-project --with pytest python -m pytest -q matmul/test_matmul.py` from the repository root.

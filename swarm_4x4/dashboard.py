@@ -5,7 +5,7 @@ Usage:
   # Generate standalone self-contained HTML (`swarm_4x4/index.html`):
   python3 swarm_4x4/dashboard.py --build
 
-  # Run live HTTP server (auto-rebuilds `swarm_4x4/index.html` on changes & serves `/api/state`):
+  # Run the live HTTP server, including /api/state and /api/progress:
   python3 swarm_4x4/dashboard.py --serve --port 8765
 """
 from __future__ import annotations
@@ -15,15 +15,13 @@ import datetime as dt
 import hashlib
 import json
 import math
-import os
 import re
 import sys
-import threading
-import time
 from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 SWARM_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SWARM_DIR.parent
@@ -32,14 +30,16 @@ if str(REPO_ROOT) not in sys.path:
 
 from matmul import matmul as mm  # noqa: E402
 
-HISTORICAL_UB = [
-    {"label": "baseline_4x4", "ub": 858, "date": "2026-08-25", "author": "baseline", "note": "Naive triple loop (64 mul, 48 add, 0 copy, max addr 49)"},
-    {"label": "record_800", "ub": 800, "date": "2026-08-28", "author": "lane0", "note": "Early scratchpad staging record"},
-    {"label": "record_784", "ub": 784, "date": "2026-08-30", "author": "lane0", "note": "Improved row-staging schedule"},
-    {"label": "hkkk_ilp_4x4", "ub": 683, "date": "2026-09-01", "author": "@npow", "note": "HKKK order + exact HiGHS ILP interval coloring (12 copies)"},
-    {"label": "best_675", "ub": 675, "date": "2026-09-04", "author": "@jurajselep", "note": "Selective lifetime splits + dependency-safe scheduling (16 copies)"},
-    {"label": "best_667", "ub": 667, "date": "2026-09-20", "author": "@jurajselep", "note": "Home-slot evacuation + 2x1 B micro-staging + JIT A staging (20 copies)"},
-]
+def record_history() -> list[dict[str, Any]]:
+    readme = (REPO_ROOT / "matmul" / "README.md").read_text(encoding="utf-8")
+    section = readme.split("## 4×4 Record History", 1)[1].split("\n## ", 1)[0]
+    rows = []
+    for line in section.splitlines():
+        match = re.match(r"\| (\d{4}-\d\d-\d\d) \|\s*([\d,]+) \| \[ir\]\(submissions/([^)]*)\)", line)
+        if match:
+            date, score, name = match.groups()
+            rows.append({"date": date, "ub": int(score.replace(",", "")), "label": Path(name).stem})
+    return rows
 
 
 def read_text_safe(p: Path) -> str:
@@ -58,14 +58,16 @@ def analyze_ir(ir_text: str) -> dict[str, Any]:
     sym_in, _ = mm._symbolic_matmul(4)
     mem = {a: v for a, v in zip(inputs, sym_in)}
 
-    tiers = [0, 1, 4, 9, 16, 25, 36]
+    max_addr = max(max(inputs + outputs), max((max(args) for _, args in ops), default=0))
+    tiers = [t * t for t in range(addr_cost(max_addr))]
     n_qz = {S: 0 for S in tiers}
     m_qz = {S: 0 for S in tiers}
     qnz = {S: 0 for S in tiers}
     exit_gt = {S: sum(1 for a in outputs if a > S) for S in tiers}
 
     def is_qz(poly: dict) -> bool:
-        return all(len(m) != 2 or c % 2 == 0 for m, c in poly.items())
+        # qOfPoly is alternating over F2. Diagonal squares have zero image.
+        return all(len(m) != 2 or m[0] == m[1] or c % 2 == 0 for m, c in poly.items())
 
     op_costs: Counter[str] = Counter()
     op_counts: Counter[str] = Counter()
@@ -161,7 +163,6 @@ def analyze_ir(ir_text: str) -> dict[str, Any]:
             "Total_S": tot,
         })
 
-    max_addr = max(inputs + outputs + [r["dst"] for r in trace_rows] + [s for r in trace_rows for s in r["srcs"]])
     return {
         "score": total_cost,
         "sha256": hashlib.sha256(ir_text.encode("utf-8")).hexdigest(),
@@ -258,7 +259,15 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
             report_txt = read_text_safe(folder / "REPORT.md")
             logs = log_by_aid.get(aid, [])
             latest = logs[-1] if logs else {}
-            decision = latest.get("decision", "IN_PROGRESS" if not report_txt else "PENDING_EVAL")
+            activity_path = folder / "activity.json"
+            activity = json.loads(activity_path.read_text()) if activity_path.is_file() else {}
+            updated = activity.get("updated_at") or meta.get("created_at")
+            stage = activity.get("stage", "PREPARED")
+            if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
+                dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
+            ).total_seconds() > 900:
+                stage = "STALE"
+            decision = latest.get("decision") or (stage if stage in ("EVALUATING", "BLOCKED") or not report_txt else "PENDING_EVAL")
             work_files = sorted([p.name for p in (folder / "work").glob("*") if p.is_file()][:12]) if (folder / "work").exists() else []
             attempts_out.append({
                 "attempt_id": aid,
@@ -269,6 +278,10 @@ def parse_attempts_and_folders() -> list[dict[str, Any]]:
                 "created_at": meta.get("created_at", latest.get("ts", "")),
                 "eval_ts": latest.get("ts", ""),
                 "decision": decision,
+                "updated_at": latest.get("ts") or updated,
+                "activity": activity.get("detail", ""),
+                "workers": activity.get("workers", []),
+                "task": meta.get("task", ""),
                 "ctrl": latest.get("ctrl", "—"),
                 "cand": latest.get("cand", "—"),
                 "snapshot": latest.get("snapshot", ""),
@@ -303,10 +316,10 @@ def parse_dead_ends(md_text: str) -> list[dict[str, str]]:
     return out
 
 
-def collect_lean_files() -> list[dict[str, Any]]:
+def collect_lean_files(snapshot_dir: Path) -> list[dict[str, Any]]:
     files = []
     locked_dir = SWARM_DIR / "lean_proj" / "Matmul4x4" / "Locked"
-    best_lean = SWARM_DIR / "BEST" / "lean" / "Matmul4x4"
+    best_lean = snapshot_dir / "lean" / "Matmul4x4"
     targets = [
         ("Locked/Spec.lean", locked_dir / "Spec.lean", True),
         ("Locked/CheckGate.lean", locked_dir / "CheckGate.lean", True),
@@ -333,12 +346,6 @@ def collect_lean_files() -> list[dict[str, Any]]:
     return files
 
 
-def extract_current_lb() -> int:
-    lb_txt = read_text_safe(SWARM_DIR / "BEST" / "lean" / "Matmul4x4" / "LowerBound.lean")
-    m = re.search(r"def\s+bestLBScore\s*:\s*Nat\s*:=\s*(\d+)", lb_txt)
-    return int(m.group(1)) if m else 0
-
-
 def verify_hashes_status() -> dict[str, Any]:
     manifest_p = SWARM_DIR / ".locked_eval" / "golden_hashes.json"
     if not manifest_p.exists():
@@ -361,11 +368,6 @@ def verify_hashes_status() -> dict[str, Any]:
 
 
 def gather_state() -> dict[str, Any]:
-    ir_text = read_text_safe(SWARM_DIR / "BEST" / "best_4x4.ir")
-    ir_info = analyze_ir(ir_text) if ir_text else {}
-    lb_score = extract_current_lb()
-    ub_score = ir_info.get("score", 667)
-
     snapshots = []
     snap_p = SWARM_DIR / "SNAPSHOTS.jsonl"
     if snap_p.exists():
@@ -373,13 +375,28 @@ def gather_state() -> dict[str, Any]:
             if ln.strip():
                 snapshots.append(json.loads(ln))
 
+    # Only the harness appends to the certified snapshot ledger.
+    history = record_history()
+    snapshot_dir = SWARM_DIR / "snapshots" / snapshots[-1]["snapshot_id"]
+    ir_info = analyze_ir((snapshot_dir / "best_4x4.ir").read_text(encoding="utf-8"))
+    naive = history[0]["ub"]
+    lb_score = snapshots[-1]["lb_score"]
+    ub_score = snapshots[-1]["ub_score"]
     bets_data = parse_bets(read_text_safe(SWARM_DIR / "BETS.md"))
     attempts = parse_attempts_and_folders()
     dead_ends = parse_dead_ends(read_text_safe(SWARM_DIR / "DEAD_ENDS.md"))
-    lean_files = collect_lean_files()
+    lean_files = collect_lean_files(snapshot_dir)
     hashes = verify_hashes_status()
 
     total_lean_lines = sum(f["lines"] for f in lean_files)
+    # Ordered research questions come from the supervisor's ranked portfolio.
+    portfolio = [b for b in bets_data["bets"] if re.fullmatch(r"attempt/\d+", b["owner"])]
+    priorities = [b for b in portfolio if b["status"] == "open"]
+    ids = {int(b["owner"].split("/")[1]) for b in portfolio}
+    team = [
+        {k: a[k] for k in ("attempt_id", "lane", "workers", "task", "decision", "activity", "updated_at", "note", "ctrl", "cand")}
+        for i, a in enumerate(attempts) if i < 8 or a["attempt_id"] in ids or a["decision"] in ("WORKING", "EVALUATING", "PENDING_EVAL")
+    ]
 
     return {
         "generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -387,11 +404,15 @@ def gather_state() -> dict[str, Any]:
         "lb": lb_score,
         "ub": ub_score,
         "gap": ub_score - lb_score,
+        "progress": {"team": team, "blockers": [
+            {"priority": i, "attempt_id": int(b["owner"].split("/")[1]), "topic": b["title"],
+             "evidence": b["bottleneck"], "next_probe": b["probe"]} for i, b in enumerate(priorities, 1)
+        ]},
         "closed_pct": round(100.0 * lb_score / ub_score, 2) if ub_score else 0.0,
-        "ub_gain_vs_naive": round(100.0 * (858 - ub_score) / 858, 2),
+        "ub_gain_vs_naive": round(100.0 * (naive - ub_score) / naive, 2),
         "hashes": hashes,
         "ir": ir_info,
-        "historical_ub": HISTORICAL_UB,
+        "historical_ub": history,
         "snapshots": snapshots,
         "bets": bets_data["bets"],
         "closed_by_measurement": bets_data["closed"],
@@ -442,7 +463,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         radial-gradient(circle at 86% 3%, rgba(182, 62, 30, 0.13), transparent 32rem),
         radial-gradient(circle at 8% 24%, rgba(21, 95, 119, 0.11), transparent 36rem),
         var(--paper);
-      font: 15px/1.6 var(--sans);
+      font: 16px/1.6 var(--sans);
     }
     code, pre, .mono { font-family: var(--mono); }
     code { padding: .1em .35em; border-radius: 5px; background: rgba(21,95,119,.09); font-size: .9em; }
@@ -518,11 +539,12 @@ HTML_TEMPLATE = r"""<!doctype html>
     h2 { margin: 0 0 8px; font: 700 clamp(24px, 3vw, 36px)/1.12 var(--serif); letter-spacing: -.03em; }
     .sec-lead { margin: 0 0 22px; color: var(--muted); max-width: 860px; }
 
-    .two-col { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 18px; }
     .equal-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    @media (max-width: 960px) { .two-col, .equal-col { grid-template-columns: 1fr; } }
+    @media (max-width: 960px) { .two-col, .equal-col { grid-template-columns: minmax(0, 1fr); } }
 
     .panel {
+      min-width: 0; overflow-wrap: anywhere;
       padding: 22px; border: 1px solid var(--line); border-radius: 18px;
       background: var(--card); box-shadow: 0 8px 26px rgba(16,34,60,.035);
     }
@@ -611,6 +633,12 @@ HTML_TEMPLATE = r"""<!doctype html>
     .t7 { background: #7f1d1d; color: #ffffff; }
 
     footer { padding: 36px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    @media (max-width: 600px) {
+      .topbar { position: static; }
+      .arch-flow, .checklist-grid, .bets-grid { grid-template-columns: minmax(0, 1fr); }
+      .bet-card, .arch-node, .chk-box { overflow-wrap: anywhere; min-width: 0; }
+      .brand { flex-wrap: wrap; }
+    }
   </style>
 </head>
 <body>
@@ -623,6 +651,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
       <nav>
         <a href="#bounds">Bounds</a>
+        <a href="#team">Team</a>
         <a href="#playbook">Playbook</a>
         <a href="#gaps">Gap Table</a>
         <a href="#bets">Bets</a>
@@ -674,7 +703,7 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       <div class="ruler-box">
         <div class="ruler-head">
-          <h3>Live Certified Cost Spectrum (<code>0</code> to Naive <code>858</code>; <code>addrCost(a) = ⌈√a⌉</code>)</h3>
+          <h3>Certified read cost and the naive baseline</h3>
           <span class="mono" style="font-size:12.5px;color:#ffbd8d" id="ruler-caption"></span>
         </div>
         <div class="ruler-track" id="ruler-track"></div>
@@ -693,6 +722,14 @@ HTML_TEMPLATE = r"""<!doctype html>
       </div>
     </header>
 
+    <section id="team">
+      <h2>Team progress</h2>
+      <p class="sec-lead" id="team-summary"></p>
+      <div class="table-wrap" id="team-table"></div>
+      <h3>Biggest open questions</h3>
+      <ol id="blocker-list"></ol>
+      <a href="/api/progress">Progress API (JSON)</a>
+    </section>
     <section id="playbook">
       <h2>Auto-Research Playbook System &amp; 21-Gate Checklist</h2>
       <p class="sec-lead">
@@ -880,7 +917,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById('kpi-lb').textContent = S.lb;
       document.getElementById('kpi-lb-sub').textContent = `Lean 4 proved (${S.total_lean_lines.toLocaleString()} LOC, pure kernel)`;
       document.getElementById('kpi-ub').textContent = S.ub;
-      document.getElementById('kpi-ub-sub').textContent = `-${S.ub_gain_vs_naive}% vs 858 naive (${S.ir.num_ops} ops, max addr ${S.ir.max_addr})`;
+      document.getElementById('kpi-ub-sub').textContent = `-${S.ub_gain_vs_naive}% vs naive (${S.ir.num_ops} ops, max addr ${S.ir.max_addr})`;
       document.getElementById('kpi-gap').textContent = S.gap;
       document.getElementById('kpi-closed').textContent = `${S.closed_pct}% of [0, ${S.ub}] closed from below`;
       document.getElementById('kpi-attempts').textContent = `${S.attempts.length} / ${S.snapshots.length}`;
@@ -889,8 +926,8 @@ HTML_TEMPLATE = r"""<!doctype html>
       document.getElementById('kpi-hashes').textContent = S.hashes.ok ? 'SHA-256 Golden Hashes OK · A/A ±0' : 'WARNING: Hash mismatch';
       document.getElementById('footer-ts').textContent = S.generated_at;
 
-      // Ruler [0 .. 858]
-      const maxScale = 858;
+      // Scale against the official naive witness.
+      const maxScale = S.historical_ub[0].ub;
       const lbPct = (S.lb / maxScale) * 100;
       const ubPct = (S.ub / maxScale) * 100;
       document.getElementById('ruler-caption').textContent =
@@ -905,8 +942,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         {v: 187, lbl: '187'},
         {v: S.lb, lbl: `LB=${S.lb}`, hi: '#5fe3c3'},
         {v: S.ub, lbl: `UB=${S.ub}`, hi: '#ff9c73'},
-        {v: 784, lbl: '784'},
-        {v: 858, lbl: '858'}
+        {v: maxScale, lbl: String(maxScale)}
       ];
       document.getElementById('ruler-ticks').innerHTML = marks.map(m => {
         const p = Math.min(98.5, Math.max(1.5, (m.v / maxScale) * 100));
@@ -916,6 +952,15 @@ HTML_TEMPLATE = r"""<!doctype html>
 
       // Convergence SVG
       renderConvergenceChart(S);
+      const team = S.progress.team;
+      const active = team.filter(a => a.decision === 'WORKING').length;
+      const checking = team.filter(a => ['EVALUATING','PENDING_EVAL'].includes(a.decision)).length;
+      document.getElementById('team-summary').textContent = `${active} working · ${checking} in verification · Updated ${S.generated_at}`;
+      document.getElementById('team-table').innerHTML = `<table><thead><tr><th>Attempt</th><th>Workers and lane</th><th>Status</th><th>Last update</th><th>UTC</th></tr></thead>
+        <tbody>${team.map(a => `<tr><td>#${Number(a.attempt_id)}</td><td><strong>${esc(a.workers.join(', '))}</strong><br>${esc(a.lane)}</td><td>${esc(a.decision)}</td>
+        <td>${esc(a.decision.startsWith('REJECT') || a.decision === 'KEEP' ? a.note : a.activity || a.task)}</td><td>${esc(a.updated_at)}</td></tr>`).join('')}</tbody></table>`;
+      document.getElementById('blocker-list').innerHTML = S.progress.blockers.map(b =>
+        `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)} ${esc(b.next_probe)}</p></li>`).join('');
       renderAuditBox(S);
       renderGapTables(S);
       renderBets(S);
@@ -935,13 +980,13 @@ HTML_TEMPLATE = r"""<!doctype html>
       });
       const maxX = Math.max(ubPts[ubPts.length - 1].x, 1);
       const sx = x => padL + (x / maxX) * (W - padL - padR);
-      const sy = y => padT + (1 - y / 900) * (H - padT - padB);
+      const sy = y => padT + (1 - y / S.historical_ub[0].ub) * (H - padT - padB);
 
       const ubPath = ubPts.map((p, i) => `${i===0?'M':'L'}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
       const lbPath = lbPts.map((p, i) => `${i===0?'M':'L'}${sx(p.x).toFixed(1)},${sy(p.y).toFixed(1)}`).join(' ');
 
       let grid = '';
-      [0, 200, 400, 600, 800].forEach(yv => {
+      [0, 300, 600, 900, 1200].forEach(yv => {
         const yy = sy(yv).toFixed(1);
         grid += `<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="rgba(16,34,60,0.1)" stroke-dasharray="3,3"/>`;
         grid += `<text x="${padL-8}" y="${Number(yy)+4}" text-anchor="end" font-family="monospace" font-size="10" fill="#58677a">${yv}</text>`;
@@ -1051,15 +1096,13 @@ HTML_TEMPLATE = r"""<!doctype html>
       // UB stage table
       const oc = S.ir.op_costs || {};
       const cnts = S.ir.op_counts || {};
-      const stages = [
-        {k:'mul', ops: cnts.mul||0, reads: (cnts.mul||0)*2, cost: oc.mul||0, floor: 256, note:'64 products; unstaged reads hit Tiers 3–5'},
-        {k:'add', ops: cnts.add||0, reads: (cnts.add||0)*2, cost: oc.add||0, floor: 144, note:'48 reductions (15^16 binary tree shapes)'},
-        {k:'copy', ops: cnts.copy||0, reads: cnts.copy||0, cost: oc.copy||0, floor: 75, note:'Staging & home-evacuation relays'},
-        {k:'exit', ops: 16, reads: 16, cost: oc.exit||0, floor: 50, note:'16 distinct output addresses at exit'},
-      ];
+      const stages = Object.entries(cnts).map(([k, ops]) => ({
+        k, ops, reads: ops * (k === 'copy' ? 1 : 2), cost: oc[k]
+      }));
+      stages.push({k: 'exit', ops: S.ir.outputs.length, reads: S.ir.outputs.length, cost: oc.exit});
       document.getElementById('ub-stage-table').innerHTML = `
         <table>
-          <thead><tr><th>Stage</th><th class="num">Ops</th><th class="num">Reads</th><th class="num">Cost</th><th class="num">Comb. Floor</th><th>Bottleneck Note</th></tr></thead>
+          <thead><tr><th>Stage</th><th class="num">Ops</th><th class="num">Reads</th><th class="num">Cost</th></tr></thead>
           <tbody>
             ${stages.map(st => `
               <tr>
@@ -1067,8 +1110,6 @@ HTML_TEMPLATE = r"""<!doctype html>
                 <td class="num">${st.ops}</td>
                 <td class="num">${st.reads}</td>
                 <td class="num"><b>${st.cost}</b></td>
-                <td class="num">~${st.floor}</td>
-                <td style="font-size:12px;color:var(--muted)">${esc(st.note)}</td>
               </tr>
             `).join('')}
           </tbody>
@@ -1285,12 +1326,11 @@ HTML_TEMPLATE = r"""<!doctype html>
       }
       try {
         const resp = await fetch('/api/state?t=' + Date.now(), {cache: 'no-store'});
-        if (resp.ok) {
-          STATE = await resp.json();
-          renderAll();
-          dot.className = 'live-dot';
-          lbl.textContent = 'LIVE POLLING (3s)';
-        }
+        if (!resp.ok) throw new Error(String(resp.status));
+        STATE = await resp.json();
+        renderAll();
+        dot.className = 'live-dot';
+        lbl.textContent = 'LIVE POLLING (3s)';
       } catch (e) {
         dot.className = 'live-dot static';
         lbl.textContent = 'OFFLINE SNAPSHOT';
@@ -1311,14 +1351,8 @@ HTML_TEMPLATE = r"""<!doctype html>
 """
 
 
-def build_html(state: dict[str, Any] | None = None) -> Path:
-    if state is None:
-        state = gather_state()
-    json_str = json.dumps(state).replace("</script>", "<\\/script>")
-    html = HTML_TEMPLATE.replace("__EMBEDDED_JSON__", json_str)
-    out_path = SWARM_DIR / "index.html"
-    out_path.write_text(html, encoding="utf-8")
-    return out_path
+def render_html(state: dict[str, Any]) -> str:
+    return HTML_TEMPLATE.replace("__EMBEDDED_JSON__", json.dumps(state).replace("<", "\\u003c"))
 
 
 class DashboardHandler(BaseHTTPRequestHandler):
@@ -1326,9 +1360,15 @@ class DashboardHandler(BaseHTTPRequestHandler):
         return
 
     def do_GET(self) -> None:
-        if self.path.startswith("/api/state"):
+        path = urlsplit(self.path).path
+        if path in ("/api/state", "/api/progress"):
             state = gather_state()
-            build_html(state)
+            if path == "/api/progress":
+                certificate = state["snapshots"][-1]
+                state = {**{k: state[k] for k in ("generated_at", "lb", "ub", "gap")},
+                         "snapshot": certificate["snapshot_id"], "certified_at": certificate["ts"],
+                         "evaluator_version": certificate["evaluator_version"],
+                         "git_commit": certificate["git_commit"], **state["progress"]}
             payload = json.dumps(state).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "application/json; charset=utf-8")
@@ -1338,10 +1378,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self.wfile.write(payload)
             return
 
-        if self.path in ("/", "/index.html") or self.path.startswith("/?"):
-            state = gather_state()
-            out_path = build_html(state)
-            payload = out_path.read_bytes()
+        if path in ("/", "/index.html"):
+            payload = render_html(gather_state()).encode("utf-8")
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -1354,15 +1392,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.end_headers()
 
 
-def auto_sync_loop() -> None:
-    while True:
-        try:
-            build_html()
-        except Exception:
-            pass
-        time.sleep(5.0)
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--build", action="store_true", help="Build swarm_4x4/index.html and exit")
@@ -1371,16 +1400,14 @@ def main() -> None:
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
 
-    out = build_html()
-    if args.build and not args.serve:
+    if args.build or not args.serve:
+        out = SWARM_DIR / "index.html"
+        out.write_text(render_html(gather_state()), encoding="utf-8")
         print(f"Built {out} ({out.stat().st_size:,} bytes)")
-        return
 
     if args.serve:
-        t = threading.Thread(target=auto_sync_loop, daemon=True)
-        t.start()
         srv = ThreadingHTTPServer((args.host, args.port), DashboardHandler)
-        print(f"Dashboard serving at http://{args.host}:{args.port}/ (static sync: {out})", flush=True)
+        print(f"Dashboard serving at http://{args.host}:{args.port}/", flush=True)
         srv.serve_forever()
 
 

@@ -11,3 +11,7 @@ Icon?
 .claude/settings.local.json
 .pytest_cache/
 matmul/mnist_cache/
+!swarm_4x4/ATTEMPTS.log
+swarm_4x4/attempts/attempt_*/work/clean/
+swarm_4x4/attempts/attempt_*/work/lib/
+swarm_4x4/attempts/attempt_*/worker.log
