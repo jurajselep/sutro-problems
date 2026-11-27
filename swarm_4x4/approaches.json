@@ -52,12 +52,12 @@
     {
       "id": "field_specialization",
       "title": "Extension-field specialization",
-      "task": "Target the missing rank implication in the characteristic-two field extension for the exact product list. Specialize one nontrivial family of output coefficients, verify the rank identity exactly, and identify or prove its transfer to arbitrary valid traces."
+      "task": "Use the tagged expansion in attempt 103 and its work/parity_argument.md. Prove one transfer step for the GF(16) specialization: relate the rank of the weighted operand graph after projection to the exact matrix-multiplication tensor. Apply it to a surviving product count and make the Lean lemma reusable."
     },
     {
       "id": "parity_support",
       "title": "Parity of operand incidence",
-      "task": "Distinguish even and odd occurrences of each operand tag in the exact expansion over GF(2). Determine whether cancellation forces another direction or product at a surviving minimum. State how repeated and zero directions are treated."
+      "task": "Use attempt 103’s ParitySupport.lean and work/parity_argument.md to connect one missing graph-component inequality to the actual tagged operand list. For a surviving (35,50) or (36,48) product/direction pair, carry the scalar argument through the path and cycle bounds. If those pairs have been excluded, apply the same check to a current tuple. Account for repeated product slots and zero tags."
     },
     {
       "id": "subspace_intersection",

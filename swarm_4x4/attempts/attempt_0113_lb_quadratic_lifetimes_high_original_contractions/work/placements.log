@@ -1,0 +1,4 @@
+H=7 total=3365856 d1_weak=3365856 d1_strong=3365856 d2_weak=2644960 d2_strong=2623456 d3_weak=551392 d3_strong=441760 d4_weak=22880 d4_strong=6240
+H=8 total=10518300 d1_weak=10452764 d1_strong=10452764 d2_weak=6471452 d2_strong=6275204 d3_weak=930524 d3_strong=623168 d4_weak=25740 d4_strong=3948
+H=9 total=28048800 d1_weak=27262368 d1_strong=27262368 d2_weak=12680608 d2_strong=11811808 d3_weak=1275040 d3_strong=677152 d4_weak=22880 d4_strong=1760
+H=10 total=64512240 d1_weak=59859184 d1_strong=59826416 d2_weak=20345072 d2_strong=17853584 d3_weak=1430000 d3_strong=572912 d4_weak=16016 d4_strong=528

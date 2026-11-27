@@ -1,0 +1,4 @@
+verified 20 instruction 20 exit 0 cost 1076 family existing 'swarm_4x4'
+verified 14 instruction 9 exit 5 cost 873 family existing 'attempt_0001_ub_trees_balanced_trees_resched'
+verified 13 instruction 13 exit 0 cost 1038 family blocked ((0, 1, 2), (4, 4, 3), True)
+preliminary 13 {'existing': 13, 'blocked': 420} elapsed 0.40241355000034673
