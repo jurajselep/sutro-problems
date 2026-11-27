@@ -1,0 +1,7 @@
+{
+  "attempt_id": 30,
+  "lane": "lb_mask_slack",
+  "slug": "untouched_frequency",
+  "task": "Refine the operand-incidence inequality by charging surplus for untouched basis directions that occur at least four times. Check the exact branch minima first; formalize a strict gain over 400 if feasible in a ten-minute attempt.",
+  "created_at": "2026-11-27T19:29:00Z"
+}

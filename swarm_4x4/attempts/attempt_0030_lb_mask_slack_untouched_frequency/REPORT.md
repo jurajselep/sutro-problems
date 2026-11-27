@@ -1,0 +1,6 @@
+RESULT       The candidate proves an unconditional read-cost lower bound of 403, three points above 400.
+CHANGE       UntouchedRank.missed_directions counts untouched input directions and proves each occurs in at least four essential products. CharacterCount.incidence_frequent proves 480 + 5c ≤ 4D + 8P for c distinct frequent directions, a cover of D directions, and P products. FreshForms charges the resulting excess to operation reads, and LowerBound combines both low-tier touched-input counts.
+CHECKS       A clean private 38-job lake build passed. The locked CheckGate printed lb=403, ub=667, gap=264 and axioms_ok=true. The CP-SAT relaxation gave exact minima 403, 406, 406, 407 and 408 for c = 0, 1, 2, 3 and 4. The unrestricted relaxation also attained 403 at P = 36.
+DID NOT WORK The frequency inequality alone permits cost 403 when all inputs are touched. No larger bound follows from this relaxation.
+RISKS        The CP-SAT assignment at 403 satisfies necessary inequalities only. It does not construct a multiplication program.
+NEXT LEVER   Analyze equality in the linear-form creation scan at P = 36. If all 16 added forms are sums of disjoint pairs of inputs, the four-use coordinate bound forces additional repeated operand directions even with all inputs touched.

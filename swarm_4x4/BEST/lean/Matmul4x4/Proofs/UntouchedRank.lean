@@ -264,4 +264,100 @@ theorem input_or_wedge_bound (p : Program) {finalMem : Mem} {opsCost : Nat}
     rw [← qOfPoly_expected i j]
     exact hsp (nthDef 0 p.outputs pos) (nthDef_mem 0 p.outputs pos hp) _ (hnth_out pos hp)
 
+
+private theorem nodup_map_on {α β : Type} (f : α → β) (xs : List α)
+    (hnd : NoDup xs) (hinj : ∀ a ∈ xs, ∀ b ∈ xs, f a = f b → a = b) :
+    (xs.map f).Nodup := by
+  induction xs with
+  | nil => exact List.nodup_nil
+  | cons a xs ih =>
+    apply List.nodup_cons.mpr
+    refine ⟨?_, ih hnd.2 (fun x hx y hy => hinj x (List.Mem.tail _ hx) y (List.Mem.tail _ hy))⟩
+    intro hm
+    obtain ⟨b, hb, he⟩ := List.mem_map.mp hm
+    have hab := hinj a (List.Mem.head _) b (List.Mem.tail _ hb) he.symm
+    exact hnd.1 (hab ▸ hb)
+
+/-- A missed input remains a pure basis vector. At least four essential products
+    use its direction, and each missed input accounts for one missing tier read. -/
+theorem missed_directions (p : Program) {finalMem : Mem} {opsCost : Nat}
+    (hlen_in : p.inputs.length = 32) (hpos_in : ∀ a ∈ p.inputs, a ≥ 1) (hnd_in : NoDup p.inputs)
+    (hrun : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (finalMem, opsCost))
+    (hcol : collectOutputs finalMem opsCost p.outputs = some (expectedMatmulOutputs 4, p.cost)) :
+    let m := List.zip p.inputs (symbolicInputs 4)
+    let ws := collectEssMulWedges m p.ops p.outputs
+    ∃ ds : List LinVec, ds.Nodup ∧
+      32 ≤ ds.length + traceNonMulQZero 0 m p.ops ∧
+      31 ≤ ds.length + traceNonMulQZero 1 m p.ops ∧
+      ∀ e ∈ ds, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length := by
+  classical
+  let m := List.zip p.inputs (symbolicInputs 4)
+  let ws := collectEssMulWedges m p.ops p.outputs
+  let miss (a : Nat) := decide (traceNonMulQZHits a m p.ops = 0)
+  let missed := p.inputs.filter miss
+  let touched := p.inputs.filter (fun a => !(miss a))
+  have hpartition : p.inputs.length = missed.length + touched.length :=
+    filter_partition_length _ _ _ (fun _ _ => rfl)
+  have htnd : NoDup touched := noDup_filter _ hnd_in
+  have hbound (s : Nat) : 32 - s ≤ missed.length + traceNonMulQZero s m p.ops := by
+    let xs := touched.filter (fun a => decide (a > s))
+    have hgt := countGt_ge_sub s touched (fun a ha => hpos_in _ (mem_filter_imp _ ha).1) htnd
+    have hcount := filter_gt_len_eq_countGt s touched
+    have hsum := sumList_le (fun _ : Nat => 1) (fun a => traceNonMulQZHits a m p.ops) xs (by
+      intro a ha
+      have ha' : a ∈ touched := (mem_filter_imp _ ha).1
+      have hn := (mem_filter_imp _ ha').2
+      change (!(decide (traceNonMulQZHits a m p.ops = 0))) = true at hn
+      simp only [Bool.not_eq_true', decide_eq_false_iff_not] at hn
+      omega)
+    have hub := sumList_nonMulHits_le s p.ops (noDup_filter _ htnd)
+      (fun a (ha : a ∈ xs) => of_decide_eq_true (mem_filter_imp _ ha).2) m
+    rw [sumList_const, Nat.one_mul] at hsum
+    change xs.length = countGt s touched at hcount
+    change sumList (fun a => traceNonMulQZHits a m p.ops) xs ≤ traceNonMulQZero s m p.ops at hub
+    omega
+  have hidx (a : Nat) (ha : a ∈ p.inputs) : ∃ u : Fin 32, nthDef 0 p.inputs u.val = a := by
+    obtain ⟨i, hi, he⟩ := exists_nthDef_of_mem 0 p.inputs ha
+    exact ⟨⟨i, hlen_in ▸ hi⟩, he⟩
+  let idx (a : Nat) := if ha : a ∈ p.inputs then (hidx a ha).choose else (0 : Fin 32)
+  have hget (a : Nat) (ha : a ∈ p.inputs) : nthDef 0 p.inputs (idx a).val = a := by
+    simp only [idx, dite_eq_left ha]
+    exact (hidx a ha).choose_spec
+  let dir (a : Nat) := unitVec (idx a)
+  let ds := missed.map dir
+  refine ⟨ds, ?_, ?_, ?_, ?_⟩
+  · apply nodup_map_on dir missed (noDup_filter _ hnd_in)
+    intro a ha b hb he
+    have hu := congrFun he (idx a)
+    change (idx a == idx a) = (idx a == idx b) at hu
+    have hi : idx a = idx b := eq_of_beq (by simpa using hu.symm)
+    rw [← hget a (mem_filter_imp _ ha).1, ← hget b (mem_filter_imp _ hb).1, hi]
+  · simpa [ds] using hbound 0
+  · simpa [ds] using hbound 1
+  · intro e he
+    obtain ⟨a, ha, rfl⟩ := List.mem_map.mp he
+    have ha' : a ∈ p.inputs := (mem_filter_imp _ ha).1
+    have hzero : traceNonMulQZHits a m p.ops = 0 := of_decide_eq_true (mem_filter_imp _ ha).2
+    have hvd : ∀ a v, memGet m a = some v → ValidDeg v :=
+      fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+    have hpure := pure_init p.inputs hlen_in (idx a)
+    rw [hget a ha'] at hpure
+    have hshare := essential_shares (idx a) a p.ops p.outputs hrun hvd hpure hzero
+    have hsp := essMulWedges_span_outputs p.ops m finalMem 0 opsCost p.outputs [] hrun hvd
+      (fun a _ v hm => by
+        rw [(initMem_validDeg_and_qZero p.inputs a v hm).2]
+        exact inSpan_zero quadXorMod [])
+    simp only [List.nil_append] at hsp
+    obtain ⟨hlen_out, _, hnth_out⟩ := collectOutputs_props p.outputs hcol
+    rw [expectedMatmulOutputs4_len] at hlen_out
+    have hfour := wedges_filter_hasU_ge_4 (idx a) ws (by
+      intro i j
+      let pos := 4 * i.val + j.val
+      have hp : pos < p.outputs.length := by rw [hlen_out]; omega
+      rw [← qOfPoly_expected i j]
+      exact hsp (nthDef 0 p.outputs pos) (nthDef_mem 0 p.outputs pos hp) _ (hnth_out pos hp))
+    apply Nat.le_trans hfour
+    rw [← List.countP_eq_length_filter, ← List.countP_eq_length_filter]
+    exact List.countP_mono_left (fun w hw hh => decide_eq_true (hshare w hw hh))
+
 end Matmul4x4.Proofs.UntouchedRank
