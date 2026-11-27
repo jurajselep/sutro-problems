@@ -1,0 +1,12 @@
+{
+  "attempt_id": 69,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Explore overlapping live copies of an input or partial sum on the frozen incumbent. Attempt 0052 certified the 666 trace for single-live-copy placements. Change a replica use and a copy lifetime together, use compiled pricing to shortlist, exactly recolor contenders, and emit a concrete improving program. Measure complete allocations separately from quick screens.",
+  "base_snapshot": "snap_0056_adeae94f_a2c20a9e",
+  "created_at": "2026-11-27T22:25:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T222501.472661Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
