@@ -1,0 +1,1 @@
+{"evaluator_version": "1.0.0", "lb": {"ok": true, "lb_score": 450, "ub_score": 664, "gap": 214, "lb_axioms": "[propext, Classical.choice, Quot.sound]", "ub_axioms": "[propext, Classical.choice, Quot.sound]", "evaluator_version": "1.0.0"}, "wall_seconds": 119.25}

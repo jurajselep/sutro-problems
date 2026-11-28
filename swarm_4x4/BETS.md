@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET UB-22   Which change in arithmetic order or dataflow can beat 664 after optimal copy placement?
+BOTTLENECK  For the exact ordered arithmetic DAG of the 664 incumbent, the 887-byte price certificate in 652 gives 664 even with arbitrary numbers of copies, overlapping replicas and an unlimited bucket for addresses costing seven or more.
+MECHANISM   Cache the exact single-value lower bounds by birth and use times. Screen different arithmetic orders before spending time routing copies or exact-coloring a program. Different price lists can be combined by taking the maximum of their certified lower bounds.
+EXPECTED    A change in arithmetic with a verified whole-program score below 664.
+PROBE       Run 652/work/replay.py for the independently implemented certificate. Its first screen tested 119,019 distinct orders at 20,882/s. The lowest single-price bound was 647; the best of the 32 exact-colored shortlisted traces cost 680.
+KILL RULE   Retire pure copy changes on this ordered incumbent. Keep searching different orders or graphs when their proved lower bound permits a gain.
+OWNER       attempt/652
+SNAPSHOT    snap_0617_69f8b429_15edbb36
+MEASUREMENT attempts/attempt_0652_ub_joint_replication_flexible_copies_on_a_fixed_arithmetic_order/work/replay.json
+STATUS      open
+
 BET LB-41   Can the cost-449 physical programs be mapped into the already refuted endpoint models?
 BOTTLENECK  The eight low-product integer profiles now have checkable exclusions. The last, 36 products and mask 1738, has an independently replayed LRAT certificate. A finite-model result still needs a Lean implication from physical traces.
 MECHANISM   For the hard 36-product H1738 case, attempt 649 replayed a 163-row contradiction using no selector ranks, no tag checksums and no global edge total. Attempt 645 proves two tag-inventory equations and the inverse-label stub balance on the same physical product graph. Derive the degree-one/two shape, selector spectrum and admissible physical labels needed by these rows.

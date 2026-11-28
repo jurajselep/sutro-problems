@@ -65,6 +65,32 @@
       "source_bytes": 1934332,
       "xz_bytes": 237776,
       "on_frontier": true
+    },
+    {
+      "attempt": 663,
+      "proof": "attempts/attempt_0663_lb_compact_450_eliminate_prior_proof_families_from_new_component_theorem/candidate/lean",
+      "clean_check": "attempts/attempt_0663_lb_compact_450_eliminate_prior_proof_families_from_new_component_theorem/work/clean-check.json",
+      "lower_bound": 450,
+      "upper_control": 664,
+      "wall_seconds": 91.32,
+      "modules": 52,
+      "lines": 25817,
+      "source_bytes": 1438811,
+      "xz_bytes": 175028,
+      "on_frontier": true
+    },
+    {
+      "attempt": 664,
+      "proof": "attempts/attempt_0664_lb_compact_451_promote_the_coded_component_proof_with_minimal_imports/candidate/lean",
+      "clean_check": "attempts/attempt_0664_lb_compact_451_promote_the_coded_component_proof_with_minimal_imports/work/clean-check.json",
+      "lower_bound": 451,
+      "upper_control": 664,
+      "wall_seconds": 80.57,
+      "modules": 53,
+      "lines": 25523,
+      "source_bytes": 1360385,
+      "xz_bytes": 175628,
+      "on_frontier": true
     }
   ]
 }

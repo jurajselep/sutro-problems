@@ -1,0 +1,6 @@
+RESULT       The clean locked evaluator verified the unconditional bound 451 against the 664 witness in 80.57 seconds with axioms_ok. The proposed transitive proof has 25,523 lines, 1,360,385 source bytes and 175,628 XZ bytes, compared with 49,229 lines and 305,532 XZ bytes in the original 451 proposal.
+CHANGE       Reused the coded-component argument from 655. Replaced the LowerBound entry with its single used theorem, removed unused namespace openings, and imported the needed physical counting lemmas directly, bypassing the historical exhaustive cap-448 case tables.
+CHECKS       A fresh unmodified evaluator v1.0.0 returned 451 and 664 with only propext, Classical.choice and Quot.sound. Measured all 53 transitive local modules including the locked specification; stored the clean result and source footprint.
+DID NOT WORK The earlier longer 451 proposal's precursor exceeded the 120-second evaluator time limit. Keeping its historical proof entry carries unrelated arithmetic families into the clean build.
+RISKS        Clean wall time is a single run on this machine. This verifies 451; it does not rule out programs of cost 451.
+NEXT LEVER   Combine the coded component inequalities with the physical leaf profile in the two remaining cost-451 branches.

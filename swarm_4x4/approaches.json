@@ -57,7 +57,7 @@
     {
       "id": "degree_spectrum_invariant",
       "title": "Character spectrum invariant",
-      "task": "Connect a cost-449 physical trace to the 163 sufficient H1738 rows identified in attempt 649. Prove the degree-one/two shape, the selector spectrum and the allowed physical singleton/pair labels on the graph used by 645. Reuse its inventory and stub identities. The 163-row contradiction uses zero selector-rank rows and zero tag-checksum rows. Track the other seven low-product profiles separately and measure complete cap-449 coverage."
+      "task": "Use the current lower bound and its actual surviving physical families. The general equality theorem in 653 forces the selector spectrum and every local star, including ordinary label matching. For cost 451 specifically, the two remaining coded-component families have a shorter direct contradiction from the aggregate leaf inequalities in 666. At higher caps first measure new survivors before enumerating tag masks."
     },
     {
       "id": "floor449_pivot_address_charge",
@@ -180,12 +180,12 @@
     {
       "id": "fork_columns",
       "title": "Column generation for replica routes",
-      "task": "Treat each feasible forked route for a single frequently read value as a column in a joint capacity model. Price new columns using shortest paths through use times, select compatible integral routes, and emit a physically allocated program for verification."
+      "task": "Start from a changed arithmetic order or arithmetic graph. Attempt 652 proves that the incumbent 664 order already attains its optimal cost with arbitrary replication. Price the new order with its per-value dynamic program, and emit an integral schedule for exact symbolic verification."
     },
     {
       "id": "fork_sat",
       "title": "Bounded fork placement",
-      "task": "Fix the incumbent arithmetic order and choose copy births, ends and consumer assignments for a bounded group of overlapping replicas with CP-SAT. Compare the fixed incumbent against the best concretely emitted full schedule in that model."
+      "task": "Change at least one arithmetic dependency or operation order relative to the certified 664 trace. Use bounded replica placement on this new order, seeded by the unrestricted-copy prices from attempt 652. Score the complete program."
     },
     {
       "id": "relay_chain",
