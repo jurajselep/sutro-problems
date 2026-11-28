@@ -1,0 +1,16 @@
+{
+  "attempt_id": 462,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_pair_incidence_0462",
+  "approach_title": "Truncated field-multiplication block rank",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T12:16:30Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T121630.203513Z",
+  "team_parallelism": 8,
+  "role": "Character incidence",
+  "approach_mechanism": "Test whether a binary matrix of three-by-three blocks from the same tagged adjacency pencil excludes an archived graph that passes all fifteen ordinary binary ranks. Choose block selectors as the field products u_i v_j in GF(16), for independent binary triples u and v. In the physical target this block map factors through one copy of the 32-dimensional input space, so its graph rank is at most 32 + 6(D\u221232). The hypothesis is that truncation exposes violations on the archived rank-feasible graphs. A scan over the 15 essentially distinct relative field scalings refutes its usefulness on this archive if every graph passes."
+}
