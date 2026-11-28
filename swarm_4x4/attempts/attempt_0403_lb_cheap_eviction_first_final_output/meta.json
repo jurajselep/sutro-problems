@@ -1,0 +1,16 @@
+{
+  "attempt_id": 403,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_cheap_eviction_0403",
+  "approach_title": "Backward product-tag code versus the full output rank spectrum",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T09:48:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T094832.880262Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction",
+  "approach_mechanism": "A physical read routing induces one 16-bit output coefficient tag per multiplication by backward parity propagation. Across all 65,536 output characters, the sorted Hamming weights of the induced code must dominate the sorted values of four times matrix rank. Hypothesis: this comparison excludes at least one supplied 448 routing even under arbitrary output relabeling and one arbitrary product-tag replacement."
+}
