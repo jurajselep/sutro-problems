@@ -1,0 +1,16 @@
+{
+  "attempt_id": 401,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_operand_pairs_0401",
+  "approach_title": "Mod-four carry constraints on binary operand traces",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T09:48:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T094832.880262Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence",
+  "approach_mechanism": "Fix the physical sources and destinations of a binary-correct trace and allow ADD/SUB signs to vary. Each sign switch contributes twice a binary sensitivity vector to the sixteen outputs. Effects of multiple switches add modulo four because every interaction contains a factor of four. Hypothesis: some parity-preserving changes to a real operand trace produce carries outside this sensitivity span, even after allowing every ADD/SUB sign to change."
+}
