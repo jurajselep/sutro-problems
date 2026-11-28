@@ -1,0 +1,7 @@
+RESULT       The kernel classifies every full binary tag detected by all GF(16) left translates as rank one. The verified lower bound is 443.
+CHANGE       SpreadTagRank.lean checks 55 actual invertible left translates of Algebra.f16Mat against all 65,536 tags in parallel as Boolean truth tables. Their common detection set equals the 225 nonzero binary outer products.
+CHANGE       InvertibleSupport.support_ge_32 uses the same full tag assignment for all invertible coefficients via #103 ParitySupport.exact_combination. StarSaturation.saturated proves all 15 active counts equal 32, and every operand star has one nonzero tag or two distinct nonzero tags, from global equality and 15 support floors.
+CHECKS       All three modules compiled against Lean 4.36. work/axioms.log lists only propext, Classical.choice and Quot.sound. work/cover.py regenerates the 55 left multipliers and inverses; one spread's annihilator contains 525 tags of rank two, 2250 of rank three, 1320 of rank four, and zero.
+DID NOT WORK The fixed spread alone admits 65,536 − 4,096 = 61,440 tags. Different translates are required for full rank-one classification.
+RISKS        Applying the three lemmas jointly requires grouping the physical endpoints into stars and identifying selected left-translated characters with CharacterRows.charBit of each star's four-bit restrictions. The parent investigation is handling arithmetic and graph integration.
+NEXT LEVER   Connect translated full tags to restricted four-bit stars and apply the classifier to each degree-two star's adjacent XOR.

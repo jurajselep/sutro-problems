@@ -1,0 +1,8 @@
+{
+  "attempt_id": 123,
+  "lane": "lb_pair_incidence",
+  "slug": "spread_tag_rank",
+  "task": "Prove the finite GF(16) translate test classifies surviving edge tags and adjacent XOR as rank one, and isolate the saturation hypothesis at D+2P=120.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:04:02Z"
+}
