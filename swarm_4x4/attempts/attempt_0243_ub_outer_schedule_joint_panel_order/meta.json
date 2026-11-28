@@ -1,0 +1,16 @@
+{
+  "attempt_id": 243,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0243",
+  "approach_title": "Inner-index shear in a contraction strip",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T02:57:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T025741.498810Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Test whether a paired change of basis on two inner indices breaks 665 by replacing expensive input staging with reusable mixed operands. For a selected output rectangle and p\u2260q, replace the p term by A[i,p]*(B[p,j]-B[q,j]) and the q term by (A[i,q]+A[i,p])*B[q,j]. Cross terms cancel within each output. Retain 64 products, preserve the incumbent order of products and output reductions, and drop any copies made dead by the rewrite."
+}
