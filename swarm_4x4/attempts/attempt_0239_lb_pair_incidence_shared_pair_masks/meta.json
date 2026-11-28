@@ -1,0 +1,15 @@
+{
+  "attempt_id": 239,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use PhysicalCharacterBudget.program_near_budget from attempt 170 on the same program at every support of size 33. Sum the bounds for failing physical leaves. Attempt 165 gives the finite estimator and the remaining branch surplus to connect to actual endpoint degrees. If this sum is already proved, apply it to one remaining family.",
+  "approach_id": "field_specialization",
+  "approach_title": "Extension-field specialization",
+  "pivot_reason": "Attempt 229 used weighted_characters and ended REJECT_NO_GAIN. Switch to field_specialization, tried 0 times at lb_score 448 and 2 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T02:57:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T025741.498810Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
