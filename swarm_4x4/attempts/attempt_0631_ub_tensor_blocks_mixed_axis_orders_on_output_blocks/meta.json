@@ -1,0 +1,8 @@
+{
+  "attempt_id": 631,
+  "lane": "ub_tensor_blocks",
+  "slug": "mixed_axis_orders_on_output_blocks",
+  "task": "Generate whole multiplication schedules using different orderings in different output blocks. Exhaustively screen block grammar and replica choices, run full symbolic checks on each family winner, then optimize the best new seed.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:15:42Z"
+}
