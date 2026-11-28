@@ -106,6 +106,70 @@ private theorem span_rows (ws : List (LinVec × LinVec)) (a b c d : Nat)
     · rw [ite_eq_right hb]
       exact htail
 
+
+/-- Sum of the wedges retained by a character. -/
+def selected (f : Fin 16) : List Row → QuadForm
+  | [] => qZero
+  | r :: rs => if charBit f r.tag then qAdd (wedge r.u r.v) (selected f rs) else selected f rs
+
+private theorem selected_rows (ws : List (LinVec × LinVec)) (f : Fin 16) (a b c d : Nat) :
+    selected f (rowsOf ws a b c d) =
+      comb quadXorMod (ws.map (fun w => wedge w.1 w.2)) (mix ws.length f a b c d) := by
+  induction ws generalizing a b c d with
+  | nil => rfl
+  | cons w ws ih =>
+    obtain ⟨u,v⟩ := w
+    have hlow : (mix (ws.length+1) f a b c d % 2 == 1) =
+        charBit f (pack (low a) (low b) (low c) (low d)) := mix_low _ _ _ _ _ _
+    simp only [selected, rowsOf, List.map_cons, List.length_cons, comb, mix_rest, ← ih, ← hlow]
+    split <;> rfl
+
+/-- Every nonzero character selects wedges whose operands span all 32 input coordinates. -/
+theorem expansion_exists (ws : List (LinVec × LinVec))
+    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
+    ∃ rows : List Row, rows.map (fun r => (r.u,r.v)) = ws ∧
+      ∀ f : Fin 16, selected f rows = omegaMat4 (f16Mat f) := by
+  let gForms := ws.map (fun w => wedge w.1 w.2)
+  have homega_span : ∀ A : Fin 4 → Fin 4 → Bool, InSpan quadXorMod gForms (omegaMat4 A) := by
+    intro A; unfold omegaMat4
+    suffices ∀ ls : List (Fin 16),
+        InSpan quadXorMod gForms (ls.foldr (fun idx acc =>
+          qAdd (qScale (A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)
+                       (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) by
+      exact this (finList 16)
+    intro ls
+    induction ls with
+    | nil => exact inSpan_zero quadXorMod gForms
+    | cons idx rest ih =>
+      simp only [List.foldr_cons]
+      apply inSpan_add quadXorMod gForms _ ih
+      cases A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩
+      · have hz : qScale false (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) = qZero := by
+          funext a b; rfl
+        rw [hz]; exact inSpan_zero quadXorMod gForms
+      · have h1 : qScale true (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) =
+                  cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩ := by
+          funext a b; simp [qScale]
+        rw [h1]; exact hspan _ _
+  obtain ⟨m0, _, hm0⟩ := homega_span idMat4
+  obtain ⟨m1, _, hm1⟩ := homega_span compP1
+  obtain ⟨m2, _, hm2⟩ := homega_span compP2
+  obtain ⟨m3, _, hm3⟩ := homega_span compP3
+  refine ⟨rowsOf ws m0 m1 m2 m3, rowsOf_map _ _ _ _ _, ?_⟩
+  intro f
+  have hsel (b : Bool) (m : Nat) (Q : QuadForm) (hQ : comb quadXorMod gForms m = Q) :
+      comb quadXorMod gForms (select b m) = qScale b Q := by
+    cases b
+    · simp [select, comb_zero]; funext x y; rfl
+    · simp [select, hQ]; funext x y; simp [qScale]
+  have hcomb : comb quadXorMod gForms (mix gForms.length f m0 m1 m2 m3) = omegaMat4 (f16Mat f) := by
+    unfold mix
+    rw [comb_maskXor, comb_maskXor, comb_maskXor,
+      hsel _ _ _ hm0, hsel _ _ _ hm1, hsel _ _ _ hm2, hsel _ _ _ hm3]
+    simpa only [digit, Nat.div_one, quadXorMod] using (omegaMat4_f16_decomp f).symm
+
+  exact (selected_rows ws f m0 m1 m2 m3).trans (by simpa [gForms] using hcomb)
+
 /-- Every nonzero character selects wedges whose operands span all 32 input coordinates. -/
 theorem rows_exist (ws : List (LinVec × LinVec))
     (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
@@ -157,5 +221,6 @@ theorem rows_exist (ws : List (LinVec × LinVec))
   rw [hcomb] at hs
   obtain ⟨_, hab, hba⟩ := f16Mat_invertible f hf
   exact invertible_mat4_imDim_32 hab hba ks hs
+
 
 end Matmul4x4.Proofs.CharacterRows
