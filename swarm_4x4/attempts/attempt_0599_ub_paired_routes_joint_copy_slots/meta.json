@@ -1,0 +1,16 @@
+{
+  "attempt_id": 599,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0599",
+  "approach_title": "Correlated transfer of one product subset between two live accumulators",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:08:29Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T170829.318756Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "Test whether a stale physical partial T can move from live S to disjoint live U for the same output, using (S\u2212T,U+T) as a single matched suffix interface. Require \u2205\u2260T\u228aS and S\u2229U=\u2205. Charge both reads of T and let its last consumer overwrite its cell. Hypothesis: some such bridge between archived schedules costs at most 664 after exact allocation."
+}
