@@ -1,0 +1,15 @@
+{
+  "attempt_id": 479,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Construct the bilinear adjoint along one input/output leg of the incumbent contraction, then regenerate its copy topology for the transposed arithmetic. Use a different arithmetic trace from an input relabeling and score the complete result in the canonical evaluator.",
+  "approach_id": "adjoint_trace",
+  "approach_title": "Transposed arithmetic trace",
+  "pivot_reason": "Attempt 464 used window_exact and ended REJECT_UNCHANGED. Switch to adjoint_trace, tried 5 times at ub_score 665 and 5 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T12:47:48Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T124748.214485Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}
