@@ -1,0 +1,9 @@
+{
+  "attempt_id": 627,
+  "lane": "lb_short_proof",
+  "slug": "structural_certificate_interpreter",
+  "task": "Replace repeated generated arithmetic proof syntax with one small kernel-checked arithmetic certificate language. Measure transitive proof lines, bytes and compressed bytes, evaluate unchanged bound and actual clean evaluator runtime, and count distinct proof experiments per second.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T18:06:28Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
