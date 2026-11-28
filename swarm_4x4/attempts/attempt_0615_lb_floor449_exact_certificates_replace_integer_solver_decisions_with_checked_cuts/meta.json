@@ -1,0 +1,9 @@
+{
+  "attempt_id": 615,
+  "lane": "lb_floor449_exact_certificates",
+  "slug": "replace_integer_solver_decisions_with_checked_cuts",
+  "task": "Extract replayable exact arithmetic certificates for the 58 residual branched configurations at cost 449. Eliminate solver trust using rationally checked separators and bounded integer splits; measure how many models remain.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:52:20Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
