@@ -1,0 +1,15 @@
+{
+  "attempt_id": 231,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Start from a legal trace with two overlapping copies of one value. Enumerate opportunities to coalesce their consumers into a shorter-lived copy and spend the freed cheap slot on a competing value. Verify the concrete whole-program score.",
+  "approach_id": "replica_coalescing",
+  "approach_title": "Coalesce replica branches",
+  "pivot_reason": "Attempt 213 used relay_chain and ended REJECT_NO_GAIN. Switch to replica_coalescing, tried 1 times at ub_score 665 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T02:23:08Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T022308.617754Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
