@@ -529,3 +529,4 @@
 2026-11-28T15:54:38Z | attempt=0550 | lane=ub_archive_bridge | slug=one_paid_copy | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:54:38Z | attempt=0552 | lane=ub_archive_replicas | slug=drop_or_fork_at_cut | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:54:38Z | attempt=0551 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T15:54:38Z | attempt=0553 | lane=ub_archive_pruning | slug=price_dead_producers | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
