@@ -1,0 +1,6 @@
+RESULT  Lean proves that every valid program of cost at most 448 realizes one of 45 explicitly listed physical count profiles. These occupy seven families of multiplication count, distinct operand directions and frequent operand count. This is a reduction toward 449.
+CHANGE  The exact read-tier proof covers 64 disjunctions and 2,802 integer split or Farkas nodes. It gives eighteen raw endpoint families. On the same physical graph, contracted degree, failed-leaf and character constraints reduce them to seven. Every surviving count profile has zero untagged leaves.
+CHECKS  Cap448Physical.physical_profiles and Cap448Profiles.classify passed a kernel axiom audit. The compiled count projection reproduces the seven families from the Rust frontier at cap 448.
+DID NOT WORK  Read tiers alone leave 502 read-counter tuples in eighteen endpoint families. The global scalar graph inequalities still leave 45 profiles, including profiles with nonzero near-character count.
+RISKS  Further finite graph constraints are needed to exclude the 45 profiles. A local solver infeasibility statement still needs a complete independent replay.
+NEXT LEVER  Apply the saturated-star syndrome and the per-tag Walsh and leaf budget to all 45 profiles, with an explicit cover of every character-mask orbit.
