@@ -1,0 +1,9 @@
+{
+  "attempt_id": 628,
+  "lane": "ub_native_verification",
+  "slug": "compound_moves",
+  "task": "Search a verified schedule at the frozen upper bound with a fresh single-core compound-move trajectory.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:08:00Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
