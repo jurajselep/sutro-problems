@@ -14,6 +14,7 @@ enum Frontier {
     RankLoss,
     RoundedCovers,
     StrictIncidence,
+    FrequentSurplus,
 }
 
 fn finalization_floor(q4: Num) -> Num {
@@ -29,12 +30,20 @@ fn ceil_div(x: Num, k: Num) -> Num {
     -(-x).div_euclid(k)
 }
 
-fn cover_floor(rounded_incidence: Num, products: Num, frontier: Frontier) -> Num {
+fn cover_floor(frequent: Num, products: Num, frontier: Frontier) -> Num {
+    let quarters = ceil_div(frequent, 4);
+    let rounded = 120 + frequent + quarters;
     // At equality D + 2P = 120, D > P exactly when P < 40.
-    if frontier == Frontier::StrictIncidence && products < 40 {
-        rounded_incidence.max(121)
+    let strict = if frontier >= Frontier::StrictIncidence && products < 40 {
+        rounded.max(121)
     } else {
-        rounded_incidence
+        rounded
+    };
+    if frontier == Frontier::FrequentSurplus && 4 * products < 152 + 3 * frequent + quarters {
+        // NearTierCovers.incidence applies the five-unit surplus to this cover.
+        strict.max(122 + frequent + frequent / 4)
+    } else {
+        strict
     }
 }
 
@@ -55,12 +64,11 @@ fn scan(
     };
     let free = cap - 97 - r25_min;
     for c in 0..=cap {
-        let rounded_incidence = 120 + c + ceil_div(c, 4);
         let n0_min = (32 - c).max(0);
         let n1_min = (31 - c).max(0);
         let n4_min = (28 - c).max(0);
         for p in 0..=free - 196 {
-            let incidence = cover_floor(rounded_incidence, p, frontier);
+            let incidence = cover_floor(c, p, frontier);
             let q1_base = ceil_div(p + 32, 2);
             let y_budget = free - p - q1_base - n1_min - n4_min;
             let mut y_min = 196
@@ -229,7 +237,7 @@ fn scan(
 
 fn run() -> Result<(), String> {
     const USAGE: &str =
-        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers|--strict-incidence]";
+        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers|--strict-incidence|--frequent-surplus]";
     let args: Vec<_> = env::args().skip(1).collect();
     let (args, frontier) = match args.as_slice() {
         [args @ .., flag] if flag.starts_with("--") => {
@@ -239,6 +247,7 @@ fn run() -> Result<(), String> {
                 "--rank-loss" => Frontier::RankLoss,
                 "--rounded-covers" => Frontier::RoundedCovers,
                 "--strict-incidence" => Frontier::StrictIncidence,
+                "--frequent-surplus" => Frontier::FrequentSurplus,
                 _ => return Err(USAGE.to_owned()),
             };
             (args, frontier)
@@ -294,10 +303,33 @@ mod tests {
 
     #[test]
     fn strict_equality_requires_more_directions_than_products() {
-        assert_eq!(cover_floor(120, 39, Frontier::StrictIncidence), 121);
-        assert_eq!(cover_floor(120, 40, Frontier::StrictIncidence), 120);
-        assert_eq!(cover_floor(122, 39, Frontier::StrictIncidence), 122);
-        assert_eq!(cover_floor(120, 39, Frontier::RoundedCovers), 120);
+        assert_eq!(cover_floor(0, 39, Frontier::StrictIncidence), 121);
+        assert_eq!(cover_floor(0, 40, Frontier::StrictIncidence), 120);
+        assert_eq!(cover_floor(1, 39, Frontier::StrictIncidence), 122);
+        assert_eq!(cover_floor(0, 39, Frontier::RoundedCovers), 120);
+    }
+
+    #[test]
+    fn frequent_surplus_visibility_uses_the_proved_strict_threshold() {
+        assert_eq!(cover_floor(0, 37, Frontier::FrequentSurplus), 122);
+        assert_eq!(cover_floor(0, 38, Frontier::FrequentSurplus), 121);
+        assert_eq!(cover_floor(1, 39, Frontier::FrequentSurplus), 122);
+        assert_eq!(cover_floor(2, 39, Frontier::FrequentSurplus), 124);
+        assert_eq!(cover_floor(4, 40, Frontier::FrequentSurplus), 127);
+    }
+
+    #[test]
+    fn frequent_surplus_matches_frozen_projection() {
+        for (cap, expected) in [(445, 0), (446, 0), (447, 32), (448, 622)] {
+            let mut rows = 0;
+            let emitted = scan(cap, Frontier::FrequentSurplus, Some(&mut |_| rows += 1)).unwrap();
+            assert_eq!(emitted, rows);
+            assert_eq!(
+                scan(cap, Frontier::FrequentSurplus, None).unwrap(),
+                expected
+            );
+            assert_eq!(rows, expected);
+        }
     }
 
     #[test]

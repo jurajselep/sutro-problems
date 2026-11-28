@@ -28,7 +28,8 @@ def measured(fn):
     return result, (time.perf_counter_ns() - begin) / 1e6
 
 
-def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False):
+def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False,
+                  frequent_surplus=False, small_product_visibility=False):
     """Submit the literal Lean count inequalities to CP-SAT without native loop bounds."""
     model = cp_model.CpModel()
     variables = [model.new_int_var(0, cap, name) for name in NAMES]
@@ -80,6 +81,29 @@ def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False):
             required = model.new_int_var(120, 121+cap+(cap+3)//4, "strict_cover_floor")
             model.add_max_equality(required, [h, 120+leaf_required])
             h = required
+        if frequent_surplus:
+            threshold = model.new_bool_var("nonleaf_threshold")
+            model.add(4*p < 152+3*c+quarters).only_enforce_if(threshold)
+            model.add(4*p >= 152+3*c+quarters).only_enforce_if(~threshold)
+            visible = threshold
+            if small_product_visibility:
+                # The stronger physical witness in #144 is intentionally a
+                # separate reference projection from the frozen #147 theorem.
+                small = model.new_bool_var("at_most_38_products")
+                model.add(p <= 38).only_enforce_if(small)
+                model.add(p > 38).only_enforce_if(~small)
+                visible = model.new_bool_var("threshold_or_small")
+                model.add_max_equality(visible, [threshold, small])
+            # Encode the original physical inequality, with a unique integer
+            # ceiling for each c. This avoids using the native rounded formula.
+            max_floor = (488+5*cap)//4
+            surplus = model.new_int_var(0, max_floor, "five_unit_surplus_floor")
+            model.add(4*surplus >= 485+5*c).only_enforce_if(visible)
+            model.add(4*surplus <= 488+5*c).only_enforce_if(visible)
+            model.add(surplus == 0).only_enforce_if(~visible)
+            combined = model.new_int_var(120, max_floor, "combined_cover_floor")
+            model.add_max_equality(combined, [h, surplus])
+            h = combined
         for constraint in (
             2*h <= n0+m4+36+2*d+4*p,
             2*h <= n0+r9+c+10+2*d+4*p,
@@ -112,23 +136,35 @@ def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False):
 
 
 def reference_rows(cap, mode):
-    if mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence"):
-        return frontier_rows(cap, mode != "two-final", mode in ("rounded-covers", "strict-incidence"),
-                             mode == "strict-incidence")
+    if mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
+        return frontier_rows(
+            cap, rank_loss=mode != "two-final",
+            rounded_covers=mode in ("rounded-covers", "strict-incidence", "frequent-surplus"),
+            strict_incidence=mode in ("strict-incidence", "frequent-surplus"),
+            frequent_surplus=mode == "frequent-surplus",
+        )
     rows = enumerate_rows(cap, True)
     if mode == "hall-cover":
         return {row for row in rows if 2 * (row[1] + row[4] + row[13]) + 4 * row[7] >= 264}
     return rows
 
 
-def strict_groups(rows):
+def strict_groups(rows, frequent_surplus=False):
     """Bound the distinct endpoint count D from simultaneous plain covers."""
     groups = Counter()
     for c, n0, n1, _, m4, _, _, p, _, _, r9, _, _, d in rows:
         floor = max(120+c+(c+3)//4, 121 if p < 40 else 120)
+        if frequent_surplus and 4*p < 152+3*c+(c+3)//4:
+            floor = max(floor, (488+5*c)//4)
         budgets = (4+m4, r9+c-22)
         upper = min(min((n0+b+32+2*d)//2, b+n1+d) for b in budgets)
-        groups[p, floor-2*p, upper] += 1
+        if frequent_surplus:
+            groups[c, p, floor-2*p, upper] += 1
+        else:
+            groups[p, floor-2*p, upper] += 1
+    if frequent_surplus:
+        return [dict(frequent=c, products=p, distinct_min=low, distinct_max=high, rows=n)
+                for (c, p, low, high), n in sorted(groups.items())]
     return [dict(products=p, distinct_min=low, distinct_max=high, rows=n)
             for (p, low, high), n in sorted(groups.items())]
 
@@ -141,7 +177,7 @@ def row_hash(rows):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_mutually_exclusive_group()
-    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers", "strict-incidence"):
+    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
         modes.add_argument("--" + mode, action="store_const", dest="mode", const=mode)
     cli.add_argument("--caps", type=int, nargs="+", help="Override the frontier's default score caps")
     options = cli.parse_args()
@@ -161,10 +197,11 @@ def main():
                   "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), "caps": {}}
         flags = ("--" + options.mode,) if options.mode else ()
         report["mode"] = options.mode or "joint-reserve"
-        if options.mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence"):
+        if options.mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
             report["reference_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444),
-                        "rounded-covers": (442, 443, 444, 445), "strict-incidence": (443, 444, 445)}
+                        "rounded-covers": (442, 443, 444, 445), "strict-incidence": (443, 444, 445),
+                        "frequent-surplus": (445, 446, 447, 448)}
         report["reference_method"] = ("CP-SAT enumeration followed by the independent Hall predicate" if flags
                                       else "CP-SAT enumeration")
         if options.mode in ("two-final", "rank-loss"):
@@ -174,6 +211,12 @@ def main():
         if options.mode == "strict-incidence":
             report["scope"] = "Conditional strict-incidence projection; the benchmark does not certify a bound."
             report["reference_method"] = "CP-SAT encodes D>P at D+2P=120 and feeds the required cover floor into every rounded four- and nine-cell inequality."
+        if options.mode == "frequent-surplus":
+            report["columns"] = NAMES
+            report["derived_reference"] = "Additional #144 P<=38 visibility branch, independently enumerated by CP-SAT. The native flag implements the frozen #146/#147 floor."
+            report["floor"] = "NearTierCovers.incidence(c,P) in attempts 146 and 147"
+            report["reference_method"] = "Independent CP-SAT reifies the strict visibility threshold and rounds the physical inequality 485+5c <= 4(D+2P) before applying all ten cover constraints."
+            report["command"] = "swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py --frequent-surplus"
         for cap in options.caps or default_caps.get(options.mode, (437, 438, 439, 440, 441)):
             args = ("joint-reserve", "cases", str(cap), *flags)
             expected = None
@@ -199,7 +242,7 @@ def main():
                                        r25=dict(sorted(Counter(row[12] for row in expected).items())),
                                        r16_plus_r25=dict(sorted(Counter(row[11] + row[12] for row in expected).items())),
                                        **{k + "_median_ms": statistics.median(v) for k, v in timings.items()})
-            if options.mode in ("rounded-covers", "strict-incidence"):
+            if options.mode in ("rounded-covers", "strict-incidence", "frequent-surplus"):
                 report["caps"][cap]["native_rows_sha256"] = row_hash(rows)
                 assert report["caps"][cap]["rows_sha256"] == report["caps"][cap]["native_rows_sha256"]
             if options.mode == "strict-incidence":
@@ -211,6 +254,29 @@ def main():
                     cancellations=dict(sorted(Counter(row[13] for row in expected).items())),
                     exit_reads_above_four=dict(sorted(Counter(row[9] for row in expected).items())),
                     operand_groups=strict_groups(expected),
+                )
+            if options.mode == "frequent-surplus":
+                previous = int(output(binary, "joint-reserve", "count", str(cap), "--strict-incidence"))
+                derived = frontier_rows(cap, rank_loss=True, rounded_covers=True, strict_incidence=True,
+                                        frequent_surplus=True, small_product_visibility=True)
+                assert derived <= expected
+                extra = expected-derived
+                assert all(row[0] == 0 and row[7] == 38 for row in extra)
+                comparison = dict(rows=len(derived), rows_sha256=row_hash(derived), excluded=len(extra))
+                if cap == 447:
+                    comparison["excluded_rows"] = sorted(extra)
+                summary = report["caps"][cap]
+                summary.update(
+                    derived_small_product_visibility=comparison,
+                    strict_rows=previous,
+                    excluded=previous-len(expected),
+                    frequent_directions=dict(sorted(Counter(row[0] for row in expected).items())),
+                    cancellations=dict(sorted(Counter(row[13] for row in expected).items())),
+                    exit_reads_above_four=dict(sorted(Counter(row[9] for row in expected).items())),
+                    operand_groups=strict_groups(expected, frequent_surplus=True),
+                    native_scans_per_second=round(1000/summary["binary_median_ms"], 1),
+                    launcher_scans_per_second=round(1000/summary["launcher_median_ms"], 1),
+                    reference_scans_per_second=round(1000/summary["reference_median_ms"], 1),
                 )
     print(json.dumps(report, indent=2))
 
