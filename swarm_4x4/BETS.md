@@ -7,6 +7,16 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-32   What is the lowest remaining cost after the strict operand count?
+BOTTLENECK  Attempt 128 proved that any spanning list of P products covered by D directions with D greater than P has D + 2P at least 121. This rules out both surviving cost-443 counts. Charging that extra unit in each tier leaves zero tuples at cost 444 and 38 at cost 445 in two independent enumerators.
+MECHANISM   Connect the verified operand inequality and the four- and nine-cell read budgets to a kernel-checked integer certificate for the total cost.
+EXPECTED    A complete cost proof would raise the certified lower bound from 443 to 445.
+PROBE       Independently check attempt 131 at 444 and attempt 143 at 445. Trace the 38 survivors at 445 to the character supports and high-address reads.
+KILL RULE   If an actual program violates a proposed tier inequality, retain the program and withdraw that inequality. A failed proof build leaves the official interval at the last independently accepted snapshot.
+OWNER       attempt/143
+SNAPSHOT    snap_0100_adeae94f_cd402534
+STATUS      open (the operand theorem and the per-tier lemmas compile; total-cost integration in progress)
+
 BET LB-31   Can the parity proof rule out the last two product-and-direction counts?
 BOTTLENECK  Rounding the two operand covers separately removes five of the 23 cost-443 tuples. Nine remaining tuples require 35 products with 50 distinct operand directions, and nine require 36 products with 48 directions. Attempt 103 has a proposed mathematical exclusion for each pair. Its Lean theorem still needs the hypotheses about components of the actual operand graph.
 MECHANISM   Connect the tagged product list for a valid program to the cycle and path inequalities, then combine those inequalities with the rounded covers.

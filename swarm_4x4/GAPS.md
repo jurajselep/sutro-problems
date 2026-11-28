@@ -3,6 +3,18 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Strict operand incidence at snapshot 100
+
+Lean proves that a list of essential products spanning all sixteen outputs, with more covering operand directions than product slots, requires at least 121 when the number of directions is added to twice the number of slots. Equality at 120 would create a direction used once. For its row tag, the other operand must pair to one with three inverse images. Two of those images add to the third over the binary field, so the three pairings cannot all equal one. This excludes both product-and-direction pairs at cost 443. [Checked theorem](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/candidate/lean/Matmul4x4/Proofs/StrictIncidence.lean) · [Lean axiom audit](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/work/strict_audit.log)
+
+| Total cost cap | Rounded cover tuples | Strict cover tuples |
+| --- | ---: | ---: |
+| 443 | 18 | 0 |
+| 444 | 305 | 0 |
+| 445 | 2,635 | 38 |
+
+Rust and CP-SAT agree on every surviving tuple. The 38 tuples constrain aggregate read counts. Realizing one would require an instruction trace. Attempts 131 and 143 connect the counter exclusions at 443 and 444 to the universal read-cost statement. The snapshot ledger governs the certified interval. [Tier inequalities](attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictTierCovers.lean) · [Rust and CP-SAT measurements](scripts/joint_reserve_strict_incidence_benchmark.json)
+
 ## Snapshot 100
 
 On November 27 at 23:37 UTC the independent gate certified **443 ≤ optimum ≤ 665**, a gap of 222. Attempt 100 located the last instruction boundary where the remaining quadratic-free reads span all 32 input directions. At that cut, 32 input coordinates and four contracted output coordinates must come from the live cells and at most one new product. Thus at least 35 cells must supply values. At most 25 can have addresses 1 through 25, forcing at least ten reads above address 25 in every valid program. [Accepted theorem](snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossResult.lean) · [Attempt 100 report](attempts/attempt_0100_lb_quadratic_lifetimes_suffix_rank_separator/REPORT.md)
