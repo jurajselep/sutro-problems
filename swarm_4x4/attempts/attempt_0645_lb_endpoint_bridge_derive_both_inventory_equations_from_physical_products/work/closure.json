@@ -1,0 +1,39 @@
+{
+  "inputs": {
+    "Matmul4x4.Proofs.PhysicalPointLines": "9f5015e6a63a7b1e4b28b2f2cbd48d4f94e85efae8d6636d4c9747316e93be73",
+    "Matmul4x4.Proofs.DirectionInventory": "1e7ea12ce80061e63c404ff094e85de76315e9f3dcbeae35d2c44f07e9af552d",
+    "Matmul4x4.Proofs.CharacterRows": "5e48a8dd486cca8ec503488b89305f5688d2cde7a60054ad7ff0be18482b98ad",
+    "Matmul4x4.Proofs.CreationCluster": "ad0805c0df5d9a0bc192d3bc5467d95f29b2df7035b050e9c898dbb74a3f14e1",
+    "Matmul4x4.Locked.Spec": "9be1ad8df8715c07b42de5d67e30509f8ad80cdd643e10cfe10942ac43a0edc9",
+    "Matmul4x4.Proofs.Pigeonhole": "d1a05a6a99571246758111481b7087da7fb995cf68ddad0381148b69f60b79d2",
+    "Matmul4x4.Proofs.TierDecomp": "1af588f469a1e6d1d9a5141ed096a03550a6a225c7f4257dce0a6efb81d7244f",
+    "Matmul4x4.Proofs.Algebra": "5fd84e29e6e8c57eaeda1a3dd8969e757f7b9c15f600b423738af9f58a005e17",
+    "Matmul4x4.Proofs.SpaceTime": "31b7aa04d2c5e2c17f312326e532e5258ce6499e789972c50510d034d35950a0",
+    "Matmul4x4.Proofs.FourUse": "62e4607f466f7ae764ecd84506cb3fd485b071bf750a72ed4fd59fe1839b36b3",
+    "Matmul4x4.Proofs.FourMaskWords": "abf855a0904cf5f52e61f2c3e7ac856a2161e16314a8e2ab7f1d1053f825c22c",
+    "Matmul4x4.Proofs.MatchingEndpoints": "06ff531a011d284ad1bad29eff1c56da75a2d2b833d1ea343ccefa698bdbdd6d",
+    "Matmul4x4.Proofs.PhysicalMatching": "455ecf053adbaab3f2ebbcd83572c2f892ce7fb48db0f62364bcd583d19fb8e5",
+    "Matmul4x4.Proofs.SaturatedIncidence": "048012cc870c0670d50431380f05769915b3676e0f271bd37d3e3cd0903cba14",
+    "Matmul4x4.Proofs.TaggedAdjacency": "56b0b73ddb2309bbf5cfce539824a9158c1ca39ae43a3f8807354bd6b57ae658",
+    "Matmul4x4.Proofs.SharedImageLeaf": "f2a36b42e359c56fed6cc2a8c798396e20c8b68ac98c63d4f512f708c2609933",
+    "Matmul4x4.Proofs.InverseLeaf": "10187deefed4c9e01d1568ed2ecc1db0c7b7a02e2c3c44cb79fde60f600b09ca",
+    "Matmul4x4.Proofs.LeafContraction": "364260f5efe580f79bcf90409c17bad2188edc30f92eb5510d439369b82f74e4",
+    "Matmul4x4.Proofs.CharacterCount": "2963b8fc1cfc63a6dae93f137b783f90a67dc2baa2475fbe53b9ff6556fcca78",
+    "Matmul4x4.Proofs.LeafCharacterInverses": "09a1780c2664178748508d53d09eaa2169a04585b3f6afad598569c858622ad8",
+    "Matmul4x4.Proofs.ExactProducts": "f06993ba4d16ec46fd43097bf66ecd98058bbb803b2573c3c06d452e428afc47",
+    "Matmul4x4.Proofs.InversePairingCharacter": "cc8045407719d0215b2c0c7b3d84e2cd321be60fe79bd689a40375632ed0f412",
+    "Matmul4x4.Proofs.ContractedEndpointBudget": "8330a5f565c90beba84ffbe892cc11196b568fb0b1770e6b612ac3683cafcb4e",
+    "Matmul4x4.Proofs.PhysicalBranchTotals": "552487e0d88f39a35619c4e778daf54dfa3dd224fc69fcc666c7244c12c3e2c8",
+    "Matmul4x4.Proofs.GlobalEndpointBudget": "7c954019b7fdbd84bcc58787f2c8d366c597c9f782b9c12f2c1642c7c9f22da7",
+    "Matmul4x4.Proofs.EndpointStarBudget": "0065ad927483216947d6023d3fd0f566151571a067cbb92ecb629d503abb4176",
+    "Matmul4x4.Proofs.LocalBranch": "62082ce21650e32b9bf16b188875dff11a284d8f9df29646026cdcf999f7ec93",
+    "Matmul4x4.Proofs.PhysicalCharacterBudget": "739ca787dde3870bfb526a5c873a6b31aa2fe1d728f041d4dc30dbc9c00fbd56",
+    "Matmul4x4.Proofs.MatrixLeafBudget": "b15491f610c00ab7f3b3372426172cee57d5b5745bbe8c2b20c876cea6d06a9d",
+    "Matmul4x4.Proofs.ConnectedLeafBudget": "c1bdc93a507325c7354736d6f7cf13e3d44848ed4361b742e93583d5027b81a0",
+    "Matmul4x4.Proofs.NullConfinement": "88b7040e77cdf85d3fc446e9d0cb5672a1efe8d3603cdfd31ca982918a7c03cb"
+  },
+  "added": [
+    "Matmul4x4.Proofs.DirectionInventory"
+  ],
+  "different": []
+}

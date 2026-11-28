@@ -1,0 +1,8 @@
+{
+  "attempt_id": 641,
+  "lane": "ub_rank63_insertion",
+  "slug": "insert_bilinear_block_in_incumbent_dataflow",
+  "task": "Replace eight multiplications of an incumbent 2 by 2 by 2 restriction with a rank-seven bilinear identity. Retain surrounding dataflow and its physical address preferences. Screen placements and schedules of genuine 63-multiplication programs, and verify complete symbolic identities.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:37:29Z"
+}

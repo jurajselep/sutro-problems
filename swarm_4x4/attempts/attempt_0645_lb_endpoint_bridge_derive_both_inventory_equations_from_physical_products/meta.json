@@ -1,0 +1,8 @@
+{
+  "attempt_id": 645,
+  "lane": "lb_endpoint_bridge",
+  "slug": "derive_both_inventory_equations_from_physical_products",
+  "task": "Derive the two pointwise inventory equations used by the 36-product LRAT model from single and double endpoint stars of actual tagged products. Keep the statement independent of the cost cap, check the Lean axioms, and identify the remaining parts of the physical-to-model implication.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:46:13Z"
+}
