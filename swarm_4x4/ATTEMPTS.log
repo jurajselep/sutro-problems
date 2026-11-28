@@ -460,3 +460,4 @@
 2026-11-28T13:17:51Z | attempt=0480 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The joined Lean bound remains 448. A projected Koszul pencil separates a synthetic slot assignment: seven active slots against eight required, while all seven p
 2026-11-28T13:17:51Z | attempt=0482 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T13:17:51Z | attempt=0483 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T13:17:51Z | attempt=0484 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
