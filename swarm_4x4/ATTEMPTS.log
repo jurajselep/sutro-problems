@@ -258,3 +258,4 @@
 2026-11-28T04:47:49Z | attempt=0278 | lane=lb_minimizers | slug=extremal_counts | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T04:53:00Z | attempt=0275 | lane=lb_pair_incidence | slug=shared_pair_masks | ctrl=448 | cand=448 | eval=v1.0.0 | approach=open_lb_pair_incidence_0275 | decision=REJECT_NO_GAIN | note=Shared-image inverse-zero triples reject all three archived rank-feasible graphs and a new leaf-free 40-product control. The rank-surplus version rules out the 
 2026-11-28T04:53:00Z | attempt=0281 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T04:53:00Z | attempt=0282 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
