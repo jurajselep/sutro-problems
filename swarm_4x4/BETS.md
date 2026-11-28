@@ -7,8 +7,19 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-31   Can the parity proof rule out the last two product-and-direction counts?
+BOTTLENECK  Rounding the two operand covers separately removes five of the 23 cost-443 tuples. Nine remaining tuples require 35 products with 50 distinct operand directions, and nine require 36 products with 48 directions. Attempt 103 has a proposed mathematical exclusion for each pair. Its Lean theorem still needs the hypotheses about components of the actual operand graph.
+MECHANISM   Connect the tagged product list for a valid program to the cycle and path inequalities, then combine those inequalities with the rounded covers.
+EXPECTED    Proof of both exclusions would remove all 18 tuples and raise the certified lower bound to at least 444.
+PROBE       Start with the 36-product case. Derive the projection loss and cycle-vertex budget from the actual tagged graph and feed them to ParitySupport.cap_pairs. Check the 35-product equality case separately.
+KILL RULE   An admissible tagged graph that violates a required component inequality refutes that proof step. Retain its exact tags and incidence counts.
+OWNER       attempt/122
+SNAPSHOT    snap_0100_adeae94f_cd402534
+MEASUREMENT scripts/joint_reserve_rounded_covers_benchmark.json
+STATUS      open (18 tuples and two outstanding parity exclusions)
+
 BET LB-29   Can all 25 cheap cells be live with exactly ten high-address reads at the rank-loss cut?
-BOTTLENECK  All 23 cost-443 tuples have exactly ten reads above address 25. Equality at the critical boundary requires 35 live cells, with all 25 cheap cells occupied, zero earlier high-address reads and one later read per high live cell. The 665 program already has 35 live cells and zero earlier high reads, but only 24 cheap cells are live there. It uses 20 high reads in the suffix.
+BOTTLENECK  All 23 cost-443 tuples have exactly ten reads above address 25. Equality at the critical boundary requires 35 live cells, with all 25 cheap cells occupied, zero earlier high-address reads and one later read per high live cell. The 665 program uses 20 high reads. A different valid program costs 1038 overall and uses 13 high reads: ten original inputs and three partial sums.
 MECHANISM   Track which untouched high-address inputs can supply the contracted output directions and which later operations need their values again.
 EXPECTED    A universal eleventh read above address 25 would exclude all 23 tuples at 443. The same projection still has 23 tuples at 444 with eleven such reads.
 PROBE       Under the 25-cheap, ten-high equality conditions, test whether the incoming values force one earlier high read or one repeated later read. Compare the proposed implication against the fourth instruction of the frozen 665 program.
@@ -26,7 +37,7 @@ PROBE       Replay attempt 103's frontier_443.py. Test one shared read-count ine
 KILL RULE   A surviving tuple keeps the 443 frontier open. A failed graph lemma retires only its proposed proof.
 OWNER       attempt/103
 SNAPSHOT    snap_0100_adeae94f_cd402534
-STATUS      open (two exceptional count tuples after conditional exclusions)
+STATUS      superseded (the rounded covers from attempt 122 exclude both exceptional tuples)
 
 BET UB-13   Can two tier-one captures share a later B[3,0] read?
 BOTTLENECK  Seven native runs tried 79,502,475 valid proposals, including repeated schedules. Exact coloring of 310 distinct fixed traces gave a best score of 665. Two changed programs reached 665 with different addition and copy costs.

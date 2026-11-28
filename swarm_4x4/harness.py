@@ -514,8 +514,8 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
             method_brief += peer_proof_brief()
         if args.lane == "lb_minimizers" and (SWARM_DIR / "scripts/joint_reserve.rs").is_file():
             cap = snapshot["lb_score"] if snapshot else 443
-            method_brief += (f"\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve count {cap} --rank-loss` "
-                             "counts the 14-counter tuples satisfying the inequalities through snapshot 100. "
+            method_brief += (f"\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve count {cap} --rounded-covers` "
+                             "counts the 14-counter tuples satisfying the rank-loss and rounded-cover inequalities. "
                              "Use cases for a small result. Include any newer proved cuts in your probe.\n")
 
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)

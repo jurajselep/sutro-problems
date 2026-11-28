@@ -113,15 +113,17 @@ The counts are 0, 0 and 29. The optional saturation flag enumerates every admiss
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
 
-For the certified frontier through attempt 100, use the joint Rust scan with `--rank-loss`. It includes both Hall conditions, the final-write conditions and the proved ten-read minimum above address 25. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
+For the current lower-bound experiments, use the joint Rust scan with `--rounded-covers`. It combines the rank-loss read theorem with the operand-cover and reserve inequalities from attempt 122. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
 
 ```sh
 joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
-"$joint_scan" joint-reserve count 443 --rank-loss
-"$joint_scan" joint-reserve cases 443 --rank-loss
+"$joint_scan" joint-reserve count 443 --rounded-covers
+"$joint_scan" joint-reserve cases 443 --rounded-covers
 ```
 
-Exactly 23 tuples survive at 443. All use ten high-address reads. At 444, 466 survive, including 23 with eleven high-address reads. Rust and the independent CP-SAT enumeration agreed on every tuple at caps 440–444. Listing all cap-444 tuples took 1.58 ms median in the cached Rust binary and 824 ms in CP-SAT. At a later snapshot, count first and intersect with new proved conditions before listing large result sets. [Rank-loss benchmark](scripts/joint_reserve_rank_loss_benchmark.json)
+The rounded covers leave 18 tuples at cap 443. Nine have 35 products and 50 distinct operand directions, and nine have 36 products and 48 directions. Attempt 103's proposed parity exclusions still need a proof from the actual program graph. At a later snapshot, count first and intersect with new proved conditions before listing large result sets. [Rounded-cover inequalities and rows](attempts/attempt_0122_lb_operand_pairs_rounded_integer_covers/work/rounded_rows.json)
+
+Use `--rank-loss` to reproduce the earlier projection through snapshot 100. Exactly 23 tuples survive at 443, all with ten high-address reads. At 444, 466 survive, including 23 with eleven high-address reads. Rust and independent CP-SAT enumeration agreed on every tuple at caps 440–444. Listing all cap-444 tuples took 1.58 ms median in the cached Rust binary and 824 ms in CP-SAT. [Rank-loss benchmark](scripts/joint_reserve_rank_loss_benchmark.json)
 
 The base scan without flags replays the combined residency and cancellation constraints from attempts 80 and 89. The complete row sets agreed with CP-SAT at caps 437 through 441, with counts of 0, 0, 10, 223 and 2,169. Reproduce the baseline comparison from the repository root with `swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py`. [Baseline benchmark](scripts/joint_reserve_benchmark.json)
 

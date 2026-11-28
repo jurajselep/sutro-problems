@@ -1493,18 +1493,26 @@ HTML_TEMPLATE = r"""<!doctype html>
     function projectionTable(blocker) {
       if (!blocker.measurement?.caps) return '';
       const caps = Object.entries(blocker.measurement.caps);
-      const rankLoss = blocker.measurement.mode === 'rank-loss';
-      const key = rankLoss ? 'r25' : 'r16_plus_r25';
-      const threshold = rankLoss ? 11 : 29;
-      const hasReadCounts = caps.some(([, row]) => row[key]);
-      const rows = caps.map(([cap, row]) => {
-        const above = row[key] ? Object.entries(row[key]).reduce(
-          (total, [n, count]) => total + (Number(n) >= threshold ? Number(count) : 0), 0) : '—';
-        return `<tr><td>${esc(cap)}</td><td>${esc(row.rows)}</td>${hasReadCounts ? '<td>' + above + '</td>' : ''}
-          <td>${Number(row.binary_median_ms).toFixed(2)} ms</td><td>${Number(row.reference_median_ms).toFixed(2)} ms</td></tr>`;
-      }).join('');
+      const columns = [];
+      if (blocker.measurement.mode === 'rounded-covers') {
+        for (const n of [35, 36]) {
+          columns.push({title: n + ' products', value: row => row.products?.[n] ?? 0});
+        }
+      } else {
+        const rankLoss = blocker.measurement.mode === 'rank-loss';
+        const key = rankLoss ? 'r25' : 'r16_plus_r25';
+        const threshold = rankLoss ? 11 : 29;
+        if (caps.some(([, row]) => row[key])) {
+          columns.push({title: rankLoss ? 'R25 ≥ 11' : 'R16 + R25 ≥ 29', value: row => row[key]
+            ? Object.entries(row[key]).reduce((n, [v, count]) => n + (Number(v) >= threshold ? count : 0), 0)
+            : '—'});
+        }
+      }
+      const rows = caps.map(([cap, row]) =>
+        `<tr><td>${esc(cap)}</td><td>${esc(row.rows)}</td>${columns.map(col => '<td>' + esc(col.value(row)) + '</td>').join('')}
+          <td>${Number(row.binary_median_ms).toFixed(2)} ms</td><td>${Number(row.reference_median_ms).toFixed(2)} ms</td></tr>`).join('');
       return `<details><summary>Rust and CP-SAT measurements</summary><div class="table-wrap">
-        <table><thead><tr><th>Cost cap</th><th>Tuples</th>${hasReadCounts ? '<th>' + (rankLoss ? 'R25 ≥ 11' : 'R16 + R25 ≥ 29') + '</th>' : ''}
+        <table><thead><tr><th>Cost cap</th><th>Tuples</th>${columns.map(col => '<th>' + esc(col.title) + '</th>').join('')}
         <th>Rust median</th><th>CP-SAT median</th></tr></thead><tbody>${rows}</tbody></table></div>
         <small>${esc(blocker.measurement_source)}</small></details>`;
     }
@@ -1785,7 +1793,6 @@ HTML_TEMPLATE = r"""<!doctype html>
         PENDING_EVAL:['pending','Awaiting verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
         PREPARED:['pending','Prepared'], STALE:['pending','Stale'], BLOCKED:['reject','Blocked'],
         WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'], REJECT_UNCHANGED:['pending','Unchanged'],
-        EVALUATOR_LIMIT:['reject','Evaluator memory limit'],
         REJECT_GATE:['reject','Failed verification'], EVALUATOR_LIMIT:['pending','Verifier memory limit'], REJECT_REPORT:['reject','Incomplete report'],
         REJECT_INTEGRATION:['reject','Integration failed'], SUSPECT_CTRL_DRIFT:['pending','Control drift']};
       const [css, text] = states[status] || ['pending', status.replaceAll('_', ' ').toLowerCase()];
