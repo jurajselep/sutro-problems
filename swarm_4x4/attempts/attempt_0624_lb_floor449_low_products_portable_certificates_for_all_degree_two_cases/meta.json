@@ -1,0 +1,9 @@
+{
+  "attempt_id": 624,
+  "lane": "lb_floor449_low_products",
+  "slug": "portable_certificates_for_all_degree_two_cases",
+  "task": "Replace the remaining eight integer solver decisions at 35 and 36 products by portable exact certificates, connect the low-product inventory to physical labels, and join them to the cap-449 model evidence.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T18:02:11Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
