@@ -224,5 +224,133 @@
       ],
       "source": "work/screen.rs, work/dual.py and work/campaign.py"
     }
+  ],
+  "128": [
+    {
+      "worker": "Proof integration",
+      "role": "Proof integration",
+      "actions": [
+        "Proved the contraction at a single-use operand and assembled strict_cover for arbitrary output-spanning product lists."
+      ],
+      "source": "attempt 128 InverseLeaf.lean and StrictIncidence.lean"
+    },
+    {
+      "worker": "Inverse characters (#129)",
+      "role": "Inverse characters (#129)",
+      "actions": [
+        "Produced the finite inverse forms and proved that three forms active on the same tag sum to zero."
+      ],
+      "source": "attempt 129 LeafCharacterInverses.lean"
+    },
+    {
+      "worker": "Incidence counts (#130)",
+      "role": "Incidence counts (#130)",
+      "actions": [
+        "Proved that equality forces 32 active operands in each nonzero character and a single-use operand."
+      ],
+      "source": "attempt 130 SaturatedLeafRows.lean"
+    }
+  ],
+  "137": [
+    {
+      "worker": "Codex #0137",
+      "role": "Relaxation audit",
+      "actions": [
+        "Connected the operand obstruction and the rounded tier inequalities to total cost and submitted the independent 444 proof."
+      ],
+      "source": "attempt 137 REPORT.md and frozen snapshot 137"
+    },
+    {
+      "worker": "Codex #0116",
+      "role": "Character expansion",
+      "actions": [
+        "Produced the exact tagged expansion of every output-spanning list of product operands."
+      ],
+      "source": "attempt 116 CharacterRows.lean"
+    },
+    {
+      "worker": "Codex #0122",
+      "role": "Operand covers",
+      "actions": [
+        "Proved the rounded tier inequalities used in the final integer argument."
+      ],
+      "source": "attempt 122 RoundedCovers.lean"
+    },
+    {
+      "worker": "Codex #0129",
+      "role": "Finite inverse characters",
+      "actions": [
+        "Proved the inverse identities for each nonzero tag."
+      ],
+      "source": "attempt 129 LeafCharacterInverses.lean"
+    },
+    {
+      "worker": "Codex #0130",
+      "role": "Single-use operands",
+      "actions": [
+        "Proved the character-saturation and leaf consequences."
+      ],
+      "source": "attempt 130 SaturatedLeafRows.lean"
+    }
+  ],
+  "143": [
+    {
+      "worker": "Integer certificate integration",
+      "role": "Integer certificate integration",
+      "actions": [
+        "Generated exact rational certificates for the 32 cases and checked the total-cost theorem in Lean."
+      ],
+      "source": "attempt 143 StrictCounts.lean and LowerBound.lean"
+    },
+    {
+      "worker": "Strict tier covers (#142)",
+      "role": "Strict tier covers (#142)",
+      "actions": [
+        "Applied strict operand incidence independently to the combined, paired and creation counts at each tier."
+      ],
+      "source": "attempt 142 StrictTierCovers.lean"
+    },
+    {
+      "worker": "Leaf theorem (#128)",
+      "role": "Leaf theorem (#128)",
+      "actions": [
+        "Excluded equality in the operand-count inequality by applying the inverse-character identity to a single-use operand."
+      ],
+      "source": "attempt 128 StrictIncidence.lean"
+    }
+  ],
+  "146": [
+    {
+      "worker": "Integer certificate integration",
+      "role": "Integer certificate integration",
+      "actions": [
+        "Closed the integer read-cost argument across 64 cases and 170 branch nodes and connected it to all valid programs."
+      ],
+      "source": "attempt 146 SurplusCounts.lean, LowerBound.lean and audit.log"
+    },
+    {
+      "worker": "Character certificate (#140)",
+      "role": "Character certificate (#140)",
+      "actions": [
+        "Checked the inverse triples and binary hyperplane parity that force five surplus character incidences."
+      ],
+      "source": "attempt 140 InverseTripleSurplus.lean and LeafSurplusBudget.lean"
+    },
+    {
+      "worker": "Frequency and leaf proof (#144)",
+      "role": "Frequency and leaf proof (#144)",
+      "actions": [
+        "Proved the physical operand inequality, including the contribution of directions present in four or more products."
+      ],
+      "source": "attempt 144 FrequentCoverResult.lean"
+    },
+    {
+      "worker": "Tier proof (#147)",
+      "role": "Tier proof (#147)",
+      "actions": [
+        "Charged the frequent and clean operand sets against the same physical product list at each read tier."
+      ],
+      "source": "attempt 147 NearTierCovers.lean"
+    }
   ]
 }

@@ -514,8 +514,12 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
             method_brief += peer_proof_brief()
         if args.lane == "lb_minimizers" and (SWARM_DIR / "scripts/joint_reserve.rs").is_file():
             cap = snapshot["lb_score"] if snapshot else 443
-            strict = (base / "lean/Matmul4x4/Proofs/StrictTierCovers.lean").is_file()
-            frontier = "--strict-incidence" if strict else "--rounded-covers"
+            proofs = base / "lean/Matmul4x4/Proofs"
+            frontier = "--rounded-covers"
+            if (proofs / "NearTierCovers.lean").is_file():
+                frontier = "--frequent-surplus"
+            elif (proofs / "StrictTierCovers.lean").is_file():
+                frontier = "--strict-incidence"
             method_brief += (f"\nFrom swarm_4x4, `scripts/extremal-scan joint-reserve count {cap} {frontier}` "
                              "counts the 14-counter tuples under the selected operand and read-tier constraints. "
                              "Use cases for a small result. Include any newer proved cuts in your probe.\n")

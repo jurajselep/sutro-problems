@@ -2,6 +2,8 @@
 
 Every entry is labeled `[cited]`, `[inferred]`, or `[unverified]` with source and date.
 
+2026-11-28 [cited]. The upstream record table still lists 667 for 4×4. The newest change affecting the matmul directory verifies a 16×16 artifact. The local 665 witness remains the construction used for the current interval. [Upstream 4×4 record table](https://github.com/cybertronai/sutro-problems/blob/main/matmul/README.md#4%C3%974-record-history) · [Upstream matmul history](https://github.com/cybertronai/sutro-problems/commits/main/matmul)
+
 2026-11-27 [cited]. The upstream 4×4 record table listed 667 as its best submission. Attempt 48 produced the local 666 witness from the independent 667 schedule in attempt 40. [Upstream record table](https://github.com/cybertronai/sutro-problems/blob/main/matmul/README.md#4%C3%974-record-history) · [Local witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir)
 
 ## Internal Repository Prior Art (`sutro-problems`)
