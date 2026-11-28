@@ -1,0 +1,59 @@
+{
+  "attempt_id": 256,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 238,
+      "source_sha256": "0ed02114aadb6de38cf8a98d0731a7d12ea7e74e6ed6728506b2d3b7f32c8ba0",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/LoomisWhitney.lean",
+        "Proofs/TwoFinalCuts.lean"
+      ],
+      "report": "attempts/attempt_0238_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 237,
+      "source_sha256": "36569667bb77c157aa6c86341c71a6d81860f026b16bc5340b8022847be8999f",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/OperandEventHall.lean"
+      ],
+      "report": "attempts/attempt_0237_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    },
+    {
+      "attempt_id": 240,
+      "source_sha256": "5f10ad01abba508df0ac2e9a091905493451361e7719a05d7ceffd3c9fa3c1a5",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/SuccessiveRankCuts.lean"
+      ],
+      "report": "attempts/attempt_0240_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 239,
+      "source_sha256": "ef4d11e7ac44068548603fa7abb13a5f04cd40005ddb7ac99f6729c520a9f1b1",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "Proofs/MajorLeafFailureWeights.lean",
+        "Proofs/PhysicalFrontierCuts.lean",
+        "Proofs/PhysicalMajorCuts.lean"
+      ],
+      "report": "attempts/attempt_0239_lb_pair_incidence_shared_pair_masks/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 448. Compare their constraints against frozen incumbent snap_0196_adeae94f_479ce782.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T03:27:13Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T032713.038631Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
