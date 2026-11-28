@@ -1,0 +1,6 @@
+RESULT  The best genuine three-leg orbit circuit costs 672. Frozen control costs 665.
+CHANGE  Applied one or two order-three orbits to products in a proper 2×2×2 tensor cube. The chosen orbit cycles three product slots and changes outputs C[0,2], C[0,3], C[3,3]. Rebuilt one two-use B[0,2] capture and reshaped C[0,2]'s reductions.
+CHECKS  The new programs were independently priced as complete SSA traces with HiGHS. The canonical symbolic scorer verified 22 emitted first-pass layouts and both final tree improvements. Integer dual replay matches the 672 emitted cost on its fixed trace. Scripts, winning IR and counters are in work/.
+DID NOT WORK  The 89.5-second, single-core first pass tested 2,065 cycle proposals and 463 reroutings. Its best cost was 674, including a three-unit gain from capture regeneration. Another 164 unique local tree and placement proposals in 5.9 seconds reached 672.
+RISKS  The 2,065 arithmetic variants sample 5,184 generated orbit maps. The integer dual proves the optimum for the final fixed topology and schedule. Other cyclic orders and routes remain open.
+NEXT LEVER  Shift the inverse orbit's multiplication positions as a coupled move while retaining the revised C[0,2] reduction and B[0,2] capture. Unrestricted pairwise cyclic enumeration has ample higher-cost traces.
