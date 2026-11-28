@@ -45,6 +45,11 @@
   ],
   "lb_pair_incidence": [
     {
+      "id": "saturated_endpoint_pairing",
+      "title": "Recover the shared inverse label at both ends of each product",
+      "task": "Start from attempt 567 SaturatedIncidence.diagonal and attempt 565 JointDualCycle.inverse_columns. On the physical row list of attempt 540 physical_profiles, expand the diagonal at each of the 32 occupied directions as parity over the selected incident product ends. Prove that each physical product has a single four-bit inverse label valid at both ends for every selector. Treat parallel products and double-counted loop ends explicitly. Produce reusable Lean lemmas, then combine with the endpoint certificates if available."
+    },
+    {
       "id": "weighted_characters",
       "title": "Weighted character count",
       "task": "Use the exact 16 inverse-functional masks from attempt 167 and attempt 165's tagged degree weights to produce a checked finite inequality. For major sets with four characters look at the characters seeing exactly two eligible leaf tags. Check one necessary condition over all masks and preserve any counterexample."
@@ -88,6 +93,11 @@
     }
   ],
   "lb_minimizers": [
+    {
+      "id": "saturated_endpoint_certificate",
+      "title": "Certify the four endpoint-count contradictions in Lean",
+      "task": "Use attempt 567 work/replay.py, separators.json, parity.json and argument.md. Formalize a sound certificate checker for local leaf and degree-two incidences and their shared label counts. Start with one complete profile, then cover the remaining profiles and finite symmetry action. The exact replay checks 627 integer separators and 31 binary parity contradictions over 38,220 assignments. Combine with 540 physical_profiles and the 567 physical diagonal only once the hypotheses have been proved for actual programs."
+    },
     {
       "id": "same_trace_join",
       "title": "Integrate compatible proved lemmas",

@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-37   Can the exact endpoint exclusions in attempt 567 be replayed on every physical cost-448 program in Lean?
+BOTTLENECK  Exact arithmetic excludes every assignment in the four profiles of attempt 540. The scorer needs an unconditional Lean theorem connecting a valid physical trace to the checked counts.
+MECHANISM   At an occupied vertex of a selector with support 32, the diagonal of the inverse identity gives an odd number of selected product ends. Each edge has a common four-bit inverse label at its two ends. The certificate checks leaf and degree-two counts across all selectors.
+EXPECTED    A proof covering all four cases would raise the certified lower bound to 449.
+PROBE       Start from SaturatedIncidence.diagonal in 567 and JointDualCycle.inverse_columns in 565. Replay the 627 integer and 31 parity certificates in the kernel. Match their coordinate conventions to the physical row list from 540. The standard-library checker covers all 38,220 assignments.
+KILL RULE   If one checker hypothesis fails on the actual physical row list, isolate and archive the counterexample before using the exclusion. Retire this finite search once its physical proof is certified.
+OWNER       attempt/567
+SNAPSHOT    snap_0196_adeae94f_479ce782
+MEASUREMENT attempts/attempt_0567_lb_component_catalogue_shared_exception_path_cover/work/argument.md
+STATUS      open (full finite certificate passes independent replay, end-to-end Lean proof pending)
+
 BET LB-36   Can the first reads after the forced multiplication exclude the remaining cost-448 profiles?
 BOTTLENECK  Attempt 540 joined the suffix matching obligation to the same physical product list and cut used by the read-budget proof. All four aggregate profiles still have feasible assignments.
 MECHANISM   Order the first suffix reads of the untouched original inputs. Charge a character-active product touching one of those inputs to its first physical read, tracking when a single multiplication can serve two obligations.
