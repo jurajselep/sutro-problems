@@ -1,0 +1,9 @@
+{
+  "attempt_id": 141,
+  "lane": "lb_minimizers",
+  "slug": "strict_incidence_native",
+  "task": "Measure optional strict degree-one incidence floor at four and nine cells against an independent CP-SAT projection on caps 443\u2013445.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:14:44Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
