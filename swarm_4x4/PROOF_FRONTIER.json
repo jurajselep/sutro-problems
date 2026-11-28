@@ -25,7 +25,7 @@
       "lines": 34905,
       "source_bytes": 1959223,
       "xz_bytes": 239452,
-      "on_frontier": true
+      "on_frontier": false
     },
     {
       "attempt": 630,
@@ -51,6 +51,19 @@
       "lines": 34535,
       "source_bytes": 1937556,
       "xz_bytes": 238260,
+      "on_frontier": true
+    },
+    {
+      "attempt": 643,
+      "proof": "attempts/attempt_0643_lb_proof_schedule_fuse_serial_dependencies_to_shorten_clean_replay/candidate/lean",
+      "clean_check": "attempts/attempt_0643_lb_proof_schedule_fuse_serial_dependencies_to_shorten_clean_replay/work/clean-check.json",
+      "lower_bound": 449,
+      "upper_control": 664,
+      "wall_seconds": 103.69,
+      "modules": 97,
+      "lines": 34575,
+      "source_bytes": 1934332,
+      "xz_bytes": 237776,
       "on_frontier": true
     }
   ]

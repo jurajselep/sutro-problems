@@ -1,0 +1,91 @@
+{
+  "original_modules": 132,
+  "reachable_groups": 96,
+  "contracted": {
+    "Matmul4x4.Proofs.FiveOccupancyParity": [
+      "Matmul4x4.Proofs.FourMaskOutcome",
+      "Matmul4x4.Proofs.FiveOccupancyParity"
+    ],
+    "Matmul4x4.Proofs.FourMaskIndex": [
+      "Matmul4x4.Proofs.FourMaskData",
+      "Matmul4x4.Proofs.FourMaskIndex"
+    ],
+    "Matmul4x4.Proofs.FourMaskPage19": [
+      "Matmul4x4.Proofs.FourMaskPage01",
+      "Matmul4x4.Proofs.FourMaskPage04",
+      "Matmul4x4.Proofs.FourMaskPage07",
+      "Matmul4x4.Proofs.FourMaskPage10",
+      "Matmul4x4.Proofs.FourMaskPage13",
+      "Matmul4x4.Proofs.FourMaskPage16",
+      "Matmul4x4.Proofs.FourMaskPage19"
+    ],
+    "Matmul4x4.Proofs.FourMaskPage20": [
+      "Matmul4x4.Proofs.FourMaskPage02",
+      "Matmul4x4.Proofs.FourMaskPage05",
+      "Matmul4x4.Proofs.FourMaskPage08",
+      "Matmul4x4.Proofs.FourMaskPage11",
+      "Matmul4x4.Proofs.FourMaskPage14",
+      "Matmul4x4.Proofs.FourMaskPage17",
+      "Matmul4x4.Proofs.FourMaskPage20"
+    ],
+    "Matmul4x4.Proofs.FourMaskPage21": [
+      "Matmul4x4.Proofs.FourMaskPage00",
+      "Matmul4x4.Proofs.FourMaskPage03",
+      "Matmul4x4.Proofs.FourMaskPage06",
+      "Matmul4x4.Proofs.FourMaskPage09",
+      "Matmul4x4.Proofs.FourMaskPage12",
+      "Matmul4x4.Proofs.FourMaskPage15",
+      "Matmul4x4.Proofs.FourMaskPage18",
+      "Matmul4x4.Proofs.FourMaskPage21"
+    ],
+    "Matmul4x4.Proofs.FourMaskSound": [
+      "Matmul4x4.Proofs.PhysicalEndpointCensus",
+      "Matmul4x4.Proofs.SaturatedLeafCoverage",
+      "Matmul4x4.Proofs.FourMaskSound"
+    ],
+    "Matmul4x4.Proofs.ContractedEndpointBudget": [
+      "Matmul4x4.Proofs.GlobalEndpointBudget",
+      "Matmul4x4.Proofs.PhysicalBranchTotals",
+      "Matmul4x4.Proofs.ContractedEndpointBudget"
+    ],
+    "Matmul4x4.Proofs.EndpointStarBudget": [
+      "Matmul4x4.Proofs.LocalBranch",
+      "Matmul4x4.Proofs.EndpointStarBudget"
+    ],
+    "Matmul4x4.Proofs.Cap448FamilyCase11": [
+      "Matmul4x4.Proofs.Cap448FamilyCase01",
+      "Matmul4x4.Proofs.Cap448FamilyCase11"
+    ],
+    "Matmul4x4.Proofs.Cap448FamilyCase21": [
+      "Matmul4x4.Proofs.Cap448FamilyCase30",
+      "Matmul4x4.Proofs.Cap448FamilyCase21"
+    ],
+    "Matmul4x4.Proofs.MixedSupply": [
+      "Matmul4x4.Proofs.NearTierCovers",
+      "Matmul4x4.Proofs.SmallProductTierCovers",
+      "Matmul4x4.Proofs.MixedSupply"
+    ],
+    "Matmul4x4.Proofs.DistinctOperandList": [
+      "Matmul4x4.Proofs.UntouchedRank",
+      "Matmul4x4.Proofs.DistinctOperandList"
+    ],
+    "Matmul4x4.Proofs.CleanBasis": [
+      "Matmul4x4.Proofs.CopyCharge",
+      "Matmul4x4.Proofs.CleanBasis"
+    ],
+    "Matmul4x4.Proofs.CheapForms": [
+      "Matmul4x4.Proofs.CheapScan",
+      "Matmul4x4.Proofs.CheapForms"
+    ],
+    "Matmul4x4.Proofs.FiveFamilyCuts": [
+      "Matmul4x4.Proofs.FiveFamilyTypes",
+      "Matmul4x4.Proofs.FiveFamilyCuts"
+    ],
+    "Matmul4x4.Proofs.MajorLeafWeights": [
+      "Matmul4x4.Proofs.MajorLeafTables",
+      "Matmul4x4.Proofs.MajorLeafCatalogue",
+      "Matmul4x4.Proofs.MajorLeafWeights"
+    ]
+  },
+  "changed_files": 66
+}
