@@ -1,0 +1,15 @@
+{
+  "attempt_id": 622,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Use read counts in disjoint address bands rather than only cumulative thresholds. Impose the same instruction-category counts across adjacent bands. Produce a checked projection inequality or a minimum assignment that lifts through the proposed band model.",
+  "approach_id": "tier_differences",
+  "approach_title": "Disaggregate adjacent address tiers",
+  "pivot_reason": "Attempt 597 used floor449_minimizer_census and ended EVALUATOR_LIMIT. Switch to tier_differences, tried 0 times at lb_score 449 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:52:40Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T175240.206250Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
