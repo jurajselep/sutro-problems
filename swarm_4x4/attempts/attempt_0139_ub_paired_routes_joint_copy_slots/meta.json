@@ -1,0 +1,16 @@
+{
+  "attempt_id": 139,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0139",
+  "approach_title": "Transpose a square restriction of one linear map inside the incumbent",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:11:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T001138.075338Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "Hold B fixed and view each output row as the linear map x \u21a6 xB. Restrict it to k-indices K and output columns J of equal size. Transpose that square map using a bijection f: K \u2192 J, so a product labelled (k,j) moves to (f\u207b\u00b9(j),f(k)) with the restricted coefficients relabelled accordingly. Execute the selected products in reverse order and keep the complementary products in their incumbent positions. Reattach each selected term to its correct output, then color the complete trace. The A-fixed version holds an output column independent and exchanges its local row and contraction axes. Hypothesis: a restricted transpose preserves the surrounding staging while freeing expensive quadratic lifetime"
+}
