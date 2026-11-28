@@ -1,0 +1,16 @@
+{
+  "attempt_id": 579,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0579",
+  "approach_title": "Two-sided rank-one rectangle replacement across the final contraction seam",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T16:21:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T162151.701185Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "At fixed k replace one corner d=a1*b1 of a 2x2 output rectangle by r=(a0+a1)*(b0+b1), leaving a=a0*b0, b=a0*b1, c=a1*b0 in place. Recover d=r-a-b-c, placing the three corrections at the final reduction or immediately before the original d consumer. The hypothesis is that early retirement of both pure target operands around the measured BET UB-16 seam can pay for these corrections and reach 664."
+}
