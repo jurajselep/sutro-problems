@@ -1,0 +1,7 @@
+RESULT       The stronger field-character floor now holds unconditionally in all three operand-cover and all three creation-reserve inequalities at every positive tier. The candidate retains the base score of 443.
+CHANGE       NearTierCovers.incidence c P is the maximum of the strict tier floor and 122+c+c/4 under 4P < 152+3c+(c+3)/4. The growth lemma allows the same-cover Hall charge, even if the two frequency counts straddle the threshold.
+CHANGE       The original frequent operands and CleanBasis.frequency's independent list both meet FrequentCoverResult.five on the same exact wedge list and each physical cover. at_tier and creation_reserve expose concrete, unconditional inequalities in the same argument order as StrictTierCovers. The two _of_cover versions retain the minimal surplus hypothesis.
+CHECKS       Lean 4.36 compiled the conditional and unconditional versions. work/axioms.log audits growth, both public tier results and the underlying surplus bridge. All declarations use only approved axioms.
+DID NOT WORK CleanBasis.cover exposes the clean count without the underlying directions. CleanBasis.frequency supplies the duplicate-free list and the four-occurrence proofs needed to apply the stronger cover separately.
+RISKS        Combining the stronger tiers with program cost requires an explicit checked scalar projection; the new module alone claims no cost increase.
+NEXT LEVER   Combine the new four- and nine-cell inequalities with attempt 146's integer certificate.
