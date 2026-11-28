@@ -1,0 +1,23 @@
+{
+  "unreachable_theorem_commands": 124,
+  "removed_commands": 29,
+  "files": 16,
+  "lines_removed_by_file": {
+    "FourUse.lean": 45,
+    "CutwidthM1.lean": 11,
+    "LoomisWhitney.lean": 33,
+    "LeafSurplusBudget.lean": 8,
+    "MajorLeafCatalogue.lean": 24,
+    "AllLeafFailures.lean": 10,
+    "FrequentLeafSurplus.lean": 10,
+    "SpaceTime.lean": 91,
+    "Cap448FamilyProgram.lean": 8,
+    "UntouchedRank.lean": 36,
+    "TaggedAdjacency.lean": 9,
+    "AnnihilatorLeafBudget.lean": 28,
+    "InversePairingCharacter.lean": 2,
+    "FreshForms.lean": 16,
+    "DependencyPaths.lean": 23,
+    "PhysicalFrontierCuts.lean": 16
+  }
+}

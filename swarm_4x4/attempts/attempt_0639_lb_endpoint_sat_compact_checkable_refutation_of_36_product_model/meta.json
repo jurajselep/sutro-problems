@@ -1,0 +1,8 @@
+{
+  "attempt_id": 639,
+  "lane": "lb_endpoint_sat",
+  "slug": "compact_checkable_refutation_of_36_product_model",
+  "task": "Encode the bounded integer endpoint model for the unresolved 36-product H1738 case as a Boolean formula, obtain a portable unsatisfiability proof, and verify it independently. Quantify the size and replay time of the proof, distinguishing model-level results from a certified program bound.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:32:39Z"
+}

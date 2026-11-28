@@ -39,6 +39,19 @@
       "source_bytes": 1961572,
       "xz_bytes": 241412,
       "on_frontier": false
+    },
+    {
+      "attempt": 635,
+      "proof": "attempts/attempt_0635_lb_proof_slice_remove_semantically_unused_declarations/candidate/lean",
+      "clean_check": "attempts/attempt_0635_lb_proof_slice_remove_semantically_unused_declarations/work/clean-check.json",
+      "lower_bound": 449,
+      "upper_control": 664,
+      "wall_seconds": 111.46,
+      "modules": 133,
+      "lines": 34535,
+      "source_bytes": 1937556,
+      "xz_bytes": 238260,
+      "on_frontier": true
     }
   ]
 }

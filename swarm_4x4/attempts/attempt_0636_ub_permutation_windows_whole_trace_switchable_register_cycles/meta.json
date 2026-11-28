@@ -1,0 +1,8 @@
+{
+  "attempt_id": 636,
+  "lane": "ub_permutation_windows",
+  "slug": "whole_trace_switchable_register_cycles",
+  "task": "Search all time windows for address cycles with explicitly paid bridge copies. Use prefix sums or dynamic programming to scan complete program transformations, count distinct structural proposals, and validate emitted programs with the canonical symbolic scorer.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:26:20Z"
+}

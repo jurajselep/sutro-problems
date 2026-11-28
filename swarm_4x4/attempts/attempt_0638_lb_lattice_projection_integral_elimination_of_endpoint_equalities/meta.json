@@ -1,0 +1,8 @@
+{
+  "attempt_id": 638,
+  "lane": "lb_lattice_projection",
+  "slug": "integral_elimination_of_endpoint_equalities",
+  "task": "Project the 36-product H1738 feasibility problem onto its integer lattice by exact unit pivot substitutions and primitive row division. Avoid earlier coordinate-only parity cuts. Check the reconstruction and search the projected polytope for a short arithmetic exclusion.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:31:12Z"
+}

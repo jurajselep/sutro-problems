@@ -1,0 +1,26 @@
+{
+  "add-raw": {
+    "cnf_sha256": "33a565ab8092184a5dca3e901b904eb4402a44f59f332cb899b8ed852889663c",
+    "cnf_bytes": 2234914,
+    "cert_sha256": "351231d4ea886ced480dfe6c58cca4d7341ff77c29faab0fb570c640f95ff0cd",
+    "certificate_bytes": 2830970,
+    "certificate_xz_bytes": 966972,
+    "replay": "clauses=124205 original_actions=435235 trimmed_actions=76291 check=true trim_and_write_ms=51 check_ms=87"
+  },
+  "core": {
+    "cnf_sha256": "38814433532e1d465d79a040cc91b1c2fc29ce84ecabe758e4dd2db987559664",
+    "cnf_bytes": 1126621,
+    "cert_sha256": "c6da8fe60619fa26b8d881ff374f69193179b3d056e2d9769f4f8f4c540611ba",
+    "certificate_bytes": 6127759,
+    "certificate_xz_bytes": 1889256,
+    "replay": "clauses=65299 original_actions=228904 trimmed_actions=68303 check=true trim_and_write_ms=58 check_ms=211"
+  },
+  "reduced": {
+    "cnf_sha256": "b10110f1e452d80905244776586c0b8e2af91df2cba4cfcf27a4b52ced6c32a5",
+    "cnf_bytes": 976837,
+    "cert_sha256": "99f7298f0410dfee524d9f673cf40b40e636b2aba392eab73861ed4d73103edb",
+    "certificate_bytes": 13398394,
+    "certificate_xz_bytes": 4103600,
+    "replay": "clauses=57044 original_actions=239519 trimmed_actions=102314 check=true trim_and_write_ms=115 check_ms=498"
+  }
+}

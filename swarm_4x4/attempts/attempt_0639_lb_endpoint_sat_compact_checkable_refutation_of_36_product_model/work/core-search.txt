@@ -1,0 +1,3 @@
+core 205 65299
+reduced 163 57044
+probes 181 removed 42 seconds 75.41997509800422
