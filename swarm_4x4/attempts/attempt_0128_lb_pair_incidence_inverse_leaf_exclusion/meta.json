@@ -1,0 +1,8 @@
+{
+  "attempt_id": 128,
+  "lane": "lb_pair_incidence",
+  "slug": "inverse_leaf_exclusion",
+  "task": "At equality prove that a shared leaf cannot survive the inverse-zero character triple; integrate with the rounded-cover bound if all bridges compile.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:09:05Z"
+}

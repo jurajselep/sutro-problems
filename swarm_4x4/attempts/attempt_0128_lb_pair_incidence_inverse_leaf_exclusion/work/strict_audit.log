@@ -1,0 +1,10 @@
+'Matmul4x4.Proofs.StrictIncidence.strict_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Matmul4x4.Proofs.StrictIncidence.strict_cover
+  (ws : List (Matmul4x4.Proofs.Algebra.LinVec × Matmul4x4.Proofs.Algebra.LinVec))
+  (ks : List Matmul4x4.Proofs.Algebra.LinVec)
+  (hspan :
+    ∀ (i j : Fin 4),
+      Matmul4x4.Proofs.Pigeonhole.InSpan Matmul4x4.Proofs.Algebra.quadXorMod
+        (List.map (fun w => Matmul4x4.Proofs.Algebra.wedge w.fst w.snd) ws) (Matmul4x4.Proofs.Algebra.cOut i j))
+  (hcov : ∀ (w : Matmul4x4.Proofs.Algebra.LinVec × Matmul4x4.Proofs.Algebra.LinVec), w ∈ ws → w.fst ∈ ks ∧ w.snd ∈ ks)
+  (hmore : ws.length < ks.length) : 120 < ks.length + 2 * ws.length

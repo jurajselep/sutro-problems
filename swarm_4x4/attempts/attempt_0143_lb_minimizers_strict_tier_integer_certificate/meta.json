@@ -1,0 +1,8 @@
+{
+  "attempt_id": 143,
+  "lane": "lb_minimizers",
+  "slug": "strict_tier_integer_certificate",
+  "task": "Combine the universal strict operand incidence theorem with integer tier arithmetic in a checked certificate for read cost 445.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:17:14Z"
+}

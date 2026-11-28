@@ -1,0 +1,3 @@
+445
+'Matmul4x4.LowerBound.matmul_4x4_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.StrictCounts.counts' depends on axioms: [propext, Quot.sound]

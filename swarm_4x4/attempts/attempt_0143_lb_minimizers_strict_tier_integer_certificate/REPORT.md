@@ -1,0 +1,7 @@
+RESULT       Pinned Lean 4.36 checks a universal cost lower bound of 445 on the Sutro 4x4 read-cost model. The independent verifier controls promotion.
+CHANGE       Combine the strict operand inequality from attempts 128–130, the tier and creation charges from attempt 142, and the last full-rank cut from snapshot 100. Prove the resulting integer inequalities exclude costs through 444.
+CHECKS       Lean compiled LowerBound.matmul_4x4_lower_bound for every valid program. Its axiom audit lists propext, Classical.choice and Quot.sound. Independent cached Rust and CP-SAT enumerations found respectively 0, 0 and 38 tuples at cost caps 443, 444 and 445.
+CHECKS       The integer certificate splits on four final-read cases and three binary alternatives. Its 32 cases have 122 branch-and-bound nodes. Every terminal inequality uses an exact integer linear combination whose variable coefficients cancel, checked in Lean.
+DID NOT WORK The six stronger tier inequalities alone allowed a cost-444 tuple with two frequent directions and 36 products. The creation-reserve disjunction excludes it. The current relaxation still allows 38 count tuples at 445.
+RISKS       The remaining tuples describe aggregate counts. A matching 445-cost program would require a complete instruction trace and a correct output polynomial in all sixteen cells.
+NEXT LEVER   Charge the surplus among the fifteen nonzero characters, including frequent and degree-one operands. Cross-check each new inequality against the 38 surviving tuples before certifying a higher score.
