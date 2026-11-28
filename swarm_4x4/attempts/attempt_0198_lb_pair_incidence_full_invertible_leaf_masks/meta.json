@@ -1,0 +1,8 @@
+{
+  "attempt_id": 198,
+  "lane": "lb_pair_incidence",
+  "slug": "full_invertible_leaf_masks",
+  "task": "Exhaustively minimize the number of failed inverse tests for a single physical leaf over all 20,160 invertible binary 4 by 4 matrices, allowing arbitrary 16-bit output tag and arbitrary inverse pairing linear functional. Compare the averaged bound to two failures per 15-character field pencil and examine interaction with star visibility deficits.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:33:54Z"
+}

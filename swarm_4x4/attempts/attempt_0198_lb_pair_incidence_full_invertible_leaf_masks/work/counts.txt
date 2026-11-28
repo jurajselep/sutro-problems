@@ -1,0 +1,6 @@
+rank gl selected failures_min worst_functional minimum_count
+1 20160 10752 4608 32 49
+2 20160 9984 4352 18432 6
+3 20160 10112 4480 32768 1
+4 20160 10048 4224 33825 1
+pencils 1344 saturated_tags 225 functional_masks_per_tag 65536 min_saturated_failures 4608
