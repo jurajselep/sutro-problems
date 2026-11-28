@@ -510,3 +510,4 @@
 2026-11-28T15:19:31Z | attempt=0529 | lane=ub_paired_routes | slug=joint_copy_slots | ctrl=665 | cand=665 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=candidate/best_4x4.ir scores exactly 665, tying the frozen control. It gives B[3,1] and B[3,2] two-hop paths and advances the B[3,3] capture by one instruction 
 2026-11-28T15:19:31Z | attempt=0532 | lane=ub_outer_tempering | slug=incumbent_tempering | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:19:32Z | attempt=0533 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T15:19:32Z | attempt=0534 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
