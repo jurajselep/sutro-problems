@@ -1,0 +1,15 @@
+{
+  "attempt_id": 213,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Explore a two-hop replica path through an intermediate address tier before a later group of operand reads. Change the partition of uses among the original, relay and final copy, then exactly reallocate the corresponding full traces.",
+  "approach_id": "relay_chain",
+  "approach_title": "Multi-tier relay copies",
+  "pivot_reason": "Attempt 185 used fork_sat and ended REJECT_NO_GAIN. Switch to relay_chain, tried 1 times at ub_score 665 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:51:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T015100.870583Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
