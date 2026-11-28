@@ -1,0 +1,15 @@
+{
+  "attempt_id": 544,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Identify a small separator of live values in the multiply-add dependency DAG. Move a connected producer-consumer region across that separator to shorten a long-lived partial sum. Test the changed schedule with an exact allocation and canonical scoring.",
+  "approach_id": "separator_schedule",
+  "approach_title": "Separate a producer-consumer subgraph",
+  "pivot_reason": "Attempt 531 used panel_interchange and ended REJECT_NO_GAIN. Switch to separator_schedule, tried 6 times at ub_score 665 and 6 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:19:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T151932.121780Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}
