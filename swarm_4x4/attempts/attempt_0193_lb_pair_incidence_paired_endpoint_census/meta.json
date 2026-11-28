@@ -1,0 +1,8 @@
+{
+  "attempt_id": 193,
+  "lane": "lb_pair_incidence",
+  "slug": "paired_endpoint_census",
+  "task": "Test the 21 surviving cost-448 count rows against a shared product tag census: both endpoints per physical product carry one and the same tag. Record finite scope and a positive control.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:27:42Z"
+}

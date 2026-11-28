@@ -1,0 +1,103 @@
+{"case": [38, 46, 0, 112, 384, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 512, 1, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 640, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 768, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 16640, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 16896, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 112, 33024, 0, 16, 30, []], "status": "INFEASIBLE"}
+{"case": [38, 46, 0, 624, 0, 0, 16, 30, []], "status": "OPTIMAL"}
+{"case": [37, 48, 0, 624, 0, 0, 22, 26, []], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 12, 2176, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 12, 10240, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 112, 0, 0, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 428, 1088, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 2050, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 2112, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 3072, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 8194, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 9216, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 10240, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 17408, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 18432, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 24576, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 33792, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 428, 34816, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 430, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 486, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 622, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 754, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 1378, 24, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 136, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 144, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 4112, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 4224, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 8208, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 8320, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 12288, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 16400, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1378, 20480, 0, 30, 21, []], "status": "INFEASIBLE"}
+{"case": [36, 51, 0, 1386, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 1506, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 2476, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [36, 51, 0, 2668, 0, 0, 30, 21, []], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 0, 1394, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 0, 1890, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1292, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1328, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1348, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1352, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1360, 0, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 2, 1376, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1412, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1416, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1424, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1440, 0, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 2, 1800, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1808, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1824, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1856, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 1920, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 3332, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 3336, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 3344, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 3456, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5132, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5168, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5188, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5200, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5252, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5264, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5376, 1, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 2, 5380, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5384, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5392, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5408, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5440, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5504, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5640, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5648, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5664, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5696, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 5888, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 6404, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 6408, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 6416, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 6528, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7172, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7176, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7184, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7232, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7296, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 7424, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 9480, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 9504, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 9536, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 9600, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 11520, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 13568, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 14592, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 15360, 0, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 2, 21760, 0, 12, 30, [4, 4]], "status": "OPTIMAL"}
+{"case": [40, 44, 2, 2, 22016, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}
+{"case": [40, 44, 2, 2, 38144, 0, 12, 30, [4, 4]], "status": "INFEASIBLE"}

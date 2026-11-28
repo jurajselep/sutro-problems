@@ -18,6 +18,17 @@ SNAPSHOT    snap_0146_adeae94f_3968f706
 MEASUREMENT attempts/attempt_0190_lb_minimizers_five_physical_families/work/axioms.log
 STATUS      open (unconditional proof checked locally, independent promotion pending)
 
+BET LB-35   Can a valid program cost exactly 448?
+BOTTLENECK  The first Rust screen leaves 21 of 502 rows. A shared-endpoint census reduces them to six rows with ten character patterns. Both the all-matrix failure count and independent saturated-star parity search exclude those patterns experimentally. The remaining work is a kernel-checkable certificate covering every local case.
+MECHANISM   Attempt 193 preserves the local witnesses and exact arithmetic certificates. Attempt 197 adds a parity equation at each saturated vertex and matches both endpoint tags and inverse functionals. Attempt 198 supplies an independent global count using 20,160 invertible matrices. Lean checks that every program has a common sixteen-bit tag per product across all pencils.
+EXPECTED    A complete replay of either route and the cap-448 counter classification would raise the lower bound to 449.
+PROBE       Certify the finite star census, start with the five eligible tags admitting at most 21 of the 22 required leaves in the 37-product case. Use the Walsh identity in attempt 201 and the rank-one inverse-pairing counts in attempt 200. Preserve the positive 38-product local witness when testing new constraints.
+KILL RULE   If an admissible program contradicts a necessary condition, discard that exclusion and retain its witness. All six rows remain part of the certified frontier until the complete proof passes the evaluator.
+OWNER       attempt/193
+SNAPSHOT    snap_0146_adeae94f_3968f706
+MEASUREMENT attempts/attempt_0193_lb_pair_incidence_paired_endpoint_census/work/summary.json
+STATUS      open (two independent experimental exclusions, full program proof in progress)
+
 BET LB-33   Which of the remaining 447-cost count tuples can a real instruction trace realize?
 BOTTLENECK  Lean locally checks 447 using the fifteen invertible character forms, five excess incidences and read-tier costs. The predicate used for this cost proof leaves 32 tuples at 447. A separate model using the additional visibility condition for at most 38 products leaves 23. All 23 require exactly ten reads above address 25.
 MECHANISM   Test the joint budgets for addresses above 16 and above 25 on the same trace. Separately test the 40-product case with seven characters that ignore the leaves. Integrate only the inequalities derived from a valid program.
