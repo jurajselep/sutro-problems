@@ -561,3 +561,4 @@
 2026-11-28T17:11:30Z | attempt=0580 | lane=lb_four_exception_replay | slug=ordinary_selector_balance | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
 2026-11-28T17:11:30Z | attempt=0581 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T17:14:39Z | attempt=0582 | lane=lb_five_exception_balance | slug=exact_occupancy_and_parity | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
+2026-11-28T17:14:39Z | attempt=0583 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
