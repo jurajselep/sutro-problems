@@ -108,6 +108,23 @@ def verification_backlog(state, folders, ledger):
     return len(handed_off) == 8 and any(aid not in decided for aid in handed_off)
 
 
+def queue_native_report(folder, aid):
+    """Let the normal evaluator finish this report while the next trajectory can start."""
+    unit = f"sutro-4x4-native-check-{aid}.service"
+    current = subprocess.run(["systemctl", "--user", "show", unit, "-p", "ActiveState", "--value"],
+                             capture_output=True, text=True, check=False)
+    if current.stdout.strip() in {"active", "activating", "deactivating", "reloading"}:
+        return
+    if f" | attempt={aid:04d} |" in harness.ATTEMPTS_LOG.read_text():
+        return
+    subprocess.run(["systemd-run", "--user", "--collect", "--no-block", "--quiet", f"--unit={unit}",
+                    f"--working-directory={harness.REPO_ROOT}",
+                    f"--setenv=SUTRO_CAMPAIGN_STATE={os.environ['SUTRO_CAMPAIGN_STATE']}",
+                    f"--setenv=PATH={os.environ['PATH']}", "-p", "Nice=10", "-p", "MemoryMax=1G",
+                    sys.executable, str(harness.SWARM_DIR / "harness.py"), "evaluate", str(folder)],
+                   check=True)
+
+
 def run(seconds, during_verification=False):
     campaign = harness.campaign_state()
     if not campaign:
@@ -126,14 +143,15 @@ def run(seconds, during_verification=False):
             return 0
         # Recover this auxiliary service's unfinished proposal before opening another.
         for prior in sorted(harness.ATTEMPTS_DIR.glob("attempt_*_ub_native_verification_*"), reverse=True):
-            meta = json.loads((prior / "meta.json").read_text())
+            try:
+                meta = json.loads((prior / "meta.json").read_text())
+            except (FileNotFoundError, json.JSONDecodeError):
+                continue
             if f" | attempt={meta['attempt_id']:04d} |" not in ledger:
                 if (prior / "REPORT.md").is_file():
-                    harness.cmd_evaluate(argparse.Namespace(attempt_dir=prior))
-                    return 0
-                if meta.get("campaign_id") == campaign["id"]:
+                    queue_native_report(prior, meta["attempt_id"])
+                elif meta.get("campaign_id") == campaign["id"] and folder is None:
                     folder = prior
-                    break
         if not verification_backlog(campaign, harness.ATTEMPTS_DIR.glob("attempt_*"), ledger):
             return 0
     if folder is None:
@@ -165,6 +183,9 @@ def run(seconds, during_verification=False):
         path.write_text(report)
     print(f"{folder.name} | {result} {checks}", flush=True)
     harness.set_activity(folder, "EVALUATING", "Native work ended. Waiting for the independent evaluator.", [worker])
+    if during_verification:
+        queue_native_report(folder, aid)
+        return code
     harness.cmd_evaluate(argparse.Namespace(attempt_dir=folder))
     # Harness rejections for a tied score are completed experiments. Surface a
     # verification error to the supervisor so it can apply operational backoff.
