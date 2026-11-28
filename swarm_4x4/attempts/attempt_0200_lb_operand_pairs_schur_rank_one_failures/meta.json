@@ -1,0 +1,8 @@
+{
+  "attempt_id": 200,
+  "lane": "lb_operand_pairs",
+  "slug": "schur_rank_one_failures",
+  "task": "Kernel-check a Schur-coordinate lower bound of 4608 shared inverse-pairing failures for any linear form W among invertible binary four-by-four matrices with A11=1.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:38:15Z"
+}
