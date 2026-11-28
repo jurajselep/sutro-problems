@@ -1,0 +1,15 @@
+{
+  "attempt_id": 561,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Search small nonnegative integer combinations of already proved inequalities whose rounded coefficients cut off a tight integer assignment. Retain a rational or integer certificate, test the resulting minimum, and translate any strict gain into Lean.",
+  "approach_id": "integer_hull",
+  "approach_title": "Integer rounding cuts",
+  "pivot_reason": "Attempt 540 used same_trace_join and ended REJECT_NO_GAIN. Switch to integer_hull, tried 0 times at lb_score 448 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:54:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T155438.371081Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
