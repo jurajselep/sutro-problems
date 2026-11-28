@@ -1,0 +1,3 @@
+info: Matmul4x4/Locked/CheckGate.lean:53:0: GATE_JSON: {"lb": 448, "ub": 665, "gap": 217, "ub_axioms": "[propext, Classical.choice, Quot.sound]", "lb_axioms": "[propext, Classical.choice, Quot.sound]", "axioms_ok": true}
+Build completed successfully (188 jobs).
+elapsed=84.77 sec, max_rss=2281048 KiB

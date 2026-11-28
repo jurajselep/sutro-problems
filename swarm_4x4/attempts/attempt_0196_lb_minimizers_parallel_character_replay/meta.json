@@ -1,0 +1,8 @@
+{
+  "attempt_id": 196,
+  "lane": "lb_minimizers",
+  "slug": "parallel_character_replay",
+  "task": "Shorten the clean critical path of the unconditional 448 proof by building the independently checkable GF16 mask census in parallel with the graph and rank proofs. Preserve the locked evaluator and the original mathematical theorem.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:32:12Z"
+}
