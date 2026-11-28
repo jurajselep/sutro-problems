@@ -1,0 +1,16 @@
+{
+  "attempt_id": 528,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_pair_incidence_0528",
+  "approach_title": "Binary Pl\u00fccker feasibility of a common compression",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T14:52:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T145240.989005Z",
+  "team_parallelism": 8,
+  "role": "Character incidence",
+  "approach_mechanism": "Hypothesis: the three 36-product graphs that pass the symbolic Pfaffian span in attempt 338 cannot assign even the fifteen binary evaluations of that identity to the maximal minors of one binary operand matrix. Normalize one active basis to the identity and seek a single matrix satisfying every determinant test. This enforces decomposability by construction, whereas 338 treated maximal minors as independent coefficients. The test uses neither weighted character counts (476), extension-field specialization (490), nor parity inventories (500). It asks for simultaneous nondegenerate restrictions, with neither the inverse-form agreement of 275/514, the quadratic signs of 405, nor the truncated f"
+}
