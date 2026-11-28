@@ -1,0 +1,15 @@
+{
+  "attempt_id": 500,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use attempt 103\u2019s ParitySupport.lean and work/parity_argument.md to connect one missing graph-component inequality to the actual tagged operand list. For a surviving (35,50) or (36,48) product/direction pair, carry the scalar argument through the path and cycle bounds. If those pairs have been excluded, apply the same check to a current tuple. Account for repeated product slots and zero tags.",
+  "approach_id": "parity_support",
+  "approach_title": "Parity of operand incidence",
+  "pivot_reason": "Attempt 490 used field_specialization and ended REJECT_NO_GAIN. Switch to parity_support, tried 4 times at lb_score 448 and 6 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T13:48:02Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T134801.942690Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}

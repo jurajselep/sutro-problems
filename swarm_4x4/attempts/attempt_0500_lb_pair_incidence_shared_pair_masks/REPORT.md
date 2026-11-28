@@ -1,0 +1,6 @@
+RESULT The old pairs are excluded by strict incidence. At the archived (36,51,0) tuple with at least five adjacency rank majors, the projection-loss argument excludes the remaining path/cycle inventory mathematically.
+CHANGE ShortCycleProjection.lean reads adjacency action directly from the exact slots, extends local kernel marks to the raw active cover, and certifies inactivity from dark incident slots. The scalar check uses the maximum projection loss of a single character, which makes attempt 309’s inverse-triple cuts on squares and hexagons unnecessary.
+CHECKS The slot lemmas compiled against the snapshot-196 cache. The independent normalized-word probe enumerated orders 3–7. Only two normalized hexagons with nullity at most two lack a dark selector, and each spends two units. Both surviving seven-cycle words have a dark selector.
+DID NOT WORK A full-span hexagon can itself have weighted defect two. The field probe found 96 ordered examples with the repeated weight normalized to one. Its exclusion needs the accompanying seven-cycle.
+RISKS The graph component extraction and scalar extension-rank transfer are mathematical. The universal Lean bound remains 448.
+NEXT LEVER Check local selected-cycle nullity via explicit kernel marks and connect the short-cycle census to the exact tagged list.
