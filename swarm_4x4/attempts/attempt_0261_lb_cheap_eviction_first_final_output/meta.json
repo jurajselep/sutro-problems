@@ -1,0 +1,15 @@
+{
+  "attempt_id": 261,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Build a small finite-state relaxation with transitions for final writes, operand reads and evictions. Preserve ordering and record which final-cell subsets are occupied. Test the minimum rows and prove that every concrete event maps to an allowed transition before using exclusions.",
+  "approach_id": "resident_automaton",
+  "approach_title": "Abstract residency automaton",
+  "pivot_reason": "Attempt 254 used reverse_overwrite and ended REJECT_NO_GAIN. Switch to resident_automaton, tried 0 times at lb_score 448 and 2 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T03:56:19Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T035619.413001Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}
