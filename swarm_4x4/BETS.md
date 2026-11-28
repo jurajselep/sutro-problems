@@ -7,16 +7,16 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
-BET LB-34   Can one common set of operands realize a cost-447 graph?
-BOTTLENECK  All 23 remaining count tuples at cost 447 fall into five families. The Rust graph-capacity test and its independent Python replay exclude all five. Lean now checks the physical adjacency factorization and the 33-vertex component bound. The largest remaining step is to sum failed leaves across all characters of one program and replay the five finite exclusions in Lean.
-MECHANISM   Combine attempt 163's shared-image identity with attempt 167's inverse character functional, a bound on leaves in one connected component, and a kernel replay of the finite count. Apply it to the same product list at both tiers.
-EXPECTED    Acceptance of all bridges and the final cost arithmetic would certify 448. The next projected frontier has 21 rows at cost 448.
-PROBE       Sum the program-level budget from attempt 170 across all near characters. Apply the verified degree-four contribution from attempt 178 at zero spare incidence, then check the five group eliminations. Preserve the 920-configuration positive control.
-KILL RULE   Preserve any concrete program, tagged graph, or checked source that contradicts a necessary condition. A surviving count assignment at 448 keeps that row open.
-OWNER       attempt/165
+BET LB-34   Will the integrated cost-448 proof pass independent verification?
+BOTTLENECK  Every valid program at cost 447 or below has one of five physical endpoint profiles. Lean checked that none can realize all fifteen character matrices on the same tagged products. The full candidate is queued for the independent clean-build evaluator.
+MECHANISM   Attempts 187 and 188 counted failed degree-one endpoints over the same matrices. Attempt 189 certified all 1,941 possible exceptional-character sets. Attempt 191 applied the finite cuts to physical operands. Attempt 190 combined these with the integer classification and proved the universal bound.
+EXPECTED    A passing candidate raises the certified lower bound from 447 to 448. The Rust screen for the next point leaves 21 of 502 rows.
+PROBE       Check the full theorem against the frozen control in the normal independent gate. Search the 21 next-cost rows for endpoint tags that cannot be paired across the two ends of each product.
+KILL RULE   A failed clean replay leaves the score at 447. Retain any graph satisfying a proposed next-cost cut as a positive control.
+OWNER       attempt/190
 SNAPSHOT    snap_0146_adeae94f_3968f706
-MEASUREMENT attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/caps.json
-STATUS      open (447 independently certified, 448 awaits the graph transfer and complete arithmetic proof)
+MEASUREMENT attempts/attempt_0190_lb_minimizers_five_physical_families/work/axioms.log
+STATUS      open (unconditional proof checked locally, independent promotion pending)
 
 BET LB-33   Which of the remaining 447-cost count tuples can a real instruction trace realize?
 BOTTLENECK  Lean locally checks 447 using the fifteen invertible character forms, five excess incidences and read-tier costs. The predicate used for this cost proof leaves 32 tuples at 447. A separate model using the additional visibility condition for at most 38 products leaves 23. All 23 require exactly ten reads above address 25.
