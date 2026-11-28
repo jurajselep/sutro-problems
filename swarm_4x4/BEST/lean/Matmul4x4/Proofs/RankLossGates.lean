@@ -14,7 +14,7 @@ private theorem dual_scaled_zero (dual : LinVec → Bool) (hz : dual vZero = fal
   · have he : vScale true x = x := by funext i; simp [vScale]
     exact he ▸ hx
 
-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
     {m next : Mem} {c nextCost d s t : Nat}
     (hd : ∀ a v, memGet m a = some v → ValidDeg v)

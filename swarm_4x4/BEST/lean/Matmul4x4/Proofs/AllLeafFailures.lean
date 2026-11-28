@@ -140,11 +140,11 @@ def capacity (rs : List Row) (ks : List LinVec) (f : Fin 16) : Nat :=
   let as := active rs f ks
   2 + sumList (fun i => selectedDegree as f rs i - 2) (finList as.length)
 
-theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
-    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
-    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hnear : f∈near rs ks) :
-    misses rs ks f ≤ capacity rs ks f := by
-  have ⟨hf,len⟩ : 0<f.val ∧ (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hnear).2
+theorem physical_failure_list (rs : List Row) (ks : List LinVec) (f : Fin 16)
+    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
+    let as := active rs f ks
+    ∃ ids : List (Fin as.length), ids.Nodup ∧ ids.length = misses rs ks f ∧
+      ∀ i ∈ ids, MissedLeaf as f rs i := by
   let as := active rs f ks
   let bad := (leaves rs ks).filter (fails rs f)
   have get (x : LinVec) (hx : x∈bad) := failing_leaf_data rs ks f x hk
@@ -165,8 +165,17 @@ theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
   have missed (i) (hi : i∈ids) : MissedLeaf as f rs i := by
     obtain ⟨a,_,rfl⟩ := List.mem_map.mp hi
     exact (get a.val a.property).choose_spec
-  have e := physical_budget as len f hf rs (he f) (active_cover rs f ks hk) ids nd missed
-  simpa [ids,List.length_attach,bad,misses,capacity,as] using e
+  exact ⟨ids, nd, by simp [ids,bad,misses], missed⟩
+
+theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
+    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
+    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hnear : f∈near rs ks) :
+    misses rs ks f ≤ capacity rs ks f := by
+  have ⟨hf,len⟩ : 0<f.val ∧ (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hnear).2
+  obtain ⟨ids, nd, lenIds, missed⟩ := physical_failure_list rs ks f hk
+  rw [← lenIds]
+  exact physical_budget _ len f hf rs (he f) (active_cover rs f ks hk) ids nd missed
+
 
 omit [DecidableEq LinVec] in
 private theorem sum_filter {α : Type} (xs : List α) (p : α → Bool) (g : α → Nat) :
@@ -216,6 +225,20 @@ theorem leaf_near_min (rs : List Row) (ks : List LinVec) (x : LinVec)
   change 2-((finList 16).filter isHigh).length ≤
     sumList (fun f => b2n (fails rs f x)) ((finList 16).filter isNear)
   omega
+
+/-- All fifteen characters share the same failure functional for each
+physical leaf, with at least two failures per nonzero tag. -/
+theorem total_min (rs : List Row) (ks : List LinVec) :
+    2*(leaves rs ks).length ≤ sumList (misses rs ks) (finList 16) := by
+  have lower := sumList_le (fun _ => 2) (fun x => sumList (fun f =>
+    b2n (fails rs f x)) (finList 16)) (leaves rs ks) (fun x hx => by
+    have spec := label_spec rs x ((mem_leaves rs ks x).mp hx).2
+    change 2 ≤ sumList (fun f => b2n (fails rs f x)) (finList 16)
+    exact InversePairingCharacter.degree_one_failures x (label rs x).partner
+      (label rs x).tag spec.1)
+  rw [sumList_const, sum_swap] at lower
+  change _ ≤ sumList (fun f => ((leaves rs ks).filter (fails rs f)).length) (finList 16)
+  simpa only [count_as_sum] using lower
 
 /-- The complete, deduplicated physical leaf family obeys the two-sided bound at the
 same time, on the same four-bit product tagging and the same fifteen matrices. -/

@@ -34,8 +34,14 @@ private theorem pure_read_ports (dual : LinVec → Bool) (hz : dual vZero = fals
 
 /-- At the last boundary where pure suffix reads still span all input units,
 the linear and contracted quadratic output pivots share the same cut memory. -/
-theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
-    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
+theorem rank_loss_live_with_pivot (p : Program) (hv : ValidMatmul4x4 p) :
+    ∃ pre i tail m c next c' f cf,
+      p.ops = pre ++ i :: tail ∧
+      runOps (p.inputs.zip (symbolicInputs 4)) 0 pre = some (m,c) ∧
+      stepInst m c i = some (next,c') ∧ runOps next c' tail = some (f,cf) ∧
+      (∀ u, InSpan linXorMod (pureReads m (i :: tail)) (unitVec u)) ∧
+      (∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) ∧
+      36 ≤ (liveTau (i :: tail) p.outputs).length + (if isMulInst i then 1 else 0) := by
   obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hcol,hfull,u,hu⟩ :=
     Matmul4x4.Proofs.RankLossBoundary.boundary p hv
   obtain ⟨dual,hz,hadd,hkill,hunit⟩ :=
@@ -45,21 +51,65 @@ theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
     simpa only [runOps,hs] using ht
   have hd := runOps_preserves_validDeg pre hr
     (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1)
-  have hout := (collectOutputs_props p.outputs hcol).2.1
   let proj := rankLossProjection dual coord
-  let seeds := [proj ((memGet next (instDst i)).getD [])]
-  have hg := Matmul4x4.Proofs.RankLossGates.single_seed_gate dual coord hz hadd i tail hs hd hkill
-  have hcut := certified_suffix_reads p (i :: tail) S 36 proj
+  let seeds := if isMulInst i then [proj ((memGet next (instDst i)).getD [])] else []
+  have hg : ∀ pre j rest m₁ m₂ c₁ c₂, i :: tail = pre ++ j :: rest →
+      runOps m c pre = some (m₁,c₁) → stepInst m₁ c₁ j = some (m₂,c₂) →
+      MulPorts proj seeds j m₁ m₂ := by
+    intro front j rest before after cb ca split run step
+    by_cases mul : isMulInst i = true
+    · simpa [seeds, mul] using
+        (RankLossGates.single_seed_gate dual coord hz hadd i tail hs hd hkill
+          front j rest before after cb ca split run step)
+    · intro hj v hv
+      cases front with
+      | nil =>
+        simp only [List.nil_append, List.cons.injEq] at split
+        exact False.elim (mul (split.1 ▸ hj))
+      | cons head front =>
+        simp only [List.cons_append, List.cons.injEq] at split
+        obtain ⟨rfl, ht'⟩ := split
+        simp only [runOps, hs] at run
+        have degrees := runOps_preserves_validDeg front run (stepInst_preserves_validDeg hd hs)
+        cases j with
+        | mul d s t =>
+          have zero := RankLossGates.product_projects_zero dual coord hz hadd degrees step
+            (fun a w ha hw hq => hkill _ (ht' ▸ SuffixTrace.read_mem front rest run step ha hw hq)) hv
+          change InSpan portSpace seeds (rankLossProjection dual coord v)
+          rw [zero]
+          exact inSpan_zero portSpace _ 
+        | add | sub | copy => contradiction
+  have hcut := certified_suffix_live p (i :: tail) 36 proj
     (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
-    seeds hrpost hout hg witnesses witnesses_len witnesses_pivot (by
+    seeds hrpost hg witnesses witnesses_len witnesses_pivot (by
       intro gs hfinal hreads
       exact witnesses_span p hcol dual coord row col hcols _ hfull gs
         (pure_read_ports dual hz coord hrpost gs hreads) hfinal)
+  refine ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hfull,⟨u,hu⟩,?_⟩
+  cases hi : isMulInst i <;> simpa [seeds, hi] using hcut
+
+theorem rank_loss_live (p : Program) (hv : ValidMatmul4x4 p) :
+    ∃ pre i tail m c next c' f cf,
+      p.ops = pre ++ i :: tail ∧
+      runOps (p.inputs.zip (symbolicInputs 4)) 0 pre = some (m,c) ∧
+      stepInst m c i = some (next,c') ∧ runOps next c' tail = some (f,cf) ∧
+      (∀ u, InSpan linXorMod (pureReads m (i :: tail)) (unitVec u)) ∧
+      (∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) ∧
+      35 ≤ (liveTau (i :: tail) p.outputs).length := by
+  obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hfull,hmiss,width⟩ :=
+    rank_loss_live_with_pivot p hv
+  exact ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hfull,hmiss,by split at width <;> omega⟩
+
+theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
+    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
+  obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,_,hs,ht,_,_,live⟩ := rank_loss_live p hv
+  have hrpost : runOps m c (i :: tail) = some (f,cf) := by
+    simpa only [runOps,hs] using ht
+  obtain ⟨_, _, _, _, _, _, hcol⟩ := unpack_valid p hv
+  have hout := (collectOutputs_props p.outputs hcol).2.1
+  have hcut := suffix_exit_reads_ge S p (i :: tail) hrpost hout
   have htotal : opsReadsAbove S p = countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
-    unfold opsReadsAbove
-    rw [hp, sumList_append, Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs,
-        Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs]
-  simp only [seeds, List.length_cons, List.length_nil] at hcut
+    simp only [opsReadsAbove, hp, sumList_append, sumList_ops_eq_countGt_allSrcs]
   omega
 
 end Matmul4x4.Proofs.RankLossResult

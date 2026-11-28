@@ -119,6 +119,37 @@ theorem replay_ports (project : Poly → Nat → Bool)
 
 /-- A suffix with a certificate for n independent projected ports and at
     most k new seed vectors requires n-k live cells at the cut. -/
+theorem certified_suffix_live (p : Program) (post : List Inst) (n : Nat)
+    (project : Poly → Nat → Bool)
+    (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+    (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+    (seeds : List (Nat → Bool))
+    {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
+    (hgate : ∀ pre i rest m₁ m₂ c₁ c₂,
+      post = pre ++ i :: rest → runOps m c pre = some (m₁,c₁) →
+      stepInst m₁ c₁ i = some (m₂,c₂) → MulPorts project seeds i m₁ m₂)
+    (witnesses : List (Nat → Bool)) (hlen : witnesses.length = n)
+    (hpiv : ∀ i j, i < n → j < n → nthDef portSpace.zero witnesses i j = (i == j))
+    (hcert : ∀ gs : List (Nat → Bool),
+       (∀ a ∈ p.outputs, ∀ v, memGet f a = some v → InSpan portSpace gs (project v)) →
+       (∀ pre i rest m₁ c₁ a v, post = pre ++ i :: rest →
+        runOps m c pre = some (m₁,c₁) → a ∈ instSrcs i → memGet m₁ a = some v →
+        InSpan portSpace gs (project v)) →
+       ∀ w ∈ witnesses, InSpan portSpace gs w) :
+    n ≤ (liveTau post p.outputs).length + seeds.length := by
+  let gs := (liveTau post p.outputs).map (fun a => project ((memGet m a).getD [])) ++ seeds
+  obtain ⟨hfinal, hreads⟩ := replay_ports project hadd hsub seeds gs
+    (fun _ h => List.mem_append_right _ h) post p.outputs hr hgate (by
+      intro a ha v hv
+      apply inSpan_mem portSpace gs
+      apply List.mem_append_left
+      exact List.mem_map.mpr ⟨a, (mem_dedupNat _).mpr ha, by simp [hv]⟩)
+  have hdim := pivots_le_length portSpace gs witnesses (fun j v => v j)
+    (fun _ => rfl) (fun _ _ _ => rfl) (by simpa only [hlen] using hpiv)
+    (hcert gs hfinal hreads)
+  simp only [hlen, gs, List.length_append, List.length_map] at hdim
+  omega
+
 theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
     (project : Poly → Nat → Bool)
     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
@@ -138,20 +169,10 @@ theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
         InSpan portSpace gs (project v)) →
        ∀ w ∈ witnesses, InSpan portSpace gs w) :
     n - (S + seeds.length) ≤ countGt S (allSrcs post) + exitReadsAbove S p := by
-  let gs := (liveTau post p.outputs).map (fun a => project ((memGet m a).getD [])) ++ seeds
-  obtain ⟨hfinal, hreads⟩ := replay_ports project hadd hsub seeds gs
-    (fun _ h => List.mem_append_right _ h) post p.outputs hr hgate (by
-      intro a ha v hv
-      apply inSpan_mem portSpace gs
-      apply List.mem_append_left
-      exact List.mem_map.mpr ⟨a, (mem_dedupNat _).mpr ha, by simp [hv]⟩)
-  have hdim := pivots_le_length portSpace gs witnesses (fun j v => v j)
-    (fun _ => rfl) (fun _ _ _ => rfl) (by simpa only [hlen] using hpiv)
-    (hcert gs hfinal hreads)
+  have hdim := certified_suffix_live p post n project hadd hsub seeds hr
+    hgate witnesses hlen hpiv hcert
   have hcharge := suffix_exit_reads_ge S p post hr hout
-  simp only [hlen, gs, List.length_append, List.length_map] at hdim
   omega
-
 
 private def aCoord (i k : Fin 4) : Fin 32 := ⟨4*i.val+k.val, by omega⟩
 private def bCoord (k j : Fin 4) : Fin 32 := ⟨16+4*k.val+j.val, by omega⟩

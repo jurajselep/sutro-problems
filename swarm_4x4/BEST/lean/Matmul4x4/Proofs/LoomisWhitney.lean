@@ -778,14 +778,39 @@ theorem nthDef_map {α β : Type} (da : α) (db : β) (f : α → β) (xs : List
     | zero => rfl
     | succ i' => simp only [List.length_cons] at hi; exact ih i' (by omega)
 
-/-- Exterior Loomis-Whitney Quotient Lemma:
-    Given `outs` (`NoDup` list of output indices in `Fin 16`), external quadratic generators `qs`,
-    and linear generators `gs`, if every `idx ∈ outs` satisfies `ImInSpan gs (cOutIdx idx + q_ext)`
-    for some `q_ext ∈ Span(qs)`, then `∃ a b ≤ 4`, `outs.length ≤ qs.length + a * b` and `4 * a + 4 * b ≤ gs.length`. -/
-theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+/-- Coefficient positions from the output list inside the pivot rectangle. -/
+def targetPairs (outs : List (Fin 16)) (rows cols : List Nat) : List (Nat × Nat) :=
+  (rectPairs rows cols).filter (fun ij => (outs.map Fin.val).contains (4 * ij.1 + ij.2))
+
+private theorem matOfQuadNat_comb_off {i j : Nat} (hi : i < 4) (hj : j < 4)
+    (outs : List (Fin 16)) (y : Nat) (hoff : 4*i+j ∉ outs.map Fin.val) :
+    matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y) i j = false := by
+  induction outs generalizing y with
+  | nil => exact matOfQuadNat_zero _ _
+  | cons o os ih =>
+    simp only [List.map_cons, List.mem_cons, not_or] at hoff
+    have hb : matOfQuadNat (cOutIdx o) i j = false := by
+      unfold matOfQuadNat
+      rw [ite_eq_left ⟨hi,hj⟩]
+      have h := evalCOutPivot_cOutList o.val (4*i+j) o.isLt (by omega)
+      unfold cOutList at h
+      rw [nthDef_finList_map qZero cOutIdx o, beq_false_of_ne' (Ne.symm hoff.1)] at h
+      exact h
+    simp only [List.map_cons, comb]
+    by_cases h : (y % 2 == 1) = true
+    · rw [ite_eq_left h]
+      change matOfQuadNat (qAdd (cOutIdx o) _) i j = false
+      rw [matOfQuadNat_add, hb, ih _ hoff.2]
+      rfl
+    · rw [ite_eq_right h, ih _ hoff.2]
+
+theorem loomis_whitney_target_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
     (hnd : NoDup outs)
     (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
-    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
+    ∃ rows cols : List Nat, rows.length ≤ 4 ∧ cols.length ≤ 4 ∧
+      NoDup rows ∧ NoDup cols ∧ (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
+      outs.length ≤ qs.length + (targetPairs outs rows cols).length ∧
+      4 * rows.length + 4 * cols.length ≤ gs.length := by
   let c := outs.length
   let q_len := qs.length
   have hex_mask : ∀ r, r < c → ∃ m, m < pow2 q_len ∧
@@ -1018,22 +1043,19 @@ theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs 
         exact hcol_gs u hu k
       · obtain ⟨w, hw, k, rfl⟩ := expand4_mem rowEmbed hr
         exact hrow_gs w hw k
-  let rPairs := rectPairs colPivs rowPivs
-  have hrPairs_len : rPairs.length = a * b := by
-    rw [rectPairs_len, hd_col.1, hd_row.1]
+  let rPairs := targetPairs outs colPivs rowPivs
   let phi (y : Nat) : Nat :=
     combMaskXor q_len ms y + pow2 q_len * encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
-  have hc_le : c ≤ q_len + a * b := by
+  have hc_le : c ≤ q_len + rPairs.length := by
     apply le_of_pow2_le
-    apply inj_le (pow2 (q_len + a * b)) (pow2 c) phi
+    apply inj_le (pow2 (q_len + rPairs.length)) (pow2 c) phi
     · intro y _
       dsimp [phi]
       rw [pow2_add]
       have h1 := combMaskXor_lt_pow2 q_len ms y
       have h2 := encodePairs_lt_pow2 rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
-      rw [hrPairs_len] at h2
       have hle : pow2 q_len * (encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)) + 1) ≤
-                 pow2 q_len * pow2 (a * b) := Nat.mul_le_mul_left _ (by omega)
+                 pow2 q_len * pow2 (rPairs.length) := Nat.mul_le_mul_left _ (by omega)
       rw [Nat.mul_add, Nat.mul_one] at hle
       omega
     · intro y1 y2 hy1 hy2 heq
@@ -1051,8 +1073,13 @@ theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs 
       let My := matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)
       have hMy_rect0 : ∀ i ∈ colPivs, ∀ j ∈ rowPivs, My i j = false := by
         intro i hi j hj
-        have hij := encodePairs_inj_on hr_eq (i, j) (mem_rectPairs hi hj)
-        dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
+        by_cases hon : 4*i+j ∈ outs.map Fin.val
+        · have hp : (i,j) ∈ rPairs := by
+            apply List.mem_filter.mpr
+            exact ⟨mem_rectPairs hi hj, List.contains_iff_mem.mpr hon⟩
+          have hij := encodePairs_inj_on hr_eq (i, j) hp
+          dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
+        · exact matOfQuadNat_comb_off (hd_col.2.2.1 i hi) (hd_row.2.2.1 j hj) _ _ hon
       have hproj_zero : ∀ (ps : List Nat) (bs : List NatVec) (v : NatVec) (k : Nat),
           (∀ p ∈ ps, v p = false) → projBasis ps bs v k = false := by
         intro ps bs v k hall
@@ -1127,7 +1154,20 @@ theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs 
           simp [encodeBits, hf0, ihk (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
       have hy0 : y = 0 := by omega
       exact maskXor_eq_zero_imp_eq c y1 y2 hy1 hy2 hy0
-  exact ⟨a, b, ha4, hb4, hc_le, h4ab_le_gs⟩
+  exact ⟨colPivs,rowPivs,hd_col.1 ▸ ha4,hd_row.1 ▸ hb4,
+    hd_col.2.1,hd_row.2.1,hd_col.2.2.1,hd_row.2.2.1,hc_le,
+    hd_col.1 ▸ hd_row.1 ▸ h4ab_le_gs⟩
+
+theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+    (hnd : NoDup outs)
+    (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
+    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
+  obtain ⟨rows,cols,hr,hc,_,_,_,_,ho,hg⟩ := loomis_whitney_target_quotient outs qs gs hnd him
+  have hp := List.length_filter_le (fun ij : Nat × Nat =>
+    (outs.map Fin.val).contains (4 * ij.1 + ij.2)) (rectPairs rows cols)
+  rw [rectPairs_len] at hp
+  exact ⟨rows.length,cols.length,hr,hc,
+    Nat.le_trans ho (Nat.add_le_add_left hp _),hg⟩
 
 theorem loomis_whitney_minDim (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
     (hnd : NoDup outs)

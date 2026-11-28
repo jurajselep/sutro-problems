@@ -572,4 +572,23 @@ theorem small_quadratic_budget (p : Program) {f : Mem} {cf : Nat}
     repeat' first | omega | split
   omega
 
+/-- Every pair of distinct permanent-write ordinals has a corresponding
+    ordered split, with the boundary writes assigned to the earlier blocks. -/
+theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
+    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
+    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
+      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
+      (unwrittenOutIdxs p.outputs suffix).length = b := by
+  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
+  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
+  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
+    cut_at hlen hnd (a-1) (by omega) rest (by omega)
+  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
+    cut_at hlen hnd (b-1) (by omega) tail (by omega)
+  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
+  · simp [he, he₁, he₂, List.append_assoc]
+  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'
+
 end Matmul4x4.Proofs.TwoFinalCuts

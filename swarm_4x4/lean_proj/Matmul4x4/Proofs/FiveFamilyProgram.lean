@@ -24,9 +24,10 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-/-- Every program at cost at most 447 has one of five physical endpoint profiles.
+/-- Every program with a budget of 437 after subtracting reads above 25
+has one of five physical endpoint profiles.
 The product list and its distinct endpoint count belong to the given program. -/
-theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 447) :
+theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
     let ws := collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs
     ∃ freq : List LinVec, freq.Nodup ∧
       (∀ e ∈ freq, 4 ≤ (ws.filter (fun w : LinVec × LinVec => decide (w.1=e ∨ w.2=e))).length) ∧
@@ -56,8 +57,6 @@ theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost �
   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
-  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
-    RankLossResult.rank_loss_reads p hv 25
   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=
@@ -126,7 +125,7 @@ theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost �
       (traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops +
        traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 386 := by
     dsimp only [prod, initMem, r₉] at *
-    unfold opsReadsAbove at hcw9 hcw16 hspill25 htier ⊢
+    unfold opsReadsAbove at hcw9 hcw16 htier cost ⊢
     omega
   let H := SmallProductTierCovers.incidence frequent.length prod
   let G := (frequent.length + 3) / 4

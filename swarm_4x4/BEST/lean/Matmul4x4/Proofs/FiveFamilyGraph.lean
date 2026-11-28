@@ -3,7 +3,7 @@ import Matmul4x4.Proofs.ContractedEndpointBudget
 
 namespace Matmul4x4.Proofs.FiveFamilyGraph
 open Classical Matmul4x4.Spec Algebra Pigeonhole CharacterRows CharacterIntersection
-open TaggedAdjacency GlobalEndpointBudget
+open TaggedAdjacency GlobalEndpointBudget TierDecomp
 
 private theorem row_count (rs : List Row) (x : LinVec) :
     ((rs.map (fun r => (r.u,r.v))).filter
@@ -29,9 +29,10 @@ private theorem rows_positive (rs : List Row) (x : LinVec) (used : ∃ r ∈ rs,
   exact List.length_pos_of_mem (List.mem_filter.mpr
     ⟨List.mem_map.mpr ⟨r,hr,rfl⟩,decide_eq_true hor⟩)
 
-/-- Every program of cost at most 447 realizes one of the five families on
+/-- Every program within the adjusted tier budget realizes one of the five families on
 the same tagged products that represent all fifteen multiplication matrices. -/
-theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤447) :
+theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) 
+    (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
     ∃ (rs : List Row) (ks : List LinVec) (c : Nat),
       ks.Nodup ∧ (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
