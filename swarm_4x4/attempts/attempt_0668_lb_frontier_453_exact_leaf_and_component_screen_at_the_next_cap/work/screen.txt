@@ -1,0 +1,3 @@
+450 Counter({'assignments': 37510, 'rows': 34678}) groups 0 time 0.059
+451 Counter({'assignments': 196368, 'rows': 174334, 'components': 4}) groups 0 time 0.447
+452 Counter({'assignments': 836678, 'rows': 711853, 'components': 1172, 'leaf': 1087}) groups 22 time 0.965

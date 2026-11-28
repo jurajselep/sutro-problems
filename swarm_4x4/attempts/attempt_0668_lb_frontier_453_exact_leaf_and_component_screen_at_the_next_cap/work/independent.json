@@ -1,0 +1,1 @@
+{"random_codes": 30000, "valid_distance_four": 9199, "independent_class_minima": [{"products": 38, "available": 46, "required": 58, "status": "OPTIMAL"}, {"products": 39, "available": 46, "required": 57, "status": "OPTIMAL"}, {"products": 40, "available": 44, "required": 46, "status": "OPTIMAL"}], "seconds": 1.2789160950051155}

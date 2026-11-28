@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-42   Can distance-four component codes rule out every program of cost 452?
+BOTTLENECK  The short 452 proof passed the unchanged clean evaluator in 89.14 seconds. At the next cap, component and leaf inequalities reduced 836,678 direction assignments to 20 in three families. The finite class-packing model excludes all three.
+MECHANISM   In each coordinate class count both ports and distinct directions. Shorten the distance-four code on repeated column types and pack radius-one Hamming balls after puncturing. At most two spare ports are available across the partition.
+EXPECTED    An unconditional 453 theorem by mapping all physical cost-452 programs to the bounded classes in 668/work/ComponentDimensionCuts.lean.
+PROBE       Run 668/work/frontier.py, coupled.py, code_bounds.py and check_dimensions.py. The three families require 58, 57 and 46 directions against 46, 46 and 44 available. Prove the shortening and packing implications for actual ports and formalize coverage of the cap.
+KILL RULE   A physical exception to the proposed local bound invalidates that cut. Preserve its class and generator matrix. Numerical exclusion alone cannot promote 453.
+OWNER       attempt/668
+SNAPSHOT    snap_0617_69f8b429_15edbb36
+MEASUREMENT attempts/attempt_0668_lb_frontier_453_exact_leaf_and_component_screen_at_the_next_cap/work/independent.json
+STATUS      open
+
 BET UB-22   Which change in arithmetic order or dataflow can beat 664 after optimal copy placement?
 BOTTLENECK  For the exact ordered arithmetic DAG of the 664 incumbent, the 887-byte price certificate in 652 gives 664 even with arbitrary numbers of copies, overlapping replicas and an unlimited bucket for addresses costing seven or more.
 MECHANISM   Cache the exact single-value lower bounds by birth and use times. Screen different arithmetic orders before spending time routing copies or exact-coloring a program. Different price lists can be combined by taking the maximum of their certified lower bounds.

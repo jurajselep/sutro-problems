@@ -57,7 +57,7 @@
     {
       "id": "degree_spectrum_invariant",
       "title": "Character spectrum invariant",
-      "task": "Use the current lower bound and its actual surviving physical families. The general equality theorem in 653 forces the selector spectrum and every local star, including ordinary label matching. For cost 451 specifically, the two remaining coded-component families have a shorter direct contradiction from the aggregate leaf inequalities in 666. At higher caps first measure new survivors before enumerating tag masks."
+      "task": "Use the current lower bound and its actual surviving physical families. The general equality theorem in 653 forces the selector spectrum and every local star, including ordinary label matching. For cost 451 specifically, the two remaining coded-component families have a shorter direct contradiction from the aggregate leaf inequalities in 666. At cap 452 use the three component-code families and verified linear packing cuts from 668. Formalize the repeated-column shortening argument and the map from physical ports before enumerating additional masks."
     },
     {
       "id": "floor449_pivot_address_charge",
