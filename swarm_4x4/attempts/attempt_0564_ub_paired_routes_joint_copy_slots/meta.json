@@ -1,0 +1,16 @@
+{
+  "attempt_id": 564,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0564",
+  "approach_title": "Commuting multiplication through the archive's reconstructed addition",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:54:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T155438.371081Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "At attempt 555's measured 665 join, the inserted partial-sum ADD and an independent neighboring MUL have the same symbolic two-operation frontier in either order. Test whether crossing that frontier transfers a low-tier slot directly from a dying operand to the other operation's result, enough to reach 664. Reallocate all live intervals in each order so the intermediate cut can have a tier layout absent from the archive."
+}
