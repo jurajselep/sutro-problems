@@ -324,3 +324,4 @@
 2026-11-28T07:31:14Z | attempt=0345 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T07:31:14Z | attempt=0346 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T07:36:00Z | attempt=0347 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T07:45:11Z | attempt=0354 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The private Lean source replay verifies [448,665] with axioms_ok=true. The joined derivative and residency constraints exclude all 21 archived cost-448 fixed so
