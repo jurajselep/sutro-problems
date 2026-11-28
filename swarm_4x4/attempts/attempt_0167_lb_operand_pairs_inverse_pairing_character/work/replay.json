@@ -1,0 +1,30 @@
+{
+  "inverse": [
+    0,
+    1,
+    9,
+    14,
+    13,
+    11,
+    7,
+    6,
+    15,
+    2,
+    12,
+    5,
+    10,
+    4,
+    3,
+    8
+  ],
+  "actual_pairing_checks": 4096,
+  "masks_checked": 240,
+  "failures_histogram_per_nonzero_tag": {
+    "2": 2,
+    "3": 4,
+    "4": 5,
+    "5": 4,
+    "8": 1
+  },
+  "seconds": 0.015280143998097628
+}

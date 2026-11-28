@@ -1,0 +1,5 @@
+'Matmul4x4.Proofs.InversePairingCharacter.inverseCode_spec' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InversePairingCharacter.pairing_as_character' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InversePairingCharacter.minimum_failures' depends on axioms: [propext]
+'Matmul4x4.Proofs.InversePairingCharacter.degree_one_failures' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InversePairingCharacter.histogram' depends on axioms: [propext]

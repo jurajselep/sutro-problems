@@ -1,0 +1,8 @@
+{
+  "attempt_id": 167,
+  "lane": "lb_operand_pairs",
+  "slug": "inverse_pairing_character",
+  "task": "Prove each leaf inverse pairing is one of sixteen linear functionals on the inverse GF16 character, and at least two active pairings fail for every nonzero tag.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:48:16Z"
+}
