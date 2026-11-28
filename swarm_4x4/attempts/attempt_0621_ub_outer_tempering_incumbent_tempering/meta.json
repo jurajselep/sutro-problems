@@ -1,0 +1,16 @@
+{
+  "attempt_id": 621,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0621",
+  "approach_title": "Exchange closed output fibers at archive cuts",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:52:40Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T175240.206250Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "Hypothesis: independent permutations of output fibers after their fourth product can connect a cheaper archive prefix to a cheaper suffix, reaching 664. Keep the exact built-product mask, all input replica identities and tiers, and the per-output tier profile for fibers still missing a product. For fibers with all four products built, keep the multiset of tier profiles. Each closed fiber can only finish its own reductions and exit, so match two equal profiles, track the actual output label on the path, and restore row-major labels in the final address list. The permutation may exchange two outputs while fixing all remaining inputs and products."
+}
