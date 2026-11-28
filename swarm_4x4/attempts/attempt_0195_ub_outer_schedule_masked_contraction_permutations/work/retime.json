@@ -1,0 +1,108 @@
+{
+  "best": 669,
+  "rows": [
+    [
+      "retimed_0.ir",
+      669,
+      669
+    ],
+    [
+      "retimed_1.ir",
+      670,
+      670
+    ],
+    [
+      "retimed_10.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_11.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_12.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_13.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_14.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_15.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_16.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_17.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_2.ir",
+      670,
+      670
+    ],
+    [
+      "retimed_3.ir",
+      670,
+      670
+    ],
+    [
+      "retimed_4.ir",
+      670,
+      670
+    ],
+    [
+      "retimed_5.ir",
+      671,
+      671
+    ],
+    [
+      "retimed_6.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_7.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_8.ir",
+      672,
+      672
+    ],
+    [
+      "retimed_9.ir",
+      672,
+      672
+    ]
+  ],
+  "report": {
+    "ok": true,
+    "ub_score": 669,
+    "ops": 136,
+    "op_counts": {
+      "mul": 64,
+      "copy": 24,
+      "add": 48
+    },
+    "max_addr": 44,
+    "ir_sha256": "34134fe17782888112e5639572271e0021a152320e4f93ba37bd2f4aeb5ff6f4",
+    "evaluator_version": "1.0.0"
+  }
+}

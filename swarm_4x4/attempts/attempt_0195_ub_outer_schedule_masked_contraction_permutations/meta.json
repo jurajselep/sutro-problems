@@ -1,0 +1,8 @@
+{
+  "attempt_id": 195,
+  "lane": "ub_outer_schedule",
+  "slug": "masked_contraction_permutations",
+  "task": "Permute the k labels at both distant products of selected multi-cell output patterns, reroute all changed A/B multiplicands to legal input replicas, then reprice full layouts and the strongest near-ties.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:31:51Z"
+}
