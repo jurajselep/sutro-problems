@@ -712,6 +712,47 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
     }
 
 
+@lru_cache(maxsize=8)
+def _frontier_summary(path: Path, revision: tuple[int, int, int]) -> dict | None:
+    # The Rust probe writes this single report atomically. Keep the detailed
+    # group lists on disk and cache only the small per-cap summary for polling.
+    if revision[2] > 4 * 1024 * 1024:
+        return None
+    try:
+        data = json.loads(path.read_bytes())
+        caps = []
+        for row in data["caps"]:
+            caps.append({key: row[key] for key in
+                         ("cap", "status", "initial_rows", "surviving_rows", "elapsed_ms", "row_limit")
+                         if key in row})
+        issue = data.get("issue") or None
+        if not caps and not issue:
+            return None
+        return {"snapshot": data["snapshot"], "lower_proof_sha256": data["lower_proof_sha256"],
+                "physical_groups_checked": data["physical_groups_checked"], "caps": caps, "issue": issue}
+    except (OSError, ValueError, TypeError, KeyError):
+        return None
+
+
+def latest_native_frontier(attempts: list[dict], current_proof: str) -> dict | None:
+    for attempt in attempts:  # newest first
+        if attempt["lane"] != "lb_native_frontier" or attempt["slug"] != "character_groups":
+            continue
+        source = Path("attempts") / attempt["folder"] / "work" / "frontier.json"
+        path = SWARM_DIR / source
+        try:
+            stat = path.stat()
+        except OSError:
+            continue
+        summary = _frontier_summary(path, (stat.st_ino, stat.st_mtime_ns, stat.st_size))
+        if summary:
+            aid = attempt["attempt_id"]
+            return {**summary, "experimental": True, "attempt_id": aid,
+                    "attempt_url": f"/api/attempts/{aid}", "source": str(source),
+                    "current_lower_proof": summary["lower_proof_sha256"] == current_proof}
+    return None
+
+
 def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = False) -> dict[str, Any]:
     snapshots = []
     snap_p = SWARM_DIR / "SNAPSHOTS.jsonl"
@@ -841,6 +882,9 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
                      "blockers": [dict(b, priority=i) for i, b in enumerate(blockers, 1)]},
         "snapshots": snapshots,
     }
+    frontier = latest_native_frontier(attempts, snapshots[-1]["lb_sha256"])
+    if frontier:
+        state["progress"]["native_frontier"] = frontier
     if progress_only:
         return state
     history = record_history()
@@ -1213,6 +1257,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       <div id="other-active" aria-live="polite"></div>
       <p id="experiment-timing" hidden></p>
       <p id="batch-throughput" hidden></p>
+      <div id="native-frontier" hidden></div>
       <p><a href="#attempts">Browse work from every attempt</a></p>
       <h3>Biggest open questions</h3>
       <p id="no-blockers" hidden>No measured blocker has been reported for the current proof or program.</p>
@@ -1477,6 +1522,7 @@ HTML_TEMPLATE = r"""<!doctype html>
         const a = batch.adaptive_round_trip;
         batchLine.textContent += ` For ${a.requests} sequential queries to a running worker, median reply time was ${a.median_us.toFixed(1)} µs and p95 was ${a.p95_us.toFixed(1)} µs.`;
       }
+      renderNativeFrontier(S.progress.native_frontier);
       document.getElementById('no-blockers').hidden = S.progress.blockers.length > 0;
       updateMarkup('blocker-list', S.progress.blockers.map(b =>
         `<li><strong>${esc(b.topic)}</strong><p>${esc(b.evidence)}</p><p><b>Next</b> ${esc(b.next_probe)}</p>
@@ -1488,6 +1534,23 @@ HTML_TEMPLATE = r"""<!doctype html>
       renderAttempts(S);
       renderSnapshotsAndDeadEnds(S);
       renderExplorer(S);
+    }
+
+    function renderNativeFrontier(result) {
+      document.getElementById('native-frontier').hidden = !result;
+      if (!result) return;
+      const proof = result.current_lower_proof ? 'Current lower-bound proof' : 'Earlier lower-bound proof';
+      const number = value => typeof value === 'number' ? value.toLocaleString() : '—';
+      const rows = result.caps.map(row => `<tr><td>${number(row.cap)}</td>
+        <td class="num">${number(row.initial_rows)}</td><td class="num">${number(row.surviving_rows)}</td>
+        <td class="num">${number(row.elapsed_ms)}</td><td>${esc(row.status)}${row.row_limit != null ? ' · ' + number(row.row_limit) + ' row cap' : ''}</td></tr>`).join('');
+      const table = rows ? `<div class="table-wrap"><table aria-label="Experimental Rust lower-bound search"><thead><tr>
+        <th>Cost cap</th><th class="num">Initial rows</th><th class="num">Surviving rows</th>
+        <th class="num">Time (ms)</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>` : '';
+      updateMarkup('native-frontier', `<h3>Experimental Rust lower-bound search</h3>
+        <p>Attempt ${attemptLink(result.attempt_id, 'frontier-attempt')} · ${number(result.physical_groups_checked)} physical groups checked ·
+        ${proof} <code>${esc(result.snapshot)}</code></p>${table}
+        ${result.issue ? '<p><strong>Probe stopped</strong> ' + esc(result.issue) + '</p>' : ''}`);
     }
 
     function projectionTable(blocker) {
