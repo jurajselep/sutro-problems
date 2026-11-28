@@ -1,0 +1,41 @@
+../attempt_0172_lb_pair_incidence_null_component_confinement/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean:36:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+../attempt_0172_lb_pair_incidence_null_component_confinement/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean:42:22: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+../attempt_0172_lb_pair_incidence_null_component_confinement/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean:49:23: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+../attempt_0172_lb_pair_incidence_null_component_confinement/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean:50:23: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+../attempt_0172_lb_pair_incidence_null_component_confinement/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean:148:57: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'Matmul4x4.Proofs.TaggedAdjacency.factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.program_factorization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.program_active_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.adjacency_entry' depends on axioms: [propext]
+'Matmul4x4.Proofs.TaggedAdjacency.symmetric' depends on axioms: [propext]
+'Matmul4x4.Proofs.TaggedAdjacency.diagonal_zero' depends on axioms: [propext]
+'Matmul4x4.Proofs.TaggedAdjacency.physical_leaf_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.physical_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.failed_leaf_in_kernel_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.raw_edge_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.TaggedAdjacency.selected_product_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalCharacterBudget.raw_degree_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalCharacterBudget.leaf_degree_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalCharacterBudget.physical_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalCharacterBudget.program_near_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

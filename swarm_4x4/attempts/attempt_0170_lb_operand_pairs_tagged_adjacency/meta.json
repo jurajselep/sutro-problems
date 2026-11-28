@@ -1,0 +1,8 @@
+{
+  "attempt_id": 170,
+  "lane": "lb_operand_pairs",
+  "slug": "tagged_adjacency",
+  "task": "Identify shared directions across character-tagged physical products and prove the binary adjacency factorization for every character in Lean.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:51:24Z"
+}

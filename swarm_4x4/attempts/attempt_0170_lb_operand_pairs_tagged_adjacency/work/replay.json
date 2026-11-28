@@ -1,0 +1,32 @@
+{
+  "ir_sha256": "adeae94f80fefe06569ae4fab6f187283e6be8f0e4a3e3c9e145a0d144dac979",
+  "products": 64,
+  "physical_directions": 32,
+  "active_directions_by_f": [
+    0,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32,
+    32
+  ],
+  "characters": 16,
+  "cover_variants": 3,
+  "compared_binary_entries": 49152,
+  "parallel_loop_duplicates_control": [
+    0,
+    4,
+    2,
+    0
+  ]
+}
