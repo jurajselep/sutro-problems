@@ -1,0 +1,16 @@
+{
+  "attempt_id": 525,
+  "lane": "lb_operand_pairs",
+  "slug": "four_cell_pairs",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_operand_pairs_0525",
+  "approach_title": "Event-local quadratic option pruning by exact quotient membership",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T14:52:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T145240.989005Z",
+  "team_parallelism": 8,
+  "role": "Operand co-residence",
+  "approach_mechanism": "Hypothesis: some saved retimed cap-448 labelings that pass full exterior span inclusion fail once each physical MUL event must choose one common operand pair for all outputs. Quotient by the union of options of every event outside a singleton or pair. Delete an option when no completion inside that singleton or pair spans the actual projected outputs, and repeat to a fixed point. A zero option permits an unused event."
+}
