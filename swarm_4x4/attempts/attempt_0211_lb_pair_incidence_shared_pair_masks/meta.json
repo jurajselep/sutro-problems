@@ -1,0 +1,15 @@
+{
+  "attempt_id": 211,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use the common operand map across all fifteen characters. In attempts 149 and 153, all fifteen adjacency ranks equal 32 but the image of each matrix constrains the inverses at physical leaves. Lift this exclusion from one matched graph to every realization of a surviving count tuple. Record any counterexample with tags and multiplicities.",
+  "approach_id": "subspace_intersection",
+  "approach_title": "Intersections of character subspaces",
+  "pivot_reason": "Attempt 181 used parity_support and ended REJECT_GATE. Switch to subspace_intersection, tried 0 times at lb_score 447 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:51:00Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T015100.870583Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}

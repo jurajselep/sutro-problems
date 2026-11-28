@@ -186,3 +186,4 @@
 2026-11-28T02:04:05Z | attempt=0202 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T02:04:05Z | attempt=0204 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T02:04:05Z | attempt=0206 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T02:07:33Z | attempt=0211 | lane=lb_pair_incidence | slug=shared_pair_masks | ctrl=448 | cand=447 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean refines the cap-448 physical frontier from 45 profiles to 37 and excludes every realization of (P,D,frequent)=(39,43,0) and (38,47,1), allowing higher adja
