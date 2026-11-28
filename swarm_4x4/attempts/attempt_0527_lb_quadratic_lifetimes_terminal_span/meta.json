@@ -1,0 +1,16 @@
+{
+  "attempt_id": 527,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_quadratic_lifetimes_0527",
+  "approach_title": "Unopened-input alternating rank completion",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T14:52:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T145240.989005Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes",
+  "approach_mechanism": "At each instruction boundary, let U be the coordinate subspace of original inputs never read. Every preceding multiplication vanishes on contraction by U. For an output character T, let r be the rank of the target alternating form's rows on U and s the rank of its U-by-U block. Any alternating completion of these rows has rank at least 2r-s. Hypothesis: the resulting quota r-s/2 on character-active suffix multiplications strictly improves both the row-rank-only and single-input four-use quotas on the low-R25 control at a cut with at most seven unopened inputs. Such a cut targets the seven untouched high originals in width-35 equality."
+}
