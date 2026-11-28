@@ -4,3 +4,4 @@ CHECKS       Four generated PairBranch modules verify 96 cases and 104 rational 
 DID NOT WORK A single grind call on the 13-counter projection consumed 19 GB after 90 seconds. Explicit exact Farkas multipliers and four integer branch splits reduced the search to direct kernel arithmetic.
 RISKS        The certificate generator uses SciPy to discover rational multipliers. The submitted Lean checks each multiplier, linear identity, and branch; offline solver outcomes are never imported into the theorem as assumptions.
 NEXT LEVER   Extend the strict incidence cut over the 305 cost-444 tuples that pass the rounded covers.
+CHECKS       First independent replay failed at LeafContraction because its cached interface required the #128 CharacterRows and CharacterCount source extensions. The full strict-cover dependency closure is now included.

@@ -143,3 +143,4 @@
 2026-11-28T00:56:03Z | attempt=0145 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T00:56:03Z | attempt=0148 | lane=lb_minimizers | slug=frequent_surplus_native | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to snap_0100_adeae94f_cd402534. Scoring skipped.
 2026-11-28T00:56:03Z | attempt=0151 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T00:58:37Z | attempt=0131 | lane=lb_minimizers | slug=rank_one_pair_integration | ctrl=447 | cand=444 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The unconditional Lean lower bound rises from 443 to 444. Every valid program of cost at most 443 would saturate the operand-incidence bound with more direction
