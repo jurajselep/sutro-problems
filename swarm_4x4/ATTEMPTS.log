@@ -226,3 +226,4 @@
 2026-11-28T03:27:13Z | attempt=0247 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T03:28:00Z | attempt=0248 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T03:34:05Z | attempt=0256 | lane=lb_minimizers | slug=extremal_counts | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T03:40:59Z | attempt=0249 | lane=lb_operand_pairs | slug=four_cell_pairs | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=At full local tag rank, Lean bounds a physical degree-four vertex's branch excess by min(2U,U+1,6) across U characters with exactly 33 active operands. A valid 
