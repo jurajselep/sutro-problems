@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import campaign
-from native_campaign_probe import verification_backlog
+from native_campaign_probe import choose_start, score_4x4, verification_backlog
 
 
 class RenewalTest(unittest.TestCase):
@@ -114,6 +114,27 @@ class RenewalTest(unittest.TestCase):
         self.assertFalse(verification_backlog(state, folders, pending))
         all_decided = "\n".join(f" | attempt={n:04d} | decision=REJECT_UNCHANGED |" for n in range(10,18))
         self.assertFalse(verification_backlog(state, folders, all_decided))
+
+    def test_native_search_rotates_distinct_verified_ties_and_rechecks_the_file(self):
+        control = campaign.SWARM / "snapshots/snap_0196_adeae94f_479ce782/best_4x4.ir"
+        baseline = score_4x4(control.read_text())
+        tie = control.read_text().replace("mul 40,1,3", "mul 40,3,1", 1).encode()
+        self.assertNotEqual(tie, control.read_bytes())
+        self.assertEqual(score_4x4(tie.decode()), baseline)
+        ledger = self.root / "decisions.log"
+        for aid, content in enumerate([tie, tie, b"invalid program"], start=1):
+            folder = self.root / f"attempt_{aid:04d}_ub_probe_test/candidate"
+            folder.mkdir(parents=True)
+            (folder / "best_4x4.ir").write_bytes(content)
+            with ledger.open("a") as out:
+                print(f"time | attempt={aid:04d} | lane=ub_probe | slug=test | ctrl={baseline} | "
+                      f"cand={baseline} | decision=REJECT_NO_GAIN", file=out)
+        with patch.multiple(campaign.harness, ATTEMPTS_DIR=self.root, ATTEMPTS_LOG=ledger):
+            self.assertEqual(choose_start(control, baseline)[0], tie)
+            prior = self.root / "attempt_0004_ub_native_verification_search/work"
+            prior.mkdir(parents=True)
+            (prior / "start.ir").write_bytes(tie)
+            self.assertEqual(choose_start(control, baseline)[0], control.read_bytes())
 
     def test_standalone_integrator_is_not_a_team_child(self):
         meta = dict(campaign_id="same", lane="lb_minimizers", slug="joint_reserve_cancellations")

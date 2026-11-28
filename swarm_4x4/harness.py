@@ -201,7 +201,8 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
             base = meta.get("base_snapshot")
             methods[meta["attempt_id"]] = dict(method=method, title=meta.get("approach_title", method),
                 mechanism=meta.get("approach_mechanism", ""), folder=path.parent,
-                base=scores.get(base, base), task=meta.get("task", ""))
+                base=scores.get(base, base), task=meta.get("task", ""),
+                joined_peers=bool(meta.get("approach_peer_ties")))
 
     decisions = {}
     if ATTEMPTS_LOG.is_file():
@@ -214,7 +215,7 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
                for aid, row in decisions.items() if aid in methods]
     if not records:
         before = f" Attempt {next(reversed(decisions))} has no registered method." if decisions else ""
-        return cards[0], f"First registered approach for this lane.{before}"
+        return dict(cards[0], consider_peer_ties=True), f"First registered approach for this lane.{before}"
 
     last = records[-1]
     previous = last["method"]
@@ -227,7 +228,7 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
     scored_decisions = {"KEEP", "REJECT_NO_GAIN", "REJECT_UNCHANGED", "REJECT_INTEGRATION", "REJECT_GATE"}
     scored = [r for r in records if r["decision"] in scored_decisions]
     same_bound = [r for r in scored if r["base"] == bound]
-    cycle = {}
+    exhausted = {}
     past_open = {}
     for r in records:
         is_open = r["method"].startswith("open_")
@@ -235,11 +236,9 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
             continue
         if is_open:
             past_open[r["method"]] = r
-        if r["base"] == bound:
-            if r["decision"] == "KEEP" or is_open:
-                cycle.clear()
-            elif r["decision"] in scored_decisions and (r["folder"] / "REPORT.md").is_file():
-                cycle[r["method"]] = r
+        elif (r["base"] == bound and r["decision"] in scored_decisions - {"KEEP"}
+              and (r["folder"] / "REPORT.md").is_file()):
+            exhausted[r["method"]] = r
 
     # A KEEP gets a follow-up at the new incumbent. Name the original worker proposal
     # again for an open discovery so the follow-up tests an identifiable mechanism.
@@ -253,27 +252,30 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
                         mechanism=last["mechanism"], memory=report)
         return card, f"Extend the improvement accepted in attempt {last['aid']} using {previous}."
 
-    if set(cycle) >= set(by_id):
+    if exhausted.keys() >= by_id.keys():
         selection = dict(id=f"open_{lane}_{attempt_id:04d}", title=f"Open research in {lane.replace('_', ' ')}",
-            task="Propose and test one mathematical mechanism outside this lane's four registered methods. "
-                 "Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md "
+            task="Propose and test one mathematical mechanism outside this lane's exhausted methods. "
+                 "Check the current snapshot's questions in BETS.md and the experimental evidence below. "
+                 "Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md "
                  "if a related result could supply the mechanism. Before the probe, write work/APPROACH.md "
                  "with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from "
                  "each relevant prior approach. State a cheap test that can refute it, run it, and report a "
                  "concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.")
-        selection["memory"] = "Completed methods on this bound:\n" + "\n".join(method_report(cycle[m])[1] for m in by_id)
-        reason = f"All {len(cards)} methods returned unsuccessful results at {metric} {bound}. Fund one new hypothesis."
+        selection["memory"] = "Completed methods on this bound:\n" + "\n".join(method_report(exhausted[m])[1] for m in by_id)
+        # Alternate new hypotheses with fresh peer evidence when the integrator has both.
+        selection["consider_peer_ties"] = previous.startswith("open_")
+        reason = f"All {len(cards)} registered methods have been tested at {metric} {bound}. Try a new hypothesis."
     else:
         candidates = [c for c in cards if c["id"] != previous]
         counts = Counter(r["method"] for r in scored)
         on_bound = Counter(r["method"] for r in same_bound)
-        # Prefer finishing a fresh set after each open bet, even if lifetime counts are uneven.
-        selected = min(candidates, key=lambda c: (c["id"] in cycle, on_bound[c["id"]], counts[c["id"]]))
+        selected = min(candidates, key=lambda c: (c["id"] in exhausted, on_bound[c["id"]], counts[c["id"]]))
         integration_due = (lane == "lb_minimizers" and previous != "same_trace_join"
                            and len(scored) >= 3 and all(r["method"] != "same_trace_join" for r in scored[-3:]))
         if integration_due:
             selected = by_id["same_trace_join"]
         selection = dict(selected)
+        selection["consider_peer_ties"] = not last["joined_peers"]
         method = selection["id"]
         reason = (f"Attempt {last['aid']} used {previous} and ended {last['decision']}. "
                   f"Switch to {method}, tried {on_bound[method]} times at {metric} {bound} "
@@ -285,12 +287,16 @@ def choose_approach(lane: str, base_id: str | None, attempt_id: int) -> tuple[di
             selection["memory"] = ("Previous experiment using this method. Change the mathematical case, lemma, "
                                    "or search neighborhood; identify the difference in your report.\n" + method_report(prior)[1])
     if past_open:
-        # Keep a compact pointer for every open proposal; the full reports preserve the evidence.
         prior_reports = []
-        for r in past_open.values():
+        if len(past_open) > 12:
+            prior_reports.append(f"See ATTEMPTS.log for the full history of {lane} open proposals.")
+        recent = list(past_open.values())[-12:]
+        for i, r in enumerate(recent):
             title, report = method_report(r)
             next_step = next((ln for ln in report.splitlines() if ln.startswith("NEXT LEVER")), "NEXT LEVER unrecorded")
             prior_reports.append(f"#{r['aid']} {title} ({r['decision']}). {next_step}. {r['folder']}/REPORT.md")
+            if i >= len(recent) - 3:
+                prior_reports.extend(ln for ln in report.splitlines() if ln.startswith(("MECHANISM ", "RESULT ")))
         selection["memory"] = selection.get("memory", "") + "\nEarlier open proposals:\n" + "\n".join(prior_reports)
     return selection, reason
 
@@ -488,7 +494,7 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
     method_brief = ""
     if getattr(args, "team_run", None):
         approach, reason = choose_approach(args.lane, base_snapshot, aid)
-        if snapshot and args.lane == "lb_minimizers" and not approach["id"].startswith("open_"):
+        if snapshot and args.lane == "lb_minimizers" and approach.get("consider_peer_ties"):
             ties = fresh_peer_ties(snapshot)
             if ties:
                 cards = json.loads((SWARM_DIR / "approaches.json").read_text())[args.lane]

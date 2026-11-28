@@ -2,6 +2,7 @@
 """Run one single-core native schedule search while the campaign's AI workers wait."""
 
 import argparse
+from collections import Counter
 import hashlib
 import json
 import os
@@ -20,7 +21,7 @@ from matmul import _parse, score_4x4
 
 SOURCE = harness.ATTEMPTS_DIR / "attempt_0055_ub_temper_restart_certified_666/work/search.cpp"
 WORKER = "Native fallback"
-TASK = "Search the frozen upper-bound witness with a fresh single-core compound-move trajectory."
+TASK = "Search a verified schedule at the frozen upper bound with a fresh single-core compound-move trajectory."
 
 
 def compiled_engine(stop):
@@ -45,17 +46,45 @@ def compiled_engine(stop):
     return binary
 
 
-def search(folder, stop, seed, mode):
-    work = folder / "work"
-    candidate = folder / "candidate/best_4x4.ir"
-    ir = candidate.read_text()
-    baseline = score_4x4(ir)
+def engine_supports(ir):
     inputs, ops, outputs = _parse(ir)
     counts = [op for op, _ in ops]
     addresses = inputs + outputs + [addr for _, operands in ops for addr in operands]
-    if (counts.count("mul") != 64 or counts.count("add") != 48
-            or counts.count("copy") != len(ops) - 112 or len(ops) > 160 or max(addresses) > 60):
-        raise ValueError("The frozen program lies outside this engine's classical 64-product, 48-addition, 60-address model")
+    return (counts.count("mul") == 64 and counts.count("add") == 48
+            and counts.count("copy") == len(ops) - 112 and len(ops) <= 160 and max(addresses) <= 60)
+
+
+def choose_start(control, baseline):
+    """Rotate native trajectories through distinct, gate-scored ties at the incumbent cost."""
+    used = Counter(p.read_bytes() for p in harness.ATTEMPTS_DIR.glob("attempt_*_ub_native_*/work/start.ir"))
+    pool = {}
+    for line in reversed(harness.ATTEMPTS_LOG.read_text().splitlines()):
+        row = harness.decision_fields(line)
+        if (row.get("decision") != "REJECT_NO_GAIN" or not row.get("lane", "").startswith("ub_")
+                or row.get("ctrl") != str(baseline) or row.get("cand") != str(baseline)):
+            continue
+        folder = f"attempt_{row['attempt']}_{row['lane']}_{row['slug']}"
+        path = harness.ATTEMPTS_DIR / folder / "candidate/best_4x4.ir"
+        if path.is_file():
+            pool.setdefault(path.read_bytes(), folder)
+    pool.setdefault(control.read_bytes(), "frozen control")
+    for ir in sorted(pool, key=lambda content: used[content]):
+        try:
+            program = ir.decode()
+            if engine_supports(program) and score_4x4(program) == baseline:
+                return ir, pool[ir]
+        except ValueError:
+            continue
+    raise ValueError("No tied starting program fits the native engine's classical model")
+
+
+def search(folder, stop, seed, mode):
+    work = folder / "work"
+    candidate = folder / "candidate/best_4x4.ir"
+    baseline = score_4x4(candidate.read_text())
+    start_ir, source = choose_start(candidate, baseline)
+    start_file = work / "start.ir"
+    start_file.write_bytes(start_ir)
     binary = compiled_engine(stop)
     # Leave enough time to collect the engine's final counters before the hard deadline.
     remaining = stop - time.time()
@@ -64,7 +93,7 @@ def search(folder, stop, seed, mode):
     prefix = work / "trajectory"
     log = work / "native.log"
     with log.open("w") as output:
-        proc = subprocess.run([binary, candidate, str(seed), str(remaining - 0.2), prefix, str(mode)],
+        proc = subprocess.run([binary, start_file, str(seed), str(remaining - 0.2), prefix, str(mode)],
                               stdout=output, stderr=subprocess.STDOUT, timeout=remaining)
     if proc.returncode:
         raise RuntimeError(f"Native verifier or search returned exit {proc.returncode}. See work/native.log")
@@ -81,7 +110,8 @@ def search(folder, stop, seed, mode):
             shutil.copyfile(emitted, candidate)
     return (f"Frozen program cost {baseline}. Best emitted program cost {best}." if emitted.exists()
             else f"Frozen program cost {baseline}. The trajectory emitted no changed program.",
-            f"The native engine checked {checked} proposals ({valid} valid) in {elapsed} seconds. "
+            f"Starting from {source} at cost {baseline}, the native engine checked {checked} proposals "
+            f"({valid} valid) in {elapsed} seconds. "
             + ("The canonical scorer checked the emitted program." if emitted.exists() else "The frozen program passed the canonical scorer."),
             f"Only this trajectory and mode were tested. Candidate score after selection is {min(best, baseline)}.")
 

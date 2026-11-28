@@ -104,7 +104,6 @@ class ApproachSelectionTest(unittest.TestCase):
         claim.write_text("TITLE Cut polynomial\nMECHANISM Test a cut factorization.\n")
         self.decide(folder, meta)
         claim.unlink()  # Only the persisted metadata and report are needed in future waves.
-        self.four_methods()
         later, second = self.dispatch()
         self.assertTrue(second["approach_id"].startswith("open_"))
         self.assertNotEqual(meta["approach_id"], second["approach_id"])
@@ -113,7 +112,28 @@ class ApproachSelectionTest(unittest.TestCase):
         self.assertIn(f"next-{meta['attempt_id']}", brief)
         self.assertIn(f"approach={meta['approach_id']}", harness.ATTEMPTS_LOG.read_text())
         self.decide(later, second, "WORKER_FAILED")
-        self.four_methods()  # A generic worker failure also spends this open slot.
+        third = self.dispatch()[1]["approach_id"]
+        self.assertTrue(third.startswith("open_"))
+        self.assertNotIn(third, {meta["approach_id"], second["approach_id"]})
+
+    def test_exhausted_integrator_alternates_open_work_and_new_peer_evidence(self):
+        for _ in self.cards[self.integrator]:
+            self.decide(*self.dispatch(self.integrator))
+        first, meta = self.dispatch(self.integrator)
+        self.assertTrue(meta["approach_id"].startswith("open_"))
+        self.decide(first, meta)
+        for name in ("First.lean", "Second.lean"):
+            peer, detail = self.dispatch("lb_cheap_eviction", explicit=True)
+            (peer / "candidate/lean/Matmul4x4/Proofs" / name).write_text("new result")
+            self.decide(peer, detail, "REJECT_NO_GAIN")
+            folder, assigned = self.dispatch(self.integrator)
+            if name == "First.lean":
+                self.assertEqual(assigned["approach_id"], "same_trace_join")
+                self.assertEqual(assigned["approach_peer_ties"][0]["attempt_id"], detail["attempt_id"])
+            else:
+                self.assertTrue(assigned["approach_id"].startswith("open_"))
+            self.decide(folder, assigned)
+        self.assertEqual(self.dispatch(self.integrator)[1]["approach_peer_ties"][0]["attempt_id"], detail["attempt_id"])
 
     def test_accepted_open_followup_and_new_incumbent(self):
         self.four_methods()
@@ -157,11 +177,11 @@ class ApproachSelectionTest(unittest.TestCase):
         self.assertEqual([p["changed_files"] for p in meta["approach_peer_ties"]], [["Proofs/Hall.lean"]])
         self.assertIn("Hall.lean", (folder / "TASK_CONTEXT.md").read_text())
         self.decide(folder, meta)
+        peer("Reserve.lean")
         folder, meta = self.dispatch(self.integrator)
         self.assertNotIn("approach_peer_ties", meta)
         self.assertNotEqual(meta["approach_id"], "same_trace_join")
         self.decide(folder, meta)
-        peer("Reserve.lean")
         folder, meta = self.dispatch(self.integrator)
         self.assertEqual([p["changed_files"] for p in meta["approach_peer_ties"]], [["Proofs/Reserve.lean"]])
 
