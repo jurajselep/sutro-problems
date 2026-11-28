@@ -1,0 +1,15 @@
+{
+  "attempt_id": 162,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Take an arithmetic window with a fixed boundary and enumerate dependency-ready operations by dynamic programming. Key states by the live frontier and keep undominated storage costs; replay promising orders as normal Sutro programs.",
+  "approach_id": "frontier_dp",
+  "approach_title": "Dynamic programming over ready operations",
+  "pivot_reason": "Attempt 138 used open_ub_outer_schedule_0138 and ended REJECT_UNCHANGED. Switch to frontier_dp, tried 1 times at ub_score 665 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:39:58Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T003958.757032Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}
