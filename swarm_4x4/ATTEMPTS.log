@@ -377,3 +377,4 @@
 2026-11-28T09:48:32Z | attempt=0398 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T09:48:33Z | attempt=0399 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T09:50:00Z | attempt=0400 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T09:58:25Z | attempt=0405 | lane=lb_pair_incidence | slug=shared_pair_masks | ctrl=448 | cand=448 | eval=v1.0.0 | approach=open_lb_pair_incidence_0405 | decision=REJECT_NO_GAIN | note=All seven archived rank-feasible controls pass the quadratic Witt-index test at all 15 selectors. A rank-32 graph with branch excess just two is rejected by a s

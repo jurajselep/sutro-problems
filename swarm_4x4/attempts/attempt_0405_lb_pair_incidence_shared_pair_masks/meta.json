@@ -1,0 +1,16 @@
+{
+  "attempt_id": 405,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_pair_incidence_0405",
+  "approach_title": "Quadratic Witt-index obstruction on tagged operand graphs",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T09:48:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T094832.880262Z",
+  "team_parallelism": 8,
+  "role": "Character incidence",
+  "approach_mechanism": "Retain the diagonal information of the binary quadratic polynomial q_s(y)=sum_{uv selected by s} y_u y_v. The 32 input coordinates must embed as a hyperbolic subspace for every invertible output selector s. Hypothesis: a rank-32 archived control has an elliptic nondegenerate quotient with q_s zero on its radical, making this embedding impossible. This uses the quadratic refinement of one selector, beyond #348's weighted visibility, #364's extension-field ranks, #375's incidence parity and component nullity, #390's inverse-triple ranks, #275's intersections of common adjacency images and #338's symbolic Pfaffian minors. PRIOR_ART.md records the alternating homomorphism that forgets the diagon"
+}
