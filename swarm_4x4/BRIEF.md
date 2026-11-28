@@ -79,6 +79,8 @@ The dashboard and `GET /api/progress` show the fixed deadline, supervisor heartb
 
 On this workstation `sutro-4x4-renew.timer` checks `sutro-4x4-campaign.service` every minute. The timer adopts a running window and recovers an interrupted one. It records window history, policy and latest certified snapshot in `~/.local/state/sutro-4x4/series.json`. Completed windows retain their individual state and event logs in that directory. Inspect scheduling with `systemctl --user list-timers sutro-4x4-renew.timer` and execution with `journalctl --user -u sutro-4x4-campaign.service`. To suspend both renewal and research deliberately, stop the timer first and then stop the campaign service. Re-enabling the timer resumes from disk.
 
+When all eight workers have handed off their reports, the renewal timer also dispatches a seeded native schedule search on one CPU. Each completed search sends its frozen program to its own evaluator queue entry. The next search can begin while that entry waits. The dashboard records these searches in the attempt history.
+
 Keep repeated searches reproducible with source, a seed, final candidates and measured counters. In schedule searches, stream per-seed scores to one log and retain a witness for each improvement or structurally distinct tie that you intend to test. If the next probe needs the entire search pool, append it to a compressed archive with a seed index. Attempts 76 and 79 each generated over 240 MiB of intermediate search data within one wave. Attempt 97 generated over 50,000 individual intermediate files.
 
 ### Fast lower-bound experiments
@@ -113,7 +115,14 @@ The counts are 0, 0 and 29. The optional saturation flag enumerates every admiss
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
 
-For the current lower-bound experiments, use the joint Rust scan with `--rounded-covers`. It combines the rank-loss read theorem with the operand-cover and reserve inequalities from attempt 122. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
+The physical frequent-direction inequalities from attempts 144 and 147 give the current fast experiment. The exact predicate used in attempt 146 leaves zero count tuples through cost 446 and 32 at 447. The extended option adds the proved small-product visibility condition and leaves 23 at 447. The benchmark records the command switches, independent CP-SAT replay, and per-cap timings. [Frequent-direction benchmark](scripts/joint_reserve_frequent_surplus_benchmark.json)
+
+```sh
+joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
+"$joint_scan" joint-reserve cases 447 --frequent-surplus
+```
+
+For the earlier rounded-cover projection, use the joint Rust scan with `--rounded-covers`. It combines the rank-loss read theorem with the operand-cover and reserve inequalities from attempt 122. It emits all fourteen counters in the order `c n0 n1 n4 m4 q4 t0 p q1 e4 r9 r16 r25 d`. The cap is inclusive. Resolve the compiled binary once per worker and invoke it directly when sweeping caps.
 
 ```sh
 joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)

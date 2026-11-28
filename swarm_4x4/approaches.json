@@ -62,7 +62,7 @@
     {
       "id": "subspace_intersection",
       "title": "Intersections of character subspaces",
-      "task": "For two distinct output characters, exploit the dimension of the intersection of their active operand spans. Try to bound the number of directions counted twice more sharply than separate rank estimates, and test against the existing count relaxation."
+      "task": "Use the common operand map across all fifteen characters. In attempts 149 and 153, all fifteen adjacency ranks equal 32 but the image of each matrix constrains the inverses at physical leaves. Lift this exclusion from one matched graph to every realization of a surviving count tuple. Record any counterexample with tags and multiplicities."
     }
   ],
   "lb_quadratic_lifetimes": [

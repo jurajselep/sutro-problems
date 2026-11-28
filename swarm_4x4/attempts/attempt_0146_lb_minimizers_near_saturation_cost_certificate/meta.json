@@ -1,0 +1,8 @@
+{
+  "attempt_id": 146,
+  "lane": "lb_minimizers",
+  "slug": "near_saturation_cost_certificate",
+  "task": "Build the integer read-cost certificate at 447 using the refined frequent-leaf surplus. Keep the cost conjectural until the program-level Lean proof and clean gate pass.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:27:21Z"
+}

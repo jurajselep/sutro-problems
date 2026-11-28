@@ -1,0 +1,7 @@
+# Common operand vectors across all fifteen characters
+
+For character f let A be its symmetric binary adjacency matrix, X the matrix of the physical operand directions as columns and Ω = X A Xᵀ. The target form Ω is invertible of size 32. If rank A = 32, X maps the image of A bijectively onto the 32-dimensional output. The map B = A Xᵀ Ω⁻¹ X then fixes each element of the image of A. Indeed, XB = X, and both Bv and v belong to the image of A when v does.
+
+For a leaf u with partner v and coordinate vector e_u in the image of A, the diagonal entry Bᵤᵤ equals one. This is precisely the physical inverse pairing between the directions at v and u, since row u of A has just one nonzero entry. The pairing is linear in the inverse character coefficient for the fixed pair of directions. For any three selected coefficients whose inverses sum to zero, at least one of the three pairings must fail to equal one. The exact finite hitting-set check requires at least two failures at each of 28 physical leaves. Binary elimination allows a total of only 14 failures in the matched graph.
+
+The proof uses the GF(16) representation and inverse-character identities in the Lean source LeafCharacterInverses.lean from attempt 129. Run `python3 work/common_image.py` from this attempt directory to replay the fixed graph without solver dependencies. To regenerate the matching, invoke `work/match.py` with attempt 149's threshold_barrier.json and an output path using the campaign Python environment.

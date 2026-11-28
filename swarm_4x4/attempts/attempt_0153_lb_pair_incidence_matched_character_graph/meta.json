@@ -1,0 +1,8 @@
+{
+  "attempt_id": 153,
+  "lane": "lb_pair_incidence",
+  "slug": "matched_character_graph",
+  "task": "Pair the equal-tag half-edges in attempt 149's 50-direction histogram and test the required rank in all fifteen actual character graphs. Distinguish an obstruction to this histogram from a universal product bound.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:36:21Z"
+}
