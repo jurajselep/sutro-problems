@@ -1,0 +1,15 @@
+{
+  "attempt_id": 325,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Group unfinished outputs at a finalization cut by the rank of their residual bilinear forms. Bound the minimum cheap and expensive quadratic operand reads needed to complete that residual map.",
+  "approach_id": "partial_rank",
+  "approach_title": "Rank of unfinished outputs",
+  "pivot_reason": "Attempt 311 used recompute_charge and ended REJECT_NO_GAIN. Switch to partial_rank, tried 1 times at lb_score 448 and 3 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T06:25:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T062532.428959Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}
