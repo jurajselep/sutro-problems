@@ -1,0 +1,15 @@
+{
+  "attempt_id": 156,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use the tagged expansion in attempt 103 and its work/parity_argument.md. Prove one transfer step for the GF(16) specialization: relate the rank of the weighted operand graph after projection to the exact matrix-multiplication tensor. Apply it to a surviving product count and make the Lean lemma reusable.",
+  "approach_id": "field_specialization",
+  "approach_title": "Extension-field specialization",
+  "pivot_reason": "Attempt 133 used weighted_characters and ended REJECT_NO_GAIN. Switch to field_specialization, tried 0 times at lb_score 444 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:39:58Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T003958.757032Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
