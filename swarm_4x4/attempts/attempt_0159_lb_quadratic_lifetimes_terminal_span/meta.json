@@ -1,0 +1,15 @@
+{
+  "attempt_id": 159,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Model information flow from prefix quadratic producers to independent suffix outputs. Seek a cut or vertex-disjoint path bound that exceeds the cheap-cell capacity. A certificate must allow copy and recomputation in the original program.",
+  "approach_id": "dependency_paths",
+  "approach_title": "Disjoint producer-to-output paths",
+  "pivot_reason": "Attempt 136 used quotient_output_span and ended REJECT_NO_GAIN. Switch to dependency_paths, tried 0 times at lb_score 444 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:39:58Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T003958.757032Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes"
+}
