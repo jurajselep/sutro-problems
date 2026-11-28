@@ -1,0 +1,16 @@
+{
+  "attempt_id": 560,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_quadratic_lifetimes_0560",
+  "approach_title": "All-output contraction flattening for unopened inputs",
+  "pivot_reason": "All 4 registered methods have been tested at lb_score 448. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:54:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T155438.371081Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes",
+  "approach_mechanism": "For a never-read coordinate set U, flatten the target tensor into columns (u, output) and rows indexed by a second input. A suffix product contributes at most rank of its two operands restricted to U, which is 0, 1 or 2. Rank one applies even when both operands touch U with identical restrictions. The hypothesis is that the joint incidence inequality is stricter than all individual invertible-character completion inequalities on a measured LB-36 control: with the observed number D of rank-two touching products fixed, rank minus D should exceed the strongest character quota. This keeps every output label simultaneously and charges independent arrivals within a product. Attempt 527 and the mat"
+}
