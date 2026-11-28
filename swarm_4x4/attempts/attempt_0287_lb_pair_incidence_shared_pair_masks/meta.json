@@ -1,0 +1,15 @@
+{
+  "attempt_id": 287,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Use the exact 16 inverse-functional masks from attempt 167 and attempt 165's tagged degree weights to produce a checked finite inequality. For major sets with four characters look at the characters seeing exactly two eligible leaf tags. Check one necessary condition over all masks and preserve any counterexample.",
+  "approach_id": "weighted_characters",
+  "approach_title": "Weighted character count",
+  "pivot_reason": "Attempt 275 used open_lb_pair_incidence_0275 and ended REJECT_NO_GAIN. Switch to weighted_characters, tried 1 times at lb_score 448 and 3 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T04:53:00Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T045300.636037Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
