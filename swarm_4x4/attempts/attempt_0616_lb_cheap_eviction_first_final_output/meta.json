@@ -1,0 +1,15 @@
+{
+  "attempt_id": 616,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Split the trace at two distinct permanent output writes. Count only operand obligations entering each of the disjoint intervals to avoid double charging. Search the two cut positions and try to prove the strongest surviving inequality.",
+  "approach_id": "two_disjoint_cuts",
+  "approach_title": "Disjoint finalization intervals",
+  "pivot_reason": "Attempt 594 used open_lb_cheap_eviction_0594 and ended REJECT_NO_GAIN. Switch to two_disjoint_cuts, tried 0 times at lb_score 449 and 7 times across decided experiments.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:52:40Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T175240.206250Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}
