@@ -1,0 +1,8 @@
+{
+  "attempt_id": 647,
+  "lane": "ub_joint_interval_layout",
+  "slug": "exact_tier_allocation_over_incumbent_reorderings",
+  "task": "Independently optimize address-tier allocation over reordered versions of the current 664 dataflow. Screen a broad set of distinct topological schedules using sparse linear interval relaxations, refine survivors with an exact solver and use the canonical scorer for any strict improvement.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:50:01Z"
+}
