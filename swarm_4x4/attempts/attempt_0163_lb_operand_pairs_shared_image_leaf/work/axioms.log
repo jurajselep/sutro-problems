@@ -1,0 +1,6 @@
+'Matmul4x4.Proofs.SharedImageLeaf.image_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SharedImageLeaf.image_code' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.SharedImageLeaf.image_of_zero_dot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SharedImageLeaf.leaf_on_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SharedImageLeaf.leaf_of_zero_kernel_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SharedImageLeaf.leaf_of_character' depends on axioms: [propext, Classical.choice, Quot.sound]

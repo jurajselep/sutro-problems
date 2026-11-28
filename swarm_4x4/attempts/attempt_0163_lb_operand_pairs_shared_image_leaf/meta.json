@@ -1,0 +1,8 @@
+{
+  "attempt_id": 163,
+  "lane": "lb_operand_pairs",
+  "slug": "shared_image_leaf",
+  "task": "Prove the common-map inverse action is identity on the adjacency image at rank 32; apply to any selected leaf coordinate in that image, including a 33-vertex support.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:41:19Z"
+}

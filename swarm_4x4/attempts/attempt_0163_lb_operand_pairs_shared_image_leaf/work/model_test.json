@@ -1,0 +1,10 @@
+{
+  "active_vertices": 33,
+  "adjacency_rank": 32,
+  "basis_changes": 64,
+  "all_direction_columns_distinct": true,
+  "identity_columns_checked": 2145,
+  "forced_leaf_pairings_checked": 1950,
+  "out_of_image_leaf_failures_observed": 65,
+  "seconds": 0.03368576399952872
+}
