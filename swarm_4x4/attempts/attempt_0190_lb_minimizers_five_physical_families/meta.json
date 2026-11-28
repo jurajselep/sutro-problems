@@ -1,0 +1,8 @@
+{
+  "attempt_id": 190,
+  "lane": "lb_minimizers",
+  "slug": "five_physical_families",
+  "task": "Prove that any valid program of cost at most 447 has its actual product slots, distinct operand directions and frequent count in the five finite groups. Build a complete integer proof and connect it to the physical cover.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:17:52Z"
+}

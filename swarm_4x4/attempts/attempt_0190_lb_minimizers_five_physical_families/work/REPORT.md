@@ -1,0 +1,6 @@
+RESULT  Lean classifies every locked valid program costing at most 447 into five physical endpoint families. All five are impossible under nine scalar constraints. Integration of the character cuts is in progress.
+CHANGE  SmallProductTierCovers and exact cover bounds define a finite integer relaxation in the actual multiplication count P, reached physical directions D, and frequent count c. An exact integer branch proof limits (P,D,c) to (36,50,0), (36,51,1), (37,50,2), (38,48,2), and (40,43,2).
+CHECKS  FiveFamilyProgram.program_families, FiveFamilyGraph.program_graph, and FiveFamilyCuts.impossible passed Lean with propext, Classical.choice and Quot.sound. The solver emits the witness, and the Lean kernel checks each linear certificate and disjunction.
+DID NOT WORK  The earlier scalar tier table alone retained 23 rows at cost 447. It admitted all five families before the physical character cuts.
+RISKS  Finite physical infeasibility changes the bound only once each count applies to one common tagged program and the independent gate accepts its universal theorem.
+NEXT LEVER  Apply the concrete major-character witnesses to the canonical physical endpoint cover, then evaluate the resulting all-program theorem.
