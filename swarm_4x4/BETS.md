@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-38   Can a finite Lean checker exclude the endpoint lists that any cost-448 program must supply?
+BOTTLENECK  In attempt 570, PhysicalEndpointCensus.of_program proves the entire reduction to lists of pairs of four-bit labels from one physical trace. Its proof uses the existing four profiles and counts both ends of each product. The remaining obstruction contains no program, graph or matrix variables.
+MECHANISM   Use Admissible.shape, leaf_count, floor, local_bits and even_ends to replay the 627 integer inequalities and 31 binary parity certificates from attempt 567. SaturatedLeafCoverage.necessary gives an inexpensive leaf test that rejects 22,800 of 38,220 assignments in independent enumeration.
+EXPECTED    An unconditional proof that Admissible is empty discharges cost_ge_449_of_exclusion and gives a lower bound of 449.
+PROBE       Continue from the complete 570 candidate. First check one whole four-exception profile. Use the existing exact Python checker for differential tests and compare mask conventions at every step.
+KILL RULE   If an admissible endpoint list survives despite the certificates, save its four-bit labels and the precise failed hypothesis. Retire each verified profile as its Lean theorem is obtained.
+OWNER       attempt/570
+SNAPSHOT    snap_0196_adeae94f_479ce782
+MEASUREMENT attempts/attempt_0570_lb_incident_matching_physical_matching_parity/candidate/lean/Matmul4x4/Proofs/PhysicalEndpointCensus.lean
+STATUS      open (physical reduction and one explicit exception mask proved in Lean)
+
 BET LB-37   Can the exact endpoint exclusions in attempt 567 be replayed on every physical cost-448 program in Lean?
 BOTTLENECK  Exact arithmetic excludes every assignment in the four profiles of attempt 540. The scorer needs an unconditional Lean theorem connecting a valid physical trace to the checked counts.
 MECHANISM   At an occupied vertex of a selector with support 32, the diagonal of the inverse identity gives an odd number of selected product ends. Each edge has a common four-bit inverse label at its two ends. The certificate checks leaf and degree-two counts across all selectors.
@@ -16,7 +27,7 @@ KILL RULE   If one checker hypothesis fails on the actual physical row list, iso
 OWNER       attempt/567
 SNAPSHOT    snap_0196_adeae94f_479ce782
 MEASUREMENT attempts/attempt_0567_lb_component_catalogue_shared_exception_path_cover/work/argument.md
-STATUS      open (full finite certificate passes independent replay, end-to-end Lean proof pending)
+STATUS      superseded by LB-38 (attempt 570 proved the physical reduction)
 
 BET LB-36   Can the first reads after the forced multiplication exclude the remaining cost-448 profiles?
 BOTTLENECK  Attempt 540 joined the suffix matching obligation to the same physical product list and cut used by the read-budget proof. All four aggregate profiles still have feasible assignments.

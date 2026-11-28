@@ -96,7 +96,7 @@
     {
       "id": "saturated_endpoint_certificate",
       "title": "Certify the four endpoint-count contradictions in Lean",
-      "task": "Use attempt 567 work/replay.py, separators.json, parity.json and argument.md. Formalize a sound certificate checker for local leaf and degree-two incidences and their shared label counts. Start with one complete profile, then cover the remaining profiles and finite symmetry action. The exact replay checks 627 integer separators and 31 binary parity contradictions over 38,220 assignments. Combine with 540 physical_profiles and the 567 physical diagonal only once the hypotheses have been proved for actual programs."
+      "task": "Start from attempt 570's complete candidate. PhysicalEndpointCensus.of_program proves the physical reduction, and cost_ge_449_of_exclusion takes the remaining finite theorem. Use attempt 567 work/replay.py, separators.json and parity.json to prove there is no PhysicalEndpointCensus.Admissible list. Build a sound finite certificate checker with matching vertex and selector conventions. Begin with one complete profile. SaturatedLeafCoverage.exclude_mask supplies a fast preliminary exclusion. The external exact replay covered all 38,220 assignments."
     },
     {
       "id": "same_trace_join",
