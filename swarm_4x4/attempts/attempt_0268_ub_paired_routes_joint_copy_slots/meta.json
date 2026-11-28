@@ -1,0 +1,15 @@
+{
+  "attempt_id": 268,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Fix the incumbent arithmetic order and choose copy births, ends and consumer assignments for a bounded group of overlapping replicas with CP-SAT. Compare the fixed incumbent against the best concretely emitted full schedule in that model.",
+  "approach_id": "fork_sat",
+  "approach_title": "Bounded fork placement",
+  "pivot_reason": "Attempt 255 used fork_columns and ended REJECT_NO_GAIN. Switch to fork_sat, tried 2 times at ub_score 665 and 2 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T03:56:19Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T035619.413001Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
