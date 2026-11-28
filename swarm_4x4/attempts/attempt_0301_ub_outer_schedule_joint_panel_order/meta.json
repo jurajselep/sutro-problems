@@ -1,0 +1,16 @@
+{
+  "attempt_id": 301,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0301",
+  "approach_title": "Persistent-sum exchange for alternating input stages",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T05:22:36Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T052236.714144Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Two frequently restaged scalar inputs x and y may save read cost by sharing a persistent sum s=x+y and a current pure stage. At a switch, sub(s,current) yields the other input and can overwrite the current stage in one instruction. Sustained alternation must avoid enough copy traffic or live-tier pressure to pay for encoding. The construction changes the storage representation and inserts inverse operations while keeping the classical products and their reduction order. #251 enumerates ready orders of a fixed graph, #267 reassociates reductions, #279 interchanges contraction panels, and #290 moves intact producer-consumer regions. #138 mixes outputs and corrects them downstream, while #243 f"
+}
