@@ -398,3 +398,4 @@
 2026-11-28T10:43:12Z | attempt=0417 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=A pinned Lean source replay verifies [448,665] with axioms_ok=true. The new four-product cut excludes all 21 archived read chronologies in the integer model. Th
 2026-11-28T10:43:12Z | attempt=0420 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T10:43:12Z | attempt=0421 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T10:43:12Z | attempt=0422 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
