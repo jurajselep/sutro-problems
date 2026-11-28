@@ -1,0 +1,9 @@
+{
+  "attempt_id": 148,
+  "lane": "lb_minimizers",
+  "slug": "frequent_surplus_native",
+  "task": "Port the exact NearTierCovers frequency-surplus floor to cached Rust and independently compare all full CP-SAT row sets at score caps 445\u2013448.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:30:33Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
