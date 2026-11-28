@@ -525,3 +525,4 @@
 2026-11-28T15:54:38Z | attempt=0547 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:54:38Z | attempt=0546 | lane=ub_archive_splice | slug=tier_recolored_cuts | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:54:38Z | attempt=0548 | lane=ub_archive_paths | slug=shortest_tier_compatible_path | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T15:54:38Z | attempt=0549 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
