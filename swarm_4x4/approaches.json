@@ -8,7 +8,7 @@
     {
       "id": "quotient_rank",
       "title": "Rank of resident operands",
-      "task": "Use the rank of the common physical operand map on a near-full character support. Attempts 163, 165 and 167 give the image lemma, numerical exclusions and exact leaf functional. Connect a missing physical graph or source-list hypothesis, or record a counterexample."
+      "task": "Use the physical character budget in attempt 170 and the topology obstruction in 165. Bound the sum of branching contributed by a degree-four vertex across the 33-vertex characters: at full local tag rank at most one character selects all four occurrences. Connect the result to actual tagged operands or preserve a counterexample."
     },
     {
       "id": "disjoint_intervals",
@@ -47,12 +47,12 @@
     {
       "id": "weighted_characters",
       "title": "Weighted character count",
-      "task": "Test a weighted character rank inequality against the current frontier. Attempt 165 combines the rank demand of characters selecting two eligible leaf tags. Prove one finite certificate or find an aggregate assignment that survives the proposed weights, using the same shared operand map."
+      "task": "Use the exact 16 inverse-functional masks from attempt 167 and attempt 165's tagged degree weights to produce a checked finite inequality. For major sets with four characters look at the characters seeing exactly two eligible leaf tags. Check one necessary condition over all masks and preserve any counterexample."
     },
     {
       "id": "field_specialization",
       "title": "Extension-field specialization",
-      "task": "Factor the actual GF(16)-tagged product sum as X A_f X-transpose for all nonzero characters on the identical physical directions. Use the checked common inverse lemma in attempt 163 and the recorded prerequisites in attempt 165. If already available, lift one missing active-component inequality."
+      "task": "Use PhysicalCharacterBudget.program_near_budget from attempt 170 on the same program at every support of size 33. Sum the bounds for failing physical leaves. Attempt 165 gives the finite estimator and the remaining branch surplus to connect to actual endpoint degrees. If this sum is already proved, apply it to one remaining family."
     },
     {
       "id": "parity_support",

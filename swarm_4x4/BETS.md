@@ -11,7 +11,7 @@ BET LB-34   Can one common set of operands realize a cost-447 graph?
 BOTTLENECK  All 23 remaining count tuples at cost 447 fall into five families. The Rust graph-capacity test and its independent Python replay exclude all five. Lean now checks the physical adjacency factorization and the 33-vertex component bound. The largest remaining step is to sum failed leaves across all characters of one program and replay the five finite exclusions in Lean.
 MECHANISM   Combine attempt 163's shared-image identity with attempt 167's inverse character functional, a bound on leaves in one connected component, and a kernel replay of the finite count. Apply it to the same product list at both tiers.
 EXPECTED    Acceptance of all bridges and the final cost arithmetic would certify 448. The next projected frontier has 21 rows at cost 448.
-PROBE       Connect attempts 170 and 172 to the same selected edge occurrences, charge the branch surplus by physical degree and verify the five group eliminations. Preserve the 920-configuration positive control.
+PROBE       Apply the program-level budget from attempt 170 across all near characters. Bound the degree-four contribution when all local tags are independent, and verify the five group eliminations. Preserve the 920-configuration positive control.
 KILL RULE   Preserve any concrete program, tagged graph, or checked source that contradicts a necessary condition. A surviving count assignment at 448 keeps that row open.
 OWNER       attempt/165
 SNAPSHOT    snap_0146_adeae94f_3968f706
