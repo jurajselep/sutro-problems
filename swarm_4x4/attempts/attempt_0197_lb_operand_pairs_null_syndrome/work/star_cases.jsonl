@@ -1,0 +1,14 @@
+{"case": [38, 46, 0, 624, 0, 0, 16, 30, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 15, "one_kinds": 6, "two_kinds": 18, "elapsed_ms": 7}
+{"case": [40, 44, 2, 112, 0, 0, 12, 30, [4, 4]], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 15, "one_kinds": 3, "two_kinds": 15, "elapsed_ms": 5}
+{"case": [36, 51, 0, 430, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 84, "one_kinds": 10, "two_kinds": 189, "elapsed_ms": 12}
+{"case": [36, 51, 0, 486, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "OPTIMAL", "possible_tag_pairs": 87, "one_kinds": 9, "two_kinds": 192, "elapsed_ms": 12}
+{"case": [36, 51, 0, 486, 0, 0, 30, 21, []], "paired": true, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 9, "two_kinds": 192, "elapsed_ms": 40}
+{"case": [36, 51, 0, 754, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "OPTIMAL", "possible_tag_pairs": 87, "one_kinds": 9, "two_kinds": 192, "elapsed_ms": 7}
+{"case": [36, 51, 0, 754, 0, 0, 30, 21, []], "paired": true, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 9, "two_kinds": 192, "elapsed_ms": 132}
+{"case": [36, 51, 0, 1386, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 10, "two_kinds": 186, "elapsed_ms": 6}
+{"case": [36, 51, 0, 1506, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 10, "two_kinds": 198, "elapsed_ms": 9}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "OPTIMAL", "possible_tag_pairs": 96, "one_kinds": 9, "two_kinds": 210, "elapsed_ms": 12}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "paired": true, "checksum": false, "status": "UNKNOWN", "possible_tag_pairs": 96, "one_kinds": 9, "two_kinds": 210, "elapsed_ms": 8010}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "paired": true, "checksum": true, "status": "UNKNOWN", "possible_tag_pairs": 96, "one_kinds": 9, "two_kinds": 210, "elapsed_ms": 8006}
+{"case": [36, 51, 0, 2476, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 10, "two_kinds": 198, "elapsed_ms": 6}
+{"case": [36, 51, 0, 2668, 0, 0, 30, 21, []], "paired": false, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 87, "one_kinds": 11, "two_kinds": 195, "elapsed_ms": 6}

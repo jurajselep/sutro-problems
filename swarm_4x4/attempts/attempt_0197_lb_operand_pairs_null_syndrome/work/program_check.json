@@ -1,0 +1,10 @@
+{
+  "valid_integer_programs": 130,
+  "rejected_single_bit_mutations": 130,
+  "saturated_characters": 506,
+  "near_characters": 484,
+  "physical_star_parity_checks": 16192,
+  "actual_failed_selected_leaves": 393,
+  "near_caps_stricter_than_branch": 92,
+  "elapsed_ms": 146
+}

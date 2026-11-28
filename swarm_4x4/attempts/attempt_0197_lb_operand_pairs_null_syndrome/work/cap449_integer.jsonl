@@ -1,0 +1,2 @@
+{"case": [35, 53, 0, 1738, 0, 0, 36, 17, []], "paired": false, "checksum": false, "status": "OPTIMAL", "possible_tag_pairs": 96, "one_kinds": 9, "two_kinds": 210, "elapsed_ms": 13}
+{"case": [35, 53, 0, 1738, 0, 0, 36, 17, []], "paired": true, "checksum": false, "status": "INFEASIBLE", "possible_tag_pairs": 96, "one_kinds": 9, "two_kinds": 210, "elapsed_ms": 345}

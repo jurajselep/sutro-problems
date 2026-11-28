@@ -1,0 +1,10 @@
+{"h": 624, "infeasible": true, "coefficients": [-4, 4, -4, -2, -1, -1, 4, 4, -1, -3, 4, -4, 1, -3, -2, 4, -1], "target": -82, "min_allowed_star": 0}
+{"h": 112, "infeasible": true, "coefficients": [-4, 4, -4, -4, -4, -3, 1, -1, 4, 2, 4, -1, -2, -1, -4, 4, 4], "target": -84, "min_allowed_star": 0}
+{"h": 430, "infeasible": true, "coefficients": [-20, 22, -4, 22, 22, -17, 9, -17, 9, 9, -17, -17, 9, -4, -4, -4, -4], "target": -260, "min_allowed_star": 0}
+{"h": 486, "infeasible": false}
+{"h": 754, "infeasible": false}
+{"h": 1386, "infeasible": true, "coefficients": [-20, 22, 9, -17, -4, 9, 22, 22, -17, 9, -4, -4, -17, -4, -17, 9, -4], "target": -286, "min_allowed_star": 0}
+{"h": 1506, "infeasible": true, "coefficients": [-4, 20, -6, -6, 20, -6, 20, 20, -6, 7, 7, -19, -19, -19, -19, 7, 7], "target": -52, "min_allowed_star": 0}
+{"h": 1738, "infeasible": false}
+{"h": 2476, "infeasible": false}
+{"h": 2668, "infeasible": true, "coefficients": [-16, -6, -7, 11, 2, 2, 11, 11, 2, -7, 2, -16, 11, -7, 2, 2, -7], "target": -126, "min_allowed_star": 0}

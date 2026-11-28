@@ -1,0 +1,7 @@
+{
+  "initial": 205,
+  "excluded_by_old_two_failures": 204,
+  "additional_excluded_by_new_edge_bound": 0,
+  "remaining": 1,
+  "elapsed_ms": 992
+}
