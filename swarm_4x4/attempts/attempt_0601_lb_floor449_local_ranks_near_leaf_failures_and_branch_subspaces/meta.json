@@ -1,0 +1,9 @@
+{
+  "attempt_id": 601,
+  "lane": "lb_floor449_local_ranks",
+  "slug": "near_leaf_failures_and_branch_subspaces",
+  "task": "Refine the complete cap-449 census of attempt 590 by individual degree partitions and feasible linear subspaces at each vertex, and bound leaf failures on every near selector. Retain exact integer witnesses and check the new screen against attempt 197.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:09:54Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
