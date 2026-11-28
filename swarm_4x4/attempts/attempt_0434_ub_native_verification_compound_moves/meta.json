@@ -1,0 +1,9 @@
+{
+  "attempt_id": 434,
+  "lane": "ub_native_verification",
+  "slug": "compound_moves",
+  "task": "Search the frozen upper-bound witness with a fresh single-core compound-move trajectory.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T11:04:00Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
