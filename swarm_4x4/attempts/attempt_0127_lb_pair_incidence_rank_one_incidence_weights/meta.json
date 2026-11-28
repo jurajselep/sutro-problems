@@ -1,0 +1,9 @@
+{
+  "attempt_id": 127,
+  "lane": "lb_pair_incidence",
+  "slug": "rank_one_incidence_weights",
+  "task": "Prove the exact multiset, Boolean character, weight, support, and equality identities for the rank-one physical/virtual tags attached to degree-one/two vertices under saturated incidence.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:06:14Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
