@@ -1,0 +1,16 @@
+{
+  "attempt_id": 577,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0577",
+  "approach_title": "Resident-superset subtraction at an archive seam",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T16:21:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T162151.701185Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "Hypothesis: a shortest archived prefix can leave a positive partial sum S and a strict nonempty sub-sum T for the same output, while a suffix requires S minus T. One SUB can recover that subset and overwrite either consumed source, admitting a complete schedule of cost at most 664. The two overlapping operands are essential. Attempt 555 and the disjoint-cover splice in 431 join disjoint operand supports by addition. Attempt 564 permutes an existing ADD and a MUL. The four registered route methods change copy columns, forks, relays, or coalescence, preserving the arithmetic values. Interior tensor conjugation permutes products, and the earlier transpose and shear variants change multiplicatio"
+}
