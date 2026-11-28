@@ -1,0 +1,6 @@
+RESULT       Lean proves a support-count obstruction for the two surviving multiplication/direction counts under explicit structural hypotheses. The unconditional endpoint is 443.
+CHANGE       Proofs/StripeCount.lean counts positive entries and entries of weight one in a nonnegative 15 by 15 rank-one tag table whose rows and columns obey the rectangle identity and whose support sees every nonzero output pair.
+CHECKS       sixty_stripes proves that a table with support at most 60 consists of four complete rows or columns in the count argument, has support 60, and has a multiple of fifteen weight-one entries. exclude derives False from the respective physical count hypotheses for (35,50) and (36,48).
+DID NOT WORK The stripe count alone does not connect the table to each physical multiplication. At (36,48) the count of positive entries can reach 60, so the weight-one congruence is needed as well.
+RISKS       The rectangle identity, coverage, support cap and saturated singleton count still require a joint transfer from the actual computation. No conditional inequality has been added to the certified frontier.
+NEXT LEVER  Transfer rank-one tags and incidence weights from the other lanes, or bypass this classification by exploiting a degree-one physical operand.
