@@ -1,0 +1,15 @@
+{
+  "attempt_id": 660,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Attempt 641 obtained 753 on a genuine 63-product program. Its 24 shortlisted fixed schedules were optimized exactly within eight tiers. Select a different low-addition bilinear identity or a dataflow with shorter input lifetimes, and use a rigorous optimistic allocation estimate to prune before compiling.",
+  "approach_id": "mixed_bilinear_block",
+  "approach_title": "Bilinear block decomposition",
+  "pivot_reason": "Attempt 623 used open_ub_paired_routes_0623 and ended REJECT_NO_GAIN. Switch to mixed_bilinear_block, tried 0 times at ub_score 664 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
