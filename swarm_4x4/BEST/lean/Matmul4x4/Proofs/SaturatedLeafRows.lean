@@ -179,4 +179,136 @@ theorem leaf (D : Nat) (he : D + 2 * rows.length = 120) (hD : rows.length < D) :
   obtain ⟨k,_,hk1⟩ := hex
   exact ⟨k,split_single u v k rows hk1⟩
 
+/-- Number of distinct physical operand directions. -/
+def distinctCount := (keys (ends rows u v)).length
+
+/-- A physical cover attaining the distinct count. -/
+theorem distinct_cover : ∃ ks : List α, ks.length = distinctCount rows u v ∧
+    ∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks := by
+  refine ⟨keys (ends rows u v),rfl,?_⟩
+  intro r hr
+  constructor
+  · apply (keys_mem _ _).mpr; exact List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
+  · apply (keys_mem _ _).mpr; exact List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
+
+private theorem shared_weight (bag xs : List α) (hmem : ∀ t ∈ xs, t ∈ bag) :
+    xs.length + (xs.filter (fun t => decide (2 ≤ bag.count t))).length ≤
+      sumList (fun t => bag.count t) xs := by
+  induction xs with
+  | nil => simp
+  | cons t xs ih =>
+    have ht := ih (fun t hm => hmem t (List.Mem.tail _ hm))
+    have hp : 0 < bag.count t := List.count_pos_iff.mpr (hmem t (List.Mem.head _))
+    by_cases hh : 2 ≤ bag.count t <;> simp [hh] <;> omega
+
+include hfull in
+private theorem active_leaf_of_few (e : Fin 16) (he : 0 < e.val)
+    (hsmall' : ((keys (ends rows u v)).filter (fun k => decide (2 ≤ (ends rows u v).count k))).length < 32) :
+    ∃ k r pre post, χ e (tag r) = true ∧ rows = pre ++ r :: post ∧
+      ((u r = k ∧ v r ≠ k) ∨ (v r = k ∧ u r ≠ k)) ∧
+      ∀ s ∈ pre ++ post, u s ≠ k ∧ v s ≠ k := by
+  let bag := ends rows u v
+  let all := keys bag
+  let shared := all.filter (fun k => decide (2 ≤ bag.count k))
+  change shared.length < 32 at hsmall'
+  have lack : ∃ s ∈ rows, χ e (tag s) = true ∧ (u s ∉ shared ∨ v s ∉ shared) := by
+    apply Classical.byContradiction
+    intro hn
+    have hbig := hfull e he shared (by
+      intro s hm hb
+      constructor
+      · exact Classical.byContradiction (fun h => hn ⟨s,hm,hb,Or.inl h⟩)
+      · exact Classical.byContradiction (fun h => hn ⟨s,hm,hb,Or.inr h⟩))
+    omega
+  obtain ⟨s,hs,hbit,unshared⟩ := lack
+  have one (k : α) (hm : k ∈ bag) (hn : k ∉ shared) : bag.count k = 1 := by
+    have hp : 0 < bag.count k := List.count_pos_iff.mpr hm
+    have hlow : ¬2 ≤ bag.count k := fun hc =>
+      hn (List.mem_filter.mpr ⟨(keys_mem _ _).mpr hm, decide_eq_true hc⟩)
+    omega
+  have hex : ∃ k, (u s = k ∨ v s = k) ∧ bag.count k = 1 := by
+    rcases unshared with hu|hv
+    · exact ⟨u s, Or.inl rfl, one _ (List.mem_append_left _ (List.mem_map.mpr ⟨s,hs,rfl⟩)) hu⟩
+    · exact ⟨v s, Or.inr rfl, one _ (List.mem_append_right _ (List.mem_map.mpr ⟨s,hs,rfl⟩)) hv⟩
+  obtain ⟨k,hskey,hk⟩ := hex
+  obtain ⟨r,pre,post,hrows,hor,hother⟩ := split_single u v k rows hk
+  have hsame : s = r := by
+    rw [hrows] at hs
+    have exclude (h : s ∈ pre ++ post) : False := hskey.elim (hother s h).1 (hother s h).2
+    rcases List.mem_append.mp hs with h|h
+    · exact (exclude (List.mem_append_left _ h)).elim
+    · rcases List.mem_cons.mp h with h|h
+      · exact h
+      · exact (exclude (List.mem_append_right _ h)).elim
+  exact ⟨k,r,pre,post,hsame ▸ hbit,hrows,hor,hother⟩
+
+include hfull in
+theorem active_leaf (e : Fin 16) (he : 0 < e.val)
+    (hsmall : 2*rows.length < 32 + distinctCount rows u v) :
+    ∃ k r pre post, χ e (tag r) = true ∧ rows = pre ++ r :: post ∧
+      ((u r = k ∧ v r ≠ k) ∨ (v r = k ∧ u r ≠ k)) ∧
+      ∀ s ∈ pre ++ post, u s ≠ k ∧ v s ≠ k := by
+  apply active_leaf_of_few χ rows u v tag hfull e he
+  let bag := ends rows u v
+  let all := keys bag
+  have hbound := weight_le all bag (keys_nodup bag)
+  have hw := shared_weight bag all (fun t ht => (keys_mem _ _).mp ht)
+  have hsize : bag.length = 2*rows.length := by simp [bag, ends]; omega
+  have hD : all.length = distinctCount rows u v := rfl
+  change (all.filter (fun k => decide (2 ≤ bag.count k))).length < 32
+  omega
+
+private theorem frequent_shared_weight (bag xs freq : List α) (nd : freq.Nodup)
+    (hmem : ∀ t ∈ xs, t ∈ bag) (hf : ∀ k ∈ freq, k ∈ xs ∧ 4 ≤ bag.count k) :
+    xs.length + (xs.filter (fun t => decide (2 ≤ bag.count t))).length + 2*freq.length ≤
+      sumList (fun t => bag.count t) xs := by
+  induction xs generalizing freq with
+  | nil =>
+    cases freq with
+    | nil => simp
+    | cons k ks => exact (List.not_mem_nil (hf k (List.Mem.head _)).1).elim
+  | cons k xs ih =>
+    have ht := ih (freq.erase k) (nd.erase k) (fun t hm => hmem t (List.Mem.tail _ hm)) (by
+      intro j hj
+      obtain ⟨hne,hm⟩ := nd.mem_erase_iff.mp hj
+      have hh := hf j hm
+      exact ⟨(List.mem_cons.mp hh.1).resolve_left hne, hh.2⟩)
+    have hp : 0 < bag.count k := List.count_pos_iff.mpr (hmem k (List.Mem.head _))
+    by_cases hm : k ∈ freq
+    · have hd := (hf k hm).2
+      have h2 : 2 ≤ bag.count k := by omega
+      have hl := List.length_erase_of_mem hm
+      simp [h2]; omega
+    · rw [List.erase_of_not_mem hm] at ht
+      by_cases h : 2 ≤ bag.count k <;> simp [h] <;> omega
+
+private theorem row_degree_le (k : α) (rs : List ρ) :
+    (rs.filter (fun r => decide (u r = k ∨ v r = k))).length ≤ (ends rs u v).count k := by
+  induction rs with
+  | nil => simp [ends]
+  | cons r rs ih =>
+    rw [count_head]; by_cases hu : u r = k <;> by_cases hv : v r = k <;>
+      simp [hu,hv,b2n] at ih ⊢ <;> omega
+
+include hfull in
+theorem active_leaf_frequent (e : Fin 16) (he : 0 < e.val)
+    (freq : List α) (nd : freq.Nodup)
+    (hf : ∀ k ∈ freq, 4 ≤ (rows.filter (fun r => decide (u r = k ∨ v r = k))).length)
+    (hsmall : 2*rows.length < 32 + distinctCount rows u v + 2*freq.length) :
+    ∃ k r pre post, χ e (tag r) = true ∧ rows = pre ++ r :: post ∧
+      ((u r = k ∧ v r ≠ k) ∨ (v r = k ∧ u r ≠ k)) ∧
+      ∀ s ∈ pre ++ post, u s ≠ k ∧ v s ≠ k := by
+  apply active_leaf_of_few χ rows u v tag hfull e he
+  let bag := ends rows u v
+  let all := keys bag
+  have hbound := weight_le all bag (keys_nodup bag)
+  have hw := frequent_shared_weight bag all freq nd (fun t ht => (keys_mem _ _).mp ht) (by
+    intro k hm
+    have hd : 4 ≤ bag.count k := Nat.le_trans (hf k hm) (row_degree_le u v k rows)
+    exact ⟨(keys_mem k bag).mpr (List.count_pos_iff.mp (by omega)),hd⟩)
+  have hsize : bag.length = 2*rows.length := by simp [bag, ends]; omega
+  have hD : all.length = distinctCount rows u v := rfl
+  change (all.filter (fun k => decide (2 ≤ bag.count k))).length < 32
+  omega
+
 end Matmul4x4.Proofs.SaturatedLeafRows

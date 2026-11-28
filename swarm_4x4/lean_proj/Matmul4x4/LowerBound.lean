@@ -1,5 +1,5 @@
-import Matmul4x4.Proofs.StrictCounts
-import Matmul4x4.Proofs.StrictTierCovers
+import Matmul4x4.Proofs.SurplusCounts
+import Matmul4x4.Proofs.NearTierCovers
 import Matmul4x4.Proofs.RankLossResult
 import Matmul4x4.Proofs.TwoFinalCuts
 import Matmul4x4.Proofs.QuadraticReserve
@@ -24,7 +24,7 @@ open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
 /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
-def bestLBScore : Nat := 445
+def bestLBScore : Nat := 447
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -88,15 +88,7 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     UntouchedRank.missed_directions_exact p hlen_in hpos_in hnd_in hrun hcol
   let prod := (collectEssMulWedgesExact initMem p.ops p.outputs).length
   have hsub := (ExactProducts.sublist p.ops initMem p.outputs).length_le
-  obtain ⟨pairCover, hpairCover, hpairCost⟩ := CopyCharge.paired_cover 4 (by decide) p hrun
-  have hpairInc := FreshForms.frequent_operand_cover _ pairCover frequent
-    (ExactProducts.spans_outputs p hrun hcol) hpairCover hnd hfreq
   have hreserve := joint_quadratic_reads_reserved p hrun hcol
-  have hapaired : 528 + 5 * frequent.length ≤
-      4 * (traceNonMulQZero 1 initMem p.ops + traceMulQZero 4 initMem p.ops +
-        traceCount isQNonZero 1 initMem p.ops) + 6 * prod := by
-    dsimp only [prod, initMem] at hpairCost hpairInc hreserve ⊢
-    omega
   have hspill := ResidentCut.exit_or_spill p hrun hcol
   have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
   -- The nine-cell tier has at least 23 − c nonmultiplication reads and
@@ -119,65 +111,52 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     unfold opsReadsAbove
     dsimp only [prod, initMem, cancels] at *
     omega
-  obtain ⟨full, cheap, hfull, hcheapCover, hboth⟩ := CheapScan.combined_cover 4 p hrun
-  have hspan := ExactProducts.spans_outputs p hrun hcol
-  have hfullInc := FreshForms.frequent_operand_cover _ full frequent hspan hfull hnd hfreq
-  have hcheapInc := FreshForms.frequent_operand_cover _ cheap frequent hspan hcheapCover hnd hfreq
-  have hdual : 960 + 10 * frequent.length ≤
-      4 * (traceNonMulQZero 0 initMem p.ops + traceMulQZero 4 initMem p.ops + 36) +
-        16 * prod + 8 * cancels := by
-    dsimp only [prod, initMem, cancels] at hboth hfullInc hcheapInc ⊢
-    omega
-  obtain ⟨cover9, hcover9, hcost9⟩ := CopyCharge.paired_cover 9 (by decide) p hrun
-  have hinc9 := FreshForms.frequent_operand_cover _ cover9 frequent hspan hcover9 hnd hfreq
-  have hpaired9 : 568 + frequent.length ≤
-      4 * (r₉ + traceNonMulQZero 1 initMem p.ops + cancels) + 8 * prod := by
-    dsimp only [prod, initMem, cancels, r₉] at hcost9 hinc9 hbudget9 ⊢
-    omega
   have htwo (hq : traceCount isQNonZero 4 initMem p.ops ≤ 2) :
       TwoFinalCuts.loss (traceCount isQNonZero 4 initMem p.ops) ≤
         traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops := by
     have h := TwoFinalCuts.small_quadratic_budget p hlen_in hnd_in hrun hcol hq
     exact hqz_sp4 ▸ h
 
-  by_cases reached : 445 ≤ p.cost
+  by_cases reached : 447 ≤ p.cost
   · exact reached
   have hcap : opsReadsAbove 0 p +
       (traceNonMulQZero 1 initMem p.ops + prod + traceCount isQNonZero 1 initMem p.ops) +
       (traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops +
-       traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 383 := by
+       traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 385 := by
     dsimp only [prod, initMem, r₉] at *
     unfold opsReadsAbove at hcw9 hcw16 hspill25 htier ⊢
     omega
-  let H := StrictTierCovers.incidence frequent.length prod
+  let H := NearTierCovers.incidence frequent.length prod
   let G := (frequent.length + 3) / 4
   have hI : frequent.length + G + 120 ≤ H := by
-    dsimp only [H, G, StrictTierCovers.incidence]
+    dsimp only [H, G, NearTierCovers.incidence, StrictTierCovers.incidence]
     omega
   have hP : 40 ≤ prod ∨ 121 ≤ H := by
     by_cases hx : prod < 40
-    · exact Or.inr (by simp only [H, StrictTierCovers.incidence, ite_eq_left hx]; exact Nat.le_max_right _ _)
+    · apply Or.inr
+      change 121 ≤ NearTierCovers.incidence frequent.length prod
+      unfold NearTierCovers.incidence StrictTierCovers.incidence
+      rw [if_pos hx]
+      exact Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
     · exact Or.inl (by omega)
   obtain ⟨hcombined4, hpaired4, hhall4⟩ :=
-    StrictTierCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq
+    NearTierCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq
   obtain ⟨hcombined9, hpairS9, hhallS9⟩ :=
-    StrictTierCovers.at_tier 9 (by decide) p hlen_in hrun hcol frequent hnd hfreq
-  have hcreate4 := (StrictTierCovers.creation_reserve 4 p hlen_in hrun hcol frequent hnd hfreq).2.2
-  have hcreate9 := (StrictTierCovers.creation_reserve 9 p hlen_in hrun hcol frequent hnd hfreq).2.2
+    NearTierCovers.at_tier 9 (by decide) p hlen_in hrun hcol frequent hnd hfreq
+  have hcreate4 := (NearTierCovers.creation_reserve 4 p hlen_in hrun hcol frequent hnd hfreq).2.2
+  have hcreate9 := (NearTierCovers.creation_reserve 9 p hlen_in hrun hcol frequent hnd hfreq).2.2
   apply False.elim
-  apply StrictCounts.counts frequent.length (traceNonMulQZero 0 initMem p.ops)
+  apply SurplusCounts.counts frequent.length (traceNonMulQZero 0 initMem p.ops)
     (traceNonMulQZero 1 initMem p.ops) (traceNonMulQZero 4 initMem p.ops)
     (traceMulQZero 4 initMem p.ops) (traceCount isQNonZero 4 initMem p.ops) (opsReadsAbove 0 p)
     prod (traceCount isQNonZero 1 initMem p.ops) (exitReadsAbove 4 p) r₉ cancels H G
   · exact htouched 1
   · exact htouched 4
-  · omega
   · exact hexit4
   · dsimp only [initMem] at *; omega
+  · exact hcw9
   · omega
   · dsimp only [prod, cancels, initMem] at hreserve ⊢; omega
-  · omega
-  · omega
   · omega
   · dsimp only [G]; omega
   · exact hI
@@ -197,5 +176,14 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     rcases hcreate9 with h | h
     · exact Or.inl (by omega)
     · exact Or.inr (by omega)
+
+  · by_cases vis : 4*prod < 152+3*frequent.length+(frequent.length+3)/4
+    · apply Or.inr
+      have hl : 122+frequent.length+frequent.length/4 ≤ H := by
+        unfold H NearTierCovers.incidence
+        rw [if_pos vis]
+        exact Nat.le_max_right _ _
+      omega
+    · exact Or.inl (by dsimp only [G]; omega)
 
 end Matmul4x4.LowerBound

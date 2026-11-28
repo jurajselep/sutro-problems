@@ -221,4 +221,150 @@ theorem incidence_frequent {α ρ : Type} [DecidableEq α] (χ : Fin 16 → Fin 
   have hocc : occ.length = rows.length + rows.length := by simp [occ]
   omega
 
+/-- An untouched direction occurs in at least four positions. Its appearances
+    occupy at most the fifteen nonzero characters, supplying five additional counts. -/
+theorem activeKeys_frequent_bound {α ρ : Type} [DecidableEq α] (χ : Fin 16 → Fin 16 → Bool)
+    (h1 : ∀ a, sumList (fun f => b2n (χ f a)) (finList 16) ≤ 8)
+    (h2 : ∀ a b, sumList (fun f => b2n (χ f a || χ f b)) (finList 16) ≤ 12)
+    (h0 : ∀ a, χ 0 a = false)
+    (rows : List ρ) (u v : ρ → α) (tag : ρ → Fin 16) (ks : List α)
+    (hk : ∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks)
+    (frequent : List α) (hnd : frequent.Nodup)
+    (hfreq : ∀ k ∈ frequent, 4 ≤ (rows.filter (fun r => decide (u r = k ∨ v r = k))).length) :
+    sumList (fun f => (activeKeys χ f ks (rows.map (fun r => (u r, tag r)) ++
+      rows.map (fun r => (v r, tag r)))).length) (finList 16) +
+      5 * frequent.length ≤ 4 * ks.length + 8 * rows.length := by
+  let occ := rows.map (fun r => (u r, tag r)) ++ rows.map (fun r => (v r, tag r))
+  have hu := active_frequent χ h1 h2 h0 ks occ frequent hnd (by
+    intro k hkm
+    have hd := hfreq k hkm
+    obtain ⟨r, hr⟩ := List.exists_mem_of_length_pos (Nat.lt_of_lt_of_le (by decide : 0 < 4) hd)
+    obtain ⟨hr, he⟩ := List.mem_filter.mp hr
+    constructor
+    · rcases of_decide_eq_true he with h | h
+      · exact h ▸ (hk r hr).1
+      · exact h ▸ (hk r hr).2
+    · simpa [tags, occ, List.filter_append, List.filter_map, Function.comp_def] using
+        Nat.le_trans hd (row_count_le rows u v k))
+  have ho : occ.length = rows.length + rows.length := by simp [occ]
+  change sumList (fun f => (activeKeys χ f ks occ).length) (finList 16) + 5*frequent.length ≤ _
+  omega
+
+private theorem eq_of_equal_sum {β : Type} (xs : List β) (p q : β → Nat)
+    (h : ∀ t ∈ xs, p t ≤ q t) (he : sumList p xs = sumList q xs) :
+    ∀ t ∈ xs, p t = q t := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    have hh := h x (List.Mem.head _)
+    have ht (t) (h' : t ∈ xs) := h t (List.Mem.tail _ h')
+    have hs := sumList_le p q xs ht
+    simp only [sumList_cons] at he
+    intro t hm
+    rcases List.mem_cons.mp hm with hh'|h'
+    · subst t; omega
+    · exact ih ht (by omega) t h'
+
+def halfSum (χ : Fin 16 → Fin 16 → Bool) (b : Fin 16) (p : Fin 16 → Nat) : Nat :=
+  sumList (fun f => if χ f b then p f else 0) (finList 16)
+
+private theorem half_add (χ : Fin 16 → Fin 16 → Bool) (b : Fin 16) (p q : Fin 16 → Nat) :
+    halfSum χ b (fun f => p f + q f) = halfSum χ b p + halfSum χ b q := by
+  unfold halfSum
+  have h : (fun f => if χ f b then p f + q f else 0) =
+      (fun f => (if χ f b then p f else 0) + (if χ f b then q f else 0)) := by
+    funext f; cases χ f b <;> rfl
+  rw [h,sumList_add]
+
+private theorem frequent_half_even {α : Type} [DecidableEq α] (χ : Fin 16 → Fin 16 → Bool)
+    (h1 : ∀ a, sumList (fun f => b2n (χ f a)) (finList 16) ≤ 8)
+    (h2 : ∀ a b, sumList (fun f => b2n (χ f a || χ f b)) (finList 16) ≤ 12)
+    (h0 : ∀ a, χ 0 a = false)
+    (short : ∀ ts : List (Fin 16), ts.length ≤ 2 → ∀ b,
+      halfSum χ b (fun f => b2n (ts.any (χ f))) % 2 = 0)
+    (dense : ∀ b, halfSum χ b (fun f => if f = 0 then 0 else 1) % 2 = 0)
+    (ks : List α) (xs : List (α × Fin 16)) (freq : List α) (hnd : freq.Nodup)
+    (hf : ∀ k ∈ freq, k ∈ ks ∧ 4 ≤ (tags k xs).length)
+    (tight : sumList (fun f => (activeKeys χ f ks xs).length) (finList 16) + 5*freq.length =
+      4*ks.length + 4*xs.length) (b : Fin 16) :
+    halfSum χ b (fun f => (activeKeys χ f ks xs).length) % 2 = 0 := by
+  induction ks generalizing freq xs with
+  | nil => simp [activeKeys,halfSum,sumList_const]
+  | cons k ks ih =>
+    let ts := tags k xs
+    have hs (j) (hj : j ∈ freq.erase k) : j ∈ ks ∧ 4 ≤ (tags j (rest k xs)).length := by
+      obtain ⟨hne, hmem⟩ := hnd.mem_erase_iff.mp hj
+      obtain ⟨hh, hd⟩ := hf j hmem
+      exact ⟨(List.mem_cons.mp hh).resolve_left hne, (tags_rest hne xs) ▸ hd⟩
+    have ht := active_frequent χ h1 h2 h0 ks (rest k xs) (freq.erase k) (hnd.erase k) hs
+    have hp := split_len k xs
+    have he (f : Fin 16) : (activeKeys χ f (k::ks) xs).length =
+        b2n (ts.any (χ f)) + (activeKeys χ f ks (rest k xs)).length := by
+      dsimp only [ts]
+      cases h : (tags k xs).any (χ f) <;> simp [h, activeKeys, b2n, Nat.add_comm]
+    simp only [he,sumList_add,List.length_cons] at tight
+    have hcap := tags_le_fifteen χ h0 ts
+    have hbound := tags_bound χ h1 h2 ts
+    change ts.length + _ = _ at hp
+    have split_data :
+        halfSum χ b (fun f => b2n (ts.any (χ f))) % 2 = 0 ∧
+        sumList (fun f => (activeKeys χ f ks (rest k xs)).length) (finList 16) +
+           5*(freq.erase k).length = 4*ks.length + 4*(rest k xs).length := by
+      by_cases hm : k ∈ freq
+      · have hd : 4 ≤ ts.length := (hf k hm).2
+        have hl := List.length_erase_of_mem hm
+        constructor
+        · have ht15 : sumList (fun f => b2n (ts.any (χ f))) (finList 16) = 15 := by omega
+          have hz : ts.any (χ 0) = false := List.any_eq_false.mpr (fun a _ => by simp [h0])
+          let nonzero (f : Fin 16) := if f = 0 then 0 else 1
+          have hle (f : Fin 16) : b2n (ts.any (χ f)) ≤ nonzero f := by
+            by_cases h : f = 0
+            · simp [h,nonzero,hz]
+            · simp [nonzero,h,b2n]; split <;> omega
+          have hn : sumList nonzero (finList 16) = 15 := by decide
+          have ht' (f : Fin 16) := eq_of_equal_sum (finList 16) (fun f => b2n (ts.any (χ f)))
+            nonzero (fun g _ => hle g) (by omega) f (mem_finList _)
+          rw [funext ht']
+          exact dense b
+        · omega
+      · have hl := List.erase_of_not_mem hm
+        rw [hl] at ht ⊢
+        exact ⟨short ts (by omega) b, by omega⟩
+    simp only [he,half_add]
+    have hh := ih (rest k xs) (freq.erase k) (hnd.erase k) hs split_data.2
+    have := split_data.1
+    omega
+
+theorem activeKeys_frequent_even {α ρ : Type} [DecidableEq α] (χ : Fin 16 → Fin 16 → Bool)
+    (h1 : ∀ a, sumList (fun f => b2n (χ f a)) (finList 16) ≤ 8)
+    (h2 : ∀ a b, sumList (fun f => b2n (χ f a || χ f b)) (finList 16) ≤ 12)
+    (h0 : ∀ a, χ 0 a = false)
+    (rows : List ρ) (u v : ρ → α) (tag : ρ → Fin 16) (ks : List α)
+    (hk : ∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks)
+    (frequent : List α) (hnd : frequent.Nodup)
+    (hfreq : ∀ k ∈ frequent, 4 ≤ (rows.filter (fun r => decide (u r = k ∨ v r = k))).length)
+     (short : ∀ ts : List (Fin 16), ts.length ≤ 2 → ∀ b,
+      halfSum χ b (fun f => b2n (ts.any (χ f))) % 2 = 0)
+    (dense : ∀ b, halfSum χ b (fun f => if f = 0 then 0 else 1) % 2 = 0)
+    (tight : sumList (fun f => (activeKeys χ f ks (rows.map (fun r => (u r, tag r)) ++
+      rows.map (fun r => (v r, tag r)))).length) (finList 16) +
+      5 * frequent.length = 4 * ks.length + 8 * rows.length) (b : Fin 16) :
+    halfSum χ b (fun f => (activeKeys χ f ks (rows.map (fun r => (u r, tag r)) ++
+      rows.map (fun r => (v r, tag r)))).length) % 2 = 0 := by
+  let occ := rows.map (fun r => (u r, tag r)) ++ rows.map (fun r => (v r, tag r))
+  apply frequent_half_even χ h1 h2 h0 short dense ks occ frequent hnd (by
+    intro k hkm
+    have hd := hfreq k hkm
+    obtain ⟨r, hr⟩ := List.exists_mem_of_length_pos (Nat.lt_of_lt_of_le (by decide : 0 < 4) hd)
+    obtain ⟨hr, he⟩ := List.mem_filter.mp hr
+    constructor
+    · rcases of_decide_eq_true he with h | h
+      · exact h ▸ (hk r hr).1
+      · exact h ▸ (hk r hr).2
+    · simpa [tags, occ, List.filter_append, List.filter_map, Function.comp_def] using
+        Nat.le_trans hd (row_count_le rows u v k))
+  have ho : occ.length = rows.length + rows.length := by simp [occ]
+  change sumList (fun f => (activeKeys χ f ks occ).length) (finList 16) + 5*frequent.length = _ at tight
+  omega
+
 end Matmul4x4.Proofs.CharacterCount

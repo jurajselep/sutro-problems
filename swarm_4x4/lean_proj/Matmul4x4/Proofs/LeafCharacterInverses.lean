@@ -62,6 +62,8 @@ private def rowWord (f : Fin 16) (i : Fin 32) : Nat := (formRows[f.val]?.getD #[
 private def invCol (f : Fin 16) (j : Fin 32) : Nat := (inverseCols[f.val]?.getD #[])[j.val]?.getD 0
 
 def form (f : Fin 16) : QuadForm := fun i j => (rowWord f i).testBit j.val
+def inverseColumn (f : Fin 16) (j : Fin 32) : Nat := invCol f j
+
 def invForm (f : Fin 16) : QuadForm := fun i j => (invCol f j).testBit i.val
 
 private def triple (t : Fin 16) (k : Nat) : Fin 16 :=
