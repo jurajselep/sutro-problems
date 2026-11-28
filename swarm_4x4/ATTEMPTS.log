@@ -581,3 +581,4 @@
 2026-11-28T17:49:35Z | attempt=0597 | lane=lb_minimizers | slug=extremal_counts | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
 2026-11-28T17:52:39Z | attempt=0595 | lane=lb_pair_incidence | slug=shared_pair_masks | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
 2026-11-28T17:59:30Z | attempt=0601 | lane=lb_floor449_local_ranks | slug=near_leaf_failures_and_branch_subspaces | ctrl=449 | cand=449 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Of 11,744 degree and selector configurations across the twelve cost-449 arithmetic families, 818 survive the local inverse-parity and near-failure relaxation. T
+2026-11-28T17:59:30Z | attempt=0603 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
