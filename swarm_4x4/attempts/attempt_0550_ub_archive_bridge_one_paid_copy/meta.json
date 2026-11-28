@@ -1,0 +1,9 @@
+{
+  "attempt_id": 550,
+  "lane": "ub_archive_bridge",
+  "slug": "one_paid_copy",
+  "task": "Test whether an extra physical COPY between two archived seam states enables cost below 665. Use exact archive graph prefix/suffix distances, account for the source read, and verify a reconstructed IR for every improvement.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:38:13Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
