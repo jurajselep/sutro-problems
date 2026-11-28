@@ -1,0 +1,14 @@
+[Unit]
+Description=Continue the Sutro native search while the eight research reports are being checked
+ConditionPathExists=%h/.local/state/sutro-4x4/campaign.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/sutro-problems
+Environment="SUTRO_CAMPAIGN_STATE=%h/.local/state/sutro-4x4/campaign.json"
+Environment="PATH=%h/.local/bin:%h/.cargo/bin:%h/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/usr/bin/python3 -u %h/Projects/sutro-problems/swarm_4x4/native_campaign_probe.py --seconds 300 --during-verification
+Nice=10
+CPUQuota=100%
+MemoryMax=1G
+TimeoutStartSec=infinity

@@ -86,7 +86,29 @@ def search(folder, stop, seed, mode):
             f"Only this trajectory and mode were tested. Candidate score after selection is {min(best, baseline)}.")
 
 
-def run(seconds):
+def verification_backlog(state, folders, ledger):
+    """Start native work when this wave's eight workers have handed off their reports."""
+    first = state.get("active_first_id")
+    if state.get("status") != "running" or state.get("active_kind") != "team" or first is None:
+        return False
+    decided = {int(aid) for aid in re.findall(r"\battempt=(\d+)\b", ledger)}
+    handed_off = []
+    for folder in folders:
+        if int(folder.name.split("_")[1]) < first:
+            continue
+        try:
+            meta = json.loads((folder / "meta.json").read_text())
+        except (FileNotFoundError, json.JSONDecodeError):
+            continue
+        if meta.get("campaign_id") == state["id"] and meta.get("team_run"):
+            aid = meta["attempt_id"]
+            if aid not in decided and not (folder / "REPORT.md").is_file():
+                return False
+            handed_off.append(aid)
+    return len(handed_off) == 8 and any(aid not in decided for aid in handed_off)
+
+
+def run(seconds, during_verification=False):
     campaign = harness.campaign_state()
     if not campaign:
         raise ValueError("Set SUTRO_CAMPAIGN_STATE to the current campaign state file")
@@ -94,8 +116,29 @@ def run(seconds):
     stop = min(start + seconds, campaign["deadline_epoch"])
     if stop - start <= 0.25:
         return 0
-    args = argparse.Namespace(lane="ub_native_fallback", slug="compound_moves", task=TASK, campaign=campaign)
-    folder = harness.allocate_attempt(args)
+    worker = "Native verification-window search" if during_verification else WORKER
+    lane = "ub_native_verification" if during_verification else "ub_native_fallback"
+    folder = None
+    if during_verification:
+        ledger = harness.ATTEMPTS_LOG.read_text()
+        last = json.loads(harness.SNAPSHOTS_LOG.read_text().splitlines()[-1])
+        if last["lb_score"] >= last["ub_score"]:
+            return 0
+        # Recover this auxiliary service's unfinished proposal before opening another.
+        for prior in sorted(harness.ATTEMPTS_DIR.glob("attempt_*_ub_native_verification_*"), reverse=True):
+            meta = json.loads((prior / "meta.json").read_text())
+            if f" | attempt={meta['attempt_id']:04d} |" not in ledger:
+                if (prior / "REPORT.md").is_file():
+                    harness.cmd_evaluate(argparse.Namespace(attempt_dir=prior))
+                    return 0
+                if meta.get("campaign_id") == campaign["id"]:
+                    folder = prior
+                    break
+        if not verification_backlog(campaign, harness.ATTEMPTS_DIR.glob("attempt_*"), ledger):
+            return 0
+    if folder is None:
+        args = argparse.Namespace(lane=lane, slug="compound_moves", task=TASK, campaign=campaign)
+        folder = harness.allocate_attempt(args)
     aid = json.loads((folder / "meta.json").read_text())["attempt_id"]
     salt = int.from_bytes(hashlib.sha256(campaign["id"].encode()).digest()[:4], "big")
     seed = (salt << 32) + aid
@@ -103,7 +146,7 @@ def run(seconds):
     allowed = os.sched_getaffinity(0)
     cpu = min(allowed)
     action = f"Single-core native compound schedule search on CPU {cpu}, seed {seed}, mode {mode}."
-    harness.set_activity(folder, "WORKING", action, [WORKER])
+    harness.set_activity(folder, "WORKING", action, [worker])
     code = 0
     try:
         os.sched_setaffinity(0, {cpu})
@@ -121,7 +164,7 @@ def run(seconds):
     for path in (folder / "work/REPORT.md", folder / "REPORT.md"):
         path.write_text(report)
     print(f"{folder.name} | {result} {checks}", flush=True)
-    harness.set_activity(folder, "EVALUATING", "Native work ended. Waiting for the independent evaluator.", [WORKER])
+    harness.set_activity(folder, "EVALUATING", "Native work ended. Waiting for the independent evaluator.", [worker])
     harness.cmd_evaluate(argparse.Namespace(attempt_dir=folder))
     # Harness rejections for a tied score are completed experiments. Surface a
     # verification error to the supervisor so it can apply operational backoff.
@@ -136,7 +179,9 @@ def run(seconds):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=int, required=True)
+    parser.add_argument("--during-verification", action="store_true",
+                        help="Use one spare core while the eight research reports are being checked.")
     args = parser.parse_args()
     if not 1 <= args.seconds <= 600:
         parser.error("--seconds must be between 1 and 600")
-    sys.exit(run(args.seconds))
+    sys.exit(run(args.seconds, during_verification=args.during_verification))

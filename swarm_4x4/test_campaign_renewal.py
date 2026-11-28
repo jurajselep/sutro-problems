@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import campaign
+from native_campaign_probe import verification_backlog
 
 
 class RenewalTest(unittest.TestCase):
@@ -95,6 +96,24 @@ class RenewalTest(unittest.TestCase):
         campaign.renew()
         self.assertEqual(self.starts, [])
         self.assertEqual(self.manifest()["status"], "optimal")
+
+    def test_native_search_uses_the_verification_interval(self):
+        state = dict(id="active", active_kind="team", active_first_id=10, status="running")
+        folders = []
+        for aid in range(10, 18):
+            folder = self.root / f"attempt_{aid:04d}_lane_method"
+            folder.mkdir()
+            (folder / "meta.json").write_text(json.dumps(dict(attempt_id=aid, team_run="wave", campaign_id="active")))
+            (folder / "REPORT.md").touch()
+            folders.append(folder)
+        pending = " | attempt=0010 | decision=REJECT_NO_GAIN |"
+        self.assertTrue(verification_backlog(state, folders, pending))
+        self.assertFalse(verification_backlog(dict(state, status="draining"), folders, pending))
+        self.assertFalse(verification_backlog(state, folders[:-1], pending))
+        (folders[-1] / "REPORT.md").unlink()
+        self.assertFalse(verification_backlog(state, folders, pending))
+        all_decided = "\n".join(f" | attempt={n:04d} | decision=REJECT_UNCHANGED |" for n in range(10,18))
+        self.assertFalse(verification_backlog(state, folders, all_decided))
 
     def test_standalone_integrator_is_not_a_team_child(self):
         meta = dict(campaign_id="same", lane="lb_minimizers", slug="joint_reserve_cancellations")
