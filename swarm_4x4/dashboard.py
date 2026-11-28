@@ -354,6 +354,28 @@ def in_active_dispatch(campaign: dict, meta: dict, aid: int) -> bool:
     return kind == "probe" and meta.get("lane") == "lb_minimizers" and meta.get("slug") == "extremal_counts"
 
 
+@lru_cache(maxsize=1)
+def evaluation_processes(time_bucket: int) -> frozenset[Path]:
+    """Submitted proofs can wait for the machine lock beyond the stale threshold."""
+    folders = set()
+    for pid in Path("/proc").glob("[0-9]*"):
+        try:
+            if not (pid / "comm").read_text().startswith("python"):
+                continue
+            args = (pid / "cmdline").read_bytes().split(b"\0")
+            if b"evaluate" not in args:
+                continue
+            index = args.index(b"evaluate")
+            if index < 2 or not args[index + 1] or Path(os.fsdecode(args[index - 1])).name != "harness.py":
+                continue
+            cwd = (pid / "cwd").resolve(strict=True)
+            if (cwd / os.fsdecode(args[index - 1])).resolve() == SWARM_DIR / "harness.py":
+                folders.add((cwd / os.fsdecode(args[index + 1])).resolve())
+        except (OSError, IndexError):
+            continue
+    return frozenset(folders)
+
+
 def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: int | None = None) -> list[dict[str, Any]]:
     try:
         campaign = json.loads(read_text_safe(campaign_state_path()) or "{}")
@@ -361,6 +383,7 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
         campaign = {}
     now = time.time()
     live = supervisor_is_live(campaign, now)
+    evaluators = evaluation_processes(int(time.monotonic() // 5))
     recovering = live and (campaign.get("phase") or "").startswith("Recovering previous wave")
     recovery = campaign.get("recovery") or {}
     credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
@@ -455,7 +478,7 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                 stage = "PENDING_EVAL"
             waiting_or_checking = report_txt and stage in {"PENDING_EVAL", "EVALUATING"}
             if (stage in {"WORKING", "PENDING_EVAL", "EVALUATING", "PREPARED"} and updated
-                    and not (supervised and waiting_or_checking)
+                    and not ((supervised or folder in evaluators) and waiting_or_checking)
                     and now - dt.datetime.fromisoformat(updated.replace("Z", "+00:00")).timestamp() > 900):
                 stage = "STALE"
             decision = latest.get("decision") or stage
