@@ -7,6 +7,39 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-36   Can the first reads after the forced multiplication exclude the remaining cost-448 profiles?
+BOTTLENECK  Attempt 540 joined the suffix matching obligation to the same physical product list and cut used by the read-budget proof. All four aggregate profiles still have feasible assignments.
+MECHANISM   Order the first suffix reads of the untouched original inputs. Charge a character-active product touching one of those inputs to its first physical read, tracking when a single multiplication can serve two obligations.
+EXPECTED    Excluding all four profiles, with a proof that every valid cost-448 program belongs to one of them, would raise the certified lower bound to 449.
+PROBE       Start from the four saved Z3 witnesses and enumerate admissible first-use orders under the same prefix and suffix counters. Replay each proposed charge on the scored 665, 686 and 1018 controls before lifting it to Lean.
+KILL RULE   If an admissible order meets all four profiles' budgets, save the orders and retire this counting argument. Report partial exclusions by profile.
+OWNER       attempt/540
+SNAPSHOT    snap_0196_adeae94f_479ce782
+MEASUREMENT attempts/attempt_0540_lb_minimizers_extremal_counts/work/cut_probe.json
+STATUS      open (four aggregate profiles survive the preceding probe)
+
+BET UB-16   Can reordering a multiplication and an addition open a cheaper schedule join?
+BOTTLENECK  A single additional ADD between archived prefix and suffix computations attained 665 in attempt 555. It checked 9,009,383 eligible operand pairs across 1,089,028 seam states, allowing the destination to reuse a consumed source.
+MECHANISM   Move a multiplication across a partial-sum addition at the join. Allow the intermediate product to occupy a fresh tier even when the archive has no cut with that live-value layout. Account for the lifetime and reads of the intermediate, the two source operations, and the exits.
+EXPECTED    A physical witness of cost at most 664 advances the upper bound.
+PROBE       Start from the cost-665 addition witness and graph distances in attempts 548 and 555. Price the two instruction orders with explicit overwritten cells. Emit the cheapest feasible complete trace and replay it with the canonical scorer.
+KILL RULE   If both orders have a verified floor of 665 throughout the chosen neighborhood, record its exact endpoints and switch arithmetic decompositions.
+OWNER       attempt/555
+SNAPSHOT    snap_0196_adeae94f_479ce782
+MEASUREMENT attempts/attempt_0555_ub_archive_addition_form_partial_sum_at_cut/work/result-24740.json
+STATUS      open (single-addition search finished)
+
+BET UB-15   Can a different addition at the join between two archived schedules save a read?
+BOTTLENECK  Attempts 546 and 548 found a minimum of 665 for the tested single-join and multiple-join constructions. Attempts 550 and 552 allowed an address-tier move, a dropped value, or a fork. Attempt 553 then deleted unused prefix producers before choosing a join. Its best reconstructed score was 665 across 1,022,823 prefix and address cases.
+MECHANISM   Construct a partial sum required by the suffix from two disjoint partial sums of the same output already present in the prefix. The old and new cuts can then have different arithmetic values. Charge both operand reads and choose a destination that the remaining live values can spare.
+EXPECTED    A complete, symbolically valid program scoring 664 or less would improve the upper bound. The archived graphs supply shortest prefix and suffix costs for pricing a proposed join.
+PROBE       Enumerate one new ADD at a cut, first allowing its destination to overwrite a consumed source. Reconstruct the full IR and canonically score any promising path. Reuse the graph and physical replay in attempts 548 and 550.
+KILL RULE   If all matched ADDs cost at least 665, preserve the closest pair of partial sums and switch to a different arithmetic identity or order.
+OWNER       attempt/553
+SNAPSHOT    snap_0196_adeae94f_479ce782
+MEASUREMENT attempts/attempt_0553_ub_archive_pruning_price_dead_producers/work/result-24740.json
+STATUS      closed (attempt 555 reconstructed a minimum of 665 in the specified graph)
+
 BET LB-34   Will the integrated cost-448 proof pass independent verification?
 BOTTLENECK  Every valid program at cost 447 or below has one of five physical endpoint profiles. Lean checked that none can realize all fifteen character matrices on the same tagged products. The full candidate is queued for the independent clean-build evaluator.
 MECHANISM   Attempts 187 and 188 counted failed degree-one endpoints over the same matrices. Attempt 189 certified all 1,941 possible exceptional-character sets. Attempt 191 applied the finite cuts to physical operands. Attempt 190 combined these with the integer classification and proved the universal bound.
