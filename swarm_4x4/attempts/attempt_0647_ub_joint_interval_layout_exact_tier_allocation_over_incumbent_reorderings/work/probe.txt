@@ -1,0 +1,2 @@
+bound 662 after 7080
+control 663 best 662 distinct 292860 below664 13109 seconds 75.0004 per_second 3904.78

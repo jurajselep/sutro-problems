@@ -1,0 +1,6 @@
+RESULT       The best verified program still costs 664. Exact register-tier allocation on 644 fixed-order test cases reached a minimum of 664 in all three batches.
+CHANGE       Optimized interval packing separately at each square-address tier with native minimum-cost flow. Used it to screen fresh topological orders, 32 arithmetic reassociations, and a diverse reservoir of incumbent-graph schedules. Shortlisted orders received a joint allocation across all eight tiers.
+CHECKS       First screen: 292,860 distinct orders in 75.0 seconds, 13,109 optimistic scores below 664. Reassociated trees: 277,572 orders across 32 graphs in 64.14 seconds. Reservoir: 185,063 orders in 42.00 seconds. All 66, 65 and 513 shortlisted or control cases respectively reached solver OPTIMAL and were symbolically scored, in 6.40, 6.92 and 42.86 seconds.
+DID NOT WORK The best independent-tier prediction was 662. Overlapping intervals must use compatible tiers in the real layout, and the exact solver raised that prediction back to at least 664.
+RISKS        Optimality is restricted to a fixed order and fixed dataflow without new copies. The three batches can overlap. The throughput counts order screenings, not exact solves.
+NEXT LEVER   Change the product graph and copy placements jointly, targeting pairs of operations that compete for the two cheapest tiers in the 662 predictions.
