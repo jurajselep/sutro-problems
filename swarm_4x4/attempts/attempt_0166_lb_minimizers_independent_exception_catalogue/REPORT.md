@@ -1,0 +1,6 @@
+RESULT  Independently reproduced zero survivors for all five cost-447 (P,D,c) triples in the proposed 448 exclusion. No counterexample emerged in the physical audit.
+CHANGE  Rebuilt the finite enumeration in Python from unrestricted integer partitions, binary field arithmetic and a separate graph/quotient compression checker. Mathematical premises and proof gaps are documented in work/AUDIT.md.
+CHECKS  Profile counts were 7,8,7,7,2 and configuration counts 4431,1795,1047,1047,19 in the supplied order. Verified 15,360 inverse entries and 15,360 primal/inverse entries. All 13,888 invertible five-to-four graph compressions obeyed the image and leaf implications, with 4,480 genuine leaf exceptions.
+DID NOT WORK  Extending exclusion to the positive control (38,46,0) leaves 920 combinations. The frozen tier model and the P≤38-strengthened model have different cost-447 frontiers.
+RISKS  The finite contradiction is conditional on the graph-nullity, degree-profile and exact expansion bridge for physical programs. It has not been certified as a new cost bound.
+NEXT LEVER  Integrate the component exception capacity and the frozen form inverse-functional identity in Lean, then connect the 0,0,23 strengthened tier projection to the five endpoint triples.

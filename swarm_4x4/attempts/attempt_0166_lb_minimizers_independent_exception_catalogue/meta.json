@@ -1,0 +1,9 @@
+{
+  "attempt_id": 166,
+  "lane": "lb_minimizers",
+  "slug": "independent_exception_catalogue",
+  "task": "Independently enumerate GF(16) leaf inverse-functionals, all degree profiles and exceptional-character graph capacity for the five cost-447 endpoint triples. Audit zero tags, loops and the 33-active physical bridge.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:48:15Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}

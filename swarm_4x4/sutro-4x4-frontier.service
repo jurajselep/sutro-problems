@@ -1,0 +1,14 @@
+[Unit]
+Description=Screen the next Sutro lower-bound frontiers after a certified proof changes
+ConditionPathExists=%h/.local/state/sutro-4x4/campaign.json
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Projects/sutro-problems
+Environment="SUTRO_CAMPAIGN_STATE=%h/.local/state/sutro-4x4/campaign.json"
+Environment="PATH=%h/.local/bin:%h/.cargo/bin:%h/.elan/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+ExecStart=/usr/bin/python3 -u %h/Projects/sutro-problems/swarm_4x4/native_frontier_probe.py
+Nice=10
+CPUQuota=100%
+MemoryMax=1G
+TimeoutStartSec=75s

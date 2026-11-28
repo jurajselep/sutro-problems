@@ -1,6 +1,6 @@
 [Unit]
 Description=Continue Sutro research while the certified bounds differ
-OnSuccess=sutro-4x4-verification-search.service
+OnSuccess=sutro-4x4-verification-search.service sutro-4x4-frontier.service
 
 [Service]
 Type=oneshot

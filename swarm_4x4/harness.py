@@ -524,6 +524,19 @@ def prepare_attempt(args: argparse.Namespace) -> Path:
                              "counts the 14-counter tuples under the selected operand and read-tier constraints. "
                              "Use cases for a small result. Include any newer proved cuts in your probe.\n")
 
+    if args.lane.startswith("lb_") and snapshot:
+        for native in sorted(ATTEMPTS_DIR.glob("attempt_*_lb_native_frontier_*"), reverse=True):
+            data = native / "work/frontier.json"
+            if not data.is_file():
+                continue
+            observed = json.loads(data.read_text())
+            if observed.get("lower_proof_sha256") == snapshot["lb_sha256"] and any(
+                cap["cap"] == snapshot["lb_score"] for cap in observed["caps"]
+            ):
+                method_brief += (f"\nThe latest native lower-bound experiment for this proof is {data}. "
+                                 "Its surviving direction counts are hypotheses for the next proof.\n")
+                break
+
     ctx = f"""# Attempt {aid:04d} — Lane `{args.lane}` (`{args.slug}`)
 
 - **Created:** {utc_now()}
@@ -782,6 +795,8 @@ def record_attempt(line: str, folder: Path) -> None:
         # Preserve the proposal and its named activity with the decision. Leave
         # private solver caches and the worker transcript out of the Git ledger.
         paths.append(folder / "activity.json")
+        if meta["lane"] == "lb_native_frontier":
+            paths.append(folder / "work/frontier.json")
         if meta["lane"].startswith("lb_"):
             modules = folder / "candidate" / "lean" / "Matmul4x4"
             paths.append(modules / "LowerBound.lean")

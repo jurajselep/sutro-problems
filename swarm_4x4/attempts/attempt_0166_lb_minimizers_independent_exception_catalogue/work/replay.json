@@ -1,0 +1,190 @@
+{
+  "matrix_checks": {
+    "gf_modulus": "x^4+x+1",
+    "inverse_order": [
+      1,
+      9,
+      14,
+      13,
+      11,
+      7,
+      6,
+      15,
+      2,
+      12,
+      5,
+      10,
+      4,
+      3,
+      8
+    ],
+    "field_basis_inverse_entry_checks": 15360,
+    "matrix_inverse_product_checks": 15360,
+    "minimum_exceptions_per_nonzero_leaf": {
+      "2": 15
+    },
+    "lean_table_sha256": "09a1780c2664178748508d53d09eaa2169a04585b3f6afad598569c858622ad8"
+  },
+  "graph_checks": {
+    "all_five_vertex_graphs": 1024,
+    "five_vertex_nullity_one": 868,
+    "sampled_multigraphs": 6000,
+    "sampled_nullity_one": 4000,
+    "independent_four_tag_sets": 840
+  },
+  "cases": [
+    {
+      "P": 36,
+      "D": 50,
+      "c": 0,
+      "profiles": 7,
+      "configurations": 4431,
+      "configurations_by_major_count": {
+        "0": 31,
+        "1": 270,
+        "2": 945,
+        "3": 1820,
+        "4": 1365
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 301,
+        "annihilator_demand": 4115,
+        "weighted_rank_cut": 15
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 36,
+      "D": 51,
+      "c": 1,
+      "profiles": 8,
+      "configurations": 1795,
+      "configurations_by_major_count": {
+        "0": 30,
+        "1": 225,
+        "2": 630,
+        "3": 910
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 255,
+        "annihilator_demand": 1540
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 37,
+      "D": 50,
+      "c": 2,
+      "profiles": 7,
+      "configurations": 1047,
+      "configurations_by_major_count": {
+        "0": 22,
+        "1": 150,
+        "2": 420,
+        "3": 455
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 172,
+        "annihilator_demand": 875
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 38,
+      "D": 48,
+      "c": 2,
+      "profiles": 7,
+      "configurations": 1047,
+      "configurations_by_major_count": {
+        "0": 22,
+        "1": 150,
+        "2": 420,
+        "3": 455
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 172,
+        "annihilator_demand": 875
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 40,
+      "D": 43,
+      "c": 2,
+      "profiles": 2,
+      "configurations": 19,
+      "configurations_by_major_count": {
+        "0": 4,
+        "1": 15
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 19
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 38,
+      "D": 45,
+      "c": 0,
+      "profiles": 3,
+      "configurations": 174,
+      "configurations_by_major_count": {
+        "0": 9,
+        "1": 60,
+        "2": 105
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 69,
+        "annihilator_demand": 105
+      },
+      "survivors": 0,
+      "first": null
+    },
+    {
+      "P": 38,
+      "D": 46,
+      "c": 0,
+      "profiles": 7,
+      "configurations": 4431,
+      "configurations_by_major_count": {
+        "0": 31,
+        "1": 270,
+        "2": 945,
+        "3": 1820,
+        "4": 1365
+      },
+      "rejected": {
+        "each_leaf_needs_two_exceptions": 301,
+        "annihilator_demand": 3210
+      },
+      "survivors": 920,
+      "first": [
+        [
+          [
+            1,
+            17
+          ],
+          [
+            2,
+            28
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        [
+          1,
+          2
+        ],
+        2
+      ]
+    }
+  ],
+  "seconds": 0.498
+}

@@ -1,5 +1,7 @@
 # Dead Ends (`DEAD_ENDS.md`)
 
+2026-11-28 | One-dimensional null-space charge applied at 34 active vertices | Attempt 168 constructed 17 disjoint product pairs with zero branch excess. Their 34-vertex adjacency has rank 34, the physical compression has rank 32, and all 34 endpoint inverse pairings fail for one character. The verified size-33 charge applies when the null space is one-dimensional. Still open are singular 34-vertex supports and constraints coupling several characters through the same physical operands. [Reproducer](attempts/attempt_0168_lb_pair_incidence_connected_leaf_budget/work/full_rank_34.py)
+
 **Format rule:** `<date> | <idea> | implementation tried: <exact build> | result: <number vs control> | conditions: <base, cases> | still open: <variants NOT tested>`
 Never write blanket refutations ("X does not work"); record only the exact implementation and its measured number.
 

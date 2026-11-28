@@ -11,6 +11,7 @@ fi
 case ${1:-} in
     count|batch) src=$directory/extremal_batch.rs ;;
     joint-reserve) src=$directory/joint_reserve.rs ;;
+    leaf-capacity) src=$directory/../attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/frontier.rs; shift ;;
     --help|-h) printf '%s\n' 'For counts, use extremal-scan count CAP [FLAGS...] or pipe CAP/flag lines to extremal-scan batch.' 'For the joint 14-counter projection, use extremal-scan joint-reserve count CAP or joint-reserve cases CAP.'; src=$directory/extremal_scan.rs ;;
     *) src=$directory/extremal_scan.rs ;;
 esac
