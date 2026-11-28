@@ -1,0 +1,15 @@
+{
+  "attempt_id": 116,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "For two distinct output characters, exploit the dimension of the intersection of their active operand spans. Try to bound the number of directions counted twice more sharply than separate rank estimates, and test against the existing count relaxation.",
+  "approach_id": "subspace_intersection",
+  "approach_title": "Intersections of character subspaces",
+  "pivot_reason": "Attempt 103 used parity_support and ended REJECT_NO_GAIN. Switch to subspace_intersection, tried 0 times at lb_score 443 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-27T23:53:12Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261127T235312.527613Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}
