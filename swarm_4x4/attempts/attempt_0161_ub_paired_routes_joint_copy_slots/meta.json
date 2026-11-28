@@ -1,0 +1,15 @@
+{
+  "attempt_id": 161,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Treat each feasible forked route for a single frequently read value as a column in a joint capacity model. Price new columns using shortest paths through use times, select compatible integral routes, and emit a physically allocated program for verification.",
+  "approach_id": "fork_columns",
+  "approach_title": "Column generation for replica routes",
+  "pivot_reason": "Attempt 139 used open_ub_paired_routes_0139 and ended REJECT_UNCHANGED. Switch to fork_columns, tried 1 times at ub_score 665 and 1 times across decided experiments.",
+  "base_snapshot": "snap_0137_adeae94f_9def7e33",
+  "created_at": "2026-11-28T00:39:58Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T003958.757032Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing"
+}
