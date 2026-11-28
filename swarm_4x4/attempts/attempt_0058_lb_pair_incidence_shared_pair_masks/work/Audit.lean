@@ -1,0 +1,5 @@
+import Matmul4x4.Proofs.SaturationAdjacency
+import Matmul4x4.Proofs.SaturationCycles
+#print axioms Matmul4x4.Proofs.SaturationAdjacency.exact_saturated_adjacency
+#print axioms Matmul4x4.Proofs.SaturationAdjacency.products_le_35_of_rank_bounds
+#print axioms Matmul4x4.Proofs.SaturationCycles.six_inactive

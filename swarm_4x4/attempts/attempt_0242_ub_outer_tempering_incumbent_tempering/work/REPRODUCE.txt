@@ -1,0 +1,21 @@
+Run from the attempt directory. work/control.ir is the frozen dispatch IR.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+py=../../.venv/bin/python
+"$py" work/encode.py full > work/full.log
+"$py" work/encode.py partial > work/partial.log
+"$py" work/extend.py full > work/full-prices.log
+"$py" work/extend.py partial > work/partial-prices.log
+"$py" work/extend.py root > work/root-prices.log
+"$py" work/extend.py capture > work/capture-prices.log
+"$py" work/retime.py work/best-partial.ir work/best-retimed.ir > work/retime.log
+"$py" work/project.py > work/project.log
+"$py" work/project_witness.py > work/projection-check.log
+mkdir -p work/projected-check
+bash ../attempt_0075_ub_outer_tempering_incumbent_tempering/work/check_witness.sh work/projected-witness.ir > work/projected-check.log
+mv work/UpperBound.lean work/projected-check/UpperBound.lean
+bash ../attempt_0075_ub_outer_tempering_incumbent_tempering/work/check_witness.sh work/best-partial.ir > work/partial-check.log
+cmp candidate/best_4x4.ir work/control.ir
+
+The price replay prices tiers 1 through 8, then independently sums exact
+integer reduced minima. Tier 9 represents every higher unpriced tier.

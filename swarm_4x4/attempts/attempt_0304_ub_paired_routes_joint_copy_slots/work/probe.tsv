@@ -1,0 +1,237 @@
+rows	(0, 1, 1, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(0, 1, 2, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(0, 1, 3, (0, 3))	final	latest	first	697	730857472	1048576
+rows	(0, 1, 4, (0, 1, 2, 3))	final	latest	first	693	726663168	1048576
+rows	(0, 1, 7, (0,))	final	latest	first	691	724566016	1048576
+rows	(0, 1, 8, (0, 1, 2, 3))	final	latest	first	693	726663168	1048576
+rows	(0, 1, 9, (1,))	final	latest	first	680	713031680	1048576
+rows	(0, 1, 12, (2, 3))	final	latest	first	690	723517440	1048576
+rows	(0, 1, 13, (1,))	final	latest	first	685	718274560	1048576
+rows	(0, 1, 14, (2,))	final	latest	first	683	716177408	1048576
+rows	(0, 1, 15, (0, 1, 2, 3))	final	latest	first	711	745537536	1048576
+rows	(0, 2, 1, (0, 1, 2, 3))	final	latest	first	698	731906048	1048576
+rows	(0, 2, 2, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(0, 2, 3, (3,))	final	latest	first	680	713031680	1048576
+rows	(0, 2, 4, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+rows	(0, 2, 6, (0,))	final	latest	first	686	719323136	1048576
+rows	(0, 2, 7, (0,))	final	latest	first	687	720371712	1048576
+rows	(0, 2, 8, (0, 1, 2, 3))	final	latest	first	690	723517440	1048576
+rows	(0, 2, 10, (1, 2))	final	latest	first	684	717225984	1048576
+rows	(0, 2, 12, (3,))	final	latest	first	682	715128832	1048576
+rows	(0, 2, 14, (1, 2))	final	latest	first	689	722468864	1048576
+rows	(0, 2, 15, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+rows	(0, 3, 1, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(0, 3, 2, (0, 1, 2, 3))	final	latest	first	716	750780416	1048576
+rows	(0, 3, 3, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+rows	(0, 3, 4, (0, 1, 2, 3))	final	latest	first	709	743440384	1048576
+rows	(0, 3, 7, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(0, 3, 8, (0, 1, 2, 3))	final	latest	first	689	722468864	1048576
+rows	(0, 3, 15, (0, 1, 2, 3))	final	latest	first	712	746586112	1048576
+rows	(1, 0, 1, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(1, 0, 2, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(1, 0, 3, (3,))	final	latest	first	680	713031680	1048576
+rows	(1, 0, 4, (0, 1, 2, 3))	final	latest	first	696	729808896	1048576
+rows	(1, 0, 6, (0,))	final	latest	first	683	716177408	1048576
+rows	(1, 0, 8, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+rows	(1, 0, 10, (1, 2))	final	latest	first	691	724566016	1048576
+rows	(1, 0, 11, (1,))	final	latest	first	688	721420288	1048576
+rows	(1, 0, 12, (3,))	final	latest	first	684	717225984	1048576
+rows	(1, 0, 14, (0, 2))	final	latest	first	699	732954624	1048576
+rows	(1, 0, 15, (0, 1, 2, 3))	final	latest	first	705	739246080	1048576
+rows	(1, 2, 1, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(1, 2, 2, (0, 1, 2, 3))	final	latest	first	701	735051776	1048576
+rows	(1, 2, 3, (3,))	final	latest	first	680	713031680	1048576
+rows	(1, 2, 4, (0, 1, 2, 3))	final	latest	first	695	728760320	1048576
+rows	(1, 2, 6, (0,))	final	latest	first	688	721420288	1048576
+rows	(1, 2, 7, (0,))	final	latest	first	689	722468864	1048576
+rows	(1, 2, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+rows	(1, 2, 10, (1, 2))	final	latest	first	685	718274560	1048576
+rows	(1, 2, 12, (3,))	final	latest	first	684	717225984	1048576
+rows	(1, 2, 14, (1, 2))	final	latest	first	691	724566016	1048576
+rows	(1, 2, 15, (0, 1, 2, 3))	final	latest	first	715	749731840	1048576
+rows	(1, 3, 1, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+rows	(1, 3, 2, (0, 1, 2, 3))	final	latest	first	717	751828992	1048576
+rows	(1, 3, 3, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+rows	(1, 3, 4, (0, 1, 2, 3))	final	latest	first	711	745537536	1048576
+rows	(1, 3, 7, (0, 1, 2, 3))	final	latest	first	701	735051776	1048576
+rows	(1, 3, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+rows	(1, 3, 15, (0, 1, 2, 3))	final	latest	first	713	747634680	1048576
+rows	(2, 0, 1, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(2, 0, 2, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(2, 0, 3, (3,))	final	latest	first	680	713031680	1048576
+rows	(2, 0, 4, (0, 1, 2, 3))	final	latest	first	695	728760320	1048576
+rows	(2, 0, 6, (0,))	final	latest	first	683	716177408	1048576
+rows	(2, 0, 8, (0, 1, 2, 3))	final	latest	first	695	728760320	1048576
+rows	(2, 0, 10, (1, 2))	final	latest	first	695	728760320	1048576
+rows	(2, 0, 11, (1,))	final	latest	first	690	723517440	1048576
+rows	(2, 0, 12, (3,))	final	latest	first	682	715128832	1048576
+rows	(2, 0, 14, (0, 2))	final	latest	first	699	732954624	1048576
+rows	(2, 0, 15, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(2, 1, 1, (0, 1, 2, 3))	final	latest	first	701	735051776	1048576
+rows	(2, 1, 2, (0, 1, 2, 3))	final	latest	first	701	735051776	1048576
+rows	(2, 1, 3, (0, 3))	final	latest	first	698	731906048	1048576
+rows	(2, 1, 4, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+rows	(2, 1, 7, (0,))	final	latest	first	691	724566016	1048576
+rows	(2, 1, 8, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+rows	(2, 1, 9, (1,))	final	latest	first	683	716177408	1048576
+rows	(2, 1, 12, (2, 3))	final	latest	first	691	724566016	1048576
+rows	(2, 1, 13, (1,))	final	latest	first	688	721420288	1048576
+rows	(2, 1, 14, (2,))	final	latest	first	685	718274560	1048576
+rows	(2, 1, 15, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+rows	(2, 3, 1, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(2, 3, 2, (0, 1, 2, 3))	final	latest	first	716	750780416	1048576
+rows	(2, 3, 3, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+rows	(2, 3, 4, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+rows	(2, 3, 7, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+rows	(2, 3, 8, (0, 1, 2, 3))	final	latest	first	691	724566016	1048576
+rows	(2, 3, 15, (0, 1, 2, 3))	final	latest	first	705	739246080	1048576
+rows	(3, 0, 1, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(3, 0, 2, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+rows	(3, 0, 3, (3,))	final	latest	first	681	714080256	1048576
+rows	(3, 0, 4, (0, 1, 2, 3))	final	latest	first	697	730857472	1048576
+rows	(3, 0, 6, (0,))	final	latest	first	682	715128832	1048576
+rows	(3, 0, 8, (0, 1, 2, 3))	final	latest	first	697	730857472	1048576
+rows	(3, 0, 10, (1, 2))	final	latest	first	697	730857472	1048576
+rows	(3, 0, 11, (1,))	final	latest	first	689	722468864	1048576
+rows	(3, 0, 12, (3,))	final	latest	first	684	717225984	1048576
+rows	(3, 0, 14, (0, 2))	final	latest	first	702	736100352	1048576
+rows	(3, 0, 15, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(3, 1, 1, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(3, 1, 2, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+rows	(3, 1, 3, (0, 3))	final	latest	first	698	731906048	1048576
+rows	(3, 1, 4, (0, 1, 2, 3))	final	latest	first	697	730857472	1048576
+rows	(3, 1, 7, (0,))	final	latest	first	690	723517440	1048576
+rows	(3, 1, 8, (0, 1, 2, 3))	final	latest	first	695	728760320	1048576
+rows	(3, 1, 9, (1,))	final	latest	first	681	714080256	1048576
+rows	(3, 1, 12, (2, 3))	final	latest	first	692	725614592	1048576
+rows	(3, 1, 13, (1,))	final	latest	first	686	719323136	1048576
+rows	(3, 1, 14, (2,))	final	latest	first	688	721420288	1048576
+rows	(3, 1, 15, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+rows	(3, 2, 1, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+rows	(3, 2, 2, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+rows	(3, 2, 3, (3,))	final	latest	first	680	713031680	1048576
+rows	(3, 2, 4, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+rows	(3, 2, 6, (0,))	final	latest	first	689	722468864	1048576
+rows	(3, 2, 7, (0,))	final	latest	first	690	723517440	1048576
+rows	(3, 2, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+rows	(3, 2, 10, (1, 2))	final	latest	first	689	722468864	1048576
+rows	(3, 2, 12, (3,))	final	latest	first	682	715128832	1048576
+rows	(3, 2, 14, (1, 2))	final	latest	first	695	728760320	1048576
+rows	(3, 2, 15, (0, 1, 2, 3))	final	latest	first	701	735051776	1048576
+cols	(0, 1, 1, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(0, 1, 2, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(0, 1, 3, (3,))	final	latest	first	695	728760320	1048576
+cols	(0, 1, 4, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+cols	(0, 1, 7, (3,))	final	latest	first	698	731906048	1048576
+cols	(0, 1, 8, (0, 1, 2, 3))	final	latest	first	705	739246080	1048576
+cols	(0, 1, 9, (1,))	final	latest	first	683	716177408	1048576
+cols	(0, 1, 10, (0, 2))	final	latest	first	702	736100352	1048576
+cols	(0, 1, 11, (0,))	final	latest	first	699	732954624	1048576
+cols	(0, 1, 13, (1,))	final	latest	first	689	722468864	1048576
+cols	(0, 1, 14, (2,))	final	latest	first	697	730857472	1048576
+cols	(0, 1, 15, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(0, 2, 1, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(0, 2, 2, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(0, 2, 3, (3,))	final	latest	first	695	728760320	1048576
+cols	(0, 2, 4, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+cols	(0, 2, 7, (3,))	final	latest	first	698	731906048	1048576
+cols	(0, 2, 8, (0, 1, 2, 3))	final	latest	first	712	746586112	1048576
+cols	(0, 2, 10, (0, 2))	final	latest	first	709	743440384	1048576
+cols	(0, 2, 12, (1,))	final	latest	first	689	722468864	1048576
+cols	(0, 2, 14, (0, 1, 2))	final	latest	first	730	765460480	1048576
+cols	(0, 2, 15, (0, 1, 2, 3))	final	latest	first	715	749731840	1048576
+cols	(0, 3, 1, (0, 1, 2, 3))	final	latest	first	718	752877568	1048576
+cols	(0, 3, 2, (0, 1, 2, 3))	final	latest	first	726	761266176	1048576
+cols	(0, 3, 3, (0, 1, 2, 3))	final	latest	first	711	744838479	1048576
+cols	(0, 3, 4, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(0, 3, 7, (3,))	final	latest	first	697	730857472	1048576
+cols	(0, 3, 8, (0, 1, 2, 3))	final	latest	first	720	754974720	1048576
+cols	(0, 3, 12, (0, 1, 2))	final	latest	first	721	756023296	1048576
+cols	(0, 3, 15, (0, 1, 2, 3))	final	latest	first	717	751828992	1048576
+cols	(1, 0, 1, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+cols	(1, 0, 2, (0, 1, 2, 3))	final	latest	first	709	743440384	1048576
+cols	(1, 0, 3, (1, 3))	final	latest	first	698	731906048	1048576
+cols	(1, 0, 4, (0, 1, 2, 3))	final	latest	first	710	744488960	1048576
+cols	(1, 0, 6, (0, 2))	final	latest	first	700	734003200	1048576
+cols	(1, 0, 7, (1, 2, 3))	final	latest	first	709	743440384	1048576
+cols	(1, 0, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+cols	(1, 0, 14, (0,))	final	latest	first	694	727711744	1048576
+cols	(1, 0, 15, (0, 1, 2, 3))	final	latest	first	709	743440384	1048576
+cols	(1, 2, 1, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+cols	(1, 2, 2, (0, 1, 2, 3))	final	latest	first	699	732954624	1048576
+cols	(1, 2, 3, (3,))	final	latest	first	691	724566016	1048576
+cols	(1, 2, 4, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+cols	(1, 2, 7, (3,))	final	latest	first	693	726663168	1048576
+cols	(1, 2, 8, (0, 1, 2, 3))	final	latest	first	700	734003200	1048576
+cols	(1, 2, 10, (0, 2))	final	latest	first	697	730857472	1048576
+cols	(1, 2, 12, (1,))	final	latest	first	685	718274560	1048576
+cols	(1, 2, 14, (0, 1, 2))	final	latest	first	711	745537536	1048576
+cols	(1, 2, 15, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(1, 3, 1, (0, 1, 2, 3))	final	latest	first	711	745537536	1048576
+cols	(1, 3, 2, (0, 1, 2, 3))	final	latest	first	720	754974720	1048576
+cols	(1, 3, 3, (0, 1, 2, 3))	final	latest	first	705	739246080	1048576
+cols	(1, 3, 4, (0, 1, 2, 3))	final	latest	first	705	738721792	1048576
+cols	(1, 3, 7, (3,))	final	latest	first	692	725614592	1048576
+cols	(1, 3, 8, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(1, 3, 12, (0, 1, 2))	final	latest	first	712	746586112	1048576
+cols	(1, 3, 15, (0, 1, 2, 3))	final	latest	first	715	749731840	1048576
+cols	(2, 0, 1, (0, 1, 2, 3))	final	latest	first	706	740294656	1048576
+cols	(2, 0, 2, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+cols	(2, 0, 3, (1, 3))	final	latest	first	704	738197504	1048576
+cols	(2, 0, 4, (0, 1, 2, 3))	final	latest	first	716	750780416	1048576
+cols	(2, 0, 6, (0, 2))	final	latest	first	701	735051776	1048576
+cols	(2, 0, 7, (1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(2, 0, 8, (0, 1, 2, 3))	final	latest	first	693	726663168	1048576
+cols	(2, 0, 14, (0,))	final	latest	first	693	726663168	1048576
+cols	(2, 0, 15, (0, 1, 2, 3))	final	latest	first	717	751828992	1048576
+cols	(2, 1, 1, (0, 1, 2, 3))	final	latest	first	698	731906048	1048576
+cols	(2, 1, 2, (0, 1, 2, 3))	final	latest	first	697	730857472	1048576
+cols	(2, 1, 3, (3,))	final	latest	first	687	720371712	1048576
+cols	(2, 1, 4, (0, 1, 2, 3))	final	latest	first	693	726663168	1048576
+cols	(2, 1, 7, (3,))	final	latest	first	699	732954624	1048576
+cols	(2, 1, 8, (0, 1, 2, 3))	final	latest	first	690	723517440	1048576
+cols	(2, 1, 9, (1,))	final	latest	first	686	719323136	1048576
+cols	(2, 1, 10, (0, 2))	final	latest	first	693	726663168	1048576
+cols	(2, 1, 11, (0,))	final	latest	first	694	727711744	1048576
+cols	(2, 1, 13, (1,))	final	latest	first	700	734003200	1048576
+cols	(2, 1, 14, (2,))	final	latest	first	697	730857472	1048576
+cols	(2, 1, 15, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(2, 3, 1, (0, 1, 2, 3))	final	latest	first	711	745537536	1048576
+cols	(2, 3, 2, (0, 1, 2, 3))	final	latest	first	713	747634688	1048576
+cols	(2, 3, 3, (0, 1, 2, 3))	final	latest	first	702	736100352	1048576
+cols	(2, 3, 4, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(2, 3, 7, (3,))	final	latest	first	688	721420288	1048576
+cols	(2, 3, 8, (0, 1, 2, 3))	final	latest	first	704	738197504	1048576
+cols	(2, 3, 12, (0, 1, 2))	final	latest	first	710	744488960	1048576
+cols	(2, 3, 15, (0, 1, 2, 3))	final	latest	first	707	741343232	1048576
+cols	(3, 0, 1, (0, 1, 2, 3))	final	latest	first	706	740294656	1048576
+cols	(3, 0, 2, (0, 1, 2, 3))	final	latest	first	708	742391808	1048576
+cols	(3, 0, 3, (1, 3))	final	latest	first	702	736100352	1048576
+cols	(3, 0, 4, (0, 1, 2, 3))	final	latest	first	717	751828992	1048576
+cols	(3, 0, 6, (0, 2))	final	latest	first	704	737673216	1048576
+cols	(3, 0, 7, (1, 2, 3))	final	latest	first	717	751304704	1048576
+cols	(3, 0, 8, (0, 1, 2, 3))	final	latest	first	695	728760320	1048576
+cols	(3, 0, 14, (0,))	final	latest	first	695	727973888	1048576
+cols	(3, 0, 15, (0, 1, 2, 3))	final	latest	first	721	756023296	1048576
+cols	(3, 1, 1, (0, 1, 2, 3))	final	latest	first	706	740294656	1048576
+cols	(3, 1, 2, (0, 1, 2, 3))	final	latest	first	697	730857472	1048576
+cols	(3, 1, 3, (3,))	final	latest	first	690	723517440	1048576
+cols	(3, 1, 4, (0, 1, 2, 3))	final	latest	first	703	737148928	1048576
+cols	(3, 1, 7, (3,))	final	latest	first	702	736100352	1048576
+cols	(3, 1, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+cols	(3, 1, 9, (1,))	final	latest	first	694	727711744	1048576
+cols	(3, 1, 10, (0, 2))	final	latest	first	697	730857472	1048576
+cols	(3, 1, 11, (0,))	final	latest	first	697	730857472	1048576
+cols	(3, 1, 13, (1,))	final	latest	first	706	740294656	1048576
+cols	(3, 1, 14, (2,))	final	latest	first	697	730857472	1048576
+cols	(3, 1, 15, (0, 1, 2, 3))	final	latest	first	729	764411904	1048576
+cols	(3, 2, 1, (0, 1, 2, 3))	final	latest	first	698	731906048	1048576
+cols	(3, 2, 2, (0, 1, 2, 3))	final	latest	first	698	731906048	1048576
+cols	(3, 2, 3, (3,))	final	latest	first	686	719323136	1048576
+cols	(3, 2, 4, (0, 1, 2, 3))	final	latest	first	694	727711744	1048576
+cols	(3, 2, 7, (3,))	final	latest	first	697	730857472	1048576
+cols	(3, 2, 8, (0, 1, 2, 3))	final	latest	first	692	725614592	1048576
+cols	(3, 2, 10, (0, 2))	final	latest	first	697	730857472	1048576
+cols	(3, 2, 12, (1,))	final	latest	first	692	725614592	1048576
+cols	(3, 2, 14, (0, 1, 2))	final	latest	first	711	745537536	1048576
+cols	(3, 2, 15, (0, 1, 2, 3))	final	latest	first	717	751828992	1048576

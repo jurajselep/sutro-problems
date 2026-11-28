@@ -1,0 +1,18 @@
+Run commands from the attempt directory. Operation numbers are zero-based.
+Source work/joint.py extends the optional-interval model from attempt 105.
+Work/control.ir is the frozen input. Its window is [49,97), with [49,84)
+used for the smaller probe. Captures use extra model slots but do not
+change the original frozen interval or operation numbering in the suffix.
+
+export PYTHONPATH=../../..
+P=../../.venv/bin/python
+"$P" -B work/window_routes.py --left 49 --width 35 --seconds 8 --threads 2 --delta 0 --output work/probe.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 10 --threads 2 --delta 0 --drop --extra 9 --output work/positive.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 70 --threads 2 --band 20 --drop --promotions 3 --output work/promo3.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 55 --threads 1 --band 18 --extra 9 --route-roots 9 --require-extra --value-tier 97,1,1 --value-tier 53,2,2 --value-tier 56,2,2 --value-tier 59,2,2 --output work/A0-tier1.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 110 --threads 2 --band 15 --no-trees --extra 20,24,37,27 --route-roots 20,24,37,27 --require-extra --max-extra 1 --promotions 6 --output work/splitB.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 80 --threads 1 --band 26 --pivot 80 --cut-crossings 2 --drop --extra 9,38 --route-roots 9,38 --max-extra 1 --promotions 8 --output work/two-cross.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 48 --threads 1 --handoff 90 --route-roots 39 --value-tier 90,1,1 --promotions 9 --output work/handoff90.ir
+bash work/verify.sh work/positive.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 95 --threads 1 --no-trees --route-roots 9 --output work/fixed-unbanded.ir
+"$P" -B work/joint.py --left 49 --width 48 --seconds 48 --threads 1 --handoff 94 --route-roots 29 --value-tier 94,1,1 --promotions 9 --output work/handoff94.ir

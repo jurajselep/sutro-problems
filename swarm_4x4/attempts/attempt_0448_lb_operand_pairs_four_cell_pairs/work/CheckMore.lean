@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.OperandWindows
+#check List.length_erase_of_mem
+#check List.mem_erase_of_ne
+#check List.mem_erase
+#check List.length_filter_of_mem
+#check List.Nodup.mem_erase_iff
+#check List.nodup_range
+#check List.nodup_map_on
+#check List.nodup_map_iff_injective
+#check List.filterMap_map
+#check List.filterMap_length_le
+#check List.length_erase_le

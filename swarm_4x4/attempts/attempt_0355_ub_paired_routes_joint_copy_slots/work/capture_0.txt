@@ -1,0 +1,1 @@
+{'seed': '../attempt_0185_ub_paired_routes_joint_copy_slots/candidate/best_4x4.ir', 'replicas': (118, 119, 7), 'readers': [120, 138, 150, 166], 'span': 47, 'shrink': 4, 'cuts': [94], 'hits': [(174, 'copy')], 'exact': True, 'score': 666, 'permutation': [(120, 123), (121, 124), (122, 125), (123, 126), (124, 127), (125, 120), (126, 121), (127, 122)]}

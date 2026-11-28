@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.OccurrenceCut
+#check Nat.testBit_xor
+#check Nat.testBit_shiftLeft
+#check Nat.testBit_two_pow
+#check Nat.testBit_zero
+#check List.getElem?_map
+#check List.getElem?_eq_some_iff
+#check List.mem_of_getElem?
+#check List.getD_eq_getElem
+#check List.mem_getD
+#check Matmul4x4.Proofs.Pigeonhole.nthDef
+#check Matmul4x4.Proofs.Pigeonhole.nthDef_mem
+#check Matmul4x4.Proofs.Pigeonhole.nthDef_map

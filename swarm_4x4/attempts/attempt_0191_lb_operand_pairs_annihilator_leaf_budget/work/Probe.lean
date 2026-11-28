@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.MajorLeafCensus
+import Matmul4x4.Proofs.MajorLeafWeights
+#check Matmul4x4.Proofs.MajorLeafCensus.checked
+#check Matmul4x4.Proofs.MajorLeafCensus.census
+#check Matmul4x4.Proofs.MajorLeafCatalogue.has_ofPredicate
+#check Matmul4x4.Proofs.MajorLeafWeights.pop_spec
+#check Matmul4x4.Proofs.Pigeonhole.sumList_le
+#check Matmul4x4.Proofs.MajorLeafCatalogue.eligible_iff
+#check Matmul4x4.Proofs.MajorLeafCatalogue.size_ofPredicate
+#check List.filter_filter
+#check List.filter_eq_self
+#check List.Nodup.length_le_of_subset

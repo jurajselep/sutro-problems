@@ -1,0 +1,4 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.LowerBound.matmul_4x4_residency_counts
+#print axioms Matmul4x4.Proofs.ResidentCut.first_permanent_before_quadratic_read
+#print axioms Matmul4x4.Proofs.ResidentCut.unique_quadratic_reader_fills_cheap

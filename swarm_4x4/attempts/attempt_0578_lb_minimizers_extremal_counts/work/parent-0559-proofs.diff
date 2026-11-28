@@ -1,0 +1,77 @@
+Only in ../../attempts/attempt_0559_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: OppositePanelDeadline.lean
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean ../../attempts/attempt_0559_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../../attempts/attempt_0559_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 16:58:45.784085066 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean ../../attempts/attempt_0559_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 00:32:02.495550935 +0100
++++ ../../attempts/attempt_0559_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 17:03:47.528732932 +0100
+@@ -26,21 +26,27 @@
+     funext j
+     by_cases hj : j < 32
+     · simp [hj, rankLossProjection, linearPorts]
+-    · simp only [rankLossProjection, linearPorts, dif_neg hj, hq]
++    · simp only [rankLossProjection, linearPorts, dite_eq_right hj, hq]
+       split
+       · exact hz
+       · rfl
+   rwa [eq] at h
+ 
+-/-- At the last boundary where pure suffix reads still span all input units,
+-the linear and contracted quadratic output pivots share the same cut memory. -/
+-theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
+-    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
+-  obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hcol,hfull,u,hu⟩ :=
+-    Matmul4x4.Proofs.RankLossBoundary.boundary p hv
+-  obtain ⟨dual,hz,hadd,hkill,hunit⟩ :=
+-    Matmul4x4.Proofs.SuffixSeparator.separate_unit _ u hu
+-  obtain ⟨row,col,coord,hcols⟩ := four_contracted_outputs dual hz ⟨u,hunit⟩
++/-- The suffix read floor uses the same dual and cut as any additional
++structural restriction imposed on the rank-loss boundary. -/
++theorem fixed_cut_reads (p : Program) (S : Nat) (pre tail : List Inst) (i : Inst)
++    {m next f : Mem} {c c' cf : Nat}
++    (hr : runOps (p.inputs.zip (symbolicInputs 4)) 0 pre = some (m,c))
++    (hs : stepInst m c i = some (next,c'))
++    (ht : runOps next c' tail = some (f,cf))
++    (hcol : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hfull : ∀ x : Fin 32, InSpan linXorMod (pureReads m (i :: tail)) (unitVec x))
++    (dual : LinVec → Bool) (hz : dual vZero = false)
++    (hadd : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
++    (hkill : ∀ x ∈ pureReads next tail, dual x = false)
++    (hunit : ∃ u, dual (unitVec u) = true) :
++    35 - S ≤ countGt S (allSrcs (i :: tail)) + exitReadsAbove S p := by
++  obtain ⟨row,col,coord,hcols⟩ := four_contracted_outputs dual hz hunit
+   have hrpost : runOps m c (i :: tail) = some (f,cf) := by
+     simpa only [runOps,hs] using ht
+   have hd := runOps_preserves_validDeg pre hr
+@@ -55,11 +61,21 @@
+       intro gs hfinal hreads
+       exact witnesses_span p hcol dual coord row col hcols _ hfull gs
+         (pure_read_ports dual hz coord hrpost gs hreads) hfinal)
++  simp only [seeds, List.length_cons, List.length_nil] at hcut
++  omega
++
++
++theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
++    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++  obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hcol,hfull,u,hu⟩ :=
++    Matmul4x4.Proofs.RankLossBoundary.boundary p hv
++  obtain ⟨dual,hz,hadd,hkill,hunit⟩ :=
++    Matmul4x4.Proofs.SuffixSeparator.separate_unit _ u hu
++  have hcut := fixed_cut_reads p S pre tail i hr hs ht hcol hfull dual hz hadd hkill ⟨u,hunit⟩
+   have htotal : opsReadsAbove S p = countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
+     unfold opsReadsAbove
+     rw [hp, sumList_append, Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs,
+         Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs]
+-  simp only [seeds, List.length_cons, List.length_nil] at hcut
+   omega
+ 
+ end Matmul4x4.Proofs.RankLossResult

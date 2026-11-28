@@ -1,0 +1,23 @@
+{"case": [40, 43, 1, 0, 718, 1, 8, 34, [4]], "proved": true, "nodes": 3, "seconds": 0.025}
+{"case": [40, 43, 1, 0, 2406, 1, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.116}
+{"case": [40, 43, 1, 0, 754, 1, 8, 34, [4]], "proved": true, "nodes": 7, "seconds": 0.051}
+{"case": [40, 43, 1, 0, 1904, 1, 8, 34, [4]], "proved": true, "nodes": 5, "seconds": 0.05}
+{"case": [40, 43, 1, 0, 254, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.277}
+{"case": [40, 43, 1, 0, 1694, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.186}
+{"case": [40, 43, 1, 0, 2414, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.22}
+{"case": [40, 43, 1, 0, 1454, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.193}
+{"case": [40, 43, 1, 0, 974, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.21}
+{"case": [40, 43, 1, 0, 1010, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.176}
+{"case": [40, 43, 1, 0, 2804, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.219}
+{"case": [40, 43, 1, 2, 6220, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.111}
+{"case": [40, 43, 1, 2, 5260, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.128}
+{"case": [40, 43, 1, 2, 2500, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.116}
+{"case": [40, 43, 1, 2, 1732, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.122}
+{"case": [40, 43, 1, 2, 1480, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.126}
+{"case": [40, 43, 1, 2, 2760, 0, 8, 34, [4]], "proved": true, "nodes": 69, "seconds": 0.081}
+{"case": [40, 43, 1, 2, 13576, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.112}
+{"case": [40, 43, 1, 2, 7456, 0, 8, 34, [4]], "proved": true, "nodes": 11, "seconds": 0.028}
+{"case": [40, 43, 1, 2, 10048, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.138}
+{"case": [40, 43, 1, 12, 8480, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.104}
+{"case": [40, 43, 1, 66, 1544, 0, 8, 34, [4]], "proved": false, "nodes": 128, "seconds": 0.095}
+{"case": [40, 44, 2, 0, 1738, 0, 12, 30, [4, 4]], "proved": false, "nodes": 128, "seconds": 0.204}

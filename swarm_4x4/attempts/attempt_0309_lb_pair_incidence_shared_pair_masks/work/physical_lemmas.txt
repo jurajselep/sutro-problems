@@ -1,0 +1,129 @@
+open Matmul4x4.Spec GlobalEndpointBudget EndpointStarBudget TaggedAdjacency
+
+/-- The eight characters annihilating a nonzero tag. -/
+def hyperplane (normal : Fin 16) :=
+  (finList 16).filter (fun f => !charBit f normal)
+
+private def visibleOn (characters : List (Fin 16)) (ts : List (Fin 16)) :=
+  sumList (fun f => b2n (ts.any (charBit f))) characters
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 40000000 in
+private theorem two_tag_even (normal a b : Fin 16) :
+    visibleOn (hyperplane normal) [a,b] % 2 = 0 := by
+  have check : (finList 16).all (fun g => (finList 16).all (fun a =>
+      (finList 16).all (fun b => decide (visibleOn (hyperplane g) [a,b] % 2 = 0)))) =
+      true := by decide
+  exact of_decide_eq_true (forall_fin_of_all _ (forall_fin_of_all _
+    (forall_fin_of_all _ check normal) a) b)
+
+private theorem small_even (normal : Fin 16) (ts : List (Fin 16)) (bound : ts.length ≤ 2) :
+    visibleOn (hyperplane normal) ts % 2 = 0 := by
+  have zero (f : Fin 16) : charBit f 0 = false := by
+    exact forall_fin_of_all _ (by decide) f
+  cases ts with
+  | nil =>
+    simpa [visibleOn, zero, b2n, sumList_const] using two_tag_even normal 0 0
+  | cons a ts =>
+    cases ts with
+    | nil => simpa [visibleOn, zero] using two_tag_even normal a 0
+    | cons b ts =>
+      have hn : ts = [] := by
+        cases ts with
+        | nil => rfl
+        | cons c cs => simp at bound
+      subst ts
+      exact two_tag_even normal a b
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 40000000 in
+private theorem triple_odd (a b c : Fin 16) (full : weight [a,b,c] = 14) :
+    ∃ normal : Fin 16, visibleOn (hyperplane normal) [a,b,c] = 7 := by
+  have check : (finList 16).all (fun a => (finList 16).all (fun b =>
+      (finList 16).all (fun c => !(weight [a,b,c] == 14) ||
+        (finList 16).any (fun g => visibleOn (hyperplane g) [a,b,c] == 7)))) =
+      true := by decide
+  have h := forall_fin_of_all _ (forall_fin_of_all _ (forall_fin_of_all _ check a) b) c
+  simp only [full, beq_self_eq_true, Bool.not_true, false_or] at h
+  obtain ⟨g, _, hg⟩ := List.any_eq_true.mp h
+  exact ⟨g,beq_iff_eq.mp hg⟩
+
+private theorem sum_even {α : Type} (xs : List α) (v : α → Nat)
+    (even : ∀ x∈xs, v x % 2 = 0) : sumList v xs % 2 = 0 := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx := even x (List.Mem.head _)
+    have ht := ih (fun y hy => even y (List.Mem.tail _ hy))
+    simp only [sumList_cons]
+    omega
+
+private theorem single_odd {α : Type} (xs : List α) (v : α → Nat) (x : α)
+    (mem : x∈xs) (nd : xs.Nodup) (odd : v x % 2 = 1)
+    (even : ∀ y∈xs, y ≠ x → v y % 2 = 0) : sumList v xs % 2 = 1 := by
+  induction xs with
+  | nil => simp at mem
+  | cons y ys ih =>
+    obtain ⟨no,tail⟩ := List.nodup_cons.mp nd
+    rcases List.mem_cons.mp mem with h | h
+    · subst y
+      have he := sum_even ys v (fun z hz => even z (List.Mem.tail _ hz) (fun e => no (e ▸ hz)))
+      simp only [sumList_cons]
+      omega
+    · have he := even y (List.Mem.head _) (fun e => no (e ▸ h))
+      have ho := ih h tail (fun z hz => even z (List.Mem.tail _ hz))
+      simp only [sumList_cons]
+      omega
+
+variable [DecidableEq LinVec]
+
+private theorem sum_swap_active (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (characters : List (Fin 16)) :
+    sumList (fun f => (active rs f ks).length) characters =
+      sumList (fun k => visibleOn characters (tags rs k)) ks := by
+  simp only [active, active_filter ks _ nd, ←count_indicator, visibleOn, tags, swap characters ks]
+
+/-- On the actual tagged slots, a bivalent direction list contributes even total
+raw activity on each hyperplane. The endpoint tags retain multiplicity. -/
+theorem physical_hyperplane_even (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (short : ∀ k∈ks, (tags rs k).length ≤ 2) (normal : Fin 16) :
+    sumList (fun f => (active rs f ks).length) (hyperplane normal) % 2 = 0 := by
+  rw [sum_swap_active rs ks nd]
+  exact sum_even ks _ (fun k hk => small_even normal _ (short k hk))
+
+/-- A single degree-three direction attaining its visibility ceiling forces an odd
+raw active size on the exact operand list, even if selected slots cancel. -/
+theorem physical_branch_odd (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (branch : LinVec) (mem : branch∈ks) (triple : (tags rs branch).length = 3)
+    (full : weight (tags rs branch) = 14)
+    (short : ∀ k∈ks, k ≠ branch → (tags rs k).length ≤ 2) :
+    ∃ f : Fin 16, (active rs f ks).length % 2 = 1 := by
+  have shape : ∃ a b c, tags rs branch = [a,b,c] := by
+    cases ht : tags rs branch with
+    | nil => simp [ht] at triple
+    | cons a rest =>
+      cases rest with
+      | nil => simp [ht] at triple
+      | cons b rest =>
+        cases rest with
+        | nil => simp [ht] at triple
+        | cons c rest =>
+          have hn : rest = [] := by
+            cases rest with
+            | nil => rfl
+            | cons d rest => simp [ht] at triple
+          subst rest
+          exact ⟨a,b,c,rfl⟩
+  obtain ⟨a,b,c,eq⟩ := shape
+  obtain ⟨normal,hits⟩ := triple_odd a b c (eq ▸ full)
+  have measured := single_odd ks (fun k => visibleOn (hyperplane normal) (tags rs k)) branch
+    mem nd (by rw [eq,hits]) (fun k hk ne => small_even normal _ (short k hk ne))
+  rw [←sum_swap_active rs ks nd] at measured
+  apply Classical.byContradiction
+  intro h
+  have even (f : Fin 16) : (active rs f ks).length % 2 = 0 := by
+    have no : (active rs f ks).length % 2 ≠ 1 := fun yes => h ⟨f,yes⟩
+    omega
+  have hm := sum_even (hyperplane normal) _ (fun f _ => even f)
+  omega
+

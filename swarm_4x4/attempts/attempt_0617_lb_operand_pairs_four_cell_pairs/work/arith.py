@@ -1,0 +1,103 @@
+from pathlib import Path
+import sys
+import numpy as np
+from scipy.optimize import linprog
+from itertools import product
+from math import floor
+W = Path(__file__).resolve().parent
+sys.path.insert(0,str(next(W.parents[1].glob('attempt_0203*/work'))))
+import lp
+from model import base, groups, D
+from lp import p,n0,m4,d,constant
+names='c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉ d H G vertices'.split()
+fields='hc1 hc4 hcut3 he hspill hr9 hreserve0 hreserve1 hhall hhall9 hcap hgl hgu hI hf4 hf9 hm4 hm9 hl4 hl9 hcopyR4 hcopyR9 hphys hv4 hv9 hvc4 hvc9'.split()
+rows={k:base[k] for k in fields}
+rows['hcap']+=1
+rows.update({'z'+n:v for n,v in zip(names,lp.variables)})
+component=30*(4+m4+n0+d)+26*p-1920-22*D
+rows['component']=component
+cases=groups+[[{'psmall':38-p,'strong':component-10},{'pbig':p-39}]]
+choices=['qsplit','h.alt1','h.alt2','h.alt3','h.alt4','psplit']
+patterns=['⟨hqa,hqb,hqov,hqfinal⟩|⟨hqa,hqb,hqov,hqfinal⟩|⟨hqa,hqb,hqov,hqfinal⟩|hqa','hp0|hp1','hca|hcb','hcc|hcd','⟨outside,large⟩|surplus','⟨psmall,strong⟩|pbig']
+
+def rhs(row):
+    plus=[];minus=[]
+    for n,k in zip(names+[''],row):
+        if k:
+            term=(n if abs(k)==1 else f'{abs(k)}*{n}') if n else str(abs(k))
+            (plus if k>0 else minus).append(term)
+    return ' + '.join(minus or ['0'])+' ≤ '+' + '.join(plus or ['0'])
+
+def combine(items):
+    if len(items)==1:
+        k,w=items[0]
+        term='cap388' if k=='hcap' else 'h.'+k if k in fields else ('(Nat.zero_le '+k[1:]+')' if k.startswith('z') else k)
+        return term if w==1 else f'(Nat.mul_le_mul_left {w} {term})'
+    mid=len(items)//2
+    return '(Nat.add_le_add '+combine(items[:mid])+' '+combine(items[mid:])+')'
+
+def solve(env,depth=0):
+    M=np.array(list(env.values()))
+    x=linprog(np.zeros(lp.N),A_ub=-M[:,:-1],b_ub=M[:,-1],bounds=(None,None),method='highs')
+    if x.status==2:
+        return ['have impossible := '+combine(lp.subset_certificate(env)), 'omega']
+    assert x.success
+    pool=[i for i,v in enumerate(x.x) if abs(v-round(v))>1e-7]
+    if not pool or depth>=38:
+        raise RuntimeError((depth,dict(zip(names,x.x))))
+    i=max(pool,key=lambda i:(i in (7,14,0,13),abs(x.x[i]-round(x.x[i]))))
+    v=lp.variables[i]; q=floor(x.x[i]); lo='cutLo'+str(depth);hi='cutHi'+str(depth)
+    return [f'by_cases {lo} : {names[i]} ≤ {q}', *['  '+s if j else '· '+s for j,s in enumerate(solve(env|{lo:q-v},depth+1))],
+            f'· have {hi} : {q+1} ≤ {names[i]} := by omega', *['  '+s for s in solve(env|{hi:v-q-1},depth+1)]]
+
+body=[]
+for select in product(*cases):
+    env=rows.copy()
+    for opts in select:env.update(opts)
+    body.extend(['  '+('· ' if j==0 else '  ')+s for j,s in enumerate(solve(env))])
+print('generated',len(body))
+hdr='''import Matmul4x4.Proofs.Floor449Census
+import Matmul4x4.Proofs.ComponentSupply
+namespace Matmul4x4.Proofs.Component449
+open Classical Matmul4x4.Spec Pigeonhole TierDecomp Algebra SpaceTime FourUse Cap448FamilyProgram
+set_option maxHeartbeats 30000000 in
+private theorem impossible {limit '''+ ' '.join(names)+''' clean mix : Nat}
+    (h : Floor449Census.Counts limit '''+' '.join(names)+''' clean mix)
+    (hlimit : limit ≤ 388)
+    (component : '''+rhs(component)+''')
+    (componentSmall : prod ≤ 38 → '''+rhs(component-10)+''') : False := by
+  have cap388 := Nat.le_trans h.hcap hlimit
+  have qsplit : (q₄≤0 ∧ 0≤q₄ ∧ 96≤3*n₄+m₄ ∧ 43≤n₄+m₄) ∨
+      (q₄≤1 ∧ 1≤q₄ ∧ 95≤3*n₄+m₄ ∧ 42≤n₄+m₄) ∨
+      (q₄≤2 ∧ 2≤q₄ ∧ 92≤3*n₄+m₄ ∧ 39≤n₄+m₄) ∨ 3≤q₄ := by
+    by_cases many : 3≤q₄
+    · exact Or.inr (Or.inr (Or.inr many))
+    have ov := h.overlap (by omega)
+    have fin := h.finals (by omega)
+    rcases (show q₄=0 ∨ q₄=1 ∨ q₄=2 by omega) with rfl|rfl|rfl <;>
+      simp [TwoFinalCuts.loss] at fin <;> omega
+  have psplit : (prod ≤ 38 ∧ '''+rhs(component-10)+''') ∨ 39 ≤ prod := by
+    by_cases small : prod ≤ 38
+    · exact Or.inl ⟨small,componentSmall small⟩
+    · exact Or.inr (by omega)
+  have a2 : (2*H + 29 ≤ m₄ + t₀ + 2*prod) ∨ (2*H ≤ n₀ + m₄ + 4*prod + 36) := h.alt2
+  have a3 : (2*H + 55 ≤ c + t₀ + 2*prod + r₉) ∨ (2*H ≤ c + n₀ + 4*prod + r₉ + 10) := h.alt3
+'''
+# The third choice uses the exact syntactic order of the certified premises.
+choices[2]='a2';choices[3]='a3'
+hdr+=f'  rcases {choices[0]} with {patterns[0]}\n'
+for c,pat in zip(choices[1:],patterns[1:]):hdr+=f'  all_goals rcases {c} with {pat}\n'
+target=W.parent/'candidate/lean/Matmul4x4/Proofs/Component449.lean'
+target.write_text(hdr+'\n'.join(body)+'''
+theorem cost_ge_450 (p : Program) (hv : ValidMatmul4x4 p) : 450 ≤ p.cost := by
+  by_cases h : p.cost ≤ 449
+  · obtain ⟨freq,_,_,clean,counts⟩ := Floor449Census.program_counts p hv
+    have hlimit := Floor449Tiers.shallow_le p hv h
+    obtain ⟨base,small⟩ := ComponentSupply.program_budget p hv
+    exfalso
+    exact impossible counts hlimit (by omega) (fun hs => by have b := small hs; omega)
+  · omega
+
+#print axioms cost_ge_450
+end Matmul4x4.Proofs.Component449
+''')

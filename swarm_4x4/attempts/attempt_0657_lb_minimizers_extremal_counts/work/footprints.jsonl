@@ -1,0 +1,3 @@
+{"root": "../../snapshots/snap_0617_69f8b429_15edbb36/lean", "modules": 159, "lines": 49523, "source_bytes": 3569033, "xz_bytes": 305140}
+{"root": "../attempt_0627_lb_short_proof_structural_certificate_interpreter/candidate/lean", "modules": 133, "lines": 34905, "source_bytes": 1959223, "xz_bytes": 239452}
+{"root": "candidate/lean", "modules": 163, "lines": 40758, "source_bytes": 2337697, "xz_bytes": 292292}

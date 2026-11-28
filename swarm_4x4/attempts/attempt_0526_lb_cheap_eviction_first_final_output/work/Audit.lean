@@ -1,0 +1,4 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.QuadraticEvaluation.observed_pivot_suffix_reads
+#print axioms Matmul4x4.Proofs.QuadraticEvaluation.singleton_square_pivot_reads
+#print axioms Matmul4x4.Proofs.QuadraticEvaluation.singleton_pivot_source_parity

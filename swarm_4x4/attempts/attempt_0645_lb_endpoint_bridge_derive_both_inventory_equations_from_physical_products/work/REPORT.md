@@ -1,0 +1,6 @@
+RESULT       Lean proves both pointwise direction-inventory equalities used by the 36-product H1738 endpoint model, and the label-stub balance, on a single physical tagged-product graph. No global score change.
+CHANGE       Counted singleton, doubleton and third XOR tags over the endpoint stars. Connected these counts to actual product edges by the physical double-count identity. A finite proof identifies each independent pair's three distinct line points.
+CHECKS       The integrated Lean build passed. The physical inventory and line-membership theorems used only propext, Classical.choice and Quot.sound; stub balance used propext and Quot.sound. Compared the complete 31-module dependency closure to the proposed source and included the missing DirectionInventory module.
+DID NOT WORK The new theorem assumes the H1738 spectrum and the one-or-two-star shape. It does not yet extract all the exact cap-449 profiles or all 237 constraints of the finite model.
+RISKS        Inputs must be the endpoint lists of the same physical row list and direction cover. Membership counts for projective lines require distinct nonzero tags at the two-endpoint stars.
+NEXT LEVER   Prove the matching label options, selected-product rank rows and sixteen tag-functional parity constraints for this same graph; then connect the compact finite refutation in attempt 639.

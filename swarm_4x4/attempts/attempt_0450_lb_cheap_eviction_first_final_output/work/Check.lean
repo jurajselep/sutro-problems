@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.ResidentCut
+#check Nat.find
+#check Nat.find_min'
+#check Nat.find_spec
+#check Matmul4x4.Proofs.SpaceTime.unpack_valid
+#check Matmul4x4.Proofs.SpaceTime.runOps_not_dst_eq
+#check Matmul4x4.Proofs.SpaceTime.collectOutputs_props
+#check Matmul4x4.Proofs.SpaceTime.stepInst_preserves_validDeg
+#check Matmul4x4.Proofs.SpaceTime.initMem_validDeg_and_qZero
+#check List.getElem_mem

@@ -1,0 +1,6 @@
+metric	value
+score_665_coloring_input_paths	2010
+distinct_semantic_traces_at_665	2010
+distinct_arithmetic_traces_at_665	1791
+distinct_product_orders_at_665	1375
+both_product_order_and_copy_placement_changed_at_665	1932

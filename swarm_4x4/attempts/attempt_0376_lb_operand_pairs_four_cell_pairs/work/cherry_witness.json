@@ -1,0 +1,27 @@
+{
+  "score": 1510,
+  "products": 68,
+  "star_tags": [
+    4,
+    6,
+    8,
+    1
+  ],
+  "characters": {
+    "13": {
+      "active": 33,
+      "root_degree": 4,
+      "root_parity_degree": 4,
+      "rank": 32,
+      "failed": [
+        6
+      ],
+      "kernel_support": [
+        6,
+        262150
+      ],
+      "component_size": 7,
+      "component_rank": 6
+    }
+  }
+}

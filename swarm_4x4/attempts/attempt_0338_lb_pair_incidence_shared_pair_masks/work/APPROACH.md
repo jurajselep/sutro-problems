@@ -1,0 +1,4 @@
+TITLE Symbolic Pfaffian span of tagged operand graphs
+MECHANISM A realizable graph must express the fourth power of the determinant of the generic 4×4 character matrix as a binary linear combination of principal order-32 adjacency Pfaffians. The coefficients are fixed operand minors. This tests a polynomial identity, distinct from 0287's weighted character counts, 0299's independent-star visibility cuts, 0309's incidence parity, 0324's ranks and image constraints, and 0275's inverse pairings on common images.
+HYPOTHESIS The Pfaffian span rejects at least one archived graph that passes all fifteen pointwise adjacency rank tests.
+REFUTATION Enumerate exact principal Pfaffian spans using graph components and test membership on the archived controls. The classical multiplication graph must pass, and zero rejections on the rank-feasible controls refute the scoped hypothesis.

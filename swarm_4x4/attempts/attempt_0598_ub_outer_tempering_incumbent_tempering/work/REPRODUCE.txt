@@ -1,0 +1,19 @@
+Run from the attempt root.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+../../.venv/bin/python work/paid_merge.py 500
+../../.venv/bin/python work/audit_paid.py
+../../.venv/bin/python work/paid_merge.py 24740
+../../.venv/bin/python work/recolor_paid.py 500 10000
+bash work/check.sh work/augmented-regroup-500.ir
+bash work/check.sh work/augmented-regroup-24740.ir
+bash work/check.sh work/regroup-24740.ir
+
+Each live quadratic token in a compatible archive trace is used once.
+For any output, the tokens' masks partition the products already built.
+When a synthetic ADD consumes two tokens, their union is disjoint from
+every retained token. A cut with the same built products, per-output
+token tiers and input replica tiers remains valid after substituting
+the new partition. Assign live cells tier for tier and biject the
+remaining cells within their tiers. This preserves subsequent reads
+and allows the destination to reuse either consumed cell.

@@ -1,0 +1,107 @@
+"""Launch the frontier DP and replay each selected changed order with exact coloring."""
+import argparse
+from collections import Counter
+from itertools import combinations
+from pathlib import Path
+import random
+import subprocess
+import sys
+
+WORK = Path(__file__).resolve().parent
+SWARM = WORK.parents[2]
+sys.path.insert(0, str(SWARM / "attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work"))
+import exact_alloc as ea
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("anchor", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--lengths", default="8,11,14")
+    parser.add_argument("--step", type=int, default=3)
+    parser.add_argument("--limit", type=int, default=30000)
+    parser.add_argument("--halo", type=int, default=0)
+    parser.add_argument("--samples", type=int, default=4)
+    parser.add_argument("--cutoff", type=int, default=665)
+    parser.add_argument("--windows", default="")
+    parser.add_argument("--max-cases", type=int, default=100000)
+    parser.add_argument("--no-exact", action="store_true")
+    args = parser.parse_args()
+    pg, addr = ea.parse_ir_to_ssa(args.anchor.read_text())
+    n,birth,end,reads,_,_ = ea.extract_liveness_and_cliques(pg)
+    assert all(reads) and all(b<e for b,e in zip(birth,end))
+    tiers = [ea.addr_cost(addr[v]) for v in range(n)]
+    m = len(pg.ops)
+    rng = random.Random(503)
+    if args.windows:
+        windows = [tuple(map(int, x.split(":"))) for x in args.windows.split(",")]
+    else:
+        windows = [(left, left+size) for size in map(int,args.lengths.split(","))
+                   for left in range(0,m-size+1,args.step)]
+        rng.shuffle(windows)
+    cases = []
+    for left,right in windows:
+        eligible = [v for v in range(n) if birth[v] <= left < end[v]
+                    and any(v in op.srcs for op in pg.ops[left:right])]
+        if args.halo:
+            profiles = list(combinations(eligible,args.halo))
+            rng.shuffle(profiles)
+            profiles = profiles[:args.samples]
+        else:
+            profiles = [()]
+        cases += [(left,right,args.cutoff,args.limit,len(p),*p) for p in profiles]
+    cases = cases[:args.max_cases]
+    rows = [(n,m,len(cases)), *zip(birth,end,reads,tiers)]
+    rows += [(len(src), *src) for op in pg.ops for src in [tuple(dict.fromkeys(op.srcs))]]
+    rows += cases
+    data = "".join(" ".join(map(str,row))+"\n" for row in rows)
+    request = args.output.with_suffix(".input")
+    request.write_text(data)
+    stats = Counter()
+    best = (10**6,10**6)
+    seen = set()
+    base_order = tuple(range(m))
+    with request.open() as source, subprocess.Popen([WORK/"frontier"], stdin=source,
+                                                   stdout=subprocess.PIPE, text=True) as proc:
+        for line in proc.stdout:
+            l,r,nodes,hits,capped,cost,*payload = map(int,line.split())
+            stats["windows"] += 1
+            stats["nodes"] += nodes
+            stats["hits"] += hits
+            stats["capped"] += capped
+            stats["no_witness"] += cost<0
+            if cost < 0:
+                print(l,r,nodes,hits,capped,cost,flush=True)
+                continue
+            order = base_order[:l] + tuple(payload[1:1+r-l]) + base_order[r:]
+            trace = ea.canonicalize_ssa(ea.SSAProgram([pg.ops[i] for i in order], pg.outputs))
+            sizes = ea.extract_liveness_and_cliques(trace)
+            profile = payload[1+r-l:]
+            colors = profile[:32] + [profile[32+i] for i in order]
+            assignment = ea.color_tiers_fast(*sizes[:4], colors)
+            ir = ea.emit_ir_from_ssa(trace,assignment)
+            assert ea.verify_and_score_ir(ir) == cost
+            if order in seen:
+                continue
+            seen.add(order)
+            span = sum(e-b for b,e in zip(sizes[1],sizes[2]))
+            exact = False
+            if not args.no_exact and order != base_order:
+                improved, score, exact = ea.solve_tier_exact(trace, max_tier=7, time_limit=0.8)
+                if improved and score <= cost:
+                    ir = ea.emit_ir_from_ssa(trace,improved)
+                    assert ea.verify_and_score_ir(ir) == score
+                    cost = score
+            stats[f"score_{cost}_exact_{int(exact)}"] += 1
+            print(l,r,nodes,hits,capped,cost,span,exact,order != base_order,flush=True)
+            if order != base_order and (cost,span) < best:
+                best = (cost,span)
+                args.output.write_text(ir)
+                args.output.with_suffix(".order").write_text(" ".join(map(str,order))+"\n")
+                print("best",best,flush=True)
+        assert proc.wait() == 0
+    print(dict(stats),flush=True)
+
+
+if __name__ == "__main__":
+    main()

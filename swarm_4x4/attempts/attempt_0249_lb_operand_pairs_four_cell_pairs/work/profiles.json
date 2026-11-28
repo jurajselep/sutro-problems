@@ -1,0 +1,278 @@
+{
+  "caps_by_exact_visibility_loss": {
+    "15": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "7": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "3": [
+      0,
+      2,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12,
+      12
+    ],
+    "1": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "0": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6,
+      6
+    ]
+  },
+  "histograms": [
+    {
+      "degrees_0_through_4": [
+        0,
+        4,
+        6,
+        4,
+        1
+      ],
+      "tag_multisets": 840
+    },
+    {
+      "degrees_0_through_4": [
+        1,
+        0,
+        12,
+        0,
+        2
+      ],
+      "tag_multisets": 105
+    },
+    {
+      "degrees_0_through_4": [
+        1,
+        2,
+        6,
+        6,
+        0
+      ],
+      "tag_multisets": 420
+    },
+    {
+      "degrees_0_through_4": [
+        1,
+        4,
+        4,
+        4,
+        2
+      ],
+      "tag_multisets": 1260
+    },
+    {
+      "degrees_0_through_4": [
+        1,
+        6,
+        6,
+        2,
+        0
+      ],
+      "tag_multisets": 420
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        0,
+        4,
+        8,
+        0
+      ],
+      "tag_multisets": 105
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        0,
+        8,
+        0,
+        4
+      ],
+      "tag_multisets": 105
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        0,
+        12,
+        0,
+        0
+      ],
+      "tag_multisets": 35
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        4,
+        0,
+        4,
+        4
+      ],
+      "tag_multisets": 210
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        4,
+        4,
+        4,
+        0
+      ],
+      "tag_multisets": 210
+    },
+    {
+      "degrees_0_through_4": [
+        3,
+        8,
+        4,
+        0,
+        0
+      ],
+      "tag_multisets": 105
+    },
+    {
+      "degrees_0_through_4": [
+        7,
+        0,
+        0,
+        0,
+        8
+      ],
+      "tag_multisets": 15
+    },
+    {
+      "degrees_0_through_4": [
+        7,
+        0,
+        0,
+        8,
+        0
+      ],
+      "tag_multisets": 15
+    },
+    {
+      "degrees_0_through_4": [
+        7,
+        0,
+        8,
+        0,
+        0
+      ],
+      "tag_multisets": 15
+    },
+    {
+      "degrees_0_through_4": [
+        7,
+        8,
+        0,
+        0,
+        0
+      ],
+      "tag_multisets": 15
+    },
+    {
+      "degrees_0_through_4": [
+        15,
+        0,
+        0,
+        0,
+        0
+      ],
+      "tag_multisets": 1
+    }
+  ],
+  "rank_three_counterexample": {
+    "tags": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "note": "dependent, but no character hits all four"
+  },
+  "rank_three_double_hit": {
+    "tags": [
+      1,
+      1,
+      2,
+      4
+    ],
+    "characters": [
+      7,
+      15
+    ],
+    "branch": 4
+  }
+}

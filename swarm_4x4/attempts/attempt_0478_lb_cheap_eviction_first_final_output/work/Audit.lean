@@ -1,0 +1,9 @@
+import Matmul4x4.LowerBound
+
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.common_cut
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.tight_original_nested_cut
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.first_nine
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.virgin_needed
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.overwritten_original_budget
+#print axioms Matmul4x4.Proofs.NestedOriginalResidency.mul_dst_not_virgin
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

@@ -1,0 +1,2357 @@
+[
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 0,
+    "lower": 0,
+    "budget": 23,
+    "fibers": 6
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 0,
+    "lower": 0,
+    "budget": 5,
+    "fibers": 20
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 9,
+    "fibers": 438
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 0,
+    "lower": 0,
+    "budget": 28,
+    "fibers": 42
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 32,
+    "fibers": 572
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 14,
+    "fibers": 679
+  },
+  {
+    "name": "anchor-168 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 858
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 1,
+    "lower": 1,
+    "budget": 23,
+    "fibers": 5
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 2,
+    "lower": 3,
+    "budget": 5,
+    "fibers": 18
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 9,
+    "fibers": 440
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 4,
+    "lower": 5,
+    "budget": 28,
+    "fibers": 37
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 32,
+    "fibers": 563
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 14,
+    "fibers": 679
+  },
+  {
+    "name": "anchor-168 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 858
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 0,
+    "lower": 0,
+    "budget": 23,
+    "fibers": 6
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 1,
+    "lower": 2,
+    "budget": 5,
+    "fibers": 19
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 9,
+    "fibers": 431
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 2,
+    "lower": 3,
+    "budget": 28,
+    "fibers": 40
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 32,
+    "fibers": 568
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 14,
+    "fibers": 679
+  },
+  {
+    "name": "anchor-168 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 858
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 30,
+    "fibers": 38
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 2,
+    "fibers": 30
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 2,
+    "fibers": 204
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 32,
+    "fibers": 84
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 33,
+    "fibers": 38
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 32,
+    "fibers": 313
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 9,
+    "lower": 12,
+    "budget": 5,
+    "fibers": 153
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 4,
+    "fibers": 234
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 5,
+    "fibers": 204
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 35,
+    "fibers": 256
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 34,
+    "fibers": 362
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 35,
+    "fibers": 313
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 401
+  },
+  {
+    "name": "anchor-171 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 554
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 30,
+    "fibers": 23
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 2,
+    "lower": 5,
+    "budget": 2,
+    "fibers": 29
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 1,
+    "lower": 4,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 9,
+    "lower": 12,
+    "budget": 2,
+    "fibers": 205
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 32,
+    "fibers": 65
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 33,
+    "fibers": 23
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 32,
+    "fibers": 303
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 7,
+    "lower": 10,
+    "budget": 5,
+    "fibers": 148
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 4,
+    "fibers": 234
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 9,
+    "lower": 12,
+    "budget": 5,
+    "fibers": 205
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 14,
+    "lower": 17,
+    "budget": 35,
+    "fibers": 253
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 34,
+    "fibers": 352
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 35,
+    "fibers": 303
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 398
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 554
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 30,
+    "fibers": 28
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 5,
+    "lower": 8,
+    "budget": 2,
+    "fibers": 27
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 3,
+    "lower": 6,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 2,
+    "fibers": 196
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 13,
+    "lower": 16,
+    "budget": 32,
+    "fibers": 69
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 33,
+    "fibers": 28
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 32,
+    "fibers": 309
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 5,
+    "fibers": 148
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 4,
+    "fibers": 225
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 5,
+    "fibers": 196
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 35,
+    "fibers": 250
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 34,
+    "fibers": 359
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 35,
+    "fibers": 309
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 399
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 554
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 31,
+    "fibers": 62
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 3,
+    "fibers": 23
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 2,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 2,
+    "fibers": 234
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 34,
+    "fibers": 107
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 33,
+    "fibers": 62
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 33,
+    "fibers": 322
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 5,
+    "fibers": 169
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 5,
+    "fibers": 257
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 4,
+    "fibers": 234
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 36,
+    "fibers": 276
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 36,
+    "fibers": 367
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 35,
+    "fibers": 322
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 418
+  },
+  {
+    "name": "anchor-175 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 38,
+    "fibers": 547
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 9,
+    "lower": 12,
+    "budget": 31,
+    "fibers": 54
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 2,
+    "lower": 5,
+    "budget": 3,
+    "fibers": 22
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 1,
+    "lower": 4,
+    "budget": 2,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 2,
+    "fibers": 233
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 34,
+    "fibers": 99
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 9,
+    "lower": 12,
+    "budget": 33,
+    "fibers": 54
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 33,
+    "fibers": 322
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 6,
+    "lower": 9,
+    "budget": 5,
+    "fibers": 175
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 5,
+    "fibers": 255
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 4,
+    "fibers": 233
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 13,
+    "lower": 16,
+    "budget": 36,
+    "fibers": 277
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 13,
+    "lower": 16,
+    "budget": 36,
+    "fibers": 367
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 35,
+    "fibers": 322
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 417
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 38,
+    "fibers": 547
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 31,
+    "fibers": 57
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 6,
+    "lower": 9,
+    "budget": 3,
+    "fibers": 20
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 4,
+    "lower": 7,
+    "budget": 2,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 2,
+    "fibers": 229
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 34,
+    "fibers": 103
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 33,
+    "fibers": 57
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 33,
+    "fibers": 320
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 5,
+    "fibers": 166
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 5,
+    "fibers": 253
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 4,
+    "fibers": 229
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 14,
+    "lower": 17,
+    "budget": 36,
+    "fibers": 276
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 36,
+    "fibers": 365
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 35,
+    "fibers": 320
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 7,
+    "fibers": 418
+  },
+  {
+    "name": "anchor-175 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 38,
+    "fibers": 547
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 34,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 2,
+    "fibers": 31
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 36,
+    "fibers": 120
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 37,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 5,
+    "fibers": 189
+  },
+  {
+    "name": "anchor-176 retimed",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 39,
+    "fibers": 301
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 34,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 11,
+    "lower": 14,
+    "budget": 2,
+    "fibers": 31
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 10,
+    "lower": 13,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 13,
+    "lower": 16,
+    "budget": 36,
+    "fibers": 120
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 12,
+    "lower": 15,
+    "budget": 37,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 5,
+    "fibers": 186
+  },
+  {
+    "name": "anchor-176 retimed quotient-search labels",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 39,
+    "fibers": 301
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 34,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 2,
+    "fibers": 31
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 15,
+    "lower": 18,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 36,
+    "fibers": 120
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 5,
+    "fibers": 189
+  },
+  {
+    "name": "anchor-176 retimed relabeled",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 39,
+    "fibers": 301
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        0
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 34,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 2,
+    "fibers": 31
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 3,
+    "fibers": 0
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 36,
+    "fibers": 120
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 37,
+    "fibers": 81
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 5,
+    "fibers": 189
+  },
+  {
+    "name": "anchor-176 retimed cover",
+    "omit": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "rank": 16,
+    "lower": 19,
+    "budget": 39,
+    "fibers": 301
+  }
+]

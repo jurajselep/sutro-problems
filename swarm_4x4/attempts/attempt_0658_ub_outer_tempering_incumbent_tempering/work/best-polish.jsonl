@@ -1,0 +1,12 @@
+{"file": "pilot-incumbent-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "direct": 664, "score": 664, "seconds": 0.31870216599782}
+{"file": "pilot-incumbent.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "direct": 664, "score": 664, "seconds": 0.348478266998427}
+{"file": "pilot-a-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.328358782993746}
+{"file": "pilot-a-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.2981204389943741}
+{"file": "pilot-b-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.2726667829992948}
+{"file": "pilot-b-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.26609263599675614}
+{"file": "matched-incumbent-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "direct": 664, "score": 664, "seconds": 0.2557560070126783}
+{"file": "matched-incumbent.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "direct": 664, "score": 664, "seconds": 0.276037825999083}
+{"file": "matched-a-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.2694048730045324}
+{"file": "matched-a-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.28348181799810845}
+{"file": "matched-b-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.22729758299828973}
+{"file": "matched-b-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "direct": 665, "score": 665, "seconds": 0.3169637669925578}

@@ -1,0 +1,1166 @@
+[
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        0
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        0
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        0
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-168 retimed quotient-search labels",
+        2
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-168 retimed quotient-search labels",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-168 retimed quotient-search labels",
+        5
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-168 retimed relabeled",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 1,
+    "consumers": [
+      [
+        "anchor-168 retimed relabeled",
+        5
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        0
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        0
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        0
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        6
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        10
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        12
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        14
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        2
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        4
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        6
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        6
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 14,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        10
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 13,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        12
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        14
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        0
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        0
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        0
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        2
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        6
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        6
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        10
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        12
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        14
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 13,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 13,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        10
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 1,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        11
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        12
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        12
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        13
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        14
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        6
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 14,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        8
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        10
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        14
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        0
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        0
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        0
+      ],
+      [
+        "anchor-176 retimed cover",
+        0
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        2
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        6
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        6
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 13,
+    "consumers": [
+      [
+        "anchor-176 retimed quotient-search labels",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        2
+      ],
+      [
+        "anchor-176 retimed cover",
+        2
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        4
+      ],
+      [
+        "anchor-176 retimed cover",
+        4
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        6
+      ],
+      [
+        "anchor-176 retimed cover",
+        6
+      ]
+    ]
+  }
+]

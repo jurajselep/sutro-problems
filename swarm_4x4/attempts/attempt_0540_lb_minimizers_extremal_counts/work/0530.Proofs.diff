@@ -1,0 +1,403 @@
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/AllLeafFailures.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/AllLeafFailures.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/AllLeafFailures.lean	2026-11-28 02:25:35.291345246 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/AllLeafFailures.lean	2026-11-28 15:53:28.643349429 +0100
+@@ -140,11 +140,11 @@
+   let as := active rs f ks
+   2 + sumList (fun i => selectedDegree as f rs i - 2) (finList as.length)
+ 
+-theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
+-    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
+-    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hnear : f∈near rs ks) :
+-    misses rs ks f ≤ capacity rs ks f := by
+-  have ⟨hf,len⟩ : 0<f.val ∧ (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hnear).2
++theorem physical_failure_list (rs : List Row) (ks : List LinVec) (f : Fin 16)
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    let as := active rs f ks
++    ∃ ids : List (Fin as.length), ids.Nodup ∧ ids.length = misses rs ks f ∧
++      ∀ i ∈ ids, MissedLeaf as f rs i := by
+   let as := active rs f ks
+   let bad := (leaves rs ks).filter (fails rs f)
+   have get (x : LinVec) (hx : x∈bad) := failing_leaf_data rs ks f x hk
+@@ -165,8 +165,17 @@
+   have missed (i) (hi : i∈ids) : MissedLeaf as f rs i := by
+     obtain ⟨a,_,rfl⟩ := List.mem_map.mp hi
+     exact (get a.val a.property).choose_spec
+-  have e := physical_budget as len f hf rs (he f) (active_cover rs f ks hk) ids nd missed
+-  simpa [ids,List.length_attach,bad,misses,capacity,as] using e
++  exact ⟨ids, nd, by simp [ids,bad,misses], missed⟩
++
++theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hnear : f∈near rs ks) :
++    misses rs ks f ≤ capacity rs ks f := by
++  have ⟨hf,len⟩ : 0<f.val ∧ (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hnear).2
++  obtain ⟨ids, nd, lenIds, missed⟩ := physical_failure_list rs ks f hk
++  rw [← lenIds]
++  exact physical_budget _ len f hf rs (he f) (active_cover rs f ks hk) ids nd missed
++
+ 
+ omit [DecidableEq LinVec] in
+ private theorem sum_filter {α : Type} (xs : List α) (p : α → Bool) (g : α → Nat) :
+@@ -217,6 +226,20 @@
+     sumList (fun f => b2n (fails rs f x)) ((finList 16).filter isNear)
+   omega
+ 
++/-- All fifteen characters share the same failure functional for each
++physical leaf, with at least two failures per nonzero tag. -/
++theorem total_min (rs : List Row) (ks : List LinVec) :
++    2*(leaves rs ks).length ≤ sumList (misses rs ks) (finList 16) := by
++  have lower := sumList_le (fun _ => 2) (fun x => sumList (fun f =>
++    b2n (fails rs f x)) (finList 16)) (leaves rs ks) (fun x hx => by
++    have spec := label_spec rs x ((mem_leaves rs ks x).mp hx).2
++    change 2 ≤ sumList (fun f => b2n (fails rs f x)) (finList 16)
++    exact InversePairingCharacter.degree_one_failures x (label rs x).partner
++      (label rs x).tag spec.1)
++  rw [sumList_const, sum_swap] at lower
++  change _ ≤ sumList (fun f => ((leaves rs ks).filter (fails rs f)).length) (finList 16)
++  simpa only [count_as_sum] using lower
++
+ /-- The complete, deduplicated physical leaf family obeys the two-sided bound at the
+ same time, on the same four-bit product tagging and the same fifteen matrices. -/
+ theorem double_count (rs : List Row) (ks : List LinVec)
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase00.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase01.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase10.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase11.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase20.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase21.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase30.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase31.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCounts.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyGraph.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyProgram.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyTypes.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448Physical.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448Profiles.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 00:31:39.674525371 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 15:57:19.068042602 +0100
+@@ -119,13 +119,12 @@
+ 
+ /-- A suffix with a certificate for n independent projected ports and at
+     most k new seed vectors requires n-k live cells at the cut. -/
+-theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
++theorem certified_suffix_live (p : Program) (post : List Inst) (n : Nat)
+     (project : Poly → Nat → Bool)
+     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+     (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+     (seeds : List (Nat → Bool))
+     {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
+-    (hout : ∀ a ∈ p.outputs, a ≥ 1)
+     (hgate : ∀ pre i rest m₁ m₂ c₁ c₂,
+       post = pre ++ i :: rest → runOps m c pre = some (m₁,c₁) →
+       stepInst m₁ c₁ i = some (m₂,c₂) → MulPorts project seeds i m₁ m₂)
+@@ -137,7 +136,7 @@
+         runOps m c pre = some (m₁,c₁) → a ∈ instSrcs i → memGet m₁ a = some v →
+         InSpan portSpace gs (project v)) →
+        ∀ w ∈ witnesses, InSpan portSpace gs w) :
+-    n - (S + seeds.length) ≤ countGt S (allSrcs post) + exitReadsAbove S p := by
++    n ≤ (liveTau post p.outputs).length + seeds.length := by
+   let gs := (liveTau post p.outputs).map (fun a => project ((memGet m a).getD [])) ++ seeds
+   obtain ⟨hfinal, hreads⟩ := replay_ports project hadd hsub seeds gs
+     (fun _ h => List.mem_append_right _ h) post p.outputs hr hgate (by
+@@ -148,10 +147,32 @@
+   have hdim := pivots_le_length portSpace gs witnesses (fun j v => v j)
+     (fun _ => rfl) (fun _ _ _ => rfl) (by simpa only [hlen] using hpiv)
+     (hcert gs hfinal hreads)
+-  have hcharge := suffix_exit_reads_ge S p post hr hout
+   simp only [hlen, gs, List.length_append, List.length_map] at hdim
+   omega
+ 
++theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
++    (project : Poly → Nat → Bool)
++    (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
++    (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
++    (seeds : List (Nat → Bool))
++    {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
++    (hout : ∀ a ∈ p.outputs, a ≥ 1)
++    (hgate : ∀ pre i rest m₁ m₂ c₁ c₂,
++      post = pre ++ i :: rest → runOps m c pre = some (m₁,c₁) →
++      stepInst m₁ c₁ i = some (m₂,c₂) → MulPorts project seeds i m₁ m₂)
++    (witnesses : List (Nat → Bool)) (hlen : witnesses.length = n)
++    (hpiv : ∀ i j, i < n → j < n → nthDef portSpace.zero witnesses i j = (i == j))
++    (hcert : ∀ gs : List (Nat → Bool),
++       (∀ a ∈ p.outputs, ∀ v, memGet f a = some v → InSpan portSpace gs (project v)) →
++       (∀ pre i rest m₁ c₁ a v, post = pre ++ i :: rest →
++        runOps m c pre = some (m₁,c₁) → a ∈ instSrcs i → memGet m₁ a = some v →
++        InSpan portSpace gs (project v)) →
++       ∀ w ∈ witnesses, InSpan portSpace gs w) :
++    n - (S + seeds.length) ≤ countGt S (allSrcs post) + exitReadsAbove S p := by
++  have hdim := certified_suffix_live p post n project hadd hsub seeds hr
++    hgate witnesses hlen hpiv hcert
++  have hcharge := suffix_exit_reads_ge S p post hr hout
++  omega
+ 
+ private def aCoord (i k : Fin 4) : Fin 32 := ⟨4*i.val+k.val, by omega⟩
+ private def bCoord (k j : Fin 4) : Fin 32 := ⟨16+4*k.val+j.val, by omega⟩
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: FiniteEventResidency.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean	2026-11-28 02:26:59.216789639 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean	2026-11-28 15:53:28.638501111 +0100
+@@ -3,7 +3,7 @@
+ 
+ namespace Matmul4x4.Proofs.FiveFamilyGraph
+ open Classical Matmul4x4.Spec Algebra Pigeonhole CharacterRows CharacterIntersection
+-open TaggedAdjacency GlobalEndpointBudget
++open TaggedAdjacency GlobalEndpointBudget TierDecomp
+ 
+ private theorem row_count (rs : List Row) (x : LinVec) :
+     ((rs.map (fun r => (r.u,r.v))).filter
+@@ -29,9 +29,10 @@
+   exact List.length_pos_of_mem (List.mem_filter.mpr
+     ⟨List.mem_map.mpr ⟨r,hr,rfl⟩,decide_eq_true hor⟩)
+ 
+-/-- Every program of cost at most 447 realizes one of the five families on
++/-- Every program within the adjusted tier budget realizes one of the five families on
+ the same tagged products that represent all fifteen multiplication matrices. -/
+-theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤447) :
++theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) 
++    (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
+     ∃ (rs : List Row) (ks : List LinVec) (c : Nat),
+       ks.Nodup ∧ (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
+       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean	2026-11-28 02:24:12.892760244 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean	2026-11-28 15:53:28.638521389 +0100
+@@ -24,9 +24,10 @@
+ open Matmul4x4.Proofs.SpaceTime
+ open Matmul4x4.Proofs.FourUse
+ 
+-/-- Every program at cost at most 447 has one of five physical endpoint profiles.
++/-- Every program with a budget of 437 after subtracting reads above 25
++has one of five physical endpoint profiles.
+ The product list and its distinct endpoint count belong to the given program. -/
+-theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 447) :
++theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
+     let ws := collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs
+     ∃ freq : List LinVec, freq.Nodup ∧
+       (∀ e ∈ freq, 4 ≤ (ws.filter (fun w : LinVec × LinVec => decide (w.1=e ∨ w.2=e))).length) ∧
+@@ -56,8 +57,6 @@
+   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
+   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+-  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+-    RankLossResult.rank_loss_reads p hv 25
+   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
+     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=
+@@ -126,7 +125,7 @@
+       (traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops +
+        traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 386 := by
+     dsimp only [prod, initMem, r₉] at *
+-    unfold opsReadsAbove at hcw9 hcw16 hspill25 htier ⊢
++    unfold opsReadsAbove at hcw9 hcw16 htier cost ⊢
+     omega
+   let H := SmallProductTierCovers.incidence frequent.length prod
+   let G := (frequent.length + 3) / 4
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: HeadEviction.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: JointOperandWindows.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: LeafPairTable.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-27 23:59:44.770514145 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-28 15:53:28.638851575 +0100
+@@ -778,14 +778,39 @@
+     | zero => rfl
+     | succ i' => simp only [List.length_cons] at hi; exact ih i' (by omega)
+ 
+-/-- Exterior Loomis-Whitney Quotient Lemma:
+-    Given `outs` (`NoDup` list of output indices in `Fin 16`), external quadratic generators `qs`,
+-    and linear generators `gs`, if every `idx ∈ outs` satisfies `ImInSpan gs (cOutIdx idx + q_ext)`
+-    for some `q_ext ∈ Span(qs)`, then `∃ a b ≤ 4`, `outs.length ≤ qs.length + a * b` and `4 * a + 4 * b ≤ gs.length`. -/
+-theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++/-- Coefficient positions from the output list inside the pivot rectangle. -/
++def targetPairs (outs : List (Fin 16)) (rows cols : List Nat) : List (Nat × Nat) :=
++  (rectPairs rows cols).filter (fun ij => (outs.map Fin.val).contains (4 * ij.1 + ij.2))
++
++private theorem matOfQuadNat_comb_off {i j : Nat} (hi : i < 4) (hj : j < 4)
++    (outs : List (Fin 16)) (y : Nat) (hoff : 4*i+j ∉ outs.map Fin.val) :
++    matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y) i j = false := by
++  induction outs generalizing y with
++  | nil => exact matOfQuadNat_zero _ _
++  | cons o os ih =>
++    simp only [List.map_cons, List.mem_cons, not_or] at hoff
++    have hb : matOfQuadNat (cOutIdx o) i j = false := by
++      unfold matOfQuadNat
++      rw [ite_eq_left ⟨hi,hj⟩]
++      have h := evalCOutPivot_cOutList o.val (4*i+j) o.isLt (by omega)
++      unfold cOutList at h
++      rw [nthDef_finList_map qZero cOutIdx o, beq_false_of_ne' (Ne.symm hoff.1)] at h
++      exact h
++    simp only [List.map_cons, comb]
++    by_cases h : (y % 2 == 1) = true
++    · rw [ite_eq_left h]
++      change matOfQuadNat (qAdd (cOutIdx o) _) i j = false
++      rw [matOfQuadNat_add, hb, ih _ hoff.2]
++      rfl
++    · rw [ite_eq_right h, ih _ hoff.2]
++
++theorem loomis_whitney_target_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+     (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
+-    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++    ∃ rows cols : List Nat, rows.length ≤ 4 ∧ cols.length ≤ 4 ∧
++      NoDup rows ∧ NoDup cols ∧ (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++      outs.length ≤ qs.length + (targetPairs outs rows cols).length ∧
++      4 * rows.length + 4 * cols.length ≤ gs.length := by
+   let c := outs.length
+   let q_len := qs.length
+   have hex_mask : ∀ r, r < c → ∃ m, m < pow2 q_len ∧
+@@ -1018,22 +1043,19 @@
+         exact hcol_gs u hu k
+       · obtain ⟨w, hw, k, rfl⟩ := expand4_mem rowEmbed hr
+         exact hrow_gs w hw k
+-  let rPairs := rectPairs colPivs rowPivs
+-  have hrPairs_len : rPairs.length = a * b := by
+-    rw [rectPairs_len, hd_col.1, hd_row.1]
++  let rPairs := targetPairs outs colPivs rowPivs
+   let phi (y : Nat) : Nat :=
+     combMaskXor q_len ms y + pow2 q_len * encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-  have hc_le : c ≤ q_len + a * b := by
++  have hc_le : c ≤ q_len + rPairs.length := by
+     apply le_of_pow2_le
+-    apply inj_le (pow2 (q_len + a * b)) (pow2 c) phi
++    apply inj_le (pow2 (q_len + rPairs.length)) (pow2 c) phi
+     · intro y _
+       dsimp [phi]
+       rw [pow2_add]
+       have h1 := combMaskXor_lt_pow2 q_len ms y
+       have h2 := encodePairs_lt_pow2 rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-      rw [hrPairs_len] at h2
+       have hle : pow2 q_len * (encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)) + 1) ≤
+-                 pow2 q_len * pow2 (a * b) := Nat.mul_le_mul_left _ (by omega)
++                 pow2 q_len * pow2 (rPairs.length) := Nat.mul_le_mul_left _ (by omega)
+       rw [Nat.mul_add, Nat.mul_one] at hle
+       omega
+     · intro y1 y2 hy1 hy2 heq
+@@ -1051,8 +1073,13 @@
+       let My := matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)
+       have hMy_rect0 : ∀ i ∈ colPivs, ∀ j ∈ rowPivs, My i j = false := by
+         intro i hi j hj
+-        have hij := encodePairs_inj_on hr_eq (i, j) (mem_rectPairs hi hj)
+-        dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        by_cases hon : 4*i+j ∈ outs.map Fin.val
++        · have hp : (i,j) ∈ rPairs := by
++            apply List.mem_filter.mpr
++            exact ⟨mem_rectPairs hi hj, List.contains_iff_mem.mpr hon⟩
++          have hij := encodePairs_inj_on hr_eq (i, j) hp
++          dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        · exact matOfQuadNat_comb_off (hd_col.2.2.1 i hi) (hd_row.2.2.1 j hj) _ _ hon
+       have hproj_zero : ∀ (ps : List Nat) (bs : List NatVec) (v : NatVec) (k : Nat),
+           (∀ p ∈ ps, v p = false) → projBasis ps bs v k = false := by
+         intro ps bs v k hall
+@@ -1127,7 +1154,20 @@
+           simp [encodeBits, hf0, ihk (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
+       have hy0 : y = 0 := by omega
+       exact maskXor_eq_zero_imp_eq c y1 y2 hy1 hy2 hy0
+-  exact ⟨a, b, ha4, hb4, hc_le, h4ab_le_gs⟩
++  exact ⟨colPivs,rowPivs,hd_col.1 ▸ ha4,hd_row.1 ▸ hb4,
++    hd_col.2.1,hd_row.2.1,hd_col.2.2.1,hd_row.2.2.1,hc_le,
++    hd_col.1 ▸ hd_row.1 ▸ h4ab_le_gs⟩
++
++theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++    (hnd : NoDup outs)
++    (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
++    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++  obtain ⟨rows,cols,hr,hc,_,_,_,_,ho,hg⟩ := loomis_whitney_target_quotient outs qs gs hnd him
++  have hp := List.length_filter_le (fun ij : Nat × Nat =>
++    (outs.map Fin.val).contains (4 * ij.1 + ij.2)) (rectPairs rows cols)
++  rw [rectPairs_len] at hp
++  exact ⟨rows.length,cols.length,hr,hc,
++    Nat.le_trans ho (Nat.add_le_add_left hp _),hg⟩
+ 
+ theorem loomis_whitney_minDim (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: MixedSupply.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: MixedSupplyRows.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 00:32:02.495550935 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 15:57:19.068207746 +0100
+@@ -34,8 +34,14 @@
+ 
+ /-- At the last boundary where pure suffix reads still span all input units,
+ the linear and contracted quadratic output pivots share the same cut memory. -/
+-theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
+-    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++theorem rank_loss_live (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ pre i tail m c next c' f cf,
++      p.ops = pre ++ i :: tail ∧
++      runOps (p.inputs.zip (symbolicInputs 4)) 0 pre = some (m,c) ∧
++      stepInst m c i = some (next,c') ∧ runOps next c' tail = some (f,cf) ∧
++      (∀ u, InSpan linXorMod (pureReads m (i :: tail)) (unitVec u)) ∧
++      (∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) ∧
++      35 ≤ (liveTau (i :: tail) p.outputs).length := by
+   obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hcol,hfull,u,hu⟩ :=
+     Matmul4x4.Proofs.RankLossBoundary.boundary p hv
+   obtain ⟨dual,hz,hadd,hkill,hunit⟩ :=
+@@ -45,21 +51,29 @@
+     simpa only [runOps,hs] using ht
+   have hd := runOps_preserves_validDeg pre hr
+     (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1)
+-  have hout := (collectOutputs_props p.outputs hcol).2.1
+   let proj := rankLossProjection dual coord
+   let seeds := [proj ((memGet next (instDst i)).getD [])]
+   have hg := Matmul4x4.Proofs.RankLossGates.single_seed_gate dual coord hz hadd i tail hs hd hkill
+-  have hcut := certified_suffix_reads p (i :: tail) S 36 proj
++  have hcut := certified_suffix_live p (i :: tail) 36 proj
+     (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
+-    seeds hrpost hout hg witnesses witnesses_len witnesses_pivot (by
++    seeds hrpost hg witnesses witnesses_len witnesses_pivot (by
+       intro gs hfinal hreads
+       exact witnesses_span p hcol dual coord row col hcols _ hfull gs
+         (pure_read_ports dual hz coord hrpost gs hreads) hfinal)
+-  have htotal : opsReadsAbove S p = countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
+-    unfold opsReadsAbove
+-    rw [hp, sumList_append, Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs,
+-        Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs]
++  refine ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hfull,⟨u,hu⟩,?_⟩
+   simp only [seeds, List.length_cons, List.length_nil] at hcut
+   omega
+ 
++theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
++    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++  obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,_,hs,ht,_,_,live⟩ := rank_loss_live p hv
++  have hrpost : runOps m c (i :: tail) = some (f,cf) := by
++    simpa only [runOps,hs] using ht
++  obtain ⟨_, _, _, _, _, _, hcol⟩ := unpack_valid p hv
++  have hout := (collectOutputs_props p.outputs hcol).2.1
++  have hcut := suffix_exit_reads_ge S p (i :: tail) hrpost hout
++  have htotal : opsReadsAbove S p = countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
++    simp only [opsReadsAbove, hp, sumList_append, sumList_ops_eq_countGt_allSrcs]
++  omega
++
+ end Matmul4x4.Proofs.RankLossResult
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: ResidualDual.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: SharedImageComponents.lean
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: SlicedFinalCuts.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 00:32:30.826443419 +0100
++++ ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 15:53:28.639773973 +0100
+@@ -572,4 +572,23 @@
+     repeat' first | omega | split
+   omega
+ 
++/-- Every pair of distinct permanent-write ordinals has a corresponding
++    ordered split, with the boundary writes assigned to the earlier blocks. -/
++theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
++    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
++      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
++      (unwrittenOutIdxs p.outputs suffix).length = b := by
++  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
++  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
++  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
++    cut_at hlen hnd (a-1) (by omega) rest (by omega)
++  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
++    cut_at hlen hnd (b-1) (by omega) tail (by omega)
++  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
++  · simp [he, he₁, he₂, List.append_assoc]
++  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'
++
+ end Matmul4x4.Proofs.TwoFinalCuts
+Only in ../../attempts/attempt_0530_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: TwoMajorEndpointCut.lean

@@ -1,0 +1,20 @@
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 00:30:04.552935921 +0100
++++ candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 09:07:33.646470500 +0100
+@@ -18,7 +18,7 @@
+   funext j
+   by_cases hj : j < 32 <;> simp [linearPorts, portSpace, vAdd, hj] <;> rfl
+ 
+-private theorem linearPorts_comb_span (gs : List (Nat → Bool)) (xs : List LinVec)
++theorem linearPorts_comb_span (gs : List (Nat → Bool)) (xs : List LinVec)
+     (hread : ∀ v ∈ xs, InSpan portSpace gs (linearPorts v)) (mask : Nat) :
+     InSpan portSpace gs (linearPorts (comb linXorMod xs mask)) := by
+   induction xs generalizing mask with
+@@ -46,7 +46,7 @@
+ 
+ set_option maxRecDepth 4096 in
+ set_option maxHeartbeats 4000000 in
+-private theorem expected_linear_zero :
++theorem expected_linear_zero :
+     ∀ (i j : Fin 4) (x : Fin 32), lOfPoly (nthDef [] (expectedMatmulOutputs 4)
+       (4*i.val+j.val)) x = false := by decide
+ 

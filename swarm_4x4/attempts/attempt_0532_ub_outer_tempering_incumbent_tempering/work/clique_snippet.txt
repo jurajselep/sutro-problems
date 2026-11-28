@@ -1,0 +1,49 @@
+    if args.cliques:
+        # A value must be live after every instruction known to be after its
+        # definition and strictly before at least one mandatory use.
+        must_precede = {v: set() for v in [*addr, n]}
+        for v, uses in fixed_reads.items():
+            must_precede[v].update(uses)
+        for clause in args.before:
+            a, b = map(int, clause.split(','))
+            must_precede[a].add(b)
+        for v in must_precede:
+            must_precede[v].update(u for u in must_precede if pmax[v] < pmin[u])
+        for mid in must_precede:
+            for v in must_precede:
+                if mid in must_precede[v]:
+                    must_precede[v].update(must_precede[mid])
+        for v in sorted(active):
+            for u in fixed_reads[v]:
+                if not isinstance(pos[u], int):
+                    m.add(pos[v] < pos[u])
+        cohorts = set()
+        for mid in range(left, right):
+            cohort = frozenset(v for v in active
+                               if (v == mid or mid in must_precede[v])
+                               and any(u in must_precede[mid] for u in fixed_reads[v]))
+            if cohort:
+                cohorts.add(cohort)
+            past = frozenset(v for v in active if v == mid or mid in must_precede[v])
+            for other in range(mid+1, right):
+                if other not in must_precede[mid]:
+                    continue
+                cohort = frozenset(v for v in past
+                                   if any(u == other or u in must_precede[other] for u in fixed_reads[v]))
+                if cohort:
+                    cohorts.add(cohort)
+        for user in range(left, right):
+            src = code[user][1] if user not in choices else fixed_edges[user]
+            if src and all(v in active for v in src):
+                cohorts.add(frozenset(src))
+        maximal = []
+        for clique in sorted(cohorts, key=lambda xs: (-len(xs), tuple(sorted(xs)))):
+            if not any(clique <= larger for larger in maximal):
+                maximal.append(clique)
+        for clique in maximal:
+            keys = {key for v in clique for key in colors[v]}
+            for key in keys:
+                pins = sum(colors[v].get(key, False) is None for v in clique)
+                terms = [colors[v][key] for v in clique if key in colors[v] and colors[v][key] is not None]
+                if len(terms) + pins > len(resources[key]):
+                    m.add(sum(terms) <= len(resources[key])-pins)

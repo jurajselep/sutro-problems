@@ -1,0 +1,5 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.ProjectedLifetime.suffix_reads_with_redundant_port
+#print axioms Matmul4x4.Proofs.ProjectedLifetime.critical_cut_with_redundant_port
+#print axioms Matmul4x4.Proofs.ProjectedLifetime.one_coordinate_window_with_redundant_port
+#print axioms Matmul4x4.Proofs.ProjectedLifetime.charged_observation

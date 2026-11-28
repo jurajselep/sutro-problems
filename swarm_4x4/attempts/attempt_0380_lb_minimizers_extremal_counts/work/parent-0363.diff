@@ -1,0 +1,633 @@
+Only in /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: EntranceLoss.lean
+Only in /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: FootprintCuts.lean
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-27 23:59:44.770514145 +0100
++++ /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-28 09:11:40.934631830 +0100
+@@ -778,14 +778,39 @@
+     | zero => rfl
+     | succ i' => simp only [List.length_cons] at hi; exact ih i' (by omega)
+ 
+-/-- Exterior Loomis-Whitney Quotient Lemma:
+-    Given `outs` (`NoDup` list of output indices in `Fin 16`), external quadratic generators `qs`,
+-    and linear generators `gs`, if every `idx ∈ outs` satisfies `ImInSpan gs (cOutIdx idx + q_ext)`
+-    for some `q_ext ∈ Span(qs)`, then `∃ a b ≤ 4`, `outs.length ≤ qs.length + a * b` and `4 * a + 4 * b ≤ gs.length`. -/
+-theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++/-- Coefficient positions from the output list inside the pivot rectangle. -/
++def targetPairs (outs : List (Fin 16)) (rows cols : List Nat) : List (Nat × Nat) :=
++  (rectPairs rows cols).filter (fun ij => (outs.map Fin.val).contains (4 * ij.1 + ij.2))
++
++private theorem matOfQuadNat_comb_off {i j : Nat} (hi : i < 4) (hj : j < 4)
++    (outs : List (Fin 16)) (y : Nat) (hoff : 4*i+j ∉ outs.map Fin.val) :
++    matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y) i j = false := by
++  induction outs generalizing y with
++  | nil => exact matOfQuadNat_zero _ _
++  | cons o os ih =>
++    simp only [List.map_cons, List.mem_cons, not_or] at hoff
++    have hb : matOfQuadNat (cOutIdx o) i j = false := by
++      unfold matOfQuadNat
++      rw [ite_eq_left ⟨hi,hj⟩]
++      have h := evalCOutPivot_cOutList o.val (4*i+j) o.isLt (by omega)
++      unfold cOutList at h
++      rw [nthDef_finList_map qZero cOutIdx o, beq_false_of_ne' (Ne.symm hoff.1)] at h
++      exact h
++    simp only [List.map_cons, comb]
++    by_cases h : (y % 2 == 1) = true
++    · rw [ite_eq_left h]
++      change matOfQuadNat (qAdd (cOutIdx o) _) i j = false
++      rw [matOfQuadNat_add, hb, ih _ hoff.2]
++      rfl
++    · rw [ite_eq_right h, ih _ hoff.2]
++
++theorem loomis_whitney_target_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+     (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
+-    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++    ∃ rows cols : List Nat, rows.length ≤ 4 ∧ cols.length ≤ 4 ∧
++      NoDup rows ∧ NoDup cols ∧ (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++      outs.length ≤ qs.length + (targetPairs outs rows cols).length ∧
++      4 * rows.length + 4 * cols.length ≤ gs.length := by
+   let c := outs.length
+   let q_len := qs.length
+   have hex_mask : ∀ r, r < c → ∃ m, m < pow2 q_len ∧
+@@ -1018,22 +1043,19 @@
+         exact hcol_gs u hu k
+       · obtain ⟨w, hw, k, rfl⟩ := expand4_mem rowEmbed hr
+         exact hrow_gs w hw k
+-  let rPairs := rectPairs colPivs rowPivs
+-  have hrPairs_len : rPairs.length = a * b := by
+-    rw [rectPairs_len, hd_col.1, hd_row.1]
++  let rPairs := targetPairs outs colPivs rowPivs
+   let phi (y : Nat) : Nat :=
+     combMaskXor q_len ms y + pow2 q_len * encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-  have hc_le : c ≤ q_len + a * b := by
++  have hc_le : c ≤ q_len + rPairs.length := by
+     apply le_of_pow2_le
+-    apply inj_le (pow2 (q_len + a * b)) (pow2 c) phi
++    apply inj_le (pow2 (q_len + rPairs.length)) (pow2 c) phi
+     · intro y _
+       dsimp [phi]
+       rw [pow2_add]
+       have h1 := combMaskXor_lt_pow2 q_len ms y
+       have h2 := encodePairs_lt_pow2 rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-      rw [hrPairs_len] at h2
+       have hle : pow2 q_len * (encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)) + 1) ≤
+-                 pow2 q_len * pow2 (a * b) := Nat.mul_le_mul_left _ (by omega)
++                 pow2 q_len * pow2 (rPairs.length) := Nat.mul_le_mul_left _ (by omega)
+       rw [Nat.mul_add, Nat.mul_one] at hle
+       omega
+     · intro y1 y2 hy1 hy2 heq
+@@ -1051,8 +1073,13 @@
+       let My := matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)
+       have hMy_rect0 : ∀ i ∈ colPivs, ∀ j ∈ rowPivs, My i j = false := by
+         intro i hi j hj
+-        have hij := encodePairs_inj_on hr_eq (i, j) (mem_rectPairs hi hj)
+-        dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        by_cases hon : 4*i+j ∈ outs.map Fin.val
++        · have hp : (i,j) ∈ rPairs := by
++            apply List.mem_filter.mpr
++            exact ⟨mem_rectPairs hi hj, List.contains_iff_mem.mpr hon⟩
++          have hij := encodePairs_inj_on hr_eq (i, j) hp
++          dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        · exact matOfQuadNat_comb_off (hd_col.2.2.1 i hi) (hd_row.2.2.1 j hj) _ _ hon
+       have hproj_zero : ∀ (ps : List Nat) (bs : List NatVec) (v : NatVec) (k : Nat),
+           (∀ p ∈ ps, v p = false) → projBasis ps bs v k = false := by
+         intro ps bs v k hall
+@@ -1127,7 +1154,20 @@
+           simp [encodeBits, hf0, ihk (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
+       have hy0 : y = 0 := by omega
+       exact maskXor_eq_zero_imp_eq c y1 y2 hy1 hy2 hy0
+-  exact ⟨a, b, ha4, hb4, hc_le, h4ab_le_gs⟩
++  exact ⟨colPivs,rowPivs,hd_col.1 ▸ ha4,hd_row.1 ▸ hb4,
++    hd_col.2.1,hd_row.2.1,hd_col.2.2.1,hd_row.2.2.1,hc_le,
++    hd_col.1 ▸ hd_row.1 ▸ h4ab_le_gs⟩
++
++theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++    (hnd : NoDup outs)
++    (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
++    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++  obtain ⟨rows,cols,hr,hc,_,_,_,_,ho,hg⟩ := loomis_whitney_target_quotient outs qs gs hnd him
++  have hp := List.length_filter_le (fun ij : Nat × Nat =>
++    (outs.map Fin.val).contains (4 * ij.1 + ij.2)) (rectPairs rows cols)
++  rw [rectPairs_len] at hp
++  exact ⟨rows.length,cols.length,hr,hc,
++    Nat.le_trans ho (Nat.add_le_add_left hp _),hg⟩
+ 
+ theorem loomis_whitney_minDim (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+@@ -2245,26 +2285,170 @@
+     · simp only [ite_true, hybQuad_add, (hyb_unit hyb i.val i.isLt).1]
+       exact inSpan_add quadXorMod _ (inSpan_mem quadXorMod _ (List.Mem.head _)) hrest
+ 
+-/-- Segment 2 Hybrid Rank-Nullity Span Theorem:
+-    Starting from `mem_mid` with `written1 := writtenAfter [] seg1`, decomposes all cells modified
+-    in `seg2` into hybrid external reads (`H ≤ S + QNZ_S(seg2)`), `QZero` linear reads (`qzAll`),
+-    and `seg2` `.mul` wedges, then eliminates the `.mul`-operand kernel via `buildEchelon H`! -/
+-theorem seg2_hybrid_span_with_scratch (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
++/-- Keep a single representative of each projected operand within this interval. -/
++noncomputable def uniqueEntry {α : Type} : List α → List α
++  | [] => []
++  | x :: xs => if x ∈ xs then uniqueEntry xs else x :: uniqueEntry xs
++
++theorem mem_uniqueEntry {α : Type} {x : α} {xs : List α} :
++    x ∈ uniqueEntry xs ↔ x ∈ xs := by
++  induction xs with
++  | nil => rfl
++  | cons y ys ih =>
++    by_cases h : y ∈ ys
++    · simp only [uniqueEntry, if_pos h, ih, List.mem_cons]
++      exact ⟨Or.inr, fun ht => ht.elim (fun e => e ▸ h) id⟩
++    · simp [uniqueEntry, h, ih]
++
++theorem uniqueEntry_length_le {α : Type} (xs : List α) : (uniqueEntry xs).length ≤ xs.length := by
++  induction xs with
++  | nil => exact Nat.le_refl _
++  | cons x xs ih =>
++    by_cases h : x ∈ xs <;> simp [uniqueEntry, h] <;> omega
++
++/-- A cell enters an interval if a source reads it before the first write,
++    or a requested endpoint value survives the entire interval. -/
++def entryNeeded (keep : List Nat) : List Inst → List Nat
++  | [] => keep
++  | i :: rest => instSrcs i ++ (entryNeeded keep rest).filter (· != instDst i)
++
++theorem entryNeeded_source (keep : List Nat) (i : Inst) (ops : List Inst) {a : Nat}
++    (h : a ∈ instSrcs i) : a ∈ entryNeeded keep (i :: ops) :=
++  List.mem_append_left _ h
++
++theorem entryNeeded_survives (keep : List Nat) (i : Inst) (ops : List Inst) {a : Nat}
++    (hn : a ≠ instDst i) (ha : a ∈ entryNeeded keep ops) :
++    a ∈ entryNeeded keep (i :: ops) := by
++  exact List.mem_append_right _ (List.mem_filter.mpr ⟨ha, by simp [hn]⟩)
++
++noncomputable def activeCheap (S : Nat) (keep : List Nat) (ops : List Inst) : List Nat :=
++  ((List.range S).map (· + 1)).filter (fun a => decide (a ∈ entryNeeded keep ops))
++
++theorem activeCheap_le (S : Nat) (keep : List Nat) (ops : List Inst) :
++    (activeCheap S keep ops).length ≤ S := by
++  simpa [activeCheap] using List.length_filter_le
++    (fun a => decide (a ∈ entryNeeded keep ops)) ((List.range S).map (· + 1))
++
++noncomputable def activeScratch (S : Nat) (keep : List Nat) (m : Mem) (ops : List Inst) :
++    List (QuadForm × LinVec) :=
++  myFilterMap (fun a => (memGet m a).map (fun v => (qOfPoly v, lOfPoly v)))
++    (activeCheap S keep ops)
++
++theorem mem_activeScratch (S : Nat) (keep : List Nat) (m : Mem) (ops : List Inst)
++    {a : Nat} {v : Poly} (ha1 : 1 ≤ a) (haS : a ≤ S)
++    (ha : a ∈ entryNeeded keep ops) (hm : memGet m a = some v) :
++    (qOfPoly v, lOfPoly v) ∈ activeScratch S keep m ops := by
++  apply mem_myFilterMap_of _ (x := a)
++  · apply List.mem_filter.mpr
++    exact ⟨List.mem_map.mpr ⟨a - 1, by rw [List.mem_range]; omega, by omega⟩,
++      decide_eq_true ha⟩
++  · simp [hm]
++
++noncomputable def activeHybrids (S : Nat) (keep : List Nat) (m : Mem) (ops : List Inst) :=
++  uniqueEntry (activeScratch S keep m ops ++ collectSeg2Hyb S m [] ops)
++
++theorem activeHybrids_le (S : Nat) (keep : List Nat) (m : Mem) (ops : List Inst) :
++    (activeHybrids S keep m ops).length ≤ (activeCheap S keep ops).length +
++      (collectSeg2Hyb S m [] ops).length := by
++  apply Nat.le_trans (uniqueEntry_length_le _)
++  rw [List.length_append]
++  apply Nat.add_le_add_right
++  exact myFilterMap_len_le _ _
++
++noncomputable def intervalHybrids (S : Nat) (m : Mem) (ops : List Inst) :=
++  uniqueEntry (scratchInitHyb S m ++ collectSeg2Hyb S m [] ops)
++
++noncomputable def intervalLinears (S : Nat) (inputs : List Nat) (pre ops : List Inst)
++    (m : Mem) :=
++  let initial := List.zip inputs (symbolicInputs 4)
++  let written := writtenAfter [] pre
++  let entered := (inputs.filter (fun a => decide (a > S))).filter (fun a =>
++    decide (traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0))
++  uniqueEntry (myFilterMap (fun a => (memGet initial a).map lOfPoly) entered ++
++    collectSeg2WrQZ S m written [] ops)
++
++theorem intervalHybrids_le (S : Nat) (m : Mem) (ops : List Inst) :
++    (intervalHybrids S m ops).length ≤ S +
++      (collectSeg2Hyb S m [] ops).length := by
++  have h := uniqueEntry_length_le (scratchInitHyb S m ++ collectSeg2Hyb S m [] ops)
++  rw [List.length_append] at h
++  have hs := scratchInitHyb_len_le S m
++  exact Nat.le_trans h (Nat.add_le_add_right hs _)
++
++theorem intervalLinears_le (S : Nat) (inputs : List Nat) (pre ops : List Inst) (m : Mem) :
++    let written := writtenAfter [] pre
++    let inGtS := inputs.filter (fun a => decide (a > S))
++    (intervalLinears S inputs pre ops m).length ≤
++      sumList (fun a => b2n (decide (traceUnwNonMulHits a m written ops +
++        traceUnwMulHits a m written ops > 0))) inGtS +
++      (collectSeg2WrQZ S m written [] ops).length := by
++  let written := writtenAfter [] pre
++  let inGtS := inputs.filter (fun a => decide (a > S))
++  let hit (a : Nat) := decide (traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0)
++  have hf : (inGtS.filter hit).length = sumList (fun a => b2n (hit a)) inGtS := by
++    induction inGtS with
++    | nil => rfl
++    | cons x tl ih =>
++      cases hx : hit x
++      · rw [filter_cons_neg _ x tl hx, sumList_cons, hx, b2n_false, Nat.zero_add, ih]
++      · rw [filter_cons_pos _ x tl hx, List.length_cons, sumList_cons, hx, b2n_true, ih]
++        omega
++  dsimp only
++  unfold intervalLinears
++  apply Nat.le_trans (uniqueEntry_length_le _)
++  rw [List.length_append]
++  apply Nat.add_le_add_right
++  exact Nat.le_trans (myFilterMap_len_le _ _) (hf ▸ Nat.le_refl _)
++
++noncomputable def cutHybrids (S : Nat) (keep : Option (List Nat)) (m : Mem) (ops : List Inst) :=
++  match keep with
++  | none => intervalHybrids S m ops
++  | some targets => activeHybrids S targets m ops
++
++def cheapNeeded (keep : Option (List Nat)) (ops : List Inst) (a : Nat) : Prop :=
++  match keep with
++  | none => True
++  | some targets => a ∈ entryNeeded targets ops
++
++theorem active_or_written (keep : Option (List Nat)) (i : Inst) (ops : List Inst) {a : Nat}
++    (hn : a ≠ instDst i) (h : cheapNeeded keep ops a) : cheapNeeded keep (i :: ops) a := by
++  cases keep with
++  | none => trivial
++  | some targets => exact entryNeeded_survives targets i ops hn h
++
++theorem cheapNeeded_source (keep : Option (List Nat)) (i : Inst) (ops : List Inst) {a : Nat}
++    (h : a ∈ instSrcs i) : cheapNeeded keep (i :: ops) a := by
++  cases keep with
++  | none => trivial
++  | some targets => exact entryNeeded_source targets i ops h
++
++theorem mem_cutHybrids_of_cheap (S : Nat) (keep : Option (List Nat)) (m : Mem) (ops : List Inst)
++    {a : Nat} {v : Poly} (ha1 : 1 ≤ a) (haS : a ≤ S)
++    (ha : cheapNeeded keep ops a) (hm : memGet m a = some v) :
++    (qOfPoly v, lOfPoly v) ∈ cutHybrids S keep m ops := by
++  cases keep with
++  | none =>
++    exact mem_uniqueEntry.mpr (List.mem_append_left _ (mem_scratchInitHyb S m ha1 haS hm))
++  | some targets =>
++    exact mem_uniqueEntry.mpr (List.mem_append_left _ (mem_activeScratch S targets m ops ha1 haS ha hm))
++
++theorem mem_cutHybrids_of_high (S : Nat) (keep : Option (List Nat)) (m : Mem) (ops : List Inst)
++    {x : QuadForm × LinVec} (hx : x ∈ collectSeg2Hyb S m [] ops) :
++    x ∈ cutHybrids S keep m ops := by
++  cases keep <;> exact mem_uniqueEntry.mpr (List.mem_append_right _ hx)
++
++theorem cut_interval_entry_span (S : Nat) (keep : Option (List Nat)) (inputs : List Nat)
++    (seg1 seg2 : List Inst)
+     {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
+     (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
+     (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
+-    let initMem := List.zip inputs (symbolicInputs 4)
+-    let written1 := writtenAfter [] seg1
+-    let inGtS := inputs.filter (fun a => decide (a > S))
+-    let g2 (a : Nat) : Nat :=
+-      b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
+-    let Q2 := (collectSeg2Hyb S mem_mid [] seg2).length
+-    let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
++    let H := (cutHybrids S keep mem_mid seg2).length
++    let W := (intervalLinears S inputs seg1 seg2 mem_mid).length
+     ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
+-      q_eff ≤ S + Q2 ∧
++      q_eff ≤ H ∧
+       qs2.length = q_eff ∧
+-      gs2.length + q_eff ≤ S + Q2 + W2 ∧
+-      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
++      gs2.length + q_eff ≤ H + W ∧
++      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep [] a) ∨ a ∈ seg2.map instDst) →
+         ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
+       (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
+         ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext)) := by
+@@ -2276,27 +2460,9 @@
+   let g2List := inGtS.filter g2Pred
+   let unwVecs2 := myFilterMap (fun a => (memGet initMem a).map lOfPoly) g2List
+   let wrVecs2 := collectSeg2WrQZ S mem_mid written1 [] seg2
+-  let qzAll : List LinVec := unwVecs2 ++ wrVecs2
+-  let hyb : List (QuadForm × LinVec) := scratchInitHyb S mem_mid ++ collectSeg2Hyb S mem_mid [] seg2
++  let qzAll := intervalLinears S inputs seg1 seg2 mem_mid
++  let hyb := cutHybrids S keep mem_mid seg2
+   let H := hyb.length
+-  have hg2_len : g2List.length = sumList (fun a => b2n (g2Pred a)) inGtS := by
+-    dsimp [g2List]
+-    induction inGtS with
+-    | nil => rfl
+-    | cons x tl ih =>
+-      cases hx : g2Pred x
+-      · rw [filter_cons_neg _ x tl hx, sumList_cons, hx, b2n_false, Nat.zero_add, ih]
+-      · rw [filter_cons_pos _ x tl hx, List.length_cons, sumList_cons, hx, b2n_true, ih]; omega
+-  have hH_le : H ≤ S + (collectSeg2Hyb S mem_mid [] seg2).length := by
+-    dsimp [H, hyb]; rw [List.length_append]
+-    have h1 := scratchInitHyb_len_le S mem_mid
+-    omega
+-  have hqz_le : qzAll.length ≤ sumList (fun a => b2n (g2Pred a)) inGtS +
+-      traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2 := by
+-    dsimp [qzAll, unwVecs2, wrVecs2]; rw [List.length_append]
+-    have h1 := myFilterMap_len_le (fun a => (memGet initMem a).map lOfPoly) g2List
+-    have h2 := collectSeg2WrQZ_len_le S seg2 mem_mid written1 []
+-    omega
+   have hvd_mid : ∀ a v, memGet mem_mid a = some v → ValidDeg v :=
+     runOps_preserves_validDeg seg1 hrun1 (fun a v hm => (initMem_validDeg_and_qZero inputs a v hm).1)
+   have hunw_mid : ∀ a, a ∉ written1 → memGet mem_mid a = memGet initMem a := by
+@@ -2308,7 +2474,7 @@
+       (∀ uv ∈ mulWedges2,
+         (∃ μ1 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.1 (hybLin hyb μ1))) ∧
+         (∃ μ2 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.2 (hybLin hyb μ2)))) ∧
+-      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
++      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep [] a) ∨ a ∈ seg2.map instDst) →
+         ∃ μ, SuppLt H μ ∧
+           InSpan quadXorMod (mulWedges2.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) := by
+     suffices ∀ (ops : List Inst) (mem : Mem) (cost : Nat) (wTot w2 : List Nat)
+@@ -2325,7 +2491,7 @@
+         (∀ uv ∈ wedges,
+           (∃ μ1 ∈ kerMasks, InSpan linXorMod qzAll (vAdd uv.1 (hybLin hyb μ1))) ∧
+           (∃ μ2 ∈ kerMasks, InSpan linXorMod qzAll (vAdd uv.2 (hybLin hyb μ2)))) →
+-        (∀ a v, memGet mem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ w2) →
++        (∀ a v, memGet mem a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ops a) ∨ a ∈ w2) →
+           ∃ μ, SuppLt H μ ∧
+             InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+             InSpan quadXorMod (wedges.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) →
+@@ -2334,19 +2500,19 @@
+           (∀ uv ∈ mulWedges2,
+             (∃ μ1 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.1 (hybLin hyb μ1))) ∧
+             (∃ μ2 ∈ mulKerMasks, InSpan linXorMod qzAll (vAdd uv.2 (hybLin hyb μ2)))) ∧
+-          (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 ++ ops.map instDst) →
++          (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep [] a) ∨ a ∈ w2 ++ ops.map instDst) →
+             ∃ μ, SuppLt H μ ∧
+               InSpan quadXorMod (mulWedges2.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) by
+       obtain ⟨mw, mk, h1, h2, h3⟩ := this seg2 mem_mid cost_mid written1 [] [] [] hrun2 hvd_mid hunw_mid
+-        (fun x hx => List.mem_append_right _ hx)
+-        (fun x hx => List.mem_append_right _ hx)
++        (fun _ hx => mem_cutHybrids_of_high S keep mem_mid seg2 hx)
++        (fun x hx => mem_uniqueEntry.mpr (List.mem_append_right _ hx))
+         (fun _ _ h => h)
+         (fun _ h => by cases h)
+         (fun _ h => by cases h)
+         (fun a v hm hsw => by
+-          rcases hsw with ⟨ha1, hle⟩ | hw
++          rcases hsw with ⟨ha1, hle, ha⟩ | hw
+           · have hmem_h : (qOfPoly v, lOfPoly v) ∈ hyb :=
+-              List.mem_append_left _ (mem_scratchInitHyb S mem_mid ha1 hle hm)
++              mem_cutHybrids_of_cheap S keep mem_mid seg2 ha1 hle ha hm
+             obtain ⟨k, hk, heq_k⟩ := exists_nthDef_of_mem (qZero, vZero) hyb hmem_h
+             obtain ⟨hq_u, hl_u⟩ := hyb_unit hyb k hk
+             rw [heq_k] at hq_u hl_u
+@@ -2385,7 +2551,8 @@
+           intro s hsmem vs hvs
+           have hs1 := (hsrcs s hsmem).1
+           by_cases hsw : (1 ≤ s ∧ s ≤ S) ∨ s ∈ w2
+-          · exact hcell s vs hvs hsw
++          · exact hcell s vs hvs (hsw.imp_left
++              (fun h => ⟨h.1, h.2, cheapNeeded_source keep inst rest hsmem⟩))
+           · have hsgt : s > S := by
+               by_cases hle : s ≤ S; { exact False.elim (hsw (Or.inl ⟨hs1, hle⟩)) }; omega
+             have hsnw2 : s ∉ w2 := fun hw => hsw (Or.inr hw)
+@@ -2405,8 +2572,9 @@
+                   have hpos_seg2 := hunw_lift s hwt hpos_here
+                   have hsg2 : s ∈ g2List := mem_filter_of _ hsinGt (decide_eq_true hpos_seg2)
+                   apply inSpan_mem linXorMod qzAll
++                  apply mem_uniqueEntry.mpr
+                   apply List.mem_append_left
+-                  exact mem_myFilterMap_of _ hsg2 (by simp [hvs_init])
++                  exact mem_myFilterMap_of (fun a => (memGet initMem a).map lOfPoly) hsg2 (by simp [hvs_init])
+               · rw [hybQuad_zero, show qOfPoly vs = qZero from hqz, qAdd_zero_lw]
+                 exact inSpan_zero quadXorMod _
+             · have hnqz : isQNonZero vs := hqz
+@@ -2452,7 +2620,7 @@
+         | copy dst src =>
+           obtain ⟨vs, hm, hmem_eq⟩ := stepInst_copy_inv hs
+           obtain ⟨μs, hsup_s, hl_s, hq_s⟩ := hsrc_decomp src (by simp [instSrcs]) vs hm
+-          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ instDst (.copy dst src) :: w2) →
++          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep rest a) ∨ a ∈ instDst (.copy dst src) :: w2) →
+               ∃ μ, SuppLt H μ ∧
+                 InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+                 InSpan quadXorMod (wedges.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ)) := by
+@@ -2461,8 +2629,8 @@
+             · subst had; rw [hmem_eq, memGet_memSet_eq] at hm'; injection hm' with hveq; subst hveq
+               exact ⟨μs, hsup_s, hl_s, hq_s⟩
+             · rw [stepInst_other_eq hs had] at hm'
+-              have hsw0 : (1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 := by
+-                rcases hsw' with hle | hw; { exact Or.inl hle }
++              have hsw0 : (1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ((.copy dst src) :: rest) a) ∨ a ∈ w2 := by
++                rcases hsw' with hle | hw; { exact Or.inl ⟨hle.1, hle.2.1, active_or_written keep (.copy dst src) rest had hle.2.2⟩ }
+                 cases hw with | head => exact False.elim (had rfl) | tail _ h => exact Or.inr h
+               exact hcell a v hm' hsw0
+           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
+@@ -2472,7 +2640,7 @@
+           obtain ⟨v1, v2, hm1, hm2, hmem_eq⟩ := stepInst_add_inv hs
+           obtain ⟨μ1, hsup1, hl1, hq1⟩ := hsrc_decomp s1 (by simp [instSrcs]) v1 hm1
+           obtain ⟨μ2, hsup2, hl2, hq2⟩ := hsrc_decomp s2 (by simp [instSrcs]) v2 hm2
+-          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ instDst (.add dst s1 s2) :: w2) →
++          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep rest a) ∨ a ∈ instDst (.add dst s1 s2) :: w2) →
+               ∃ μ, SuppLt H μ ∧
+                 InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+                 InSpan quadXorMod (wedges.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ)) := by
+@@ -2491,8 +2659,8 @@
+                   funext x y; dsimp [qAdd]; cases qOfPoly v1 x y <;> cases qOfPoly v2 x y <;> cases hybQuad hyb μ1 x y <;> cases hybQuad hyb μ2 x y <;> rfl
+                 rw [hre]; exact inSpan_add quadXorMod _ hq1 hq2
+             · rw [stepInst_other_eq hs had] at hm'
+-              have hsw0 : (1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 := by
+-                rcases hsw' with hle | hw; { exact Or.inl hle }
++              have hsw0 : (1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ((.add dst s1 s2) :: rest) a) ∨ a ∈ w2 := by
++                rcases hsw' with hle | hw; { exact Or.inl ⟨hle.1, hle.2.1, active_or_written keep (.add dst s1 s2) rest had hle.2.2⟩ }
+                 cases hw with | head => exact False.elim (had rfl) | tail _ h => exact Or.inr h
+               exact hcell a v hm' hsw0
+           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
+@@ -2502,7 +2670,7 @@
+           obtain ⟨v1, v2, hm1, hm2, hmem_eq⟩ := stepInst_sub_inv hs
+           obtain ⟨μ1, hsup1, hl1, hq1⟩ := hsrc_decomp s1 (by simp [instSrcs]) v1 hm1
+           obtain ⟨μ2, hsup2, hl2, hq2⟩ := hsrc_decomp s2 (by simp [instSrcs]) v2 hm2
+-          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ instDst (.sub dst s1 s2) :: w2) →
++          have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep rest a) ∨ a ∈ instDst (.sub dst s1 s2) :: w2) →
+               ∃ μ, SuppLt H μ ∧
+                 InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+                 InSpan quadXorMod (wedges.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ)) := by
+@@ -2521,8 +2689,8 @@
+                   funext x y; dsimp [qAdd]; cases qOfPoly v1 x y <;> cases qOfPoly v2 x y <;> cases hybQuad hyb μ1 x y <;> cases hybQuad hyb μ2 x y <;> rfl
+                 rw [hre]; exact inSpan_add quadXorMod _ hq1 hq2
+             · rw [stepInst_other_eq hs had] at hm'
+-              have hsw0 : (1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 := by
+-                rcases hsw' with hle | hw; { exact Or.inl hle }
++              have hsw0 : (1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ((.sub dst s1 s2) :: rest) a) ∨ a ∈ w2 := by
++                rcases hsw' with hle | hw; { exact Or.inl ⟨hle.1, hle.2.1, active_or_written keep (.sub dst s1 s2) rest had hle.2.2⟩ }
+                 cases hw with | head => exact False.elim (had rfl) | tail _ h => exact Or.inr h
+               exact hcell a v hm' hsw0
+           obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
+@@ -2534,7 +2702,7 @@
+           obtain ⟨μ1, hsup1, hl1, hq1⟩ := hsrc_decomp s1 (by simp [instSrcs]) v1 hm1
+           obtain ⟨μ2, hsup2, hl2, hq2⟩ := hsrc_decomp s2 (by simp [instSrcs]) v2 hm2
+           by_cases hqpz : qOfPoly prod = qZero
+-          · have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ instDst (.mul dst s1 s2) :: w2) →
++          · have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep rest a) ∨ a ∈ instDst (.mul dst s1 s2) :: w2) →
+                 ∃ μ, SuppLt H μ ∧
+                   InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+                   InSpan quadXorMod (wedges.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ)) := by
+@@ -2545,8 +2713,8 @@
+                 · rw [hlz, hybLin_zero, vAdd_zero_lw]; exact inSpan_zero linXorMod qzAll
+                 · rw [hqpz, hybQuad_zero, qAdd_zero_lw]; exact inSpan_zero quadXorMod _
+               · rw [stepInst_other_eq hs had] at hm'
+-                have hsw0 : (1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 := by
+-                  rcases hsw' with hle | hw; { exact Or.inl hle }
++                have hsw0 : (1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ((.mul dst s1 s2) :: rest) a) ∨ a ∈ w2 := by
++                  rcases hsw' with hle | hw; { exact Or.inl ⟨hle.1, hle.2.1, active_or_written keep (.mul dst s1 s2) rest had hle.2.2⟩ }
+                   cases hw with | head => exact False.elim (had rfl) | tail _ h => exact Or.inr h
+                 exact hcell a v hm' hsw0
+             obtain ⟨mw, mk, r1, r2, r3⟩ := ih mem' cost' (dst :: wTot) (dst :: w2) wedges kerMasks
+@@ -2584,7 +2752,7 @@
+                        ⟨m2, List.Mem.tail _ (List.Mem.tail _ hm2k), hs2k⟩⟩
+               · simp at hnew; subst hnew
+                 exact ⟨⟨μ1, List.Mem.head _, hl1⟩, ⟨μ2, List.Mem.tail _ (List.Mem.head _), hl2⟩⟩
+-            have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ instDst (.mul dst s1 s2) :: w2) →
++            have hcell' : ∀ a v, memGet mem' a = some v → ((1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep rest a) ∨ a ∈ instDst (.mul dst s1 s2) :: w2) →
+                 ∃ μ, SuppLt H μ ∧
+                   InSpan linXorMod qzAll (vAdd (lOfPoly v) (hybLin hyb μ)) ∧
+                   InSpan quadXorMod (wedges'.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ)) := by
+@@ -2598,8 +2766,8 @@
+                   dsimp [wedges']; rw [List.map_append]
+                   exact List.mem_append_right _ (List.Mem.head _)
+               · rw [stepInst_other_eq hs had] at hm'
+-                have hsw0 : (1 ≤ a ∧ a ≤ S) ∨ a ∈ w2 := by
+-                  rcases hsw' with hle | hw; { exact Or.inl hle }
++                have hsw0 : (1 ≤ a ∧ a ≤ S ∧ cheapNeeded keep ((.mul dst s1 s2) :: rest) a) ∨ a ∈ w2 := by
++                  rcases hsw' with hle | hw; { exact Or.inl ⟨hle.1, hle.2.1, active_or_written keep (.mul dst s1 s2) rest had hle.2.2⟩ }
+                   cases hw with | head => exact False.elim (had rfl) | tail _ h => exact Or.inr h
+                 obtain ⟨μ, hs_m, hl_m, hq_m⟩ := hcell a v hm' hsw0
+                 exact ⟨μ, hs_m, hl_m, hmono_w hq_m⟩
+@@ -2733,15 +2901,17 @@
+     exact hybQuad_sumUnits_inSpan hyb nonPivs rem
+ 
+   refine ⟨q_eff, gs2, qs2, ?_, by simp [qs2, q_eff], ?_, ?_, ?_⟩
+-  · omega
++  · change q_eff ≤ H
++    omega
+   · have hgslen : gs2.length = kerBasis.length + qzAll.length := by simp [gs2]
+-    dsimp [q_eff, H, g2Pred, inGtS, written1, initMem] at hpart_H hH_le hqz_le hgslen ⊢
++    change gs2.length + q_eff ≤ H + qzAll.length
++    dsimp [q_eff] at hpart_H hgslen ⊢
+     omega
+   · intro a v hm ha_dst
+     obtain ⟨μ, hμ_supp, hq_sp⟩ := hfin_sp a v hm ha_dst
+     exact hreduce (qOfPoly v) μ hμ_supp (hspan_wedges_im hq_sp)
+   · intro q l h
+-    have hh : (q,l) ∈ hyb := List.mem_append_right _ h
++    have hh : (q,l) ∈ hyb := mem_cutHybrids_of_high S keep mem_mid seg2 h
+     obtain ⟨k, hk, heq⟩ := exists_nthDef_of_mem (qZero, vZero) hyb hh
+     obtain ⟨hq, _⟩ := hyb_unit hyb k hk
+     rw [heq] at hq
+@@ -2750,6 +2920,49 @@
+     intro j
+     exact inSpan_zero linXorMod gs2
+ 
++theorem interval_entry_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
++    {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
++    (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
++    (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
++    let H := (intervalHybrids S mem_mid seg2).length
++    let W := (intervalLinears S inputs seg1 seg2 mem_mid).length
++    ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
++      q_eff ≤ H ∧
++      qs2.length = q_eff ∧
++      gs2.length + q_eff ≤ H + W ∧
++      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
++      (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext)) := by
++  simpa only [cutHybrids, cheapNeeded, and_true] using
++    cut_interval_entry_span S none inputs seg1 seg2 hrun1 hrun2
++
++theorem seg2_hybrid_span_with_scratch (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
++    {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
++    (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
++    (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
++    let initMem := List.zip inputs (symbolicInputs 4)
++    let written1 := writtenAfter [] seg1
++    let inGtS := inputs.filter (fun a => decide (a > S))
++    let g2 (a : Nat) : Nat :=
++      b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
++    let Q2 := (collectSeg2Hyb S mem_mid [] seg2).length
++    let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
++    ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
++      q_eff ≤ S + Q2 ∧
++      qs2.length = q_eff ∧
++      gs2.length + q_eff ≤ S + Q2 + W2 ∧
++      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
++      (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext)) := by
++  obtain ⟨q, gs, qs, hq, he, hg, hm, hr⟩ := interval_entry_span S inputs seg1 seg2 hrun1 hrun2
++  have hh := intervalHybrids_le S mem_mid seg2
++  have hw := intervalLinears_le S inputs seg1 seg2 mem_mid
++  have hc := collectSeg2WrQZ_len_le S seg2 mem_mid (writtenAfter [] seg1) []
++  dsimp only at hq hg hw ⊢
++  exact ⟨q, gs, qs, by omega, he, by omega, hm, hr⟩
++
+ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
+     {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
+     (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 00:32:30.826443419 +0100
++++ /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 09:15:10.124848513 +0100
+@@ -72,7 +72,7 @@
+     exact mixed_add (hread s _ (by simp [instSrcs]) hu) (hread t _ (by simp [instSrcs]) hw)
+ 
+ 
+-private theorem expected_quad (idx : Fin 16) :
++theorem expected_quad (idx : Fin 16) :
+     qOfPoly (nthDef [] (expectedMatmulOutputs 4) idx.val) = cOutIdx idx := by
+   have : idx.val = 4 * (idx.val / 4) + idx.val % 4 := by omega
+   conv => lhs; rw [this]
+@@ -572,4 +572,53 @@
+     repeat' first | omega | split
+   omega
+ 
++/-- Outputs that a block must supply at its right endpoint. A previously
++    finalized output also counts when it still occupies a cheap cell there. -/
++noncomputable def intervalTargets (S : Nat) (outs : List Nat) (body suffix : List Inst) :
++    List (Fin 16) :=
++  (unwrittenOutIdxs outs suffix).filter (fun idx =>
++    decide (nthDef 0 outs idx.val ≤ S ∨ nthDef 0 outs idx.val ∈ body.map instDst))
++
++noncomputable def prefixInputs (S : Nat) (inputs : List Nat) (pre : List Inst) : Nat :=
++  let m := List.zip inputs (symbolicInputs 4)
++  sumList (fun a => b2n (decide
++    (traceUnwNonMulHits a m [] pre + traceUnwMulHits a m [] pre > 0)))
++    (inputs.filter (fun a => decide (a > S)))
++
++/-- The exact target support inside the rectangle, with an independent
++    allowance for external quadratic directions. -/
++def EntryRank (targets : List (Fin 16)) (hybrids budget : Nat) : Prop :=
++  ∃ e : Nat, ∃ rows cols : List Nat,
++    e ≤ hybrids ∧ rows.length ≤ 4 ∧ cols.length ≤ 4 ∧ NoDup rows ∧ NoDup cols ∧
++    (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++    targets.length ≤ e + (targetPairs targets rows cols).length ∧
++    4 * rows.length + 4 * cols.length + e ≤ budget
++
++theorem entry_rank_of_span (targets : List (Fin 16)) (qs : List QuadForm)
++    (gs : List LinVec) {H B : Nat} (hq : qs.length ≤ H)
++    (hb : gs.length + qs.length ≤ B) (hnd : NoDup targets)
++    (hspan : ∀ idx ∈ targets, Mixed qs gs (cOutIdx idx)) : EntryRank targets H B := by
++  obtain ⟨rows,cols,hr,hc,hnr,hnc,hpr,hpc,ht,hg⟩ :=
++    loomis_whitney_target_quotient targets qs gs hnd hspan
++  exact ⟨qs.length,rows,cols,hq,hr,hc,hnr,hnc,hpr,hpc,ht,by omega⟩
++
++/-- Every pair of distinct permanent-write ordinals has a corresponding
++    ordered split, with the boundary writes assigned to the earlier blocks. -/
++theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
++    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
++      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
++      (unwrittenOutIdxs p.outputs suffix).length = b := by
++  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
++  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
++  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
++    cut_at hlen hnd (a-1) (by omega) rest (by omega)
++  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
++    cut_at hlen hnd (b-1) (by omega) tail (by omega)
++  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
++  · simp [he, he₁, he₂, List.append_assoc]
++  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'
++
+ end Matmul4x4.Proofs.TwoFinalCuts

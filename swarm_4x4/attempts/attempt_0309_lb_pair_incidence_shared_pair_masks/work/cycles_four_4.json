@@ -1,0 +1,16 @@
+{
+  "size": 4,
+  "histogram": {
+    "0/over-budget": 105,
+    "4/over-budget": 1890,
+    "4/4": 735
+  },
+  "examples": {
+    "4/4": [
+      2,
+      4,
+      8,
+      4
+    ]
+  }
+}

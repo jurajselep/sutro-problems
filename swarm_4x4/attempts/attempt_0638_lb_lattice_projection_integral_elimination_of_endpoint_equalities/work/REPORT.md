@@ -1,0 +1,6 @@
+RESULT       Projected the hard 36-product integer model from 408 to 203 integer coordinates, eliminating all exact equalities with 205 integral substitutions. The global lower bound remains 449.
+CHANGE       Canonicalized each row with integer GCD rounding. Used sparse unit pivots and preserved every eliminated variable's bounds as inequalities. Every projected solution reconstructs the original coordinates by reversing the substitutions.
+CHECKS       The unsymmetrized system fell from 237 mixed rows to 375 inequalities with maximum coefficient 12 in 0.63 seconds. Exhaustive differential tests compared projections and reconstructions on 1,600 randomly generated small integer systems. The symmetry-broken projection also eliminated 205 coordinates.
+DID NOT WORK The projected unsymmetrized strong-branch search exhausted 1,200 nodes. The symmetry-broken coefficients reached 587,236 and the independent rational dual-ray reconstruction failed.
+RISKS        Eliminating equalities can make inequalities denser. Projection equivalence concerns the integer model, and a physical trace still requires the program-to-model theorem.
+NEXT LEVER   Use the independently replayed Boolean refutation from attempt 639. Search for a smaller row core instead of expanding the dense projected inequalities.

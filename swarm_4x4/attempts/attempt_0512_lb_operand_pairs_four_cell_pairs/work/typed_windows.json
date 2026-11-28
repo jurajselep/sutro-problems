@@ -1,0 +1,7 @@
+{
+  "linear_actual": 24,
+  "quadratic_actual": 20,
+  "constraints": 25203,
+  "best": 40.0,
+  "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+}

@@ -1,0 +1,8 @@
+{
+  "attempt_id": 664,
+  "lane": "lb_compact_451",
+  "slug": "promote_the_coded_component_proof_with_minimal_imports",
+  "task": "Construct a compact standalone source for the proposed 451 theorem from 655. Remove irrelevant historical cap-448 case tables, strip unused imports and verify under the independent clean evaluator with measured bytes, lines and time. Submit an actual stronger bound if it passes.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:15:51Z"
+}

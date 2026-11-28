@@ -1,0 +1,6 @@
+RESULT       The clean locked verifier accepted the unconditional 449 lower bound in 107.71 seconds. This is a separate compact proof of the same bound. The frozen upper program in the check cost 665.
+CHANGE       One integer branching lemma and one balanced weighted-sum proof constructor replace 1,682 split tactics and 1,646 repeated Farkas proof expressions across sixteen case modules.
+CHECKS       Full transitive Lean source including locked Spec is 34,905 lines, 1,959,223 bytes, 239,452 bytes under XZ. Snapshot 607 used 47,406 lines, 3,340,028 bytes, 294,460 XZ bytes. The simpler attempt 604 used 40,769 lines, 2,773,214 bytes and 255,128 XZ bytes. Both old and new 449 proofs used only the three allowed kernel axioms.
+DID NOT WORK Attempt 604 finished its earlier clean check in 99.50 seconds, faster than this measurement. All 39,735 single-coefficient reductions of 641 distinct normalized certificates lost the arithmetic contradiction.
+RISKS        XZ size measures description length under a fixed compressor. Timings are individual runs under variable concurrent load. Local preloaded arithmetic screens are distinct from end-to-end proof checks.
+NEXT LEVER   Share the 641 distinct normalized certificates across their 1,646 use sites, and replace per-leaf omega with one verified affine arithmetic interpreter.

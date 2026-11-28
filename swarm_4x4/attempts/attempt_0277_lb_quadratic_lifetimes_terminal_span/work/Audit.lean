@@ -1,0 +1,2 @@
+import Matmul4x4.Proofs.PrimeQuadraticCut
+#print axioms Matmul4x4.Proofs.PrimeQuadraticCut.residue_read_positive

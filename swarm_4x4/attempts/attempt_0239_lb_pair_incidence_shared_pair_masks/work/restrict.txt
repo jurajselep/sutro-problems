@@ -1,0 +1,59 @@
+/-- On a 36-product cover in either target group, at least five of the
+fifteen nonzero characters must have support of size at least 34. -/
+theorem major_groups_at_least_five (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
+    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
+    (p : rs.length=36)
+    (groups : ks.length=51 ∨ (ks.length=52 ∧ 1≤ContractedEndpointBudget.C rs ks)) :
+    5 ≤ (AllLeafFailures.high rs ks).length := by
+  classical
+  let H := (AllLeafFailures.high rs ks).length
+  let N := ContractedEndpointBudget.N rs ks
+  let B := ContractedEndpointBudget.B rs ks
+  let U := (AllLeafFailures.near rs ks).length
+  let Z := ContractedEndpointBudget.Z rs ks
+  let F := sumList (AllLeafFailures.misses rs ks) (AllLeafFailures.near rs ks)
+  change 5≤H
+  by_contra nh
+  by_cases four : H=4
+  · exact four_major_groups_impossible rs ks nd he hk used p groups four
+  by_cases three : H=3
+  · exact three_major_groups_impossible rs ks nd he hk used p groups three
+  have low : H=0 ∨ H=1 ∨ H=2 := by omega
+  have cuts := (physical_cuts rs ks nd he hk used).1
+  dsimp only at cuts
+  rw [←same_high rs ks nd,←same_near rs ks nd] at cuts
+  change H=2 → 224≤7*N+4*F at cuts
+  have data (c : Nat) (hc : c≤ContractedEndpointBudget.C rs ks) :
+      ks.length+N+B=2*rs.length ∧ 2*c≤B ∧
+      480+2*H+U+2*B+c+8*Z≤4*ks.length+8*rs.length ∧ F≤(2+B)*U ∧
+      (480+2*H+U+2*B+c+8*Z=4*ks.length+8*rs.length →
+        0<U → F+c*(U-1)≤(2+B)*U) ∧
+      (ks.length-N-Z)*(2-H)≤F := by
+    obtain ⟨e,b,s,f,t,l⟩ := ContractedEndpointBudget.leaf_profile rs ks nd he hk used c hc
+    exact ⟨e,b,s,f,fun eq => (t eq).2,l⟩
+  rcases groups with d|⟨d,hc⟩
+  · obtain ⟨e,_,s,f,_,l⟩ := data 0 (Nat.zero_le _)
+    have bs : B=0 ∨ B=1 ∨ B=2 ∨ B=3 ∨ B=4 ∨ B=5 ∨ B=6 := by omega
+    rcases low with h|h|h
+    · rcases bs with b|b|b|b|b|b|b <;>
+        simp only [b,h,Nat.reduceSub,Nat.reduceAdd,Nat.mul_succ,Nat.mul_zero] at f l <;> omega
+    · rcases bs with b|b|b|b|b|b|b <;>
+        simp only [b,h,Nat.reduceSub,Nat.reduceAdd,Nat.mul_one] at f l <;> omega
+    · have rank := cuts h
+      rcases bs with b|b|b|b|b|b|b <;> simp only [b,Nat.reduceAdd] at f <;> omega
+  · obtain ⟨e,branch,s,f,t,l⟩ := data 1 hc
+    have bs : B=2 ∨ B=3 ∨ B=4 ∨ B=5 ∨ B=6 ∨ B=7 := by omega
+    rcases low with h|h|h
+    · rcases bs with b|b|b|b|b|b <;>
+        simp only [b,h,Nat.reduceSub,Nat.reduceAdd,Nat.mul_succ,Nat.mul_zero] at f l <;> omega
+    · rcases bs with b|b|b|b|b|b <;>
+        simp only [b,h,Nat.reduceSub,Nat.reduceAdd,Nat.mul_one] at f l <;> omega
+    · have rank := cuts h
+      rcases bs with b|b|b|b|b|b <;> simp only [b,Nat.reduceAdd] at f t
+      · by_cases tight : U=7
+        · have fine := t (by omega) (by omega)
+          omega
+        · omega
+      all_goals omega
+

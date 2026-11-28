@@ -1,0 +1,11 @@
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 00:31:39.674525371 +0100
++++ candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 09:07:33.646338257 +0100
+@@ -26,7 +26,7 @@
+     isMulInst i = true → ∀ v, memGet next (instDst i) = some v →
+       InSpan portSpace seeds (project v)
+ 
+-private theorem step_project (project : Poly → Nat → Bool)
++theorem step_project (project : Poly → Nat → Bool)
+     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+     (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+     (seeds gs : List (Nat → Bool)) (hseed : seeds ⊆ gs)

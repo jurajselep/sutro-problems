@@ -1,0 +1,25 @@
+diff -ru ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/DependencyPaths.lean ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 00:31:39.674525371 +0100
++++ ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 02:17:28.705390902 +0100
+@@ -26,7 +26,7 @@
+     isMulInst i = true → ∀ v, memGet next (instDst i) = some v →
+       InSpan portSpace seeds (project v)
+ 
+-private theorem step_project (project : Poly → Nat → Bool)
++theorem step_project (project : Poly → Nat → Bool)
+     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+     (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+     (seeds gs : List (Nat → Bool)) (hseed : seeds ⊆ gs)
+Only in ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: EvictionCharge.lean
+diff -ru ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/RankLossGates.lean ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 02:17:28.704601999 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)

@@ -1,0 +1,120 @@
+[
+  {
+    "name": "attempt 275 leaf-free cycle spread",
+    "products": 40,
+    "directions": 40,
+    "ranks": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "pfaffian_span_dimension": 175,
+    "separator": [
+      131084,
+      67596,
+      4108,
+      1039
+    ],
+    "gf4_violations": [
+      [
+        1,
+        12,
+        16,
+        32
+      ],
+      [
+        2,
+        5,
+        16,
+        32
+      ],
+      [
+        6,
+        8,
+        16,
+        32
+      ]
+    ],
+    "planes": [
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        12
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        5,
+        13
+      ]
+    ]
+  },
+  {
+    "name": "target-aligned cycle spread",
+    "products": 40,
+    "directions": 40,
+    "ranks": [
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32,
+      32
+    ],
+    "pfaffian_span_dimension": 175,
+    "separator": [],
+    "gf4_violations": [],
+    "planes": [
+      [
+        6,
+        8
+      ],
+      [
+        1,
+        12
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        3,
+        9
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  }
+]

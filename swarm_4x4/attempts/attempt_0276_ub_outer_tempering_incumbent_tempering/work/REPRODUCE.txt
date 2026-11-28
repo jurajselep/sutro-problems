@@ -1,0 +1,32 @@
+Run from the attempt directory. Indices are zero-based and windows are half-open.
+work/control.ir is the frozen input. CP-SAT uses seed 276 and the local
+../../.venv. A solver witness is always emitted to work/ and scored by
+matmul.score_4x4 inside the solution callback. --cap defaults to 664.
+
+bash work/run.sh positive --left 19 --right 49 --cap 665 --band 5 --tier-band 1 --seconds 5
+bash work/run.sh early-fixed --left 19 --right 70 --seconds 35 --workers 2
+bash work/run.sh early-trees --left 19 --right 70 --trees --routes --drop --band 8 --promote 3 --seconds 50 --workers 2
+bash work/run.sh early-replace --left 19 --right 70 --trees --routes --drop --require-drop --relay 57 --require-relay --band 8 --promote 4 --seconds 45 --workers 2
+bash work/run.sh full-fixed --left 19 --right 82 --workers 2 --seconds 80
+bash work/run.sh full-band --left 19 --right 82 --band 12 --tier-band 2 --trees --routes --drop --promote 6 --workers 2 --seconds 70
+bash work/run.sh b1-relay --left 19 --right 82 --relay 1 --require-relay --route 1 --band 12 --trees --promote 8 --workers 2 --seconds 70
+bash work/run.sh b2-relay --left 19 --right 82 --relay 2 --require-relay --route 2 --band 12 --trees --promote 8 --workers 2 --seconds 70
+bash work/run.sh frontier-control --left 19 --right 82 --band 2 --tier-band 1 --frontier 50 2 0 --cap 665 --workers 1 --seconds 5
+bash work/run.sh model-v2-control --left 19 --right 82 --band 3 --tier-band 1 --trees --routes --drop --relay 1 --frontier 50 2 0 --cap 665 --workers 1 --seconds 8
+
+Each later sweep has its own runner in work/: packets.sh, frontiers.sh,
+promotions.sh, axis.sh, focused.sh, ordered.sh, ties.sh, halves.sh, staged.sh.
+The tightened formulation aggregates invariant tree read counts, adds linear
+bounds on routed read cost and removes addresses occupied by a frozen carry
+from internal definitions' coloring domains. Earlier logs predate some of
+these equivalent model changes. Time-limited bounds can vary on replay.
+Supply a fresh tag to run.sh to preserve the recorded logs.
+
+bash work/verify.sh work/control.ir
+bash work/verify.sh work/tie-lowband.ir
+bash work/verify.sh work/tie-distance-3.ir
+bash work/final.sh
+bash work/left-proof.sh
+bash work/verify.sh work/tie-distance-4.ir
+PYTHONPATH=../../.. ../../.venv/bin/python -B work/pick.py
+bash work/run.sh left-proof-trees --left 19 --right 50 --probing 0 --workers 1 --seconds 14 --trees

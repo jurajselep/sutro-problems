@@ -1,0 +1,8 @@
+{
+  "attempt_id": 201,
+  "lane": "lb_pair_incidence",
+  "slug": "walsh_endpoint_identity",
+  "task": "Prove the Walsh identity for saturated degree-one/two physical stars, and use explicit finite masks and multiplicity caps to certify survivor-specific leaf capacities.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:39:08Z"
+}

@@ -1,0 +1,6 @@
+RESULT       The locked evaluator accepted 449 against 664 in 103.69 seconds after fusing serial dependencies. This variant is smaller in compressed bytes and faster on the observed clean run than the 34,535-line alternative.
+CHANGE       Removed redundant import edges, then joined small single-client serial modules inside scoped Lean sections. A second placement fused small prerequisites across joins.
+CHECKS       The selected variant uses 97 local modules including the locked specification, 34,575 lines, 1,934,332 source bytes and 237,776 XZ bytes. The 195-job integrated build and clean gate passed. The prior 133-module proof in 635 used 238,260 XZ bytes and took 111.46 seconds. The fastest previously measured full check took 99.50 seconds on the longer proof in 604.
+DID NOT WORK The 42-module variant was smaller at 236,596 XZ bytes but exceeded the locked 120-second clean gate. Restored and remeasured the source of the independently accepted 97-module variant.
+RISKS        These are individual wall times under varying machine load. Larger fused modules can delay downstream work and serialize previously parallel proof search.
+NEXT LEVER   Improve the critical arithmetic argument itself or parallelize expensive independent certificate checking without adding many compiler processes.

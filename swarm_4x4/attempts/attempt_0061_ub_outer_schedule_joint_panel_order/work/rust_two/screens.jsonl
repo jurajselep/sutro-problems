@@ -1,0 +1,6 @@
+{"seed_sha256": "08dd8dfed2014f055fb11b00ef557e0ea07eea06a0d9ba16b73841467f2821ad", "source_sha256": "16aa0050aae31d5b094f20ead9cd1d8d666a8bc42a568b2ffe2baafb0d93b0e9"}
+{"cycle": 0, "summary": "moves=2764 duals=1 pairs=3251113 survivors=2877389 cutoff=665 best_surviving_dual=640 seconds=0.238414 pairs_per_second=13636410", "total_rust_seconds": 0.283100683001976, "returned": 1200, "unvisited": 1200}
+{"cycle": 1, "summary": "moves=2764 duals=4 pairs=3251113 survivors=2814579 cutoff=665 best_surviving_dual=646 seconds=0.554882 pairs_per_second=5859106", "total_rust_seconds": 0.6008248639991507, "returned": 1200, "unvisited": 1199}
+{"cycle": 2, "summary": "moves=2764 duals=7 pairs=3251113 survivors=2551182 cutoff=665 best_surviving_dual=649 seconds=1.028705 pairs_per_second=3160395", "total_rust_seconds": 1.078917768998508, "returned": 1200, "unvisited": 1198}
+{"cycle": 3, "summary": "moves=2764 duals=10 pairs=3251113 survivors=2529695 cutoff=665 best_surviving_dual=649 seconds=1.146557 pairs_per_second=2835545", "total_rust_seconds": 1.1886514319994603, "returned": 1200, "unvisited": 1189}
+{"cycle": 4, "summary": "moves=2764 duals=13 pairs=3251113 survivors=2332766 cutoff=665 best_surviving_dual=651 seconds=1.337504 pairs_per_second=2430731", "total_rust_seconds": 1.3967324500008544, "returned": 1200, "unvisited": 1184}

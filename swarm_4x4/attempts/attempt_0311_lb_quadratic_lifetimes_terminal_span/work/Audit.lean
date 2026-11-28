@@ -1,0 +1,7 @@
+import Matmul4x4.Proofs.QuadraticLifetime
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.prefix_cut_new_reads
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.new_operand_read
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.discarded_retention_prefix_read
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.discarded_width35_branches
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.new_mul_two_reads
+#print axioms Matmul4x4.Proofs.QuadraticLifetime.discarded_birth_branches

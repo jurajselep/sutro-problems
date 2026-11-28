@@ -1,0 +1,19 @@
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:30:25.388045062 +0100
++++ ../../attempts/attempt_0179_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:21:59.276908943 +0100
+@@ -1,6 +1,6 @@
+ import Matmul4x4.Proofs.SurplusCounts
+ import Matmul4x4.Proofs.NearTierCovers
+-import Matmul4x4.Proofs.RankLossResult
++import Matmul4x4.Proofs.EvictionCharge
+ import Matmul4x4.Proofs.TwoFinalCuts
+ import Matmul4x4.Proofs.QuadraticReserve
+ import Matmul4x4.Proofs.FirstSpill
+@@ -53,7 +53,7 @@
+   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+   have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+-    RankLossResult.rank_loss_reads p hv 25
++    EvictionCharge.rank_loss_reads p hv 25
+   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
+     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=

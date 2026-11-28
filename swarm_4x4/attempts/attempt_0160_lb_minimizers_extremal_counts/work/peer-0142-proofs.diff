@@ -1,0 +1,890 @@
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CharacterRows.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/CharacterRows.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CharacterRows.lean	2026-11-27 20:59:16.105502935 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/CharacterRows.lean	2026-11-28 01:17:10.076006323 +0100
+@@ -106,6 +106,70 @@
+     · rw [ite_eq_right hb]
+       exact htail
+ 
++
++/-- Sum of the wedges retained by a character. -/
++def selected (f : Fin 16) : List Row → QuadForm
++  | [] => qZero
++  | r :: rs => if charBit f r.tag then qAdd (wedge r.u r.v) (selected f rs) else selected f rs
++
++private theorem selected_rows (ws : List (LinVec × LinVec)) (f : Fin 16) (a b c d : Nat) :
++    selected f (rowsOf ws a b c d) =
++      comb quadXorMod (ws.map (fun w => wedge w.1 w.2)) (mix ws.length f a b c d) := by
++  induction ws generalizing a b c d with
++  | nil => rfl
++  | cons w ws ih =>
++    obtain ⟨u,v⟩ := w
++    have hlow : (mix (ws.length+1) f a b c d % 2 == 1) =
++        charBit f (pack (low a) (low b) (low c) (low d)) := mix_low _ _ _ _ _ _
++    simp only [selected, rowsOf, List.map_cons, List.length_cons, comb, mix_rest, ← ih, ← hlow]
++    split <;> rfl
++
++/-- Every nonzero character selects wedges whose operands span all 32 input coordinates. -/
++theorem expansion_exists (ws : List (LinVec × LinVec))
++    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
++    ∃ rows : List Row, rows.map (fun r => (r.u,r.v)) = ws ∧
++      ∀ f : Fin 16, selected f rows = omegaMat4 (f16Mat f) := by
++  let gForms := ws.map (fun w => wedge w.1 w.2)
++  have homega_span : ∀ A : Fin 4 → Fin 4 → Bool, InSpan quadXorMod gForms (omegaMat4 A) := by
++    intro A; unfold omegaMat4
++    suffices ∀ ls : List (Fin 16),
++        InSpan quadXorMod gForms (ls.foldr (fun idx acc =>
++          qAdd (qScale (A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)
++                       (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩)) acc) qZero) by
++      exact this (finList 16)
++    intro ls
++    induction ls with
++    | nil => exact inSpan_zero quadXorMod gForms
++    | cons idx rest ih =>
++      simp only [List.foldr_cons]
++      apply inSpan_add quadXorMod gForms _ ih
++      cases A ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩
++      · have hz : qScale false (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) = qZero := by
++          funext a b; rfl
++        rw [hz]; exact inSpan_zero quadXorMod gForms
++      · have h1 : qScale true (cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩) =
++                  cOut ⟨idx.val / 4, by omega⟩ ⟨idx.val % 4, by omega⟩ := by
++          funext a b; simp [qScale]
++        rw [h1]; exact hspan _ _
++  obtain ⟨m0, _, hm0⟩ := homega_span idMat4
++  obtain ⟨m1, _, hm1⟩ := homega_span compP1
++  obtain ⟨m2, _, hm2⟩ := homega_span compP2
++  obtain ⟨m3, _, hm3⟩ := homega_span compP3
++  refine ⟨rowsOf ws m0 m1 m2 m3, rowsOf_map _ _ _ _ _, ?_⟩
++  intro f
++  have hsel (b : Bool) (m : Nat) (Q : QuadForm) (hQ : comb quadXorMod gForms m = Q) :
++      comb quadXorMod gForms (select b m) = qScale b Q := by
++    cases b
++    · simp [select, comb_zero]; funext x y; rfl
++    · simp [select, hQ]; funext x y; simp [qScale]
++  have hcomb : comb quadXorMod gForms (mix gForms.length f m0 m1 m2 m3) = omegaMat4 (f16Mat f) := by
++    unfold mix
++    rw [comb_maskXor, comb_maskXor, comb_maskXor,
++      hsel _ _ _ hm0, hsel _ _ _ hm1, hsel _ _ _ hm2, hsel _ _ _ hm3]
++    simpa only [digit, Nat.div_one, quadXorMod] using (omegaMat4_f16_decomp f).symm
++
++  exact (selected_rows ws f m0 m1 m2 m3).trans (by simpa [gForms] using hcomb)
++
+ /-- Every nonzero character selects wedges whose operands span all 32 input coordinates. -/
+ theorem rows_exist (ws : List (LinVec × LinVec))
+     (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j)) :
+@@ -158,4 +222,5 @@
+   obtain ⟨_, hab, hba⟩ := f16Mat_invertible f hf
+   exact invertible_mat4_imDim_32 hab hba ks hs
+ 
++
+ end Matmul4x4.Proofs.CharacterRows
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/InverseLeaf.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/InverseLeaf.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/InverseLeaf.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/InverseLeaf.lean	2026-11-28 01:17:10.076120179 +0100
+@@ -0,0 +1,78 @@
++import Matmul4x4.Proofs.LeafContraction
++
++namespace Matmul4x4.Proofs.InverseLeaf
++
++open Algebra Pigeonhole CharacterRows CharacterIntersection
++
++def pairing (v x : LinVec) : Bool := parity (finList 32) (fun j => v j && x j)
++
++theorem pairing_add (v x y : LinVec) :
++    pairing v (vAdd x y) = bxor (pairing v x) (pairing v y) := by
++  unfold pairing vAdd
++  rw [← parity_xor]
++  apply parity_congr
++  intro j _
++  cases v j <;> cases x j <;> cases y j <;> rfl
++
++theorem selected_iota (f : Fin 16) (rows : List Row) (ks : List LinVec)
++    (hc : ∀ r ∈ rows, charBit f r.tag = true → r.u ∈ ks ∧ r.v ∈ ks)
++    (i : Fin 32) : InSpan linXorMod ks (iota (selected f rows) i) := by
++  induction rows with
++  | nil => exact inSpan_zero linXorMod ks
++  | cons r rows ih =>
++    have ht := ih (fun s hs => hc s (List.Mem.tail _ hs))
++    by_cases h : charBit f r.tag = true
++    · rw [selected, if_pos h]
++      change InSpan linXorMod ks (vAdd (iota (wedge r.u r.v) i) (iota (selected f rows) i))
++      rw [iota_wedge]
++      obtain ⟨hu,hv⟩ := hc r (List.Mem.head _) h
++      exact inSpan_add linXorMod ks (inSpan_add linXorMod ks
++        (inSpan_vScale _ _ (inSpan_mem _ _ hv)) (inSpan_vScale _ _ (inSpan_mem _ _ hu))) ht
++    · rw [selected, if_neg h]
++      exact ht
++
++/-- On a full-rank character, dropping one of exactly 32 spanning endpoints
++forces the coefficient of a leaf in its own inverse image to equal one. -/
++theorem pairing_of_leaf (f : Fin 16) (hf : 0 < f.val) (rows : List Row)
++    (ks : List LinVec) (u v x : LinVec) (hu : u ∈ ks) (h32 : ks.length = 32)
++    (hc : ∀ r ∈ rows, charBit f r.tag = true → r.u ∈ ks ∧ r.v ∈ ks)
++    (hn : ∀ r ∈ rows, (r.u = u → r.v = v) ∧ (r.v = u → r.u = v))
++    (hform : selected f rows = omegaMat4 (f16Mat f))
++    (hinv : applyForm (selected f rows) x = u) : pairing v x = true := by
++  classical
++  cases hbit : pairing v x with
++  | true => rfl
++  | false =>
++    let keep := ks.erase u
++    have hlen : keep.length = 31 := by simp [keep, List.length_erase_of_mem hu, h32]
++    have scaled (a b : LinVec) (ha : a ∈ ks) (hn' : a = u → b = v) :
++        InSpan linXorMod keep (vScale (pairing b x) a) := by
++      by_cases he : a = u
++      · rw [hn' he, hbit]
++        exact inSpan_zero linXorMod keep
++      · exact inSpan_vScale _ _ (inSpan_mem _ _ ((List.mem_erase_of_ne he).2 ha))
++    have hspan : InSpan linXorMod keep u := by
++      rw [← hinv]
++      apply apply_selected_span
++      intro r hr hb
++      rw [applyForm_wedge]
++      exact inSpan_add linXorMod keep (scaled r.u r.v (hc _ hr hb).1 (hn _ hr).1)
++        (scaled r.v r.u (hc _ hr hb).2 (hn _ hr).2)
++    obtain ⟨_, hab,hba⟩ := f16Mat_invertible f hf
++    have hfull := invertible_mat4_imDim_32 hab hba keep (fun i => by
++      rw [← hform]
++      apply inSpan_mono linXorMod ks _ (selected_iota f rows ks hc i)
++      intro a ha
++      by_cases he : a = u
++      · simpa only [he] using hspan
++      · exact inSpan_mem _ _ ((List.mem_erase_of_ne he).2 ha))
++    omega
++
++/-- Three active inverse forms adding to zero cannot all have leaf coefficient one. -/
++theorem triple_contradiction (a b c : QuadForm) (u v : LinVec) (hs : qAdd a b = c)
++    (ha : pairing v (applyForm a u) = true) (hb : pairing v (applyForm b u) = true)
++    (hc : pairing v (applyForm c u) = true) : False := by
++  rw [← hs, applyForm_add, pairing_add, ha, hb] at hc
++  contradiction
++
++end Matmul4x4.Proofs.InverseLeaf
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/LeafCharacterInverses.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/LeafCharacterInverses.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/LeafCharacterInverses.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/LeafCharacterInverses.lean	2026-11-28 01:17:10.076148715 +0100
+@@ -0,0 +1,184 @@
++import Matmul4x4.Proofs.LeafContraction
++
++namespace Matmul4x4.Proofs.CharacterIntersection
++open Pigeonhole Algebra CharacterRows
++
++set_option maxRecDepth 20000
++set_option maxHeartbeats 12000000
++
++private def formRows : Array (Array Nat) := #[
++  #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++  #[65536, 1048576, 16777216, 268435456, 131072, 2097152, 33554432, 536870912, 262144, 4194304, 67108864, 1073741824, 524288, 8388608, 134217728, 2147483648, 1, 16, 256, 4096, 2, 32, 512, 8192, 4, 64, 1024, 16384, 8, 128, 2048, 32768],
++  #[524288, 8388608, 134217728, 2147483648, 589824, 9437184, 150994944, 2415919104, 131072, 2097152, 33554432, 536870912, 262144, 4194304, 67108864, 1073741824, 16, 256, 4096, 17, 32, 512, 8192, 34, 64, 1024, 16384, 68, 128, 2048, 32768, 136],
++  #[589824, 9437184, 150994944, 2415919104, 720896, 11534336, 184549376, 2952790016, 393216, 6291456, 100663296, 1610612736, 786432, 12582912, 201326592, 3221225472, 17, 272, 4352, 4113, 34, 544, 8704, 8226, 68, 1088, 17408, 16452, 136, 2176, 34816, 32904],
++  #[262144, 4194304, 67108864, 1073741824, 786432, 12582912, 201326592, 3221225472, 589824, 9437184, 150994944, 2415919104, 131072, 2097152, 33554432, 536870912, 256, 4096, 17, 272, 512, 8192, 34, 544, 1024, 16384, 68, 1088, 2048, 32768, 136, 2176],
++  #[327680, 5242880, 83886080, 1342177280, 917504, 14680064, 234881024, 3758096384, 851968, 13631488, 218103808, 3489660928, 655360, 10485760, 167772160, 2684354560, 257, 4112, 273, 4368, 514, 8224, 546, 8736, 1028, 16448, 1092, 17472, 2056, 32896, 2184, 34944],
++  #[786432, 12582912, 201326592, 3221225472, 327680, 5242880, 83886080, 1342177280, 720896, 11534336, 184549376, 2952790016, 393216, 6291456, 100663296, 1610612736, 272, 4352, 4113, 257, 544, 8704, 8226, 514, 1088, 17408, 16452, 1028, 2176, 34816, 32904, 2056],
++  #[851968, 13631488, 218103808, 3489660928, 458752, 7340032, 117440512, 1879048192, 983040, 15728640, 251658240, 4026531840, 917504, 14680064, 234881024, 3758096384, 273, 4368, 4369, 4353, 546, 8736, 8738, 8706, 1092, 17472, 17476, 17412, 2184, 34944, 34952, 34824],
++  #[131072, 2097152, 33554432, 536870912, 393216, 6291456, 100663296, 1610612736, 786432, 12582912, 201326592, 3221225472, 589824, 9437184, 150994944, 2415919104, 4096, 17, 272, 4352, 8192, 34, 544, 8704, 16384, 68, 1088, 17408, 32768, 136, 2176, 34816],
++  #[196608, 3145728, 50331648, 805306368, 262144, 4194304, 67108864, 1073741824, 524288, 8388608, 134217728, 2147483648, 65536, 1048576, 16777216, 268435456, 4097, 1, 16, 256, 8194, 2, 32, 512, 16388, 4, 64, 1024, 32776, 8, 128, 2048],
++  #[655360, 10485760, 167772160, 2684354560, 983040, 15728640, 251658240, 4026531840, 917504, 14680064, 234881024, 3758096384, 851968, 13631488, 218103808, 3489660928, 4112, 273, 4368, 4369, 8224, 546, 8736, 8738, 16448, 1092, 17472, 17476, 32896, 2184, 34944, 34952],
++  #[720896, 11534336, 184549376, 2952790016, 851968, 13631488, 218103808, 3489660928, 655360, 10485760, 167772160, 2684354560, 327680, 5242880, 83886080, 1342177280, 4113, 257, 4112, 273, 8226, 514, 8224, 546, 16452, 1028, 16448, 1092, 32904, 2056, 32896, 2184],
++  #[393216, 6291456, 100663296, 1610612736, 655360, 10485760, 167772160, 2684354560, 327680, 5242880, 83886080, 1342177280, 720896, 11534336, 184549376, 2952790016, 4352, 4113, 257, 4112, 8704, 8226, 514, 8224, 17408, 16452, 1028, 16448, 34816, 32904, 2056, 32896],
++  #[458752, 7340032, 117440512, 1879048192, 524288, 8388608, 134217728, 2147483648, 65536, 1048576, 16777216, 268435456, 196608, 3145728, 50331648, 805306368, 4353, 4097, 1, 16, 8706, 8194, 2, 32, 17412, 16388, 4, 64, 34824, 32776, 8, 128],
++  #[917504, 14680064, 234881024, 3758096384, 196608, 3145728, 50331648, 805306368, 458752, 7340032, 117440512, 1879048192, 983040, 15728640, 251658240, 4026531840, 4368, 4369, 4353, 4097, 8736, 8738, 8706, 8194, 17472, 17476, 17412, 16388, 34944, 34952, 34824, 32776],
++  #[983040, 15728640, 251658240, 4026531840, 65536, 1048576, 16777216, 268435456, 196608, 3145728, 50331648, 805306368, 458752, 7340032, 117440512, 1879048192, 4369, 4353, 4097, 1, 8738, 8706, 8194, 2, 17476, 17412, 16388, 4, 34952, 34824, 32776, 8]]
++private def inverseCols : Array (Array Nat) := #[
++  #[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
++  #[65536, 1048576, 16777216, 268435456, 131072, 2097152, 33554432, 536870912, 262144, 4194304, 67108864, 1073741824, 524288, 8388608, 134217728, 2147483648, 1, 16, 256, 4096, 2, 32, 512, 8192, 4, 64, 1024, 16384, 8, 128, 2048, 32768],
++  #[589824, 9437184, 150994944, 2415919104, 65536, 1048576, 16777216, 268435456, 131072, 2097152, 33554432, 536870912, 262144, 4194304, 67108864, 1073741824, 17, 256, 4096, 1, 34, 512, 8192, 2, 68, 1024, 16384, 4, 136, 2048, 32768, 8],
++  #[917504, 14680064, 234881024, 3758096384, 983040, 15728640, 251658240, 4026531840, 851968, 13631488, 218103808, 3489660928, 589824, 9437184, 150994944, 2415919104, 4368, 17, 273, 4369, 8736, 34, 546, 8738, 17472, 68, 1092, 17476, 34944, 136, 2184, 34952],
++  #[851968, 13631488, 218103808, 3489660928, 589824, 9437184, 150994944, 2415919104, 65536, 1048576, 16777216, 268435456, 131072, 2097152, 33554432, 536870912, 273, 4096, 1, 17, 546, 8192, 2, 34, 1092, 16384, 4, 68, 2184, 32768, 8, 136],
++  #[720896, 11534336, 184549376, 2952790016, 327680, 5242880, 83886080, 1342177280, 655360, 10485760, 167772160, 2684354560, 458752, 7340032, 117440512, 1879048192, 4113, 4353, 4112, 257, 8226, 8706, 8224, 514, 16452, 17412, 16448, 1028, 32904, 34824, 32896, 2056],
++  #[458752, 7340032, 117440512, 1879048192, 917504, 14680064, 234881024, 3758096384, 983040, 15728640, 251658240, 4026531840, 851968, 13631488, 218103808, 3489660928, 4353, 273, 4369, 4368, 8706, 546, 8738, 8736, 17412, 1092, 17476, 17472, 34824, 2184, 34952, 34944],
++  #[393216, 6291456, 100663296, 1610612736, 786432, 12582912, 201326592, 3221225472, 720896, 11534336, 184549376, 2952790016, 327680, 5242880, 83886080, 1342177280, 4352, 257, 4113, 272, 8704, 514, 8226, 544, 17408, 1028, 16452, 1088, 34816, 2056, 32904, 2176],
++  #[983040, 15728640, 251658240, 4026531840, 851968, 13631488, 218103808, 3489660928, 589824, 9437184, 150994944, 2415919104, 65536, 1048576, 16777216, 268435456, 4369, 1, 17, 273, 8738, 2, 34, 546, 17476, 4, 68, 1092, 34952, 8, 136, 2184],
++  #[131072, 2097152, 33554432, 536870912, 262144, 4194304, 67108864, 1073741824, 524288, 8388608, 134217728, 2147483648, 196608, 3145728, 50331648, 805306368, 4096, 4097, 16, 256, 8192, 8194, 32, 512, 16384, 16388, 64, 1024, 32768, 32776, 128, 2048],
++  #[786432, 12582912, 201326592, 3221225472, 720896, 11534336, 184549376, 2952790016, 327680, 5242880, 83886080, 1342177280, 655360, 10485760, 167772160, 2684354560, 272, 4112, 257, 4113, 544, 8224, 514, 8226, 1088, 16448, 1028, 16452, 2176, 32896, 2056, 32904],
++  #[327680, 5242880, 83886080, 1342177280, 655360, 10485760, 167772160, 2684354560, 458752, 7340032, 117440512, 1879048192, 917504, 14680064, 234881024, 3758096384, 257, 4368, 4353, 4112, 514, 8736, 8706, 8224, 1028, 17472, 17412, 16448, 2056, 34944, 34824, 32896],
++  #[655360, 10485760, 167772160, 2684354560, 458752, 7340032, 117440512, 1879048192, 917504, 14680064, 234881024, 3758096384, 983040, 15728640, 251658240, 4026531840, 4112, 4369, 4368, 4353, 8224, 8738, 8736, 8706, 16448, 17476, 17472, 17412, 32896, 34952, 34944, 34824],
++  #[262144, 4194304, 67108864, 1073741824, 524288, 8388608, 134217728, 2147483648, 196608, 3145728, 50331648, 805306368, 393216, 6291456, 100663296, 1610612736, 256, 4352, 4097, 16, 512, 8704, 8194, 32, 1024, 17408, 16388, 64, 2048, 34816, 32776, 128],
++  #[196608, 3145728, 50331648, 805306368, 393216, 6291456, 100663296, 1610612736, 786432, 12582912, 201326592, 3221225472, 720896, 11534336, 184549376, 2952790016, 4097, 4113, 272, 4352, 8194, 8226, 544, 8704, 16388, 16452, 1088, 17408, 32776, 32904, 2176, 34816],
++  #[524288, 8388608, 134217728, 2147483648, 196608, 3145728, 50331648, 805306368, 393216, 6291456, 100663296, 1610612736, 786432, 12582912, 201326592, 3221225472, 16, 272, 4352, 4097, 32, 544, 8704, 8194, 64, 1088, 17408, 16388, 128, 2176, 34816, 32776]]
++private def inverseTriples : Array (Array Nat) := #[
++  #[0, 0, 0],
++  #[1, 11, 13],
++  #[2, 3, 6],
++  #[1, 9, 14],
++  #[4, 5, 7],
++  #[1, 9, 14],
++  #[2, 4, 13],
++  #[1, 2, 15],
++  #[8, 10, 14],
++  #[1, 3, 8],
++  #[2, 3, 6],
++  #[1, 2, 15],
++  #[4, 5, 7],
++  #[1, 3, 8],
++  #[2, 5, 9],
++  #[1, 11, 13]]
++
++private def rowWord (f : Fin 16) (i : Fin 32) : Nat := (formRows[f.val]?.getD #[])[i.val]?.getD 0
++private def invCol (f : Fin 16) (j : Fin 32) : Nat := (inverseCols[f.val]?.getD #[])[j.val]?.getD 0
++
++def form (f : Fin 16) : QuadForm := fun i j => (rowWord f i).testBit j.val
++def invForm (f : Fin 16) : QuadForm := fun i j => (invCol f j).testBit i.val
++
++private def triple (t : Fin 16) (k : Nat) : Fin 16 :=
++  ⟨((inverseTriples[t.val]?.getD #[])[k]?.getD 0)%16, Nat.mod_lt _ (by decide)⟩
++
++private theorem triple_checked : ∀ t : Fin 16, 0 < t.val →
++    let f := triple t 0; let g := triple t 1; let h := triple t 2
++    0 < f.val ∧ 0 < g.val ∧ 0 < h.val ∧ charBit f t = true ∧
++      charBit g t = true ∧ charBit h t = true ∧
++      ∀ j, invCol f j ^^^ invCol g j = invCol h j := by decide
++
++theorem inverse_zero_triple (t : Fin 16) (ht : 0 < t.val) :
++    ∃ f g h : Fin 16, 0 < f.val ∧ 0 < g.val ∧ 0 < h.val ∧
++      charBit f t = true ∧ charBit g t = true ∧ charBit h t = true ∧
++      qAdd (invForm f) (invForm g) = invForm h := by
++  obtain ⟨hf,hg,hh,hft,hgt,hht,hcol⟩ := triple_checked t ht
++  refine ⟨_,_,_,hf,hg,hh,hft,hgt,hht,?_⟩
++  funext i j
++  have h := congrArg (fun n : Nat => n.testBit i.val) (hcol j)
++  simp only [Nat.testBit_xor] at h
++  change bxor ((invCol (triple t 0) j).testBit i.val) ((invCol (triple t 1) j).testBit i.val) = _
++  calc
++    _ = (((invCol (triple t 0) j).testBit i.val) ^^ ((invCol (triple t 1) j).testBit i.val)) := by
++      cases (invCol (triple t 0) j).testBit i.val <;>
++        cases (invCol (triple t 1) j).testBit i.val <;> rfl
++    _ = _ := h
++
++private def bitParity : Nat → Nat → Bool
++  | 0, _ => false
++  | n+1, x => if x=0 then false else bxor (x.testBit 0) (bitParity n (x >>> 1))
++
++private theorem parity_map' {α β} (xs : List α) (f : α → β) (g : β → Bool) :
++    parity (xs.map f) g = parity xs (fun x => g (f x)) := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih => simp only [List.map_cons,parity_cons,ih]
++
++private theorem bitParity_correct (n x : Nat) :
++    parity (finList n) (fun i => x.testBit i.val) = bitParity n x := by
++  induction n generalizing x with
++  | zero => rfl
++  | succ n ih =>
++    by_cases hz : x=0
++    · subst x
++      simp [Nat.zero_testBit,bitParity,parity_false]
++    · rw [finList,parity_cons,parity_map',bitParity,if_neg hz]
++      congr 1
++      rw [← ih]
++      apply parity_congr
++      intro i _
++      rw [Nat.testBit_shiftRight]
++      simp [Nat.add_comm]
++
++private def invAt (f : Fin 16) (i j : Fin 32) : Bool :=
++  bitParity 32 ((rowWord f i) &&& (invCol f j))
++
++private theorem inverse_checked : ∀ f : Fin 16, 0 < f.val →
++    ∀ i j : Fin 32, invAt f i j = (i == j) := by decide
++
++theorem apply_inverse (f : Fin 16) (hf : 0 < f.val) (x : LinVec) :
++    applyForm (form f) (applyForm (invForm f) x) = x := by
++  rw [applyForm_comp]
++  have h : mulForm (form f) (invForm f) = fun i j => i == j := by
++    funext i j
++    rw [← inverse_checked f hf i j]
++    unfold mulForm form invForm invAt
++    rw [← bitParity_correct]
++    apply parity_congr
++    intro k _
++    rw [Nat.testBit_and]
++  rw [h,applyForm_id]
++
++
++private theorem basis1 : omegaMat4 idMat4 = form 1 := by
++  let A : Fin 4 → Fin 4 → Bool := fun i j => (33825 : Nat).testBit (4*i.val+j.val)
++  have ha : idMat4 = A := by
++    funext i j
++    exact (show ∀ i j : Fin 4, idMat4 i j = (33825 : Nat).testBit (4*i.val+j.val) by decide) i j
++  rw [ha]
++  funext i j
++  exact (show ∀ i j : Fin 32, omegaMat4 (fun a b => (33825 : Nat).testBit (4*a.val+b.val)) i j = form 1 i j by decide) i j
++
++private theorem basis2 : omegaMat4 compP1 = form 2 := by
++  let A : Fin 4 → Fin 4 → Bool := fun i j => (17048 : Nat).testBit (4*i.val+j.val)
++  have ha : compP1 = A := by
++    funext i j
++    exact (show ∀ i j : Fin 4, compP1 i j = (17048 : Nat).testBit (4*i.val+j.val) by decide) i j
++  rw [ha]
++  funext i j
++  exact (show ∀ i j : Fin 32, omegaMat4 (fun a b => (17048 : Nat).testBit (4*a.val+b.val)) i j = form 2 i j by decide) i j
++
++private theorem basis4 : omegaMat4 compP2 = form 4 := by
++  let A : Fin 4 → Fin 4 → Bool := fun i j => (10692 : Nat).testBit (4*i.val+j.val)
++  have ha : compP2 = A := by
++    funext i j
++    exact (show ∀ i j : Fin 4, compP2 i j = (10692 : Nat).testBit (4*i.val+j.val) by decide) i j
++  rw [ha]
++  funext i j
++  exact (show ∀ i j : Fin 32, omegaMat4 (fun a b => (10692 : Nat).testBit (4*a.val+b.val)) i j = form 4 i j by decide) i j
++
++private theorem basis8 : omegaMat4 compP3 = form 8 := by
++  let A : Fin 4 → Fin 4 → Bool := fun i j => (40034 : Nat).testBit (4*i.val+j.val)
++  have ha : compP3 = A := by
++    funext i j
++    exact (show ∀ i j : Fin 4, compP3 i j = (40034 : Nat).testBit (4*i.val+j.val) by decide) i j
++  rw [ha]
++  funext i j
++  exact (show ∀ i j : Fin 32, omegaMat4 (fun a b => (40034 : Nat).testBit (4*a.val+b.val)) i j = form 8 i j by decide) i j
++
++private theorem basis_compose : ∀ (f : Fin 16) (i j : Fin 32), form f i j =
++    qAdd (qAdd (qScale (f.val%2==1) (form 1)) (qScale (f.val/2%2==1) (form 2)))
++      (qAdd (qScale (f.val/4%2==1) (form 4)) (qScale (f.val/8%2==1) (form 8))) i j := by decide
++
++/-- The packed row certificate represents the exact output combination used in the trace. -/
++theorem form_eq (f : Fin 16) : form f = omegaMat4 (f16Mat f) := by
++  rw [omegaMat4_f16_decomp,basis1,basis2,basis4,basis8]
++  funext i j
++  exact basis_compose f i j
++
++end Matmul4x4.Proofs.CharacterIntersection
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/LeafContraction.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/LeafContraction.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/LeafContraction.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/LeafContraction.lean	2026-11-28 01:17:10.076182837 +0100
+@@ -0,0 +1,118 @@
++import Matmul4x4.Proofs.CharacterRows
++import Matmul4x4.Proofs.CharacterCount
++
++namespace Matmul4x4.Proofs.CharacterIntersection
++
++open Pigeonhole Algebra CharacterRows
++
++def parity {α : Type} (xs : List α) (f : α → Bool) : Bool :=
++  xs.foldr (fun x a => bxor (f x) a) false
++
++@[simp] theorem parity_nil {α : Type} (f : α → Bool) : parity [] f = false := rfl
++@[simp] theorem parity_cons {α : Type} (x : α) (xs : List α) (f : α → Bool) :
++    parity (x :: xs) f = bxor (f x) (parity xs f) := rfl
++
++theorem parity_congr {α : Type} (xs : List α) {f g : α → Bool}
++    (h : ∀ x ∈ xs, f x = g x) : parity xs f = parity xs g := by
++  induction xs with
++  | nil => rfl
++  | cons a xs ih => rw [parity_cons, parity_cons, h a (by simp), ih (fun x hx => h x (List.Mem.tail _ hx))]
++
++@[simp] theorem parity_false {α : Type} (xs : List α) :
++    parity xs (fun _ => false) = false := by
++  induction xs <;> simp [*, bxor]
++
++theorem parity_xor {α : Type} (xs : List α) (f g : α → Bool) :
++    parity xs (fun x => bxor (f x) (g x)) = bxor (parity xs f) (parity xs g) := by
++  induction xs with
++  | nil => rfl
++  | cons a xs ih =>
++    simp only [parity_cons, ih]
++    cases f a <;> cases g a <;> cases parity xs f <;> cases parity xs g <;> rfl
++
++theorem parity_and {α : Type} (xs : List α) (f : α → Bool) (b : Bool) :
++    parity xs (fun x => f x && b) = (parity xs f && b) := by
++  cases b <;> simp
++
++theorem parity_swap {α β : Type} (xs : List α) (ys : List β) (f : α → β → Bool) :
++    parity xs (fun x => parity ys (f x)) = parity ys (fun y => parity xs (fun x => f x y)) := by
++  induction xs with
++  | nil => simp
++  | cons x xs ih => simp only [parity_cons, parity_xor, ih]
++
++def applyForm (q : QuadForm) (v : LinVec) : LinVec :=
++  fun i => parity (finList 32) (fun j => q i j && v j)
++
++def mulForm (q r : QuadForm) : QuadForm :=
++  fun i j => parity (finList 32) (fun k => q i k && r k j)
++
++theorem applyForm_comp (q r : QuadForm) (v : LinVec) :
++    applyForm q (applyForm r v) = applyForm (mulForm q r) v := by
++  funext i
++  unfold applyForm mulForm
++  calc
++    _ = parity (finList 32) (fun j => parity (finList 32)
++        (fun k => (q i j && r j k) && v k)) := by
++      apply parity_congr
++      intro j _
++      rw [Bool.and_comm (q i j), ← parity_and]
++      apply parity_congr
++      intro k _
++      cases q i j <;> cases r j k <;> cases v k <;> rfl
++    _ = _ := by rw [parity_swap]; simp only [parity_and]
++
++theorem applyForm_id (v : LinVec) : applyForm (fun i j => i == j) v = v := by
++  funext i
++  unfold applyForm
++  have aux : ∀ (xs : List (Fin 32)), xs.Nodup →
++      parity xs (fun j => (i == j) && v j) = (decide (i ∈ xs) && v i) := by
++    intro xs hn
++    induction xs with
++    | nil => rfl
++    | cons j xs ih =>
++      rw [parity_cons, ih (List.nodup_cons.mp hn).2]
++      by_cases h : i = j
++      · subst j
++        simp [(List.nodup_cons.mp hn).1, bxor_false]
++      · simp [beq_false_of_ne h, h, false_bxor]
++  rw [aux _ (by decide : (finList 32).Nodup)]
++  simp [mem_finList]
++
++theorem applyForm_add (q r : QuadForm) (v : LinVec) :
++    applyForm (qAdd q r) v = vAdd (applyForm q v) (applyForm r v) := by
++  funext i
++  unfold applyForm vAdd qAdd
++  rw [← parity_xor]
++  apply parity_congr
++  intro j _
++  cases q i j <;> cases r i j <;> cases v j <;> rfl
++
++theorem applyForm_wedge (u v x : LinVec) :
++    applyForm (wedge u v) x =
++      vAdd (vScale (parity (finList 32) (fun j => v j && x j)) u)
++           (vScale (parity (finList 32) (fun j => u j && x j)) v) := by
++  funext i
++  unfold applyForm wedge vScale vAdd
++  dsimp only
++  rw [← parity_and, ← parity_and, ← parity_xor]
++  apply parity_congr
++  intro j _
++  cases u i <;> cases v i <;> cases u j <;> cases v j <;> cases x j <;> rfl
++
++theorem apply_selected_span (f : Fin 16) (rs : List Row) (ks : List LinVec) (x : LinVec)
++    (h : ∀ r ∈ rs, charBit f r.tag = true → InSpan linXorMod ks (applyForm (wedge r.u r.v) x)) :
++    InSpan linXorMod ks (applyForm (selected f rs) x) := by
++  induction rs with
++  | nil =>
++    have hz : applyForm (selected f []) x = vZero := by funext i; simp [applyForm, selected, qZero, vZero]
++    rw [hz]
++    exact inSpan_zero linXorMod ks
++  | cons r rs ih =>
++    by_cases hb : charBit f r.tag = true
++    · rw [selected, if_pos hb, applyForm_add]
++      exact inSpan_add linXorMod ks (h r (by simp) hb) (ih (fun a ha => h a (by simp [ha])))
++    · rw [selected, if_neg hb]
++      exact ih (fun a ha => h a (by simp [ha]))
++
++
++end Matmul4x4.Proofs.CharacterIntersection
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean	2026-11-28 01:17:10.076206434 +0100
+@@ -0,0 +1,182 @@
++import Matmul4x4.Proofs.CharacterCount
++
++namespace Matmul4x4.Proofs.SaturatedLeafRows
++open Pigeonhole CharacterCount
++
++private theorem point_eq_of_sum_le {β : Type} {p q : β → Nat} (xs : List β)
++    (hle : ∀ x ∈ xs, p x ≤ q x) (hs : sumList q xs ≤ sumList p xs) :
++    ∀ x ∈ xs, p x = q x := by
++  induction xs with
++  | nil => simp
++  | cons a xs ih =>
++    have ha := hle a (by simp)
++    have ht (x) (hx : x ∈ xs) := hle x (List.Mem.tail _ hx)
++    have htail := sumList_le p q xs ht
++    simp only [sumList_cons] at hs
++    intro x hx
++    rcases List.mem_cons.mp hx with h|h
++    · subst x; omega
++    · exact ih ht (by omega) x h
++
++variable {α ρ : Type} [DecidableEq α]
++variable (χ : Fin 16 → Fin 16 → Bool)
++variable (h1 : ∀ a, sumList (fun f => b2n (χ f a)) (finList 16) ≤ 8)
++variable (h2 : ∀ a b, sumList (fun f => b2n (χ f a || χ f b)) (finList 16) ≤ 12)
++variable (rows : List ρ) (u v : ρ → α) (tag : ρ → Fin 16) (ks : List α)
++variable (hk : ∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks)
++variable (hfull : ∀ f : Fin 16, 0 < f.val → ∀ ys : List α,
++    (∀ r ∈ rows, χ f (tag r) = true → u r ∈ ys ∧ v r ∈ ys) → 32 ≤ ys.length)
++
++def occ := rows.map (fun r => (u r, tag r)) ++ rows.map (fun r => (v r, tag r))
++
++include h1 h2 hk hfull in
++theorem active_exact (hs : ks.length + 2 * rows.length ≤ 120) (f : Fin 16) (hf : 0 < f.val) :
++    (activeKeys χ f ks (occ rows u v tag)).length = 32 := by
++  let payload := occ rows u v tag
++  have hu := activeKeys_bound χ h1 h2 ks payload
++  have hp : payload.length = rows.length + rows.length := by simp [payload,occ]
++  have hl (g : Fin 16) : (if g.val = 0 then 0 else 32) ≤ (activeKeys χ g ks payload).length := by
++    split
++    · omega
++    · rename_i hg
++      apply hfull g (by omega)
++      intro r hr hb
++      obtain ⟨hl,hr'⟩ := hk r hr
++      exact ⟨mem_activeKeys χ g ks payload _ _ hl (List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)) hb,
++        mem_activeKeys χ g ks payload _ _ hr' (List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)) hb⟩
++  have ht : sumList (fun g : Fin 16 => if g.val = 0 then 0 else 32) (finList 16) = 480 := by decide
++  have hz := point_eq_of_sum_le (p := fun g : Fin 16 => if g.val = 0 then 0 else 32)
++    (q := fun g => (activeKeys χ g ks payload).length) (finList 16) (fun g _ => hl g)
++    (by omega) f (mem_finList f)
++  simpa [Nat.ne_of_gt hf, payload] using hz.symm
++
++include h1 h2 hk hfull in
++theorem each_row_active (hs : ks.length + 2 * rows.length ≤ 120) (r : ρ) (hr : r ∈ rows) :
++    ∃ f, χ f (tag r) = true := by
++  apply Classical.byContradiction
++  intro hz
++  obtain ⟨pre, post, he⟩ := List.append_of_mem hr
++  subst rows
++  have hsub (s : ρ) (hm : s ∈ pre ++ post) : s ∈ pre ++ r :: post := by
++    rcases List.mem_append.mp hm with h|h
++    · exact List.mem_append_left _ h
++    · exact List.mem_append_right _ (List.Mem.tail _ h)
++  have ht := incidence χ h1 h2 (pre ++ post) u v tag ks
++    (fun s hm => hk s (hsub s hm)) (by
++      intro f hf ys hys
++      apply hfull f hf ys
++      intro s hmem hb
++      rcases List.mem_append.mp hmem with h|h
++      · exact hys s (List.mem_append_left _ h) hb
++      · rcases List.mem_cons.mp h with he|h
++        · subst s; exact False.elim (hz ⟨f,hb⟩)
++        · exact hys s (List.mem_append_right _ h) hb)
++  simp only [List.length_append, List.length_cons] at hs ht
++  omega
++
++private def keys : List α → List α
++  | [] => []
++  | a :: xs => if a ∈ xs then keys xs else a :: keys xs
++
++private theorem keys_mem (a : α) (xs : List α) : a ∈ keys xs ↔ a ∈ xs := by
++  induction xs with
++  | nil => simp [keys]
++  | cons x xs ih =>
++    by_cases hx : x ∈ xs
++    · simp only [keys, ite_eq_left hx, ih, List.mem_cons]
++      exact ⟨Or.inr, fun h => h.elim (fun he => he ▸ hx) id⟩
++    · simp [keys, hx, ih]
++
++private theorem keys_nodup (xs : List α) : (keys xs).Nodup := by
++  induction xs with
++  | nil => simp [keys]
++  | cons x xs ih =>
++    by_cases hx : x ∈ xs
++    · simp [keys, hx, ih]
++    · simp [keys, hx, ih, keys_mem]
++
++private theorem delta (x : α) (xs : List α) :
++    sumList (fun t => b2n (x == t)) xs = xs.count x := by
++  induction xs with
++  | nil => simp
++  | cons t xs ih =>
++    by_cases h : x = t
++    · subst t; simp [ih, Nat.add_comm]
++    · simp [beq_false_of_ne' h, Ne.symm h, ih]
++
++private theorem weight_le (xs bag : List α) (h : xs.Nodup) :
++    sumList (fun t => bag.count t) xs ≤ bag.length := by
++  induction bag with
++  | nil => simp [sumList_const]
++  | cons a bag ih =>
++    have he (x : α) : (a :: bag).count x = b2n (a == x) + bag.count x := by
++      by_cases h : a = x
++      · subst x; simp [Nat.add_comm]
++      · simp [b2n,h]
++    simp only [he, sumList_add, delta, List.length_cons]
++    have hh := List.nodup_iff_count.mp h a
++    omega
++
++private def ends (rs : List ρ) (u v : ρ → α) := rs.map u ++ rs.map v
++
++private theorem count_head (k : α) (r : ρ) (rs : List ρ) :
++    (ends (r::rs) u v).count k = b2n (u r == k) + b2n (v r == k) + (ends rs u v).count k := by
++  by_cases hu : u r = k <;> by_cases hv : v r = k <;> simp [b2n, ends, hu, hv, Nat.add_comm,
++    Nat.add_left_comm, Nat.add_assoc]
++
++private theorem split_single (k : α) (rs : List ρ) (h : (ends rs u v).count k = 1) :
++    ∃ r pre post, rs = pre ++ r :: post ∧
++      ((u r = k ∧ v r ≠ k) ∨ (v r = k ∧ u r ≠ k)) ∧
++      ∀ s ∈ pre ++ post, u s ≠ k ∧ v s ≠ k := by
++  induction rs with
++  | nil => simp [ends] at h
++  | cons a rs ih =>
++    rw [count_head] at h
++    have hnone (hz : (ends rs u v).count k = 0) (s) (hs : s ∈ rs) : u s ≠ k ∧ v s ≠ k := by
++      have hn := List.count_eq_zero.mp hz
++      constructor
++      · intro he; apply hn; rw [←he]; exact List.mem_append_left _ (List.mem_map.mpr ⟨s,hs,rfl⟩)
++      · intro he; apply hn; rw [←he]; exact List.mem_append_right _ (List.mem_map.mpr ⟨s,hs,rfl⟩)
++    by_cases hu : u a = k <;> by_cases hv : v a = k
++    · simp [b2n,hu,hv] at h; omega
++    · refine ⟨a,[],rs,rfl,Or.inl ⟨hu,hv⟩,hnone ?_⟩
++      simp [b2n,hu,hv] at h; omega
++    · refine ⟨a,[],rs,rfl,Or.inr ⟨hv,hu⟩,hnone ?_⟩
++      simp [b2n,hu,hv] at h; omega
++    · obtain ⟨r,pre,post,e,orient,other⟩ := ih (by simpa [b2n,hu,hv] using h)
++      refine ⟨r,a::pre,post,by simp [e],orient,?_⟩
++      intro s hs
++      rcases List.mem_cons.mp hs with he|hm
++      · subst s; exact ⟨hu,hv⟩
++      · exact other s hm
++
++include h1 h2 hfull in
++theorem leaf (D : Nat) (he : D + 2 * rows.length = 120) (hD : rows.length < D) :
++    ∃ k r pre post, rows = pre ++ r :: post ∧
++      ((u r = k ∧ v r ≠ k) ∨ (v r = k ∧ u r ≠ k)) ∧
++      ∀ s ∈ pre ++ post, u s ≠ k ∧ v s ≠ k := by
++  let bag := ends rows u v
++  let ks' := keys bag
++  have hk' (r) (hr : r ∈ rows) : u r ∈ ks' ∧ v r ∈ ks' := by
++    constructor
++    · apply (keys_mem _ _).mpr; exact List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
++    · apply (keys_mem _ _).mpr; exact List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
++  have hlen := incidence χ h1 h2 rows u v tag ks' hk' hfull
++  have hcard : bag.length = 2 * rows.length := by simp [bag, ends]; omega
++  have hex : ∃ k ∈ ks', bag.count k = 1 := by
++    apply Classical.byContradiction
++    intro hn
++    have hsum := sumList_le (fun _ : α => 2) (fun k => bag.count k) ks' (by
++      intro k hm
++      have hm' := (keys_mem k bag).mp hm
++      have hpos : 0 < bag.count k := List.count_pos_iff.mpr hm'
++      have hne : bag.count k ≠ 1 := fun heq => hn ⟨k,hm,heq⟩
++      change 2 ≤ bag.count k
++      omega)
++    rw [sumList_const] at hsum
++    have hw := weight_le ks' bag (keys_nodup bag)
++    omega
++  obtain ⟨k,_,hk1⟩ := hex
++  exact ⟨k,split_single u v k rows hk1⟩
++
++end Matmul4x4.Proofs.SaturatedLeafRows
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/StrictIncidence.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictIncidence.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/StrictIncidence.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictIncidence.lean	2026-11-28 01:17:10.076230522 +0100
+@@ -0,0 +1,104 @@
++import Matmul4x4.Proofs.InverseLeaf
++import Matmul4x4.Proofs.LeafCharacterInverses
++import Matmul4x4.Proofs.SaturatedLeafRows
++
++namespace Matmul4x4.Proofs.StrictIncidence
++open Pigeonhole Algebra CharacterRows CharacterCount CharacterIntersection InverseLeaf
++
++set_option maxRecDepth 8192
++set_option maxHeartbeats 4000000
++
++private theorem singleTest : (finList 16).all (fun a => decide
++    (sumList (fun f => b2n (charBit f a)) (finList 16) ≤ 8)) = true := by decide
++private theorem doubleTest : (finList 16).all (fun a => (finList 16).all (fun b => decide
++    (sumList (fun f => b2n (charBit f a || charBit f b)) (finList 16) ≤ 12))) = true := by decide
++private theorem singleCount (a : Fin 16) : sumList (fun f => b2n (charBit f a)) (finList 16) ≤ 8 :=
++  of_decide_eq_true (forall_fin_of_all _ singleTest a)
++private theorem doubleCount (a b : Fin 16) :
++    sumList (fun f => b2n (charBit f a || charBit f b)) (finList 16) ≤ 12 :=
++  of_decide_eq_true (forall_fin_of_all _ (forall_fin_of_all _ doubleTest a) b)
++
++private theorem no_leaf (rows : List Row) (ks : List LinVec) (u v : LinVec) (r : Row)
++    (hr : r ∈ rows) (hu : r.u = u ∨ r.v = u)
++    (hn : ∀ s ∈ rows, (s.u = u → s.v = v) ∧ (s.v = u → s.u = v))
++    (hk : ∀ s ∈ rows, s.u ∈ ks ∧ s.v ∈ ks)
++    (hs : ks.length + 2 * rows.length ≤ 120)
++    (he : ∀ f : Fin 16, selected f rows = omegaMat4 (f16Mat f)) : False := by
++  classical
++  have full (f : Fin 16) (hf : 0 < f.val) (ys : List LinVec)
++      (hy : ∀ s ∈ rows, charBit f s.tag = true → s.u ∈ ys ∧ s.v ∈ ys) : 32 ≤ ys.length := by
++    obtain ⟨_, hab,hba⟩ := f16Mat_invertible f hf
++    apply invertible_mat4_imDim_32 hab hba
++    intro i; rw [← he]; exact selected_iota f rows ys hy i
++  obtain ⟨t, ht⟩ := SaturatedLeafRows.each_row_active charBit singleCount doubleCount rows
++    Row.u Row.v Row.tag ks hk full hs r hr
++  have htt : 0 < r.tag.val := by
++    apply Classical.byContradiction
++    intro hz
++    have heq : r.tag = 0 := Fin.ext (by omega)
++    rw [heq] at ht
++    have hzero : ∀ f : Fin 16, charBit f 0 = false := by decide
++    rw [hzero] at ht; contradiction
++  have hit (f : Fin 16) (hf : 0 < f.val) (hbit : charBit f r.tag = true) :
++      pairing v (applyForm (invForm f) u) = true := by
++    let occ := SaturatedLeafRows.occ rows Row.u Row.v Row.tag
++    let active := activeKeys charBit f ks occ
++    have hsize : active.length = 32 :=
++      SaturatedLeafRows.active_exact charBit singleCount doubleCount rows Row.u Row.v Row.tag ks hk full hs f hf
++    have hcover (s : Row) (hm : s ∈ rows) (hb : charBit f s.tag = true) : s.u ∈ active ∧ s.v ∈ active := by
++      exact ⟨mem_activeKeys charBit f ks occ _ s.tag (hk s hm).1
++                (List.mem_append_left _ (List.mem_map.mpr ⟨s,hm,rfl⟩)) hb,
++             mem_activeKeys charBit f ks occ _ s.tag (hk s hm).2
++                (List.mem_append_right _ (List.mem_map.mpr ⟨s,hm,rfl⟩)) hb⟩
++    have hmem : u ∈ active := by
++      rcases hu with l|l
++      · exact l ▸ (hcover r hr hbit).1
++      · exact l ▸ (hcover r hr hbit).2
++    apply pairing_of_leaf f hf rows active u v _ hmem hsize hcover hn (he f)
++    rw [he, ← form_eq]
++    exact apply_inverse f hf u
++  obtain ⟨f,g,h,hf,hg,hh,ft,gt,ht',tr⟩ := inverse_zero_triple r.tag htt
++  exact triple_contradiction _ _ _ u v tr (hit f hf ft) (hit g hg gt) (hit h hh ht')
++
++/-- For a spanning product list with more covering directions than product
++slots, equality in the 120-character incidence inequality is impossible. -/
++theorem strict_cover (ws : List (LinVec × LinVec)) (ks : List LinVec)
++    (hspan : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j))
++    (hcov : ∀ w ∈ ws, w.1 ∈ ks ∧ w.2 ∈ ks)
++    (hmore : ws.length < ks.length) : 120 < ks.length + 2 * ws.length := by
++  classical
++  apply Classical.byContradiction
++  intro hn
++  obtain ⟨rows, hm, he⟩ := expansion_exists ws hspan
++  have hlen : rows.length = ws.length := by rw [← hm, List.length_map]
++  have hk (s : Row) (hs : s ∈ rows) : s.u ∈ ks ∧ s.v ∈ ks := by
++    apply hcov (s.u,s.v)
++    rw [← hm]
++    exact List.mem_map.mpr ⟨s, hs, rfl⟩
++  have full (f : Fin 16) (hf : 0 < f.val) (ys : List LinVec)
++      (hy : ∀ s ∈ rows, charBit f s.tag = true → s.u ∈ ys ∧ s.v ∈ ys) : 32 ≤ ys.length := by
++    obtain ⟨_, hab,hba⟩ := f16Mat_invertible f hf
++    apply invertible_mat4_imDim_32 hab hba
++    intro i; rw [← he]; exact selected_iota f rows ys hy i
++  have hs := incidence charBit singleCount doubleCount rows Row.u Row.v Row.tag ks hk full
++  obtain ⟨k,r,pre,post,split,orient,other⟩ := SaturatedLeafRows.leaf charBit singleCount doubleCount
++    rows Row.u Row.v Row.tag full ks.length (by omega) (by omega)
++  have mem : r ∈ rows := by rw [split]; exact List.mem_append_right _ (List.Mem.head _)
++  have uniq (s : Row) (hm : s ∈ rows) : s = r ∨ (s.u ≠ k ∧ s.v ≠ k) := by
++    rw [split] at hm
++    rcases List.mem_append.mp hm with h|h
++    · exact Or.inr (other s (List.mem_append_left _ h))
++    · rcases List.mem_cons.mp h with h|h
++      · exact Or.inl h
++      · exact Or.inr (other s (List.mem_append_right _ h))
++  rcases orient with ⟨hu, hv⟩ | ⟨hv, hu⟩
++  · apply no_leaf rows ks k r.v r mem (Or.inl hu) _ hk (by omega) he
++    intro s hm; rcases uniq s hm with rfl | ⟨ls,rs⟩
++    · exact ⟨fun _ => rfl, fun h => (hv h).elim⟩
++    · exact ⟨fun h => (ls h).elim, fun h => (rs h).elim⟩
++  · apply no_leaf rows ks k r.u r mem (Or.inr hv) _ hk (by omega) he
++    intro s hm; rcases uniq s hm with rfl | ⟨ls,rs⟩
++    · exact ⟨fun h => (hu h).elim, fun _ => rfl⟩
++    · exact ⟨fun h => (ls h).elim, fun h => (rs h).elim⟩
++
++end Matmul4x4.Proofs.StrictIncidence
+diff -ruN ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/StrictTierCovers.lean ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictTierCovers.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/StrictTierCovers.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictTierCovers.lean	2026-11-28 01:17:54.113759627 +0100
+@@ -0,0 +1,120 @@
++import Matmul4x4.Proofs.CheapScan
++import Matmul4x4.Proofs.CleanBasis
++import Matmul4x4.Proofs.CopyCharge
++import Matmul4x4.Proofs.CheapForms
++import Matmul4x4.Proofs.StrictIncidence
++
++namespace Matmul4x4.Proofs.StrictTierCovers
++
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
++open Classical
++
++/-- Required cover size plus twice the number of essential products. -/
++def incidence (c products : Nat) : Nat :=
++  max (120 + c + (c + 3) / 4) (if products < 40 then 121 else 120)
++
++private theorem round_cover {c : Nat} (ws : List (LinVec × LinVec)) (cc : List LinVec)
++    (hs : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j))
++    (hc : ∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc)
++    (h : 480 + 5*c ≤ 4*cc.length + 8*ws.length) :
++    incidence c ws.length ≤ cc.length + 2*ws.length := by
++  unfold incidence
++  by_cases hp : ws.length < 40
++  · have hm : ws.length < cc.length := by omega
++    have he := StrictIncidence.strict_cover ws cc hs hc hm
++    simp only [ite_eq_left hp, Nat.max_le]
++    omega
++  · simp only [ite_eq_right hp, Nat.max_le]
++    omega
++
++/-- One cover has to support both the frequent and the clean directions.
++The cost of touching the remaining clean directions uses the same Hall budget. -/
++private theorem same_cover {c d a k p : Nat}
++    (hf : incidence c p ≤ k + 2*p) (hc : incidence d p ≤ k + 2*p)
++    (ht : 32 ≤ d+a) :
++    32+2*incidence c p ≤ c+2*k+a+4*p := by
++  by_cases h : c ≤ d
++  · have hm : (c+3)/4 ≤ (d+3)/4 := by omega
++    unfold incidence at *
++    by_cases hp : p < 40 <;> simp [hp] at * <;> omega
++  · omega
++
++/-- These simultaneous restrictions use the same products and frequent
++directions as the small-tier certificate. They hold at every positive tier. -/
++theorem at_tier (S : Nat) (hs : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∀ freq : List LinVec, freq.Nodup →
++      (∀ e ∈ freq, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length) →
++      2*incidence freq.length ws.length ≤ traceNonMulQZero 0 m p.ops + traceMulQZero S m p.ops +
++        32 + S + 2*cancellationReads m p.ops + 4*ws.length ∧
++      incidence freq.length ws.length ≤ S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops +
++        cancellationReads m p.ops + 2*ws.length ∧
++      32+2*incidence freq.length ws.length ≤ freq.length +
++        2*(S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) +
++        4*ws.length := by
++  intro m ws freq nd hf
++  have inc (cc : List LinVec) (hmem : ∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) :
++      incidence freq.length ws.length ≤ cc.length + 2*ws.length :=
++    round_cover ws cc (ExactProducts.spans_outputs p hr hc) hmem (FreshForms.frequent_operand_cover ws cc freq
++      (ExactProducts.spans_outputs p hr hc) hmem nd hf)
++  obtain ⟨full, cheap, hfull, hcheap, hsum⟩ := CheapScan.combined_cover S p hr
++  obtain ⟨paired, hp, hpCost⟩ := CopyCharge.paired_cover S hs p hr
++  obtain ⟨hall, hh, hhCost⟩ := CheapScan.hall_cover S p hr
++  obtain ⟨d, htouch, hclean⟩ := CleanBasis.cover p hin hr hc hall hh
++  refine ⟨?_, ?_, ?_⟩
++  · have h₁ := inc full hfull
++    have h₂ := inc cheap hcheap
++    dsimp only [m] at *
++    omega
++  · have h := inc paired hp
++    dsimp only [m] at *
++    omega
++  · have h := same_cover (inc hall hh) (round_cover ws hall (ExactProducts.spans_outputs p hr hc) hh hclean) htouch
++    dsimp only [m] at *
++    omega
++
++/-- The same per-cover rounding sharpens the reserve for high-rank output
++creations in both the cheap operand and the copy-charge bounds. -/
++theorem creation_reserve (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    let recs := buildCreations m [] p.ops
++    ∀ freq : List LinVec, freq.Nodup →
++      (∀ e ∈ freq, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length) →
++      32+2*incidence freq.length ws.length+2*recs.length ≤
++        freq.length + opsReadsAbove 0 p + traceNonMulQZero 0 m p.ops +
++          2*(traceMulQZero S m p.ops + S) + 2*ws.length ∧
++      2*incidence freq.length ws.length+2*recs.length ≤
++        opsReadsAbove 0 p + traceMulQZero S m p.ops + 32 + S + 2*ws.length ∧
++      (2*incidence freq.length ws.length+2*recs.length <
++        opsReadsAbove 0 p + traceMulQZero S m p.ops + 32 + S + 2*ws.length ∨
++       2*incidence freq.length ws.length ≤ traceNonMulQZero 0 m p.ops +
++         traceMulQZero S m p.ops + 32 + S + 4*ws.length) := by
++  intro m ws recs freq nd hf
++  have inc (cc : List LinVec) (hmem : ∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) :
++      incidence freq.length ws.length ≤ cc.length + 2*ws.length :=
++    round_cover ws cc (ExactProducts.spans_outputs p hr hc) hmem (FreshForms.frequent_operand_cover ws cc freq
++      (ExactProducts.spans_outputs p hr hc) hmem nd hf)
++  obtain ⟨cc, hmem, hcost⟩ := CopyCharge.covers S p hr
++  obtain ⟨d, ht, hk⟩ := CleanBasis.cover p hin hr hc cc hmem
++  have hsame := same_cover (inc cc hmem) (round_cover ws cc (ExactProducts.spans_outputs p hr hc) hmem hk) ht
++  have hsub := ExactProducts.sublist p.ops m p.outputs
++  have hlen := hsub.length_le
++  obtain ⟨full, cheap, hfull, hcheap, hsum, hcharge⟩ := CheapScan.covers S p hr
++  have h₁ := inc full (fun w hw => hfull w (hsub.subset hw))
++  have h₂ := inc cheap (fun w hw => hcheap w (hsub.subset hw))
++  dsimp only [m,ws,recs] at *
++  refine ⟨by omega, by omega, ?_⟩
++  rcases hcharge with h | h
++  · exact Or.inl (by omega)
++  · exact Or.inr (by omega)
++
++end Matmul4x4.Proofs.StrictTierCovers

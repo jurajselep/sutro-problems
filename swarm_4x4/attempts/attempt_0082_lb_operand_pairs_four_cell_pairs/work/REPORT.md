@@ -1,0 +1,6 @@
+RESULT       Lean proves the unconditional lower bound 439, up from 438. The locked Lean gate on the candidate IR reports UB 665, gap 226 and axioms_ok=true.
+CHANGE       CheapScan.hall_cover allocates distinct exact-product operand arrivals and first ADD/SUB uses of initial directions to disjoint source slots. LowerBound applies the resulting cut 264 ≤ 2(N0+M4+cancel)+4P. work/MATCHING.md constructs a matching from every valid trace and explains the anonymous relaxation.
+CHECKS       work/clean_hall.py finds minimum deficits 2 on six rows, 4 on four rows and 6 on four rows at cap 438. The copied pinned cache compiles the changed proof modules, and the locked Lean gate with UpperBound regenerated from candidate/best_4x4.ir passes using only propext, Classical.choice and Quot.sound.
+DID NOT WORK Anonymous full/cheap matching leaves all 14 cost-438 rows. The exploratory mixed-seed scan did not pass Lean and was superseded by the disjoint-slot cut, which charges no clean-basis touch to quadratic cancellations.
+RISKS        The graph merges repeated uses of a direction and forgets its cheap lifetime after its supplying event. The independent full evaluator is left to the harness.
+NEXT LEVER Add address-one eligibility to the competing-source graph and test the 50 surviving cost-439 rows.

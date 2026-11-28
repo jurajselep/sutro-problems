@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.SpaceTime
+#check List.countP_pos_iff
+#check List.countP_cons
+#check List.countP_le_length
+#check List.length_filter
+#check List.any_eq_true
+#check decide_eq_true
+#check Matmul4x4.Proofs.SpaceTime.stepInst_zero_of_some
+#check Matmul4x4.Proofs.SpaceTime.stepInst_mem_indep_cost
+#check Matmul4x4.Proofs.TierDecomp.instSrcs

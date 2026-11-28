@@ -1,0 +1,127 @@
+Only in ../../attempts/attempt_0450_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: OrderedResidency.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0450_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 12:50:26.108105286 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.OrderedResidency
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+Check.lean
+REPORT.md
+SOUNDNESS.md
+TierOneReplay.lean
+gate.log
+lean.sh
+olean
+probe.log
+replay.log
+resident.py
+results.json
+sensitivity.json
+sensitivity.log
+sensitivity.py
+tmp
+Only in ../../attempts/attempt_0449_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs: SharedLeafEquality.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0449_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 12:46:37.137782539 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.SharedLeafEquality
+ import Matmul4x4.Proofs.FiveFamilyGraph
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+Audit.lean
+REPORT.md
+__pycache__
+argument.md
+check.sh
+components.log
+control.log
+counterexamples.json
+gate.log
+isolation.log
+isolation.py
+lean.log
+olean
+probe.log
+probe.py
+rank_controls.py
+rank_search
+rank_search.cpp
+replay.sh
+search.in
+search.log
+search.out
+split.log
+split_search.py
+tmp
+verify_components.py
+Only in ../../attempts/attempt_0451_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs: ResidualImage.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0451_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 12:45:33.031887277 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.ResidualImage
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+Audit.lean
+REPORT.md
+argument.md
+check.sh
+color.log
+hybrids.log
+image.log
+image_carry_cheap.ir
+image_carry_cheap_colored.ir
+image_carry_high.ir
+image_carry_high_colored.ir
+image_ports.py
+joint.log
+joint_cuts.py
+lean.log
+make_image_control.py
+olean
+principal.log
+recolor.py
+reproduce.log
+reproduce.sh
+strassen0_8402.ir
+strassen0_8402_colored.ir
+sweep.log
+tmp
+Only in ../../attempts/attempt_0448_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs: OperandWindows.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0448_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 12:48:21.290365785 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.OperandWindows
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+CheckMore.lean
+Checks.lean
+REPORT.md
+WindowReplay.lean
+anchor_rank.json
+anchor_rank.py
+check.log
+check.sh
+dependent_overlap.ir
+independent_overlap.ir
+lean.sh
+make_window_replay.py
+olean
+overlap_controls.json
+overlap_controls.py
+recompute_control.ir
+shared-context.txt
+tmp
+window_rank.json
+window_rank.py

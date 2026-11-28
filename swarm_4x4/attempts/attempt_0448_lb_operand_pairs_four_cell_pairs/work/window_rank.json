@@ -1,0 +1,379 @@
+{
+  "product_count": 64,
+  "actual_total": 44,
+  "blocks_with_rank_five": 1827,
+  "crossing_five_count": 0,
+  "first_crossing": [],
+  "universal": [
+    24,
+    [
+      {
+        "i": 0,
+        "j": 4,
+        "l": 0,
+        "r": 5,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          1,
+          16,
+          256,
+          65536,
+          131072
+        ]
+      },
+      {
+        "i": 5,
+        "j": 10,
+        "l": 6,
+        "r": 12,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          1,
+          16,
+          256,
+          131072,
+          262144
+        ]
+      },
+      {
+        "i": 11,
+        "j": 20,
+        "l": 13,
+        "r": 32,
+        "distinct": 10,
+        "rank": 10,
+        "relative": 6,
+        "universal": 6,
+        "actual": 6,
+        "operands": [
+          1,
+          16,
+          32,
+          256,
+          512,
+          8192,
+          262144,
+          524288,
+          4194304,
+          8388608
+        ]
+      },
+      {
+        "i": 21,
+        "j": 24,
+        "l": 33,
+        "r": 38,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          32,
+          512,
+          8192,
+          2097152,
+          4194304
+        ]
+      },
+      {
+        "i": 25,
+        "j": 36,
+        "l": 39,
+        "r": 64,
+        "distinct": 10,
+        "rank": 10,
+        "relative": 6,
+        "universal": 6,
+        "actual": 8,
+        "operands": [
+          32,
+          64,
+          512,
+          1024,
+          8192,
+          16384,
+          1048576,
+          2097152,
+          16777216,
+          33554432
+        ]
+      },
+      {
+        "i": 37,
+        "j": 41,
+        "l": 65,
+        "r": 71,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          64,
+          1024,
+          16384,
+          33554432,
+          67108864
+        ]
+      },
+      {
+        "i": 42,
+        "j": 60,
+        "l": 72,
+        "r": 128,
+        "distinct": 12,
+        "rank": 12,
+        "relative": 8,
+        "universal": 8,
+        "actual": 22,
+        "operands": [
+          64,
+          128,
+          1024,
+          2048,
+          16384,
+          32768,
+          67108864,
+          134217728,
+          268435456,
+          536870912,
+          1073741824,
+          2147483648
+        ]
+      }
+    ]
+  ],
+  "relative": [
+    24,
+    [
+      {
+        "i": 0,
+        "j": 4,
+        "l": 0,
+        "r": 5,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          1,
+          16,
+          256,
+          65536,
+          131072
+        ]
+      },
+      {
+        "i": 5,
+        "j": 8,
+        "l": 6,
+        "r": 10,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 1,
+        "operands": [
+          16,
+          256,
+          131072,
+          262144
+        ]
+      },
+      {
+        "i": 9,
+        "j": 12,
+        "l": 11,
+        "r": 15,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 1,
+        "operands": [
+          1,
+          256,
+          262144,
+          524288
+        ]
+      },
+      {
+        "i": 13,
+        "j": 20,
+        "l": 16,
+        "r": 32,
+        "distinct": 8,
+        "rank": 8,
+        "relative": 5,
+        "universal": 4,
+        "actual": 5,
+        "operands": [
+          1,
+          16,
+          32,
+          512,
+          8192,
+          524288,
+          4194304,
+          8388608
+        ]
+      },
+      {
+        "i": 21,
+        "j": 24,
+        "l": 33,
+        "r": 38,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          32,
+          512,
+          8192,
+          2097152,
+          4194304
+        ]
+      },
+      {
+        "i": 25,
+        "j": 28,
+        "l": 39,
+        "r": 44,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 1,
+        "operands": [
+          32,
+          8192,
+          1048576,
+          2097152
+        ]
+      },
+      {
+        "i": 29,
+        "j": 36,
+        "l": 46,
+        "r": 64,
+        "distinct": 8,
+        "rank": 8,
+        "relative": 5,
+        "universal": 4,
+        "actual": 6,
+        "operands": [
+          64,
+          512,
+          1024,
+          8192,
+          16384,
+          1048576,
+          16777216,
+          33554432
+        ]
+      },
+      {
+        "i": 37,
+        "j": 40,
+        "l": 65,
+        "r": 70,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 1,
+        "operands": [
+          1024,
+          16384,
+          33554432,
+          67108864
+        ]
+      },
+      {
+        "i": 41,
+        "j": 44,
+        "l": 71,
+        "r": 76,
+        "distinct": 5,
+        "rank": 5,
+        "relative": 1,
+        "universal": 1,
+        "actual": 1,
+        "operands": [
+          64,
+          1024,
+          16384,
+          67108864,
+          134217728
+        ]
+      },
+      {
+        "i": 45,
+        "j": 52,
+        "l": 77,
+        "r": 98,
+        "distinct": 8,
+        "rank": 8,
+        "relative": 5,
+        "universal": 4,
+        "actual": 6,
+        "operands": [
+          64,
+          128,
+          2048,
+          16384,
+          32768,
+          134217728,
+          1073741824,
+          2147483648
+        ]
+      },
+      {
+        "i": 53,
+        "j": 56,
+        "l": 102,
+        "r": 113,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 5,
+        "operands": [
+          2048,
+          32768,
+          536870912,
+          1073741824
+        ]
+      },
+      {
+        "i": 57,
+        "j": 60,
+        "l": 117,
+        "r": 128,
+        "distinct": 4,
+        "rank": 4,
+        "relative": 1,
+        "universal": 0,
+        "actual": 6,
+        "operands": [
+          2048,
+          32768,
+          268435456,
+          536870912
+        ]
+      }
+    ]
+  ]
+}

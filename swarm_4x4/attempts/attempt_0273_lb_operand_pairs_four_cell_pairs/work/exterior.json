@@ -1,0 +1,1007 @@
+{
+  "665 control": {
+    "full": {
+      "span": 64,
+      "quotient": 0,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [],
+      "deficit": 0
+    },
+    "strongest": {
+      "span": 64,
+      "quotient": 0,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [],
+      "deficit": 0
+    },
+    "cuts": 2
+  },
+  "anchor-168 fixed": {
+    "full": {
+      "span": 35,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "strongest": {
+      "span": 35,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "cuts": 8
+  },
+  "anchor-168 same-tier": {
+    "full": {
+      "span": 384,
+      "quotient": 12,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "strongest": {
+      "span": 384,
+      "quotient": 12,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "cuts": 8
+  },
+  "anchor-168 same-tier relabeled": {
+    "full": {
+      "span": 384,
+      "quotient": 8,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        2,
+        5,
+        6,
+        8,
+        10,
+        12,
+        13,
+        14
+      ],
+      "deficit": 8
+    },
+    "strongest": {
+      "span": 384,
+      "quotient": 8,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        2,
+        5,
+        6,
+        8,
+        10,
+        12,
+        13,
+        14
+      ],
+      "deficit": 8
+    },
+    "cuts": 8
+  },
+  "anchor-168 retimed": {
+    "full": {
+      "span": 496,
+      "quotient": 0,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [],
+      "deficit": 0
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 12,
+      "outside": 9,
+      "omitted": [
+        [
+          0,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 3
+    },
+    "cuts": 8
+  },
+  "anchor-168 retimed relabeled": {
+    "full": {
+      "span": 496,
+      "quotient": 0,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [],
+      "deficit": 0
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 16,
+      "outside": 9,
+      "omitted": [
+        [
+          0,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 7
+    },
+    "cuts": 8
+  },
+  "anchor-171 fixed": {
+    "full": {
+      "span": 36,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "strongest": {
+      "span": 36,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "cuts": 16
+  },
+  "anchor-171 same-tier": {
+    "full": {
+      "span": 411,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 110,
+      "quotient": 16,
+      "outside": 5,
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 11
+    },
+    "cuts": 16
+  },
+  "anchor-171 same-tier relabeled": {
+    "full": {
+      "span": 411,
+      "quotient": 7,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12
+      ],
+      "deficit": 7
+    },
+    "strongest": {
+      "span": 340,
+      "quotient": 14,
+      "outside": 3,
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 11
+    },
+    "cuts": 16
+  },
+  "anchor-171 retimed": {
+    "full": {
+      "span": 435,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 228,
+      "quotient": 12,
+      "outside": 2,
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 10
+    },
+    "cuts": 16
+  },
+  "anchor-171 retimed relabeled": {
+    "full": {
+      "span": 435,
+      "quotient": 3,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        1,
+        7,
+        13
+      ],
+      "deficit": 3
+    },
+    "strongest": {
+      "span": 228,
+      "quotient": 15,
+      "outside": 2,
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15
+      ],
+      "deficit": 13
+    },
+    "cuts": 16
+  },
+  "anchor-175 fixed": {
+    "full": {
+      "span": 38,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "strongest": {
+      "span": 38,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "cuts": 16
+  },
+  "anchor-175 same-tier": {
+    "full": {
+      "span": 441,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 124,
+      "quotient": 16,
+      "outside": 4,
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "cuts": 16
+  },
+  "anchor-175 same-tier relabeled": {
+    "full": {
+      "span": 441,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        4,
+        9,
+        12,
+        13
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 205,
+      "quotient": 16,
+      "outside": 2,
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 14
+    },
+    "cuts": 16
+  },
+  "anchor-175 retimed": {
+    "full": {
+      "span": 454,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 12,
+      "outside": 2,
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 10
+    },
+    "cuts": 16
+  },
+  "anchor-175 retimed relabeled": {
+    "full": {
+      "span": 454,
+      "quotient": 4,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        6,
+        8,
+        12
+      ],
+      "deficit": 4
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 15,
+      "outside": 2,
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 13
+    },
+    "cuts": 16
+  },
+  "anchor-176 fixed": {
+    "full": {
+      "span": 39,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "strongest": {
+      "span": 39,
+      "quotient": 16,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 16
+    },
+    "cuts": 8
+  },
+  "anchor-176 same-tier": {
+    "full": {
+      "span": 193,
+      "quotient": 12,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "strongest": {
+      "span": 115,
+      "quotient": 16,
+      "outside": 3,
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 13
+    },
+    "cuts": 8
+  },
+  "anchor-176 same-tier relabeled": {
+    "full": {
+      "span": 193,
+      "quotient": 15,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "deficit": 15
+    },
+    "strongest": {
+      "span": 193,
+      "quotient": 15,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "deficit": 15
+    },
+    "cuts": 8
+  },
+  "anchor-176 retimed": {
+    "full": {
+      "span": 220,
+      "quotient": 12,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 12,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 12
+    },
+    "cuts": 8
+  },
+  "anchor-176 retimed relabeled": {
+    "full": {
+      "span": 220,
+      "quotient": 15,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 15
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 15,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 15
+    },
+    "cuts": 8
+  },
+  "anchor-176 retimed Hall": {
+    "full": {
+      "span": 220,
+      "quotient": 13,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 13
+    },
+    "strongest": {
+      "span": 220,
+      "quotient": 13,
+      "outside": 0,
+      "omitted": [],
+      "independent_outputs": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "deficit": 13
+    },
+    "cuts": 8
+  }
+}

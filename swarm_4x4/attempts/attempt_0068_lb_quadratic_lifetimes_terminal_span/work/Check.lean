@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.ResidentCut
+#check List.filter_eq_nil_iff
+#check List.filter_eq_cons_iff
+#check List.mem_filter
+#check List.eq_nil_of_length_eq_zero
+#check List.length_filter_le
+#check List.filter_filter
+#check List.filter_append
+#check List.length_append
+#check List.filterMap_cons
+#check List.filter_eq_nil_iff
+#check List.eq_nil_iff_length_eq_zero

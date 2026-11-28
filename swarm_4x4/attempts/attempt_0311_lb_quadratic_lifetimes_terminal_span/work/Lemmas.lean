@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.QuadraticLifetime
+#check List.append_of_mem
+#check List.mem_iff_append
+#check List.eq_append_cons_of_mem
+#check List.mem_map
+#check List.mem_of_mem_filter
+#check List.mem_cons
+#check List.length_pos_of_mem
+#check List.Subset.trans
+#check List.contains_iff_mem

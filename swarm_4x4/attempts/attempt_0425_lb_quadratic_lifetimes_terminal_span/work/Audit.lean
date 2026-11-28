@@ -1,0 +1,7 @@
+import Matmul4x4.Proofs.LastLiveProducer
+#print axioms Matmul4x4.Proofs.LastLiveProducer.replay_live_ports
+#print axioms Matmul4x4.Proofs.LastLiveProducer.seeded_step_keeps_producer
+#print axioms Matmul4x4.Proofs.LastLiveProducer.seeded_window_keeps_producer
+#print axioms Matmul4x4.Proofs.LastLiveProducer.first_loss_cut_witnesses
+#print axioms Matmul4x4.Proofs.LastLiveProducer.last_prefix_producer_at_first_loss
+#print axioms Matmul4x4.Proofs.LastLiveProducer.producer_survives_head_eviction

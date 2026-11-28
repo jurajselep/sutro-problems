@@ -1,0 +1,32 @@
+{
+  "control.ir": {
+    "canonical": 665,
+    "integer_dual_floor_for_fixed_topology_and_schedule": 665,
+    "op_counts": {
+      "mul": 64,
+      "copy": 25,
+      "add": 48
+    },
+    "read_cost_breakdown": {
+      "mul": 226,
+      "copy": 126,
+      "add": 262,
+      "exit": 51
+    }
+  },
+  "best_orbit.ir": {
+    "canonical": 672,
+    "integer_dual_floor_for_fixed_topology_and_schedule": 672,
+    "op_counts": {
+      "mul": 64,
+      "copy": 25,
+      "add": 48
+    },
+    "read_cost_breakdown": {
+      "mul": 230,
+      "copy": 125,
+      "add": 266,
+      "exit": 51
+    }
+  }
+}

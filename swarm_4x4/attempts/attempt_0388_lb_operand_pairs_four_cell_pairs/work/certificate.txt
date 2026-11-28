@@ -1,0 +1,119 @@
+
+/-- The endpoints of a gap are boundaries at which the direction is used cheaply. -/
+structure OperandGap where
+  direction : LinVec
+  firstUse : Nat
+  nextUse : Nat
+
+/-- Each cut lists the mandatory product operands and selected crossing gaps. -/
+structure OperandCut where
+  time : Nat
+  required : List LinVec
+  gaps : List OperandGap
+
+def OperandCut.deficit (S : Nat) (cut : OperandCut) : Nat :=
+  cut.required.length + cut.gaps.length - S
+
+private def OperandCut.entries (cut : OperandCut) : List (OperandGap × Nat) :=
+  cut.gaps.map (fun gap => (gap, cut.time))
+
+/-- The same direction can participate in multiple cuts through separate use gaps. -/
+def SeparateGaps (a b : OperandGap) : Prop :=
+  a.direction ≠ b.direction ∨ a.nextUse ≤ b.firstUse ∨ b.nextUse ≤ a.firstUse
+
+private noncomputable def brokenTest (S : Nat) (m : Mem) (ops : List Inst)
+    (entry : OperandGap × Nat) : Bool :=
+  decide (¬ availableAt S m ops entry.2 entry.1.direction)
+
+private theorem cut_deficit_le (S : Nat) (m : Mem) (ops : List Inst) (cut : OperandCut)
+    (distinct : (cut.required ++ cut.gaps.map OperandGap.direction).Nodup)
+    (required : ∀ x ∈ cut.required, availableAt S m ops cut.time x) :
+    cut.deficit S ≤ (cut.entries.filter (brokenTest S m ops)).length := by
+  let b := (boundaryAt m ops cut.time).getD []
+  let cells := (List.range S).map (fun n => lOfPoly ((memGet b (n+1)).getD []))
+  let missing := cut.entries.filter (brokenTest S m ops)
+  have inCell : ∀ x, availableAt S m ops cut.time x → x ∈ cells := by
+    intro x ha
+    obtain ⟨mem, hmem, a, v, had, hget, _, _, hval⟩ := ha
+    have hb : b = mem := by simp [b, hmem]
+    apply List.mem_map.mpr
+    exact ⟨a-1,List.mem_range.mpr (by omega),by rw [show a-1+1 = a by omega,hb,hget]; exact hval⟩
+  have hsub : cut.required ++ cut.gaps.map OperandGap.direction ⊆
+      cells ++ missing.map (fun entry => entry.1.direction) := by
+    intro x hx
+    rcases List.mem_append.mp hx with hx | hx
+    · exact List.mem_append_left _ (inCell x (required x hx))
+    · obtain ⟨gap, hg, rfl⟩ := List.mem_map.mp hx
+      by_cases ha : availableAt S m ops cut.time gap.direction
+      · exact List.mem_append_left _ (inCell _ ha)
+      · apply List.mem_append_right
+        apply List.mem_map.mpr
+        refine ⟨(gap, cut.time), List.mem_filter.mpr ⟨?_, ?_⟩, rfl⟩
+        · exact List.mem_map.mpr ⟨gap,hg,rfl⟩
+        · simp [brokenTest, ha]
+  have hlen := distinct.length_le_of_subset hsub
+  simp [cells, OperandCut.deficit, missing] at hlen ⊢
+  omega
+
+private theorem sum_deficits_le (S : Nat) (m : Mem) (ops : List Inst) (cuts : List OperandCut)
+    (distinct : ∀ cut ∈ cuts, (cut.required ++ cut.gaps.map OperandGap.direction).Nodup)
+    (required : ∀ cut ∈ cuts, ∀ x ∈ cut.required, availableAt S m ops cut.time x) :
+    (cuts.map (OperandCut.deficit S)).sum ≤
+      ((cuts.flatMap OperandCut.entries).filter (brokenTest S m ops)).length := by
+  induction cuts with
+  | nil => simp
+  | cons cut rest ih =>
+    simp only [List.map_cons, List.sum_cons, List.flatMap_cons, List.filter_append, List.length_append]
+    exact Nat.add_le_add
+      (cut_deficit_le S m ops cut (distinct cut (by simp)) (required cut (by simp)))
+      (ih (fun c hc => distinct c (by simp [hc])) (fun c hc => required c (by simp [hc])))
+
+/-- Independent gap obligations can be summed even when the enclosing instruction
+windows intersect. Each broken gap is charged to a write that reintroduces its
+direction after the cut. The write may copy a value or recompute it. -/
+theorem cut_deficits_le_returns (S : Nat) (m : Mem) (ops : List Inst) (cuts : List OperandCut)
+    (distinct : ∀ cut ∈ cuts, (cut.required ++ cut.gaps.map OperandGap.direction).Nodup)
+    (required : ∀ cut ∈ cuts, ∀ x ∈ cut.required, availableAt S m ops cut.time x)
+    (ends : ∀ cut ∈ cuts, ∀ gap ∈ cut.gaps,
+      gap.firstUse < cut.time ∧ cut.time < gap.nextUse ∧
+      availableAt S m ops gap.firstUse gap.direction ∧
+      availableAt S m ops gap.nextUse gap.direction)
+    (separate : (cuts.flatMap OperandCut.entries).Pairwise (fun a b => SeparateGaps a.1 b.1)) :
+    (cuts.map (OperandCut.deficit S)).sum ≤ operandReturns S [] m ops := by
+  let missing := (cuts.flatMap OperandCut.entries).filter (brokenTest S m ops)
+  have hr : ∀ entry ∈ missing, ∃ n, entry.1.firstUse < n ∧ n < entry.1.nextUse ∧
+      Returned S [] m ops n entry.1.direction := by
+    intro entry hmem
+    obtain ⟨he, hn⟩ := List.mem_filter.mp hmem
+    obtain ⟨cut, hcut, hentry⟩ := List.mem_flatMap.mp he
+    obtain ⟨gap, hgap, rfl⟩ := List.mem_map.mp hentry
+    obtain ⟨hl, hh, hb, ha⟩ := ends cut hcut gap hgap
+    have habs : ¬ availableAt S m ops cut.time gap.direction := by
+      simpa [brokenTest] using hn
+    obtain ⟨n, hc, hj, hret⟩ := returned_in_gap S ops hl hb habs ha hh
+    exact ⟨n, by omega, hj, hret⟩
+  let pick := fun entry => if h : entry ∈ missing then Classical.choose (hr entry h) else 0
+  have hPick : ∀ entry ∈ missing,
+      entry.1.firstUse < pick entry ∧ pick entry < entry.1.nextUse ∧
+      Returned S [] m ops (pick entry) entry.1.direction := by
+    intro entry h
+    simpa [pick, h] using Classical.choose_spec (hr entry h)
+  have hPair := (List.filter_sublist (p := brokenTest S m ops)).pairwise separate
+  have hnd : (missing.map pick).Nodup := by
+    rw [List.Nodup, List.pairwise_map]
+    apply List.Pairwise.imp_of_mem (l := missing) _ hPair
+    intro a b ha hb hSep eq
+    obtain ⟨alo, ahi, ar⟩ := hPick a ha
+    obtain ⟨blo, bhi, br⟩ := hPick b hb
+    rw [eq] at alo ahi ar
+    rcases hSep with ne | before | after
+    · exact ne (returned_unique S ops ar br)
+    · omega
+    · omega
+  have hsub : missing.map pick ⊆ returnPositions S [] m ops := by
+    intro n hn
+    obtain ⟨entry,hmem,rfl⟩ := List.mem_map.mp hn
+    exact returned_mem S ops (hPick entry hmem).2.2
+  have hcount := hnd.length_le_of_subset hsub
+  rw [List.length_map, returnPositions_length] at hcount
+  exact (sum_deficits_le S m ops cuts distinct required).trans hcount

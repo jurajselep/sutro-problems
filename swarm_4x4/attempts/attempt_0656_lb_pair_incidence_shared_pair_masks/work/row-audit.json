@@ -1,0 +1,18 @@
+{
+  "singles": 9,
+  "pairs": 210,
+  "lines": 32,
+  "edges": 141,
+  "structural_box_coordinates": 392,
+  "checked_rows": 163,
+  "elapsed_seconds": 0.4100647500017658,
+  "rows_by_family": {
+    "edge_total": 0,
+    "leaf_total": 1,
+    "line_count": 32,
+    "pair_total": 1,
+    "point_edge": 11,
+    "point_line": 12,
+    "stub": 106
+  }
+}

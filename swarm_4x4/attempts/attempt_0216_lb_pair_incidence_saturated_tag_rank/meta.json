@@ -1,0 +1,8 @@
+{
+  "attempt_id": 216,
+  "lane": "lb_pair_incidence",
+  "slug": "saturated_tag_rank",
+  "task": "Prove that a nonzero sixteen-bit output tag visible on every invertible left field pencil has rank one. For all other tags find an invertible S on which all four basis pairings vanish; replay the finite certificates with the Lean kernel.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:53:22Z"
+}

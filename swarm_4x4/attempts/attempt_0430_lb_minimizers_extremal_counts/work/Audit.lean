@@ -1,0 +1,7 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.SuffixReadSignatures.separating_site_adds_one
+#print axioms Matmul4x4.Proofs.NestedPivotResidency.tight_typed_nested_cut
+#print axioms Matmul4x4.Proofs.ReentryEscrow.gap_payment
+#print axioms Matmul4x4.Proofs.PivotSignatureJoin.tight_typed_cut_signature_constraints
+#print axioms Matmul4x4.Proofs.PivotSignatureJoin.slow_charges_le_paid_mul
+#print axioms Matmul4x4.Proofs.QuadraticWittCores.dumbbell_negative_iff

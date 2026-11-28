@@ -1,0 +1,9 @@
+import Matmul4x4.Proofs.FiniteEventResidency
+#check List.map_eq_cons_iff
+#check List.map_eq_nil_iff
+#check List.map_eq_cons_iff.mp
+#check Nat.min_le_min
+#check List.map_inj_left
+#check List.map_id_fun
+#check Matmul4x4.Proofs.SpaceTime.instSrcs
+#check Matmul4x4.Proofs.FiniteEventResidency.Step.copy

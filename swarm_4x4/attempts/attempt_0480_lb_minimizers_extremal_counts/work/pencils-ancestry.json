@@ -1,0 +1,1250 @@
+[
+  {
+    "row": [
+      0,
+      46,
+      31,
+      28,
+      12,
+      2,
+      190,
+      36,
+      38,
+      12,
+      38,
+      20,
+      10,
+      4
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      32,
+      28,
+      11,
+      2,
+      191,
+      36,
+      38,
+      12,
+      37,
+      20,
+      10,
+      4
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      13,
+      2,
+      190,
+      37,
+      35,
+      12,
+      39,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      29,
+      13,
+      1,
+      190,
+      37,
+      35,
+      12,
+      39,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 3739809520,
+          "masks": [
+            32
+          ],
+          "floor": 2,
+          "possible": 1
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 3739809520,
+          "masks": [
+            32
+          ],
+          "floor": 2,
+          "possible": 1
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      46,
+      31,
+      28,
+      14,
+      1,
+      189,
+      37,
+      35,
+      12,
+      40,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 2549805137,
+          "masks": [
+            40
+          ],
+          "floor": 3,
+          "possible": 2
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 2549871312,
+          "masks": [
+            16,
+            32,
+            128
+          ],
+          "floor": 5,
+          "possible": 4
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      48,
+      32,
+      28,
+      12,
+      2,
+      191,
+      37,
+      35,
+      12,
+      38,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      49,
+      33,
+      28,
+      11,
+      2,
+      192,
+      37,
+      35,
+      12,
+      37,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      12,
+      2,
+      191,
+      37,
+      36,
+      12,
+      38,
+      20,
+      10,
+      1
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 2
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 2
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 2
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 2
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      48,
+      32,
+      28,
+      11,
+      2,
+      192,
+      37,
+      36,
+      12,
+      37,
+      20,
+      10,
+      1
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      11,
+      2,
+      192,
+      37,
+      37,
+      12,
+      37,
+      20,
+      10,
+      2
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      14,
+      1,
+      190,
+      37,
+      35,
+      12,
+      39,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 1509906400,
+          "masks": [
+            16
+          ],
+          "floor": 3,
+          "possible": 2
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 1509906400,
+          "masks": [
+            16
+          ],
+          "floor": 3,
+          "possible": 2
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      11,
+      2,
+      193,
+      38,
+      35,
+      12,
+      37,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      0,
+      47,
+      31,
+      28,
+      8,
+      3,
+      196,
+      39,
+      36,
+      12,
+      34,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4143959888,
+          "masks": [
+            256
+          ],
+          "floor": 3,
+          "possible": 2
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4143959888,
+          "masks": [
+            256
+          ],
+          "floor": 3,
+          "possible": 2
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      1,
+      45,
+      30,
+      27,
+      13,
+      2,
+      190,
+      36,
+      39,
+      12,
+      38,
+      20,
+      10,
+      5
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      1,
+      46,
+      31,
+      27,
+      12,
+      2,
+      191,
+      36,
+      39,
+      12,
+      37,
+      20,
+      10,
+      5
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      1,
+      46,
+      30,
+      27,
+      13,
+      2,
+      192,
+      38,
+      35,
+      12,
+      38,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      1,
+      47,
+      31,
+      27,
+      12,
+      2,
+      193,
+      38,
+      35,
+      12,
+      37,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      1,
+      46,
+      30,
+      27,
+      12,
+      2,
+      193,
+      38,
+      36,
+      12,
+      37,
+      20,
+      10,
+      1
+    ],
+    "result": {
+      "base": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "unrestricted": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4294967295,
+          "masks": [
+            1
+          ],
+          "floor": 4,
+          "possible": 3
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      2,
+      43,
+      29,
+      26,
+      11,
+      3,
+      195,
+      40,
+      36,
+      12,
+      35,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 3216961504,
+          "masks": [
+            528
+          ],
+          "floor": 7,
+          "possible": 5
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 3216961504,
+          "masks": [
+            528
+          ],
+          "floor": 7,
+          "possible": 5
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      2,
+      44,
+      30,
+      26,
+      10,
+      3,
+      196,
+      40,
+      36,
+      12,
+      34,
+      20,
+      10,
+      0
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4292859744,
+          "masks": [
+            1040
+          ],
+          "floor": 5,
+          "possible": 4
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4292859744,
+          "masks": [
+            1040
+          ],
+          "floor": 5,
+          "possible": 4
+        }
+      ]
+    }
+  },
+  {
+    "row": [
+      2,
+      43,
+      29,
+      26,
+      10,
+      3,
+      196,
+      40,
+      37,
+      12,
+      34,
+      20,
+      10,
+      1
+    ],
+    "result": {
+      "base": [
+        "OPTIMAL",
+        136
+      ],
+      "scalar": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4286537568,
+          "masks": [
+            528
+          ],
+          "floor": 6,
+          "possible": 4
+        }
+      ],
+      "unrestricted": [
+        "UNKNOWN",
+        809
+      ],
+      "joint": [
+        "COUNT_INFEASIBLE",
+        {
+          "coords": 4286537568,
+          "masks": [
+            528
+          ],
+          "floor": 6,
+          "possible": 4
+        }
+      ]
+    }
+  }
+]

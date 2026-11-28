@@ -1,0 +1,8 @@
+{"case": [35, 53, 0, 1738, 0, 0, 36, 17, []], "status": "INFEASIBLE", "seconds": 1.04, "edges": null}
+{"case": [36, 51, 0, 486, 0, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.08, "edges": null}
+{"case": [36, 51, 0, 754, 0, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.31, "edges": null}
+{"case": [36, 51, 0, 1378, 4224, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.08, "edges": null}
+{"case": [36, 51, 0, 1378, 8320, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.09, "edges": null}
+{"case": [36, 51, 0, 1378, 12288, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.08, "edges": null}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "status": "UNKNOWN", "seconds": 10.0, "edges": null}
+{"case": [36, 51, 0, 2476, 0, 0, 30, 21, []], "status": "INFEASIBLE", "seconds": 0.05, "edges": null}

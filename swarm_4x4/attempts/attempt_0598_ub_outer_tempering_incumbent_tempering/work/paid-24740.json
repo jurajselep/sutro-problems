@@ -1,0 +1,60 @@
+{
+  "traces": 24553,
+  "skipped": 188,
+  "states": 1076339,
+  "observed_edges": 1120864,
+  "observed_best": 665,
+  "source_pairs": 8126772,
+  "matches": 594988,
+  "observed_matches": 556751,
+  "synthesized_edges": 421691,
+  "new_endpoint_pairs": 31421,
+  "quotient_only_edges": 17235,
+  "novel": {
+    "cost": 665,
+    "paid": 1,
+    "switches": 1,
+    "prefix": 559,
+    "edge": 9,
+    "suffix": 97,
+    "operation": [
+      37,
+      1,
+      6,
+      1
+    ]
+  },
+  "regroup": {
+    "cost": 665,
+    "paid": 1,
+    "switches": 1,
+    "prefix": 559,
+    "edge": 9,
+    "suffix": 97,
+    "operation": [
+      37,
+      1,
+      6,
+      1
+    ]
+  },
+  "augmented": {
+    "cost": 665,
+    "paid": 0,
+    "switches": 0
+  },
+  "augmented_regroup": {
+    "cost": 665,
+    "paid": 2,
+    "switches": 1,
+    "prefix": 559,
+    "edge": 9,
+    "suffix": 97,
+    "operation": [
+      37,
+      1,
+      6,
+      1
+    ]
+  }
+}

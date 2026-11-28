@@ -1,0 +1,55 @@
+{
+  "programs": 504,
+  "seams": 22400,
+  "observed_commutations": 5206,
+  "templates": 315,
+  "counts": {
+    "starts": 16716,
+    "lookups": 463402,
+    "matched": 23227,
+    "private_matched": 17091
+  },
+  "optimum": {
+    "any": 665,
+    "private": 665
+  },
+  "moves": {
+    "any": [
+      [
+        "mul",
+        18,
+        192,
+        false,
+        false,
+        657
+      ],
+      [
+        "add",
+        649,
+        657,
+        true,
+        true,
+        667
+      ]
+    ],
+    "private": [
+      [
+        "add",
+        1340,
+        1345,
+        true,
+        true,
+        1401
+      ],
+      [
+        "mul",
+        66,
+        232,
+        true,
+        false,
+        834
+      ]
+    ]
+  },
+  "archive_floor": 665
+}

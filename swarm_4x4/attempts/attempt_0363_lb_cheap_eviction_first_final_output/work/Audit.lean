@@ -1,0 +1,4 @@
+import Matmul4x4.Proofs.FootprintCuts
+
+#print axioms Matmul4x4.Proofs.FootprintCuts.permanent_footprint_pair_budgets
+#print axioms Matmul4x4.Proofs.FootprintCuts.disjoint_footprint_read_floor

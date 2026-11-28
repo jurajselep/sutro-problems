@@ -1,0 +1,3 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.LowerBound.paired_log_exact_of_cost_le_436
+#print axioms Matmul4x4.LowerBound.lower_bound_of_repeated_direction

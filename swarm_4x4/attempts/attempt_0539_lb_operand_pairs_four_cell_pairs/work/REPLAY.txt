@@ -1,0 +1,51 @@
+Run from the attempt folder.
+
+    export OPENBLAS_NUM_THREADS=1 PYTHONPATH=../../..
+    g++ -std=c++20 -O3 -Wall -Wextra work/pricing.cpp -o work/pricing
+    ../../.venv/bin/python work/sweep.py --prices certificate.jsonl --out certified-bounds.txt
+    ../../.venv/bin/python work/verify.py
+    ../../.venv/bin/python work/verify_local.py
+    bash work/lean-check.sh
+    python3 work/witness_lean.py
+    LEAN_PATH="$PWD/work/olean" ~/.elan/toolchains/leanprover--lean4---v4.36.0/bin/lean work/Witnesses.lean
+
+The six price vectors are exact integers scaled by one million. Each is a
+nonnegative price on occupancy at one pre-read or post-write cut in one tier.
+For capacity C, actual occupancy O, and price p, adding p*(O-C) to the scaled
+read cost can only decrease it. The resulting minimum factorizes into each
+stationary interval independently and one joint block for the three A[1,3]
+aliases. For that block, enumerate every legal assignment of the six reads to
+already-born aliases and pick the cheapest tier for each alias. Both replayers
+include the birth cut of unused aliases. Any additional physical residency only
+adds nonnegative prices. Convert the resulting lower bound to integer read
+cost by taking the ceiling.
+
+The gap numbering is zero-based. Removing the two A[1,3] COPYs leaves 135
+stationary operations with 136 gaps. Exact A[1,3] product demand gaps are 85,
+100, 111, and 127. Both copies may use the same gap. They are indistinguishable
+as values and each may read any earlier alias, so ordering the two copy events
+by time covers both relative orders.
+
+A trace with a cheap alias present at every exact demand after first cheap
+appearance can route each such demand to that alias. The destination and
+post-instruction memory are identical and replacing a slow address by a cheap
+one decreases the cost. Thus the condition that every read after cheap
+appearance actually uses a cheap alias gives a lower bound on every physical
+trace having no absent demand, including every trace with no demanded loss.
+The 667 witness has no demanded loss under physical replay, so 667 is exact for
+both the no-slow and the no-debit conditions. The argument also applies with a
+single selected demand, as used in verify_local.py.
+
+All addresses beyond the four-cell threshold can be capped by renaming. If V
+is the number of SSA definitions, including inputs, at most V distinct
+addresses appear. Any name above V+4 can be swapped for an unused name from
+5 through V+4. This preserves the threshold and weakly reduces read cost.
+Tier capacities are 2*t-1. Birth/last-read intervals with the same tier can
+therefore be colored by birth order. The witness constructors allow reusing a
+source's slot for the instruction's destination after the source is read.
+
+HiGHS is only needed to regenerate the displayed witnesses or price vectors.
+The two integer replay scripts validate the stored certificates without making
+solver calls. The Lean gate checks the unconditional bound and the imported
+physical payment lemma. The three price-dependent claims use the external
+integer replayers.

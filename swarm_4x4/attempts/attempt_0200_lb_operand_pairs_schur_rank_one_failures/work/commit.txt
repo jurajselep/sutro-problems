@@ -1,0 +1,15 @@
+[swarm/matmul-4x4-lean-bounds 3262365] Certify the sharp all-invertible Schur failure count and all 49 minimizers
+ 13 files changed, 807 insertions(+)
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/REPORT.md
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurMinimizers.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurOuter.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurRankOne.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurSelection.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurThree.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/candidate/lean/Matmul4x4/Proofs/SchurWord.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/meta.json
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/work/Axioms.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/work/final_axioms.txt
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/work/gen.py
+ create mode 100755 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/work/replay.sh
+ create mode 100644 swarm_4x4/attempts/attempt_0200_lb_operand_pairs_schur_rank_one_failures/work/three.json

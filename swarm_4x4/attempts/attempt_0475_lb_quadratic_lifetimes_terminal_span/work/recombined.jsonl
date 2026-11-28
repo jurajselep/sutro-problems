@@ -1,0 +1,5 @@
+{"path": "candidate/best_4x4.ir", "score": 665, "tiers": {"25": {"single": [8, 70, 136], "disjoint": 10, "observed": 10, "windows": [[0, 111, 3], [111, 115, 2], [115, 137, 5]]}}}
+{"path": "../attempt_0112_lb_cheap_eviction_high_read_counterexample/work/best_r25.ir", "score": 1038, "tiers": {"25": {"single": [3, 72, 131], "disjoint": 3, "observed": 3, "windows": [[72, 144, 3]]}}}
+{"path": "../attempt_0415_lb_quadratic_lifetimes_terminal_span/work/duplicate_signatures.ir", "score": 748, "tiers": {"25": {"single": [8, 79, 145], "disjoint": 10, "observed": 16, "windows": [[0, 120, 3], [120, 124, 2], [124, 146, 5]]}}}
+{"path": "../attempt_0415_lb_quadratic_lifetimes_terminal_span/work/high_quadratic_graft.ir", "score": 686, "tiers": {"25": {"single": [8, 73, 139], "disjoint": 10, "observed": 11, "windows": [[0, 114, 3], [114, 118, 2], [118, 140, 5]]}}}
+{"path": "../attempt_0451_lb_quadratic_lifetimes_terminal_span/work/strassen0_8402_colored.ir", "score": 757, "tiers": {"25": {"single": [10, 56, 150], "disjoint": 13, "observed": 13, "windows": [[0, 105, 3], [105, 127, 3], [127, 128, 1], [128, 150, 6]]}}}

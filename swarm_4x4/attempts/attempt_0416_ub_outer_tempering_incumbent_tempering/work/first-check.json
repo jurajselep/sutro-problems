@@ -1,0 +1,1 @@
+{"evaluator_version": "1.0.0", "ub": {"ok": true, "ub_score": 847, "ops": 144, "op_counts": {"mul": 64, "add": 48, "copy": 32}, "max_addr": 40, "ir_sha256": "b871d43ed6eb82f7f14464b86760612fe6aed22c1b53c8251de69e1f2207956b", "evaluator_version": "1.0.0"}}

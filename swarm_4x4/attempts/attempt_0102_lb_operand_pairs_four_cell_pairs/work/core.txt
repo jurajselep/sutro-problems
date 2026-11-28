@@ -1,0 +1,64 @@
+
+private def Appeared (S : Nat) (states : List Mem) (x : LinVec) : Prop :=
+  ∃ m ∈ states, Available S x m
+
+private theorem lastFirst {S : Nat} {xs : List LinVec} (states before : List Mem)
+    (hbefore : ¬ ∀ x ∈ xs, Appeared S before x)
+    (hall : ∀ x ∈ xs, Appeared S (before ++ states) x) :
+    ∃ pre m post x, before ++ states = pre ++ m :: post ∧ x ∈ xs ∧
+      ¬ Appeared S pre x ∧ ∀ y ∈ xs, Appeared S (pre ++ [m]) y := by
+  classical
+  induction states generalizing before with
+  | nil => exact False.elim (hbefore (by simpa using hall))
+  | cons m post ih =>
+    by_cases hnow : ∀ x ∈ xs, Appeared S (before ++ [m]) x
+    · have h : ∃ x ∈ xs, ¬ Appeared S before x := by
+        by_cases h : ∃ x ∈ xs, ¬ Appeared S before x
+        · exact h
+        · exact False.elim (hbefore (fun x hx => Classical.byContradiction (fun hn => h ⟨x,hx,hn⟩)))
+      obtain ⟨x,hx,hn⟩ := h
+      exact ⟨before,m,post,x,rfl,hx,hn,hnow⟩
+    · have he : (before ++ [m]) ++ post = before ++ m :: post := by simp
+      obtain ⟨pre,c,tail,x,hs,hx,hn,ha⟩ := ih (before ++ [m]) hnow (by rw [he]; exact hall)
+      exact ⟨pre,c,tail,x,he.symm.trans hs,hx,hn,ha⟩
+
+/-- If a nonempty set of directions each meets four distinct other directions
+from the set in cheap cells, a five-direction overlap exists. The meeting can
+be any instruction cut, including one that reads the two directions together. -/
+theorem overlap_of_four_neighbors {S : Nat} {states : List Mem} {vertices : List LinVec}
+    (hne : vertices ≠ [])
+    (hneighbors : ∀ x ∈ vertices, ∃ ns : List LinVec, ns.Nodup ∧ 4 ≤ ns.length ∧
+      x ∉ ns ∧ ns ⊆ vertices ∧ ∀ y ∈ ns,
+        ∃ m ∈ states, Available S x m ∧ Available S y m) :
+    ∃ pre m post xs, states = pre ++ m :: post ∧ xs.Nodup ∧ 5 ≤ xs.length ∧
+      ∀ x ∈ xs, Crosses S pre m post x := by
+  have hall : ∀ x ∈ vertices, Appeared S states x := by
+    intro x hx
+    obtain ⟨ns,_,hlen,_,_,hmeet⟩ := hneighbors x hx
+    cases ns with
+    | nil => simp at hlen
+    | cons y ys =>
+      obtain ⟨m,hm,ha,_⟩ := hmeet y (List.Mem.head _)
+      exact ⟨m,hm,ha⟩
+  have hbefore : ¬ ∀ x ∈ vertices, Appeared S [] x := by
+    intro contradiction
+    cases vertices with
+    | nil => exact hne rfl
+    | cons x xs => simpa [Appeared] using contradiction x (List.Mem.head _)
+  obtain ⟨pre,m,post,x,hs,hx,hfirst,hseen⟩ := lastFirst states [] hbefore (by simpa using hall)
+  have hsplit : states = pre ++ m :: post := by simpa using hs
+  have hsecond : ∀ t ∈ states, Available S x t → t ∈ m :: post := by
+    intro t ht hav
+    rw [hsplit, List.mem_append] at ht
+    exact ht.resolve_left (fun hp => hfirst ⟨t,hp,hav⟩)
+  obtain ⟨ns,hnd,hlen,hout,hsub,hmeet⟩ := hneighbors x hx
+  have crossX : Crosses S pre m post x := by
+    refine ⟨hseen x hx, ?_⟩
+    obtain ⟨t,ht,hav⟩ := hall x hx
+    exact ⟨t,hsecond t ht hav,hav⟩
+  refine ⟨pre,m,post,x :: ns,hsplit,List.nodup_cons.mpr ⟨hout,hnd⟩,by simpa using hlen,?_⟩
+  intro y hy
+  rcases List.mem_cons.mp hy with rfl | hy
+  · exact crossX
+  · obtain ⟨t,ht,hav,hyv⟩ := hmeet y hy
+    exact ⟨hseen y (hsub hy), ⟨t,hsecond t ht hav,hyv⟩⟩

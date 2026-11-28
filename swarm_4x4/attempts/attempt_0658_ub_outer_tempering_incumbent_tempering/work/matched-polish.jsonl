@@ -1,0 +1,4 @@
+{"file": "matched-b-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.2430557920015417, "direct": 665}
+{"file": "matched-b-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.33946162699430715, "direct": 665}
+{"file": "matched-incumbent-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "score": 664, "seconds": 0.26823921300820075, "direct": 664}
+{"file": "matched-incumbent.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "score": 664, "seconds": 0.27464624200365506, "direct": 664}

@@ -1,0 +1,112 @@
+/-- A nonzero linear direction with zero quadratic projection is available in
+one of the first `S` cells. -/
+def Available (S : Nat) (x : LinVec) (m : Mem) : Prop :=
+  x ≠ vZero ∧ ∃ a v, (0 < a ∧ a ≤ S) ∧ memGet m a = some v ∧ isQZero v ∧ lOfPoly v = x
+
+/-- Memory at instruction boundaries, including both endpoints. -/
+def boundaries (m : Mem) : List Inst → List Mem
+  | [] => [m]
+  | i :: is => m :: match stepInst m 0 i with
+    | none => []
+    | some (m', _) => boundaries m' is
+
+private def staysAbsent (S : Nat) (x : LinVec) (a b : Mem) : Prop :=
+  ¬ Available S x a → ¬ Available S x b
+
+/-- Once a direction has appeared, every subsequent absence is permanent. -/
+def GapFree (S : Nat) : List Mem → Prop
+  | [] => True
+  | m :: ms => (∀ x, Available S x m → ms.Pairwise (staysAbsent S x)) ∧ GapFree S ms
+
+private def IntervalClaims (S : Nat) (cheap : List LinVec) (m : Mem) (ops : List Inst) : Prop :=
+  cheap.Nodup ∧ GapFree S (boundaries m ops) ∧
+    ∀ x ∈ cheap, (boundaries m ops).Pairwise (staysAbsent S x)
+
+private theorem available_known {S x m cheap}
+    (hk : Known (fun a => 0 < a ∧ a ≤ S) cheap m) (hx : Available S x m) : x ∈ cheap := by
+  obtain ⟨hn,a,v,ha,hm,hz,rfl⟩ := hx
+  exact hk a v ha hm hz hn
+
+private theorem intervalStep {S cheap next : _} {m m' : Mem} {c : Nat} {i : Inst} {ops : List Inst}
+    (hs : stepInst m 0 i = some (m',c))
+    (hk : Known (fun a => 0 < a ∧ a ≤ S) cheap m)
+    (hsub : cheap ⊆ next) (hnd : next.Nodup → cheap.Nodup)
+    (hno : next.Nodup → ∀ x ∈ cheap, staysAbsent S x m m')
+    (hh : IntervalClaims S next m' ops) : IntervalClaims S cheap m (i :: ops) := by
+  obtain ⟨hnd',hgap,hstable⟩ := hh
+  refine ⟨hnd hnd', ?_, ?_⟩
+  · rw [boundaries, hs]
+    exact ⟨fun x hx => hstable x (hsub (available_known hk hx)), hgap⟩
+  · intro x hx
+    rw [boundaries, hs, List.pairwise_cons]
+    have htail := hstable x (hsub hx)
+    refine ⟨?_, htail⟩
+    intro n hn hbefore
+    have hafter := hno hnd' x hx hbefore
+    cases ops with
+    | nil =>
+      simp only [boundaries, List.mem_singleton] at hn
+      subst n
+      exact hafter
+    | cons j js =>
+      rw [boundaries, List.pairwise_cons] at htail
+      rw [boundaries, List.mem_cons] at hn
+      exact hn.elim (fun he => he ▸ hafter) (fun hm => htail.1 n hm hafter)
+
+private theorem stableUnrecorded {S cheap d m v}
+    (hw : isQZero v → lOfPoly v ≠ vZero →
+      0 < d ∧ d ≤ S → Available S (lOfPoly v) m) :
+    ∀ x ∈ cheap, staysAbsent S x m (memSet m d v) := by
+  intro x _ habs hnew
+  obtain ⟨hn,a,w,ha,hm,hz,rfl⟩ := hnew
+  by_cases he : a = d
+  · subst a
+    rw [memGet_memSet_eq] at hm
+    cases Option.some.inj hm
+    exact habs (hw hz hn ha)
+  · rw [memGet_memSet_ne _ _ he] at hm
+    exact habs ⟨hn,a,w,ha,hm,hz,rfl⟩
+
+private theorem recordCheap_nodup {S d v cheap}
+    (hnd : (recordCheap S d v cheap).Nodup) : cheap.Nodup := by
+  unfold recordCheap at hnd
+  split at hnd
+  · exact (List.nodup_cons.mp hnd).2
+  · exact hnd
+
+private theorem stableRecorded {S cheap d m v}
+    (hnd : (recordCheap S d v cheap).Nodup) :
+    ∀ x ∈ cheap, staysAbsent S x m (memSet m d v) := by
+  intro x hx habs hnew
+  obtain ⟨hn,a,w,ha,hm,hz,heq⟩ := hnew
+  by_cases he : a = d
+  · subst a
+    rw [memGet_memSet_eq] at hm
+    cases Option.some.inj hm
+    simp [recordCheap, ha, List.nodup_cons, heq, hx] at hnd
+  · rw [memGet_memSet_ne _ _ he] at hm
+    exact habs ⟨hn,a,w,ha,hm,hz,heq⟩
+
+private noncomputable def distinctForms {α : Type} : List α → List α
+  | [] => []
+  | x :: xs => if x ∈ xs then distinctForms xs else x :: distinctForms xs
+
+private theorem mem_distinctForms {α : Type} {x : α} (xs : List α) :
+    x ∈ distinctForms xs ↔ x ∈ xs := by
+  induction xs with
+  | nil => rfl
+  | cons y ys ih =>
+    by_cases hy : y ∈ ys <;> simp [distinctForms, hy, ih]
+    exact fun he => he ▸ hy
+
+private theorem distinctForms_length {α : Type} (xs : List α) :
+    (distinctForms xs).length ≤ xs.length ∧
+      (xs.Nodup ∨ (distinctForms xs).length < xs.length) := by
+  induction xs with
+  | nil => simp [distinctForms]
+  | cons x xs ih =>
+    by_cases hx : x ∈ xs
+    · simp only [distinctForms, if_pos hx, List.length_cons]
+      exact ⟨by omega, Or.inr (by omega)⟩
+    · simp only [distinctForms, if_neg hx, List.length_cons, List.nodup_cons, hx, not_false_eq_true, true_and]
+      exact ⟨by omega, ih.2.imp id (by omega)⟩

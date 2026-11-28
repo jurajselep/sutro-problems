@@ -1,0 +1,15 @@
+{
+  "attempt_id": 657,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Replace a large family of generated linear contradiction proofs with a small sound interpreter in Lean. Use the compact proof from attempt 627 if it passed. Verify an unchanged or improved lower bound and compare transitive lines, compressed bytes and clean wall time.",
+  "approach_id": "reflected_cost_certificate",
+  "approach_title": "Verified arithmetic certificate interpreter",
+  "pivot_reason": "Attempt 622 used tier_differences and ended REJECT_NO_GAIN. Switch to reflected_cost_certificate, tried 0 times at lb_score 450 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}

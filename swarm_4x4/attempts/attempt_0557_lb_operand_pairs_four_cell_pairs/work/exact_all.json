@@ -1,0 +1,96 @@
+{
+  "665 control": [
+    {
+      "cuts": 7,
+      "restrictions": 6
+    },
+    []
+  ],
+  "anchor-168 retimed": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-168 retimed quotient-search labels": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-168 retimed relabeled": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-171 retimed": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-171 retimed quotient-search labels": [
+    {
+      "cuts": 10,
+      "restrictions": 15,
+      "slack_1_characters": 65536,
+      "proper_image": 65536,
+      "exact_sum_checks": 65536
+    },
+    []
+  ],
+  "anchor-171 retimed relabeled": [
+    {
+      "cuts": 9,
+      "restrictions": 2
+    },
+    []
+  ],
+  "anchor-175 retimed": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-175 retimed quotient-search labels": [
+    {
+      "cuts": 10,
+      "restrictions": 24,
+      "slack_1_characters": 65536,
+      "proper_image": 65536,
+      "exact_sum_checks": 65536
+    },
+    []
+  ],
+  "anchor-175 retimed relabeled": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-176 retimed": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed quotient-search labels": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed relabeled": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed cover": [
+    {
+      "cuts": 4
+    },
+    []
+  ]
+}

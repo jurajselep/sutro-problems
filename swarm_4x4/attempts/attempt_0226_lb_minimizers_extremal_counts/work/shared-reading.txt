@@ -1,0 +1,240 @@
+# Measured Gap Table (`GAPS.md`)
+
+**Date:** 2026-11-27  
+The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
+
+## Snapshot 146
+
+At 00:52:57 UTC on November 28, the independent gate certified **447 ≤ optimum ≤ 665**. The first 24-hour window started at 433–666. Its gap has fallen from 233 to 218. The accepted proof counts the extra incidences that frequent multiplication operands force at both address tiers. The 665 upper bound has a scored program witness. [Frozen proof](snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean) · [Program witness](snapshots/snap_0146_adeae94f_3968f706/best_4x4.ir)
+
+To certify 448 the team must connect the actual product graph, its low-dimensional null space and the five finite eliminations to a universal program-cost theorem. Lean has locally checked the physical character factorization, the exact inverse functional, the existence and uniqueness of a null vector at support size 33, and the bound on failures in its component. The remaining work is to sum these inequalities on one physical graph and verify the five finite eliminations. The native experiment and independent replay agree on the five zero counts. [Proof dependencies and experiment](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/argument.md) · [Independent audit](attempts/attempt_0166_lb_minimizers_independent_exception_catalogue/work/AUDIT.md)
+
+## Snapshot 143
+
+At 00:43 UTC the independent verifier accepted **445 ≤ optimum ≤ 665**. The strict physical operand count applies at both the four-cell and nine-cell tiers. Its integer certificate rules out every program of cost 444. [Accepted proof](snapshots/snap_0143_adeae94f_1271ba8f/lean/Matmul4x4/LowerBound.lean)
+
+The latest frontier experiment tests whether all fifteen character graphs can use the same physical operands. At cost 447, 32 tuples satisfy the 447 proof's projection and 23 survive its additional small-product visibility condition. Those 23 fall into five physical count families. Two independent implementations exclude every family under the proposed graph conditions. At 448, 21 of 502 tuples survive. The program-to-graph bridge and the finite count proof are still needed for a certified increase to 448. [Rust experiment](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/frontier.rs) · [Cap sweep](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/caps.json) · [Mathematical argument](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/argument.md)
+
+## Snapshot 137
+
+At 00:32 UTC on November 28 the independent evaluator accepted **444 ≤ optimum ≤ 665**. The wave's relaxation-audit worker combined the rounded covers with the inverse-character obstruction on the actual multiplication operands. The two cuts together exclude every cost-443 count tuple. [Frozen lower bound](snapshots/snap_0137_adeae94f_9def7e33/lean/Matmul4x4/LowerBound.lean) · [Worker report](attempts/attempt_0137_lb_minimizers_extremal_counts/REPORT.md)
+
+Attempt 146 additionally charges the operand directions that appear frequently. The resulting program-level cost theorem compiles at 447. Its exact integer projection has no survivors through 446 and 32 at 447. Extending the model with the separately proved visibility case for up to 38 products leaves 23 at 447. The two projections agree on the first feasible cost. [Program-level proof](attempts/attempt_0146_lb_minimizers_near_saturation_cost_certificate/candidate/lean/Matmul4x4/LowerBound.lean) · [Exact and extended projections](scripts/joint_reserve_frequent_surplus_benchmark.json)
+
+## Strict operand incidence at snapshot 100
+
+Lean proves that a list of essential products spanning all sixteen outputs, with more covering operand directions than product slots, requires at least 121 when the number of directions is added to twice the number of slots. Equality at 120 would create a direction used once. For its row tag, the other operand must pair to one with three inverse images. Two of those images add to the third over the binary field, so the three pairings cannot all equal one. This excludes both product-and-direction pairs at cost 443. [Checked theorem](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/candidate/lean/Matmul4x4/Proofs/StrictIncidence.lean) · [Lean axiom audit](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/work/strict_audit.log)
+
+| Total cost cap | Rounded cover tuples | Strict cover tuples |
+| --- | ---: | ---: |
+| 443 | 18 | 0 |
+| 444 | 305 | 0 |
+| 445 | 2,635 | 38 |
+
+Rust and CP-SAT agree on every surviving tuple. The 38 tuples constrain aggregate read counts. Realizing one would require an instruction trace. Attempts 131 and 143 connect the counter exclusions at 443 and 444 to the universal read-cost statement. The snapshot ledger governs the certified interval. [Tier inequalities](attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/StrictTierCovers.lean) · [Rust and CP-SAT measurements](scripts/joint_reserve_strict_incidence_benchmark.json)
+
+## Snapshot 100
+
+On November 27 at 23:37 UTC the independent gate certified **443 ≤ optimum ≤ 665**, a gap of 222. Attempt 100 located the last instruction boundary where the remaining quadratic-free reads span all 32 input directions. At that cut, 32 input coordinates and four contracted output coordinates must come from the live cells and at most one new product. Thus at least 35 cells must supply values. At most 25 can have addresses 1 through 25, forcing at least ten reads above address 25 in every valid program. [Accepted theorem](snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossResult.lean) · [Attempt 100 report](attempts/attempt_0100_lb_quadratic_lifetimes_suffix_rank_separator/REPORT.md)
+
+| Cost cap | Tuples after the proved ten-read bound | Tuples if eleven were proved |
+| --- | ---: | ---: |
+| 441 | 0 | 0 |
+| 442 | 0 | 0 |
+| 443 | 23 | 0 |
+| 444 | 466 | 23 |
+
+The table applies snapshot 99's joint Hall and final-write conditions to the complete Rust projection, then filters the column for reads above 25. At cap 444 this gives 443 tuples with ten such reads and 23 with eleven. A proof of an eleventh read would gain exactly one point in this projection. At cap 443 the Rust executable took a median 1.45 ms, and CP-SAT took 59.26 ms. [Matched tuple hashes and timings](scripts/joint_reserve_rank_loss_benchmark.json) · [Measured runs through 443](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.log) · [Joint predicates](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.py) · [Rust scanner](scripts/joint_reserve.rs)
+
+**Current blocker.** A cost-443 program would have exactly ten reads above address 25. Equality in the rank-loss argument requires exactly 35 live cells there, with all 25 cheap cells live. Each of the ten high cells must supply its value once in the suffix or at exit, leaving zero high reads before the boundary. The frozen 665 witness reaches 35 live cells before instruction 4 and has zero earlier high reads. At that point only 24 cheap cells are live and 11 high cells are live. Its suffix and exits together use 20 high reads. The next probe follows untouched high-address inputs across the cut to see whether all the equalities can hold at once. [Witness IR](snapshots/snap_0100_adeae94f_cd402534/best_4x4.ir) · [Cut replay](attempts/attempt_0098_lb_quadratic_lifetimes_terminal_span/work/rank_loss_cut.py) · [Measured cuts](attempts/attempt_0098_lb_quadratic_lifetimes_terminal_span/work/rank_loss_cut.log)
+
+Attempt 109 checked an additional restriction on these 23 tuples. If two distinct original inputs are each read only once, they cannot share the same addition or subtraction. Under the proposed equality case, the seven original inputs above 25 therefore require separate nonmultiplication instructions. The current projection has room for all seven in every tuple. A stronger counting argument would have to charge where the resulting values live or which later operations use them. [Lean lemma](attempts/attempt_0109_lb_operand_pairs_isolated_high_inputs/candidate/lean/Matmul4x4/Proofs/OneShotPair.lean) · [Attempt and independent decision](attempts/attempt_0109_lb_operand_pairs_isolated_high_inputs/REPORT.md)
+
+Attempt 111 replayed 332 rank drops across twelve valid schedules. In the 667 program, instructions 20, 23, 41 and 45 all have projected width 35 and zero prior reads above 25. A pair of width-35 cuts alone therefore cannot force an intervening high-address read. In the 665 program the projected width reaches 41 at instruction 14. [Trace-specific cut measurements](attempts/attempt_0111_lb_quadratic_lifetimes_multi_cut_annihilator/work/cuts.csv) · [Conditional argument and scope](attempts/attempt_0111_lb_quadratic_lifetimes_multi_cut_annihilator/work/conditional.md)
+
+Attempt 103 gives a separate route through the operand counts. Its two proposed parity exclusions would remove 21 of the 23 cost-443 tuples. The remaining two have 36 and 40 product slots. The graph inequalities needed to certify those exclusions remain open. [Projection replay](attempts/attempt_0103_lb_pair_incidence_shared_pair_masks/work/frontier_443.py) · [Parity argument](attempts/attempt_0103_lb_pair_incidence_shared_pair_masks/work/parity_argument.md)
+
+Attempt 122 tightened the projection without changing the certified cost. Each integer cover must independently meet the rounded operand-incidence bound. The tier-four and tier-nine tests, including the reserve needed for high-rank creations, remove five tuples, including both exceptions left by the proposed parity argument. Among the 18 survivors, nine require 35 products with exactly 50 distinct directions, and nine require 36 with exactly 48. Proving the two parity exclusions for the actual program graph would rule out cost 443. [Rounded covers theorem](attempts/attempt_0122_lb_operand_pairs_rounded_integer_covers/candidate/lean/Matmul4x4/Proofs/RoundedCovers.lean) · [All 23 tuples with individual checks](attempts/attempt_0122_lb_operand_pairs_rounded_integer_covers/work/rounded_rows.json)
+
+Attempt 112 narrowed the range for high-address reads alone. Every valid program needs at least ten reads above address 25. A symbolically checked 1038-cost program uses thirteen, including zero exit reads. Ten read original inputs and three read partial sums. This gives **10 ≤ minimum high-address reads ≤ 13** across all valid programs. The 665 witness optimizes total read cost. [Thirteen-read witness](attempts/attempt_0112_lb_cheap_eviction_high_read_counterexample/work/best_r25.ir) · [Counted reads](attempts/attempt_0112_lb_cheap_eviction_high_read_counterexample/work/witness.json)
+
+## Snapshot 99
+
+On November 27 at 23:32 UTC the gate certified **441 ≤ optimum ≤ 665**, a gap of 224. Attempt 99 combined the four- and nine-cell operand covers with the final-write interval from attempt 92. At cap 440 the four-cell cover alone leaves 41 tuples. Adding the nine-cell cover leaves 17, while adding the final-write interval instead leaves four. Enforcing all three leaves zero. [Frozen proof](snapshots/snap_0099_adeae94f_cdc758c2/lean/Matmul4x4/LowerBound.lean) · [Measured intersections](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.log)
+
+At cap 441 all 23 surviving tuples require exactly eight reads above address 25. Twelve use 35 essential products, ten use 36, and one uses 40. This identifies the cost of strengthening the read bound in that projection. Raising it to nine would exclude cap 441 and leave 23 tuples at 442. Raising it to ten would also exclude 442 and leave 23 at 443. [Attempt 99 report](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/REPORT.md) · [Rust and CP-SAT comparison](scripts/joint_reserve_two_final_benchmark.json) · [Projection script](attempts/attempt_0099_lb_minimizers_hall_two_final_cuts/work/intersection.py)
+
+## Snapshot 90
+
+On November 27 at 23:17 UTC the gate certified **440 ≤ optimum ≤ 665**, a gap of 225. Attempt 90 integrated the four-cell Hall operand-cover argument from attempt 82 into snapshot 89's joint proof. It excludes every cost-439 tuple. [Accepted proof](snapshots/snap_0090_adeae94f_df67752e/lean/Matmul4x4/LowerBound.lean) · [Attempt 90 report](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
+
+| Cost cap | Complete tuples after the four-cell Hall condition | Tuples with R16 + R25 ≥ 29 |
+| --- | ---: | ---: |
+| 439 | 0 | 0 |
+| 440 | 41 | 0 |
+| 441 | 616 | 82 |
+
+R16 and R25 count reads above addresses 16 and 25. All 41 cost-440 tuples have R16=20 and R25=8. Proving a sum of at least 29 for every valid program would therefore gain exactly one unit in this projection. The direct Rust executable enumerated cap 440 in a median 1.03 ms over 15 runs. The independent CP-SAT enumeration with the four-cell Hall predicate took 189.01 ms over three runs and produced the same tuple set. [Benchmark and tuple hashes](scripts/joint_hall_benchmark.json) · [Reference predicate](scripts/benchmark_joint_reserve.py)
+
+An exploratory nine-cell Hall condition retained 17 of the 41 tuples at 440. Each has N4=28 and 35 or 36 essential products. The next probe tracks the identities of four-cell sources charged for nine-cell arrivals. Snapshot 99 later incorporated the nine-cell condition alongside the final-write interval. [Intersection and all 17 tuples](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/work/intersection.log) · [Scope and next step](attempts/attempt_0090_lb_minimizers_hall_joint_reserve/REPORT.md)
+
+## Snapshot 89
+
+On November 27 at 23:02 UTC the clean gate certified **439 ≤ optimum ≤ 665**, a gap of 226. Attempt 89 rebuilt the combined residency and operand-count proof with its source dependencies. Its nine-cell exit-or-spill condition rules out the remaining cost-438 rows from snapshot 73. [Frozen proof](snapshots/snap_0089_adeae94f_55cbaa4b/lean/Matmul4x4/LowerBound.lean) · [Attempt 89 report](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
+
+The Rust scan and an independent CP-SAT enumeration agreed on every tuple at caps 437 through 441. At 438 both returned zero tuples. At 439 both returned ten complete tuples, each with exactly 20 reads above address 16 and eight reads above address 25. At 440 they returned 223 tuples. For cap 439 the Rust executable took a median 1.04 ms over 15 runs and CP-SAT took 21.68 ms over three runs. These timings include starting the executable for Rust and invoking the in-process solver for CP-SAT. [Benchmark and tuple hashes](scripts/joint_reserve_benchmark.json) · [Timing method](scripts/benchmark_joint_reserve.py) · [CP-SAT model](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py) · [Ten tuples](attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.log)
+
+**Question at snapshot 89.** Can both counts occur together in an actual program? A universal proof that their sum is at least 29 would exclude all ten tuples. At cap 440, 203 tuples have sum 28 and the remaining 20 have sum 29. Adding that inequality alone would therefore gain exactly one unit in this projection. At cap 441 the counts for sums 28, 29 and 30 are 1,733, 406 and 30. These counts can be replayed with `scripts/extremal-scan joint-reserve cases CAP` from the swarm directory. The proposed probe tracks the last two unread inputs in the sixteen-cell argument and the position of the extra read above address 25. The certified result at that snapshot was 439. [Next probe](attempts/attempt_0089_lb_minimizers_replay_joint_dependencies/REPORT.md)
+
+## Snapshot 73
+
+On November 27 at 22:52 UTC the gate certified **438 ≤ optimum ≤ 665**, a gap of 227. Attempt 73 combined simultaneous multiplication-operand counts across the full memory and four cheapest cells with the quadratic cancellation reserve and the nine-cell cover. [Frozen proof](snapshots/snap_0073_adeae94f_f19fb804/lean/Matmul4x4/LowerBound.lean) · [Frozen program](snapshots/snap_0073_adeae94f_f19fb804/best_4x4.ir)
+
+| Side | Measured limit | Remaining question | Evidence |
+| --- | --- | --- | --- |
+| Lower | The joint projection has zero rows at cost 437 and 14 at 438. | Could all required operands still be read after the last cheap copy of one is overwritten? The 14 rows contain counts only. | [Enumeration](attempts/attempt_0073_lb_operand_pairs_four_cell_pairs/work/joint_probe.log) · [Attempt 73 report](attempts/attempt_0073_lb_operand_pairs_four_cell_pairs/REPORT.md) |
+| Upper | The frozen program spends 226 on multiplications, 262 on additions, 126 on copies and 51 at exit. Seven seeds and 310 exact fixed-trace colorings reached 665. | Two schedules tie 665 with different copy costs. Can both tier-one captures share a later B[3,0] read? | [Attempt 75 run metrics](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/work/run_metrics.tsv) · [Search scope](attempts/attempt_0075_ub_outer_tempering_incumbent_tempering/REPORT.md) |
+| Upper | Four pinned windows excluded cost 664. Four wider windows and three active-tier windows returned UNKNOWN at 664. | Wider route and schedule choices remain open. | [Attempt 79 report](attempts/attempt_0079_ub_outer_schedule_joint_panel_order/REPORT.md) |
+
+## First gains in the 24-hour run
+
+Attempts 56 and 60 tightened the interval to **436–665**, a 229-unit gap. The proof charges the sources needed to introduce a new multiplication operand into the cheapest four cells, accounting for reads already charged to other operations. The 665 program keeps overlapping copies of one input across different products. Subsequent waves use the latest entry in the snapshot ledger. [Frozen proof and program](snapshots/snap_0056_adeae94f_a2c20a9e) · [Schedule search](attempts/attempt_0060_ub_paired_routes_joint_copy_slots/REPORT.md)
+
+## Snapshot 51
+
+The shared evaluator verified 433 ≤ optimum ≤ 666. The gap fell from 237 to 233 units this wave. The lower proof charges copies of isolated input directions at the four- and nine-cell thresholds. The Rust count relaxation admits 29 aggregate rows at 433 and none at 432. The later proof in attempt 56 excludes every cost-433 execution. [Certified snapshot](snapshots/snap_0051_ee3356cc_94a34d28/lean/Matmul4x4/LowerBound.lean)
+
+## The 666 program
+
+The native search in attempt 48 changed the contraction order and the placement of copies on a second, independently found 667 program. The evaluator verified 64 multiplications, 48 additions and 24 copies. Both seven-tier and eight-tier optimal colorings of its fixed trace give 666.
+
+| Read cost | Independent 667 seed | 666 witness | Change |
+| --- | ---: | ---: | ---: |
+| Multiplication | 222 | 228 | +6 |
+| Addition | 267 | 262 | −5 |
+| Copy | 126 | 125 | −1 |
+| Exit | 52 | 51 | −1 |
+| **Total** | **667** | **666** | **−1** |
+
+[Witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir) · [Search and verification](attempts/attempt_0048_ub_outer_tempering_outer_667_tempering/REPORT.md)
+
+## Part 1: Upper Bound (`UB`) Stage Breakdown on `best_667.ir` (Score = `667`)
+
+Every instruction/exit read in `best_667.ir` (64 `mul`, 48 `add`, 20 `copy`, 16 `exit`, 260 total reads, max address `37`):
+
+| Stage | Current Cost (`best_667`) | Comparison value | Stage Gap | Mechanism Where Slack Lives |
+| --- | ---: | ---: | ---: | --- |
+| Fixed-SSA Address Coloring | `667` | `667` (HiGHS exact MILP) | `0` | Coloring is already exact for `best_667`'s fixed SSA trace; gains require changing trace/trees/copies/order |
+| `mul` operand reads (128 reads) | `319` (`2.492`/read) | `239` (measured in `attempt_0015` `fam_outer_k`!) | `80` | Dual-staged `k`-outer panels reach `mul=239` & `exit=54`, but trade `+88` on `add` (`266` vs `178`) keeping 16 sums live |
+| `add` operand reads (96 reads) | `178` (`1.854`/read) | `144` (`48 × (1+2)` distinct-src floor) | `34` | `best_667` uses `16/16` left-linear chains (`0/16` `(2+2)` balanced trees!); parked partial sums reread at tiers 3–5 |
+| `copy` source reads (20 reads) | `102` (`5.100`/read) | `~75` (if fewer/cheaper splits) | `~27` | 1 read spills to addr `37` (tier 7, cost 7, peak live = 37 vs tier-6 cap 36!); multi-hop relays barely explored |
+| `exit` output reads (16 reads) | `68` (`4.250`/read) | `50` (addrs `1..16` packed) | `18` | Early-completed row-0/row-1 outputs sit in tiers 5–6 (`34,35,36,29,27,26,17,18`) until exit |
+
+## Part 2: Lower Bound (`LB`) Exact Abel Tier Decomposition (`cost = ∑_{t≥0} R_{>t²}`)
+
+For every valid program, cost is the sum over all square thresholds of the reads above each threshold. The 667 witness uses addresses through 37, so exactly the seven thresholds shown contribute.
+
+| Read threshold | 667 witness | Standalone lower bound from the snapshot 17 lemmas | Source of the bound |
+| --- | ---: | ---: | --- |
+| Above 0 | 260 | 140 | At least 60 multiplication-operand reads, 64 quadratic reads and 16 exit reads |
+| Above 1 | 182 | 77 | At least 30 multiplication-operand reads, 32 quadratic reads and 15 exit reads |
+| Above 4 | 104 | 44 | Input-arrival cut |
+| Above 9 | 67 | 34 | Input-arrival cut |
+| Above 16 | 38 | 20 | Input-arrival cut |
+| Above 25 | 15 | 7 | Initially at least seven inputs lie above address 25 |
+| Above 36 | 1 | 0 | The witness uses address 37 |
+
+These individual estimates sum to 322. The historical 378 proof uses additional inequalities that couple read counts across tiers. The proof files under the accepted snapshot identify the full set of constraints.
+
+## What tightened the proof after 378
+
+- **379.** Splitting at five and thirteen completed outputs forces `3 N₄ + M₄ + QNZ₄ ≥ 89`. Attempt 19 independently reached the same bound using a three-output split.
+- **385.** If an input is never read by a nonmultiplication instruction, four essential products share its input direction and at least 29 further products remain. Otherwise all 32 input addresses contribute nonmultiplication reads.
+- **388.** A trace with exactly 30 essential products needs 60 distinct operand directions. At least 28 must be created from the 32 initial inputs. Counting those operations gives a floor of 180 operand reads in that branch.
+- **400.** Fifteen full-rank combinations of the outputs each require 32 active directions. Counting appearances of the same direction across those combinations proves `D + 2P ≥ 120` for an operand cover of size `D` and `P` essential products. Combining this with the creation and address-tier inequalities raises the universal bound.
+- **403.** An untouched input direction participates in at least four products. Its limited number of appearances across the fifteen combinations strengthens the inequality to `480 + 5c ≤ 4D + 8P`, where `c` counts the untouched directions.
+- **423.** Keep two lists of available operand directions. One begins with the 32 inputs, the other with the four lowest-address cells. A new linear form extends both lists. A copy can extend the second, and a product reading an operand above address four pays to reach it. Charging both lists across every valid trace yields the 423 lower bound. The integer relaxation still permits 41 essential products, eight costly multiplication-operand reads above four, and one quadratic-nonzero read above four.
+- **Upper-bound search.** The independent outer-product witness fell from 678 to 671 and then to 670. Attempt 20 found a restricted dual bound of 667 on each of 160 schedule trials around the incumbent. Attempt 29 found a different 667 program that pays one more unit for product reads and one fewer for exit reads. These neighborhood results depend on the arithmetic order and allowed copy placements.
+- **425.** Charging a low-rank quadratic read for each essential product, in addition to the 32 high-rank reads, raised the lower bound by two. The relaxation admits a 38-product assignment with 70 quadratic reads. [Checked proof](snapshots/snap_0032_7bf91daf_54b92a2d/lean/Matmul4x4/LowerBound.lean)
+
+## Eight-role experiment
+
+The independent outer-product program moved from 670 to 667. It spends 222 on multiplication reads, 267 on addition reads, 126 on copies and 52 at exit. Its fixed-trace allocation attained 667 across seven and eight address tiers. This trace and the incumbent have different arithmetic schedules. [New 667 program](attempts/attempt_0040_ub_outer_schedule_early_output/work/best_early_outer.ir)
+
+The native count search reproduces all seven projected rows at cost 430 under the exact-product, residency and operand-charge conditions. Adding the provisional saturation condition eliminates these seven. Its implication for arbitrary programs remains open. The reference and native implementations printed identical ordered output in 112 cap/flag comparisons. [Paired timings and output hashes](scripts/extremal_benchmark.json)
+# Dead Ends (`DEAD_ENDS.md`)
+
+2026-11-28 | One-dimensional null-space charge applied at 34 active vertices | Attempt 168 constructed 17 disjoint product pairs with zero branch excess. Their 34-vertex adjacency has rank 34, the physical compression has rank 32, and all 34 endpoint inverse pairings fail for one character. The verified size-33 charge applies when the null space is one-dimensional. Still open are singular 34-vertex supports and constraints coupling several characters through the same physical operands. [Reproducer](attempts/attempt_0168_lb_pair_incidence_connected_leaf_budget/work/full_rank_34.py)
+
+**Format rule:** `<date> | <idea> | implementation tried: <exact build> | result: <number vs control> | conditions: <base, cases> | still open: <variants NOT tested>`
+Never write blanket refutations ("X does not work"); record only the exact implementation and its measured number.
+
+---
+
+2026-11-25 | Global Winograd 48-mul quadratic circuit | implementation tried: `probe_nonclassical.py` (`build_winograd_48_trace`, 48 mul + 120 add/sub = 168 ops) with exact HiGHS MILP address assignment | result: 1226 vs 667 (+559 worse) | conditions: 4x4 v0, no extra copies | still open: alternative schedules, shared intermediates and copy placements for this arithmetic scheme
+2026-11-25 | Global 1-level Winograd-Strassen 56-mul circuit | implementation tried: `probe_nonclassical.py` (`build_strassen_1level_56mul_trace`, 56 mul + 88 add/sub = 144 ops) with exact HiGHS MILP address assignment | result: 1244 vs 667 (+577 worse) | conditions: 2x2 blocks with classical 2x2 leaves | still open: different schedules and storage assignments for this scheme
+2026-11-25 | Re-allocating addresses on `best_667.ir` fixed SSA trace | implementation tried: exact HiGHS MILP (`mip_rel_gap=0`) over addresses 1..49 on `best_667.ir`'s 164 SSA intervals | result: 667 vs 667 (0 gain, proved optimal in 1 node) | conditions: fixed op order, fixed reduction chains, fixed 20 copies | still open: changing reduction trees, contraction order, topological schedule, or copy/relay graph
+2026-11-25 | Banded topological rescheduling + single-output `(2+2)` tree swaps around `best_667.ir`'s fixed 64-mul order | implementation tried: `attempt_0005` (`cpsat_replica_lns.py`: OR-Tools CP-SAT `band=10` global rescheduling at `max_tier=6,7` + all 16 single-output `(2+2)` balanced-tree swaps + 55 random 1-2 copy LNS steps) | result: 667 vs 667 (0 gain; `max_tier=6` infeasible within band=10 of `best_667` because all 16 B-inputs survive to Row 3) | conditions: `best_667` contraction order preserved | still open: changing the 64-product contraction order (e.g. killing B columns earlier via 2x2 panels / LIFO snake passes) or full Unison `AddCumulative` joint model + C++20 global SA with contraction-order mutations
+2026-11-25 | SSA-level SA scored by 2-tier Bellman-Ford cycle canceling without contraction-order swaps | implementation tried: `attempt_0002` (`joint_sa_relays.cpp`, 12 threads, 22,198,976 evaluations + 32 pool candidates polished with exact 8-tier HiGHS MILP) | result: 667 vs 667 (0 gain; 2-tier `pair_flow` scored `best_667.ir` at 675 instead of 667 due to missing >=3-tier cycles, and single-op topological slides could not reorder `(copy A + 4 muls)` contraction panels) | conditions: 240s OpenMP run | still open: (1) Direct physical-address IR SA with O(1) exact cost + Kempe-chain register swaps + cheapest-surviving-replica routing (zero allocator bias!), and (2) panel/contraction-order search with exact `2t-1` per-tier MILP/CP-SAT
+2026-11-25 | Direct physical-address classical-64-mul IR SA + Kempe window swaps + cheapest-replica routing + local/row contraction swaps + `(2+2)` trees | implementation tried: `attempt_0007` (`phys_sa.cpp` + `polish_pool.py`, 10 OpenMP threads, 4,259,466,343 exact evaluations at 23.02M/s, 542M neutral moves, + 50 diverse pool IRs polished by HiGHS MILP & CP-SAT `AddCumulative`) | result: 667 vs 667 (0 gain; notably `CP-SAT tier<=6` FOUND zero-Tier-7-spill schedules `max_addr=36` at cost `667`, proving eliminating the `addr 37` spill alone trades `+1` elsewhere and stays at `667`!) | conditions: fixed `K=20` copies classical 64-mul neighborhood | still open: variable-copy `K in [14..26]` dynamic live-range split/coalesce (`attempt_0009`), local 63/62-mul Strassen hybrids + deep multi-worker wide-band CP-SAT (`attempt_0011`)
+2026-11-25 | Multi-opening `t=0` B-backups (`3..4` openings) + 1/2-hop persistent B-compaction relays + transpose duality + dynamic-copy (`K in [14..26]`) C++20 physical-IR SA | implementation tried: `attempt_0009` (`run_wave3.py` + `relay_sa.cpp`: 5,113 exact `2t-1` LP/MILP SSA schedules + single-thread CP-SAT + 294,102,516 dynamic-copy physical SA evals with 556,579 accepted splits and 684,680 accepted coalesces + Stage-4 MILP/CP-SAT re-coloring) | result: 667 vs 667 (sub-family bests: `hop2=667, splitSuf=667, coal=668, surg23v2=670, splitWin=670, open3=673, open4=679, famB=681, hybCol23=712`) | conditions: classical 64-mul variable-copy schedules + narrow `band=12` CP-SAT | still open: (1) local 1-block `63`-mul / 2-block `62`-mul Winograd-Strassen & Waksman hybrids, (2) deep 8-worker wide-band (`band=32`) & 65-op free-order half-program Unison CP-SAT (`attempt_0011`)
+2026-11-27 | Local `sub`-enabled rank-reduction hybrids (`63`-mul 1-block, `62`-mul Shared-A/B 2-block, `60`-mul 4-block Winograd-Strassen, local Winograd-1968 quadratic, `49`-mul 2-level Strassen) + 8-worker `band=32` / 65-op Unison CP-SAT + `15^16` reduction-tree gadget | implementation tried: `attempt_0011` (`algebraic_hybrids.py` + `hybrid_and_deep_cpsat.py`: 1,659 exact-colored hybrid schedules + >3.1M 8-worker CP-SAT branches with `ub <= 666`) | result: 667 vs 667 (hybrids: `63-mul=744`, `62-mul=781`, `Winograd-quad=800`, `60-mul=887`, `49-mul=1547`; CP-SAT `band=0 + 15^16 trees` proved formally `INFEASIBLE` for `<= 666` in 1.561s; `band=32` & 65-op windows found 0 schedules `<= 666`) | conditions: all rank-reduction hybrids on 4x4 v0 + fixed copy-routing graph per CP-SAT seed | still open: synthesizing new global classical 64-mul `(i,k,j)` contraction + multi-stage copy-routing graphs from scratch (`attempt_0015`)
+2026-11-27 | De-novo (zero `best_667` seeding) multi-topology constructive synthesis (`outer_k`, `col_hybrid`, `greedy_lookahead`, `morton_2x2`) + 6-replica C++20 Parallel Tempering (`from_scratch_pt.cpp`, 22.98M evals, O(M) MWIS DP repacking, macro-block swaps) + exact MILP/15-tree/CP-SAT polish | implementation tried: `attempt_0015` (`from_scratch_pt.cpp` + `polish_basins.py` across 24 `L1 >= 64` contraction-distinct basins) | result: 678 de-novo vs 667 control (`outer_k=678` [beating `hkkk_ilp` 683 from scratch, with `mul=239` and `exit=54`, 6 `(2+2)` trees], `col_hybrid=687`, `greedy_lookahead=690`, `morton_2x2=734`) | conditions: de-novo classical 64-mul search without seeding `best_667` | still open: exact global branch-and-bound / time-indexed MIP optimality proof of whether `667` is the true global classical 4x4 minimum
+
+2026-11-27 | Two input-arrival cuts | implementation tried: attempt 26 minimized the arrival, live-value and exit envelopes on symmetric panel paths with two disjoint cuts | result: 34 at nine cells and 20 at sixteen cells, matching the single-cut bounds | conditions: abstract counts on the 379 base | still open: retaining the identities of live operands consumed between cuts
+2026-11-27 | Joint replica allocation | implementation tried: attempt 20 enumerated per-value route alternatives and priced them across 160 fixed dependency-respecting reorderings | result: 667 for all 160 controls under exact rational dual bounds | conditions: incumbent arithmetic, seven address tiers and the enumerated route set | still open: new product orders and simultaneous reduction-tree changes
+2026-11-27 | Paired product and copy-slot search | implementation tried: attempt 36 varied two products and their copy routes near the 667 incumbent | result: the best of 5,549 completed cutoff trials tied 667 | conditions: incumbent and tested neighborhoods only | still open: jointly changing final output trees and product order
+2026-11-27 | Binary pair masks as an operand constraint | implementation tried: attempt 38 checked binary alternating ranks, four-cycle tags and joint operand directions in the cost-425 count relaxation | result: the binary conditions retain 425; the additional field-extension condition raises the scoped floor | conditions: projected row constraints before the exact-product and arrival proofs | still open: a program-level proof of the saturation condition for all valid traces
+
+2026-11-27 | Copy placement on two fixed arithmetic schedules | implementation tried: attempt 52 charged one live storage location per semantic value, with arbitrary movement between arithmetic operations | result: exact integer dual replays give minima of 666 for the attempt 48 trace and 667 for attempt 40, with matching physical programs | conditions: fixed arithmetic order and one live copy | still open: overlapping replicas and changed arithmetic orders. [Report and certificate commands](attempts/attempt_0052_ub_joint_migration_all_values/REPORT.md)
+# Prior Art & Literature (`PRIOR_ART.md`)
+
+Every entry is labeled `[cited]`, `[inferred]`, or `[unverified]` with source and date.
+
+2026-11-28 [cited]. The upstream record table still lists 667 for 4×4. The newest change affecting the matmul directory verifies a 16×16 artifact. The local 665 witness remains the construction used for the current interval. [Upstream 4×4 record table](https://github.com/cybertronai/sutro-problems/blob/main/matmul/README.md#4%C3%974-record-history) · [Upstream matmul history](https://github.com/cybertronai/sutro-problems/commits/main/matmul)
+
+2026-11-27 [cited]. The upstream 4×4 record table listed 667 as its best submission. Attempt 48 produced the local 666 witness from the independent 667 schedule in attempt 40. [Upstream record table](https://github.com/cybertronai/sutro-problems/blob/main/matmul/README.md#4%C3%974-record-history) · [Local witness](snapshots/snap_0048_ee3356cc_4a5b4db6/best_4x4.ir)
+
+## Internal Repository Prior Art (`sutro-problems`)
+
+- `2026-11-25` `[cited]` `matmul/submissions/best_667.ir` & `best_667.md` (@jurajselep, 2026-09-20):
+  Current 4x4 leaderboard record (**cost 667**). Uses classical 64 `mul`, 48 `add`, 20 `copy` (132 ops, 260 reads, max addr 37). Breakdown: `mul=319, add=178, copy=102, exit=68`. Key mechanisms: (1) places two B inputs (`B[1,0]@1`, `B[0,0]@4`) in ultra-cheap home slots, reads them immediately for row-0 products AND evacuates them (`copy 24,4; copy 25,1`) to tier 5 for later rows; (2) uses 2x1 micro-staging of B (`B[0,2], B[0,1], B[3,0], B[3,3]`) into `addr 1` across pairs of rows; (3) uses `k`-outer JIT staging into `addr 1` for later A rows; (4) all 16 output reductions are left-linear `chain (0+2)` trees (`0/16` balanced `(2+2)` trees).
+- `2026-11-25` `[cited]` `matmul/submissions/best_675.ir` & `best_675.md` (@jurajselep, 2026-09-04):
+  Cost **675** (64 `mul`, 48 `add`, 16 `copy`). Introduced selective lifetime splits of `B[0,0]`, `B[0,2]`, `A[0,3]` + dependency-safe scheduling + exact lifetime coloring.
+- `2026-11-25` `[cited]` `matmul/submissions/hkkk_ilp_4x4.py` & `hkkk_ilp_4x4.md` (@npow, 2026-09-01):
+  Cost **683** (64 `mul`, 48 `add`, 12 `copy`). Clean Python generator formulating exact SSA interval address assignment as a `scipy.optimize.milp` (HiGHS) over `1..nV` addresses, plus output-add deferral (`O[2,1]` delayed by 6 slots drops cost `686 -> 683`).
+- `2026-11-25` `[cited]` `matmul/submissions/best_63639.md` & `best_63639.py` (@jurajselep, 2026-09-15, 16x16):
+  Demonstrates two techniques NOT fully exploited in `best_667.ir`: (1) multi-hop relay chains (`1 -> 10 -> 4 -> 1`) replacing high-tier rereads with multi-step cheap staging; (2) **neutral (equal-cost) local restaging moves** that free live-interval capacity so global allocation drops total cost; (3) exact rational dual capacity-price certificates for fixed-trace optimality.
+- `2026-11-25` `[cited]` `matmul/submissions/best_63290.md` (@jurajselep, 2026-09-18, 16x16):
+  Demonstrates **associative rewrites of single-consumer sums** (`((a+b)+c)+d` vs `(a+b)+(c+d)` or operand swaps) changing local lifetimes and storage assignments to save addition read-cost units without changing operation counts.
+
+## External Mathematical Literature (Lower & Upper Bounds)
+
+- `2026-11-25` `[cited]` Hong & Kung (1981), *"I/O Complexity: The Red-Blue Pebble Game"*, STOC 1981; Irony, Toledo & Tiskin (2004), *"Communication lower bounds for distributed-memory matrix multiplication"*, JPDC 64(9):1017-1026:
+  In a fast memory (scratchpad) of size $S$, any classical matrix multiplication execution performs at most $O(S^{3/2})$ multiplications per $S$ slow-memory transfers (by Loomis-Whitney inequality $|I \times K \times J| \le \sqrt{|I\times K| \cdot |K\times J| \cdot |I\times J|}$). Under Dally's $\lceil\sqrt{a}\rceil$ cost, exact Abel summation $\lceil\sqrt{a}\rceil = 1 + \sum_{t\ge 1} \mathbf{1}[a > t^2]$ decomposes total cost into the sum of slow-memory reads outside scratchpads of sizes $S = 1, 4, 9, 16, 25, 36, \dots$.
+- `2026-11-25` `[cited]` Bilardi & Preparata (1995/1999), *"Horizons of Parallel Computation"* / *"Processor-Time Tradeoffs under Bounded-Speed Message Propagation"*; Ballard, Demmel, Holtz & Schwartz (2011), *"Minimizing Communication in Numerical Linear Algebra"*, Acta Numerica / JACM (also generalizes Hong-Kung to Strassen-like fast algorithms via expansion properties of computation DAGs).
+- `2026-11-25` `[cited]` Alder & Strassen (1981), *"On the algorithmic complexity of associative algebras"*, Theor. Comput. Sci. 15:201-211; Bläser (1999, 2001), *"A $\frac{5}{2}n^2$-lower bound for the rank of $n\times n$-matrix multiplication over arbitrary fields"*, FOCS 1999:
+  Substitution-method lower bounds on multiplicative complexity $L(M_n(\mathbb{F})) \ge 2n^2 - 1 = 31$ (even for general non-bilinear quadratic circuits over any field, including $\mathbb{F}_2$) and bilinear rank $R(M_4(\mathbb{F})) \ge 34$ (Landsberg-Massarenti / Fawzi et al. / Tomar 2026 $\ge 35$ over $\mathbb{F}_2$).
+- `2026-11-25` `[cited]` Smith, Lowery, Langou & van de Geijn (2017/2019), arXiv:1702.02017; Kwasniewski et al. (SC'19), arXiv:1908.09606 (Theorem 1):
+  Exact leading constant for classical MMM Red-Blue pebbling is $Q \ge \frac{2n^3}{\sqrt{S}} + n^2 - 2S$ (via Loomis-Whitney + AM-GM). Note under Dally v0 (`Spec.lean`), $\min(32, S)$ inputs start in `1..S` at $t=0$ for free and writes to `> S` are free (though in a dead-write-eliminated program every write to `dst > S` is later read at least once, charging `+1` in $R_{>S}$ on first read-back!).
+- `2026-11-25` `[cited]` Castañeda Lozano, Carlsson, Blindell & Schulte (2019), *"Combinatorial Register Allocation and Instruction Scheduling" (`Unison`)*, ACM TOPLAS 41(3), arXiv:1805.02473; `matmul/submissions/search_64431/core.py` & `best_63350.md`:
+  Using OR-Tools CP-SAT `AddCumulative` with `NewOptionalIntervalVar(birth[v], span[v], last_read[v], x[v,t])` and exact per-tier capacity `2t - 1` (`t = 1..6` caps max address at `36`, eliminating `best_667`'s `addr 37` spill) solves joint instruction scheduling + reduction-tree selection + optional copy splitting without address symmetry.
+- `2026-11-25` `[inferred]` **4-Use Theorem & GF(2) `(L, S)` Alternating Homomorphism** (Swarm Research Agent, 2026-11-25):
+  Mapping `Poly` mod 2 to `(L ∈ GF(2)^32, S ∈ GF(2)^{32x32} off-diagonal)` proves: (1) universal `s1 = s2` annihilation (`add`, `sub`, AND `mul` produce `(0,0)` when `s1 = s2`, so every first-seen nonzero `(L, S)` op has `s1 ≠ s2` and pays `≥ 3`); (2) for every input `u`, projecting `S` to row `u` on the opposite matrix's 16 vars gives rank `≤ 1` per `mul` using `u` vs rank `4` in `expectedMatmulOutputs 4`, proving **every one of the 32 input variables has nonzero GF(2) coeff in an operand of ≥ 4 distinct `mul`s**; (3) when `A_deg1 = 0`, `2M ≥ 128 ⇒ M ≥ 64` and hypergraph merging `64 - A_deg2 ≤ 16 ⇒ A_deg2 ≥ 48`.
+- `2026-11-27` `[inferred]` **Wave 4 Metatheorems & Exterior Loomis-Whitney / Cutwidth / Creation-Cluster Bounds** (Swarm Wave 4 Research Agent, 2026-11-27):
+  (1) **FWHT `GL_4(F_2)` Barrier**: Over all 20,160 invertible 4x4 matrices in `F_2^{4x4}`, max hyperplane intersection is `10,752 = (8/15)*20,160`, proving `essMuls >= 30` is globally tight for `ImDim` double-counting.
+  (2) **Degree-1 Multiplicative Annihilation (`ValidDeg`)**: Because `polyMulChecked` produces `lOfPoly prod = vZero`, quadratic forms can never unlock hidden degree-1 directions (`K_tau` invariance), enabling exact Input-Arrival Cutwidth + Dormant-Output bounds (`R_{>4} >= 48, R_{>9} >= 34, R_{>16} >= 20`).
+  (3) **Exterior Loomis-Whitney Theorem**: For any subspace `U <= F_2^32` of dimension `d`, `dim(C ∩ Λ²(U)) <= floor(floor(d/4)^2 / 4)` via left/right row-col span projection `4a + 4b <= d => ab <= floor(floor(d/4)^2 / 4)`.
+  (4) **Rank-Spectrum & Creation-Cluster Ceiling**: Every nonzero `M in F_2^{4x4}` has `ImDim(omega(M)) = 8 * rank_{F_2}(M)` (`225` at 8, `7350` at 16, `37800` at 24, `20160` at 32); an explicit 40-wedge, 36-gate code achieves `QNZ_0 + QNZ_1 = 108`, while `d=4,6` Plotkin + 4-per-base rank-2 clustering proves `QNZ_0 + QNZ_1 >= 105..106`.
+
+## 2026-11-27 source check
+
+- **Cited.** Upstream commit `2e7514d` lists 1,316 for the naive 4×4 baseline and 667 for the best submitted program. Both scores reproduce locally. [Sutro 4×4 record table](https://github.com/cybertronai/sutro-problems/blob/2e7514dbf44f3c290f50ca043bc85e8ab117adf8/matmul/README.md#44-record-history)
+- **Cited.** Shpilka proves an asymptotic lower bound on product gates in quadratic circuits over the binary field. Obtaining a numerical bound at dimension four requires a finite-dimensional argument and a translation into Sutro read cost. [Lower bounds for matrix product](https://eccc.weizmann.ac.il/eccc-reports/2001/TR01-060/)
+- **Locally verified.** The upper-bound lane scored 249 readable 4×4 IR files from three sibling repositories. The 138 distinct file contents had minimum cost 667. The audit retains file hashes and per-file scores. [Attempt 20 audit](attempts/attempt_0020_ub_layout_coupled_schedule/work/prior_art.json)
+
+- `2026-11-27` `[cited]` Shpilka studies product gates for quadratic matrix multiplication circuits over the binary field, allowing both linear operands to mix the two matrices. The finite-size error term matters at dimension four. [Original paper](https://doi.org/10.1137/S0097539702405954)
+- `2026-11-27` `[inferred]` Attempt 39 gave a length-32 binary code satisfying the rank-versus-weight inequalities used in its relaxation of Shpilka’s argument. Those inequalities alone leave the observed 38-product cases open. The role recorded which restrictions on actual product operands the code omits. [Attempt 39 report](attempts/attempt_0039_lb_rank_bridge_mixed_products/REPORT.md)
+
+- `2026-11-27` `[cited]` Wang's finite-field search groups subspaces into symmetry orbits and emits independently replayable certificates. Its 20-product result concerns bilinear 3×3 multiplication over the binary field. A Sutro proof using this method needs to account for gates whose operands mix entries of both matrices. [Automated Lower Bounds for Bilinear Complexity over Finite Fields, v11](https://arxiv.org/abs/2603.07280v11)
+- `2026-11-27` `[cited]` Spiizer classifies optimal fan-in-two circuits for 2×2 matrix multiplication, including Waksman-type decompositions. These provide small mixed-product examples for testing proposed universal operand constraints. A reduction from a 4×4 program to overlapping 2×2 restrictions must account for products shared by the restrictions before adding their costs. [Partial Homogenization and the Structure of Optimal Algebraic Algorithms, v1](https://arxiv.org/abs/2611.23622v1)

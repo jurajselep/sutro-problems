@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.CutwidthM1
+#check List.erase
+#check List.length_erase_of_mem
+#check List.mem_erase_of_ne
+#check List.count_erase
+#check List.count_append
+#check List.count_pos_iff
+#check List.count_pos_iff_mem
+#check List.count_le_length
+#check List.countP_eq_length_filter
+#check List.count_filter
+#check List.length_le_of_nodup
+#check List.Nodup.length_le_of_subset

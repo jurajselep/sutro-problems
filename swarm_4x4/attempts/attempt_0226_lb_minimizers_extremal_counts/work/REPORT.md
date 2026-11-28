@@ -1,0 +1,6 @@
+RESULT Nine complete cap-448 tuples remain after two kernel-checked same-trace exclusions. One is (0,47,31,28,11,2,193,38,35,12,37,20,10,0) with (P,c,D)=(38,0,46).
+CHANGE work/join.py joins the Rust rows, compressed covers, attempt 165 and attempt 211. BandSignature charges disjoint original-input addresses to the same nonmultiplication trace. ExactEndpointHall charges the Hall cover for all D actual endpoints, taking the clean-input lower bound from the exact endpoint list.
+CHECKS Reproduced 32→23→0 at 447 and 622→502→21 at 448 before compression. Compression and attempt 211 leave 12 rows. Lean 4.36 checks both program exclusions with propext, Classical.choice and Quot.sound. Independent Z3 enumeration and the full tier lifts agree on the nine rows.
+DID NOT WORK The graph filter alone leaves 21 rows. The bands alone remove one of the 12 joined rows. Exact endpoint Hall removes both (36,0,51) rows, each with N0+R9+d=88 versus the proved floor 89.
+RISKS The nine rows describe a necessary relaxation. Attempt 193's exclusions of the remaining two families still require a checked local census or all-pencil transfer. The certified bound remains 448.
+NEXT LEVER Check the local census for the two remaining families and connect it to the exact physical stars.

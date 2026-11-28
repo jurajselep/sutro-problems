@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.DeadlineQuotient
+#check List.mem_of_getElem?
+#check List.all_eq_true
+#check List.getElem?_eq_getElem
+#check List.getElem?_eq_none
+#check List.getElem?_eq_some_iff
+#check List.getElem_map
+#check List.getElem_range
+#check List.getElem_of_mem
+#check List.getElem?_map
+#check List.mem_range
+#check Matmul4x4.Proofs.Pigeonhole.nthDef
+#check List.getD

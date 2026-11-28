@@ -1,0 +1,14 @@
+file,score,head,kind,rank_after,quadratic_rank,width,pre16,pre25,live,r16,r25,e4,r16_plus_r25,e4_plus_r25,cut_Rsum_floor,cut_exit_floor,permutation_Rsum,fixed25_permutation_exit_sum,distinct_read_addresses,one_read_addresses
+swarm_4x4/snapshots/snap_0100_adeae94f_cd402534/best_4x4.ir,665,4,mul,31,4,35,0,0,35,39,20,12,59,32,30,22,59,32,44,18
+matmul/submissions/best_667.ir,667,20,mul,31,4,35,2,0,35,38,15,12,53,27,31,22,53,27,37,9
+matmul/submissions/best_675.ir,675,20,mul,31,4,35,3,0,36,42,15,12,57,27,32,22,57,27,37,9
+matmul/submissions/hkkk_ilp_4x4.ir,683,22,mul,31,4,35,6,0,35,45,15,12,60,27,35,22,60,27,38,11
+matmul/submissions/baseline_4x4.ir,1316,22,mul,31,4,35,30,23,35,176,140,16,316,156,82,49,228,156,49,0
+matmul/submissions/outer_product_4x4.ir,800,9,mul,31,4,35,5,4,35,56,29,16,85,45,38,30,85,41,54,32
+swarm_4x4/attempts/attempt_0112_lb_cheap_eviction_high_read_counterexample/work/best_r25.ir,1038,29,mul,31,4,35,12,0,35,91,13,12,104,25,41,22,82,25,38,13
+swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_00_fam_outer_k_sc682_cp23_bal5_dA8_dB8.ir,682,4,mul,31,4,35,0,0,35,37,17,12,54,29,30,22,54,29,42,18
+swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_01_fam_col_hybrid_sc688_cp18_bal1_dA0_dB8.ir,688,4,mul,31,4,35,3,0,35,44,17,12,61,29,32,22,61,29,39,11
+swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_03_fam_greedy_lookahead_sc691_cp13_bal5_dA8_dB0.ir,691,4,mul,31,4,35,1,0,35,48,18,12,66,30,30,22,66,30,38,8
+swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_15_fam_morton_2x2_sc734_cp15_bal6_dA5_dB6.ir,734,4,mul,31,4,35,0,0,35,54,24,12,78,36,30,22,78,36,42,10
+swarm_4x4/attempts/attempt_0084_ub_outer_tempering_incumbent_tempering/work/sym_1_strassen.ir,769,7,mul,31,4,35,0,0,37,42,24,12,66,36,30,22,66,36,46,18
+swarm_4x4/attempts/attempt_0084_ub_outer_tempering_incumbent_tempering/work/winograd1_8401.ir,735,9,mul,31,4,35,0,0,39,41,22,12,63,34,30,22,63,34,45,18

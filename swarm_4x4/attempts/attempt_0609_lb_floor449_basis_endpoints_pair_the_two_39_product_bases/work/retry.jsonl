@@ -1,0 +1,3 @@
+{"case": [40, 43, 1, 0, 2414, 0, 8, 34, [4]], "leaves": 12, "pairs": 312, "available_branch_labels": 156, "status": "INFEASIBLE", "seconds": 11.389, "branches": 21972}
+{"case": [40, 43, 1, 0, 1010, 0, 8, 34, [4]], "leaves": 13, "pairs": 351, "available_branch_labels": 168, "status": "INFEASIBLE", "seconds": 15.412, "branches": 33689}
+{"case": [40, 43, 1, 0, 2804, 0, 8, 34, [4]], "leaves": 13, "pairs": 336, "available_branch_labels": 162, "status": "INFEASIBLE", "seconds": 7.238, "branches": 14997}

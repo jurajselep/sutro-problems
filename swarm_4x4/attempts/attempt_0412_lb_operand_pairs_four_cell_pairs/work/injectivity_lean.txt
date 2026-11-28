@@ -1,0 +1,25 @@
+
+/-- Distinct directions cannot claim the same address read. -/
+theorem valueAt_unique {m : Mem} {a : Nat} {x y : LinVec}
+    (hx : valueAt m a x) (hy : valueAt m a y) : x = y := by
+  obtain ⟨v, rv, _, lx⟩ := hx
+  obtain ⟨w, rw, _, ly⟩ := hy
+  have h : v = w := Option.some.inj (rv.symm.trans rw)
+  exact lx.symm.trans (h ▸ ly)
+
+/-- Distinct directions cannot claim the same physical entry write. -/
+theorem entry_unique {S : Nat} {m next : Mem} {i : Inst} {x y : LinVec}
+    (hx : suppliesEntry S m next i x) (hy : suppliesEntry S m next i y) : x = y :=
+  valueAt_unique hx.2.2.1 hy.2.2.1
+
+/-- A gap followed by demand pays either a slow debit or an actual
+credit-generating write when the left boundary has no saved credit. -/
+theorem gap_payment (left right : List Event)
+    (missing : (endStatus .resident left).cheap = false)
+    (future : right.any Event.demand = true) :
+    0 < slowCharges .resident (left ++ right) ∨ 0 < restoreWrites .resident (left ++ right) := by
+  have pay := demand_after_gap left right .resident rfl missing future
+  rw [charges_eq_split] at pay
+  have reserve := restore_budget .resident (left ++ right)
+  simp only [Status.credit, Nat.zero_add] at reserve
+  omega

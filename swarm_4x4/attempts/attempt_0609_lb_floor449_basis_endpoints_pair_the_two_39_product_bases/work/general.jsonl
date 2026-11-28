@@ -1,0 +1,30 @@
+{"case": [40, 43, 1, 0, 222, 1, 8, 34, [4]], "leaves": 7, "pairs": 201, "available_branch_labels": 134, "status": "INFEASIBLE", "seconds": 0.04, "branches": 3}
+{"case": [40, 43, 1, 0, 462, 1, 8, 34, [4]], "leaves": 10, "pairs": 201, "available_branch_labels": 143, "status": "INFEASIBLE", "seconds": 0.032, "branches": 3}
+{"case": [40, 43, 1, 0, 718, 1, 8, 34, [4]], "leaves": 9, "pairs": 192, "available_branch_labels": 132, "status": "INFEASIBLE", "seconds": 0.032, "branches": 3}
+{"case": [40, 43, 1, 0, 726, 1, 8, 34, [4]], "leaves": 8, "pairs": 186, "available_branch_labels": 126, "status": "INFEASIBLE", "seconds": 0.03, "branches": 6}
+{"case": [40, 43, 1, 0, 486, 1, 8, 34, [4]], "leaves": 9, "pairs": 192, "available_branch_labels": 138, "status": "INFEASIBLE", "seconds": 0.027, "branches": 3}
+{"case": [40, 43, 1, 0, 742, 1, 8, 34, [4]], "leaves": 7, "pairs": 195, "available_branch_labels": 131, "status": "INFEASIBLE", "seconds": 0.03, "branches": 3}
+{"case": [40, 43, 1, 0, 2406, 1, 8, 34, [4]], "leaves": 8, "pairs": 144, "available_branch_labels": 119, "status": "INFEASIBLE", "seconds": 0.041, "branches": 11}
+{"case": [40, 43, 1, 0, 730, 1, 8, 34, [4]], "leaves": 8, "pairs": 189, "available_branch_labels": 131, "status": "INFEASIBLE", "seconds": 0.031, "branches": 3}
+{"case": [40, 43, 1, 0, 746, 1, 8, 34, [4]], "leaves": 8, "pairs": 201, "available_branch_labels": 135, "status": "INFEASIBLE", "seconds": 0.033, "branches": 5}
+{"case": [40, 43, 1, 0, 1450, 1, 8, 34, [4]], "leaves": 9, "pairs": 174, "available_branch_labels": 125, "status": "INFEASIBLE", "seconds": 0.033, "branches": 2}
+{"case": [40, 43, 1, 0, 1482, 1, 8, 34, [4]], "leaves": 9, "pairs": 198, "available_branch_labels": 135, "status": "INFEASIBLE", "seconds": 0.047, "branches": 41}
+{"case": [40, 43, 1, 0, 498, 1, 8, 34, [4]], "leaves": 8, "pairs": 204, "available_branch_labels": 135, "status": "INFEASIBLE", "seconds": 0.03, "branches": 3}
+{"case": [40, 43, 1, 0, 754, 1, 8, 34, [4]], "leaves": 9, "pairs": 192, "available_branch_labels": 132, "status": "INFEASIBLE", "seconds": 0.034, "branches": 3}
+{"case": [40, 43, 1, 0, 1394, 1, 8, 34, [4]], "leaves": 9, "pairs": 189, "available_branch_labels": 132, "status": "INFEASIBLE", "seconds": 0.036, "branches": 39}
+{"case": [40, 43, 1, 0, 1650, 1, 8, 34, [4]], "leaves": 10, "pairs": 177, "available_branch_labels": 128, "status": "INFEASIBLE", "seconds": 0.036, "branches": 56}
+{"case": [40, 43, 1, 0, 1490, 1, 8, 34, [4]], "leaves": 8, "pairs": 192, "available_branch_labels": 130, "status": "INFEASIBLE", "seconds": 0.034, "branches": 23}
+{"case": [40, 43, 1, 0, 1506, 1, 8, 34, [4]], "leaves": 10, "pairs": 198, "available_branch_labels": 140, "status": "INFEASIBLE", "seconds": 0.049, "branches": 99}
+{"case": [40, 43, 1, 0, 1890, 1, 8, 34, [4]], "leaves": 8, "pairs": 189, "available_branch_labels": 130, "status": "INFEASIBLE", "seconds": 0.047, "branches": 42}
+{"case": [40, 43, 1, 0, 732, 1, 8, 34, [4]], "leaves": 8, "pairs": 177, "available_branch_labels": 124, "status": "INFEASIBLE", "seconds": 0.029, "branches": 4}
+{"case": [40, 43, 1, 0, 756, 1, 8, 34, [4]], "leaves": 8, "pairs": 180, "available_branch_labels": 125, "status": "INFEASIBLE", "seconds": 0.03, "branches": 3}
+{"case": [40, 43, 1, 0, 2532, 1, 8, 34, [4]], "leaves": 9, "pairs": 171, "available_branch_labels": 117, "status": "INFEASIBLE", "seconds": 0.031, "branches": 17}
+{"case": [40, 43, 1, 0, 1000, 1, 8, 34, [4]], "leaves": 8, "pairs": 171, "available_branch_labels": 124, "status": "INFEASIBLE", "seconds": 0.036, "branches": 59}
+{"case": [40, 43, 1, 0, 1904, 1, 8, 34, [4]], "leaves": 9, "pairs": 180, "available_branch_labels": 128, "status": "INFEASIBLE", "seconds": 0.033, "branches": 4}
+{"case": [40, 43, 1, 2, 1560, 1, 8, 34, [4]], "leaves": 5, "pairs": 117, "available_branch_labels": 109, "status": "INFEASIBLE", "seconds": 0.023, "branches": 12}
+{"case": [40, 43, 1, 2, 1672, 1, 8, 34, [4]], "leaves": 5, "pairs": 111, "available_branch_labels": 106, "status": "INFEASIBLE", "seconds": 0.024, "branches": 3}
+{"case": [40, 43, 1, 2, 1800, 1, 8, 34, [4]], "leaves": 5, "pairs": 114, "available_branch_labels": 104, "status": "INFEASIBLE", "seconds": 0.023, "branches": 5}
+{"case": [40, 43, 1, 2, 5640, 1, 8, 34, [4]], "leaves": 5, "pairs": 111, "available_branch_labels": 104, "status": "INFEASIBLE", "seconds": 0.029, "branches": 3}
+{"case": [40, 44, 2, 0, 1478, 0, 12, 30, [4, 4]], "leaves": 8, "pairs": 198, "available_branch_labels": 240, "status": "INFEASIBLE", "seconds": 0.116, "branches": 4358}
+{"case": [40, 44, 2, 0, 1738, 0, 12, 30, [4, 4]], "leaves": 9, "pairs": 210, "available_branch_labels": 240, "status": "INFEASIBLE", "seconds": 0.873, "branches": 12313}
+{"case": [40, 44, 2, 0, 2476, 0, 12, 30, [4, 4]], "leaves": 10, "pairs": 198, "available_branch_labels": 240, "status": "INFEASIBLE", "seconds": 0.116, "branches": 4873}

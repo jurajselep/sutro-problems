@@ -1,0 +1,8 @@
+import Matmul4x4.LowerBound
+
+#print axioms Matmul4x4.Proofs.ResidentCut.two_imports_require_high
+#print axioms Matmul4x4.Proofs.ResidentCut.suffix_requires_high_import
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.suffix_spills_reserving_import
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.cheap_product_cut_charges_return_and_import
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.valid_program_window_budget_reserving_import
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.valid_program_saturated_budget_reserving_import

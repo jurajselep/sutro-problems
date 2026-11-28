@@ -1,0 +1,1 @@
+(0, 'column-first', 'latest', ('decode', 'early'), None, {})

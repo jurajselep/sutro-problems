@@ -1,0 +1,1 @@
+{"floor": 731, "cost": 731, "exact": true, "reads": {"add": 306, "sub": 8, "mul": 231, "copy": 130, "exit": 56}, "ops": {"add": 54, "sub": 2, "mul": 64, "copy": 25}, "rows": [0], "cols": [0], "left": [0, 2], "mode": "duplicate"}

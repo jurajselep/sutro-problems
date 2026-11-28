@@ -1,0 +1,11 @@
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 09:07:33.646451232 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)

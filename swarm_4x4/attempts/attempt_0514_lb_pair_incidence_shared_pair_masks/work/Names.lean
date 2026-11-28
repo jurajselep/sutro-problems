@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.PhysicalBranchTotals
+#check List.eraseDups
+#check List.nodup_eraseDups
+#check List.mem_eraseDups
+#check List.Nodup.get_inj_iff
+#check List.get_inj_iff
+#check List.mem_iff_get
+#check List.filter_filter
+#check Quotient.exact
+#check Quotient.sound
+#check List.mem_get
+#check List.get_mem

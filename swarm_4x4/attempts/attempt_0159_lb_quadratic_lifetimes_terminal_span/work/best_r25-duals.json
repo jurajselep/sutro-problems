@@ -1,0 +1,106 @@
+[
+  {
+    "cut": 0,
+    "producer": -32,
+    "read": 115,
+    "address": 57,
+    "target": -32,
+    "dual": "0x80000000"
+  },
+  {
+    "cut": 0,
+    "producer": -31,
+    "read": 112,
+    "address": 56,
+    "target": -31,
+    "dual": "0x40000000"
+  },
+  {
+    "cut": 0,
+    "producer": -30,
+    "read": 109,
+    "address": 55,
+    "target": -30,
+    "dual": "0x20000000"
+  },
+  {
+    "cut": 0,
+    "producer": -16,
+    "read": 136,
+    "address": 41,
+    "target": -16,
+    "dual": "0x8000"
+  },
+  {
+    "cut": 0,
+    "producer": -15,
+    "read": 87,
+    "address": 40,
+    "target": -15,
+    "dual": "0x4000"
+  },
+  {
+    "cut": 0,
+    "producer": -14,
+    "read": 84,
+    "address": 39,
+    "target": -14,
+    "dual": "0x2000"
+  },
+  {
+    "cut": 0,
+    "producer": -13,
+    "read": 82,
+    "address": 38,
+    "target": -13,
+    "dual": "0x1000"
+  },
+  {
+    "cut": 0,
+    "producer": -12,
+    "read": 127,
+    "address": 37,
+    "target": -12,
+    "dual": "0x800"
+  },
+  {
+    "cut": 0,
+    "producer": -8,
+    "read": 118,
+    "address": 33,
+    "target": -8,
+    "dual": "0x80"
+  },
+  {
+    "cut": 0,
+    "producer": -4,
+    "read": 105,
+    "address": 29,
+    "target": -4,
+    "dual": "0x8"
+  },
+  {
+    "cut": 13,
+    "producer": 11,
+    "read": 108,
+    "address": 68,
+    "target": 108,
+    "dual": "0x1000000000000000000000"
+  },
+  {
+    "cut": 45,
+    "producer": 27,
+    "read": 114,
+    "address": 84,
+    "target": 114,
+    "dual": "0x4000000000000000000000"
+  },
+  {
+    "cut": 72,
+    "producer": 71,
+    "read": 131,
+    "address": 128,
+    "target": 131,
+    "dual": "0x20000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+]

@@ -1,0 +1,2 @@
+{"seed_sha256": "ee3356ccb878f9005b17f5b3c8f11fb160abe9cf62f751fc2fa66887078dac85", "source_sha256": "16aa0050aae31d5b094f20ead9cd1d8d666a8bc42a568b2ffe2baafb0d93b0e9"}
+{"cycle": 0, "summary": "moves=1905 duals=1 pairs=1594109 survivors=1145217 cutoff=665 best_surviving_dual=647 seconds=0.017580 pairs_per_second=90678423", "total_rust_seconds": 0.022931596002308652, "returned": 1200, "unvisited": 1200}

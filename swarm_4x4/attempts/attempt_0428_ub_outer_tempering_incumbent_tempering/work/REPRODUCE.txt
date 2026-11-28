@@ -1,0 +1,17 @@
+Run from the attempt directory:
+export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
+PY=../../.venv/bin/python
+"$PY" work/parity.py --limit 30 > work/quick.log
+"$PY" work/parity.py --prefix edge > work/edge.log
+"$PY" work/audit.py > work/wide.log
+"$PY" work/stages.py 3 --late-only > work/stages3-late.log
+"$PY" work/stages.py 2 --limit 1700 > work/stages2.log
+"$PY" work/stages.py 2 --skip 1700 --incumbent 676 > work/stages2-remainder.log
+"$PY" work/retime.py > work/retime.log
+bash work/check.sh work/edge.ir
+bash work/check.sh work/edge-paired.ir
+bash work/check.sh work/stages2.ir
+bash work/check.sh work/stages3-late.ir
+bash work/check.sh work/stages3-late-paired.ir
+bash work/check.sh work/stages2-from-1700.ir
+bash work/check.sh work/stages2-from-1700-paired.ir

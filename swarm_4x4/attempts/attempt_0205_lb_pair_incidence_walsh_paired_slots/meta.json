@@ -1,0 +1,8 @@
+{
+  "attempt_id": 205,
+  "lane": "lb_pair_incidence",
+  "slug": "walsh_paired_slots",
+  "task": "Prove the Walsh tag slot correction from physical endpoint parity and audit whether all H3/H4/H6 masks meet the pencil envelopes without the prior endpoint catalogue.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:49:52Z"
+}

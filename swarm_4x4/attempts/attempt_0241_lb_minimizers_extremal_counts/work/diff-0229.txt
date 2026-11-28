@@ -1,0 +1,3 @@
+Only in ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs: MajorLeafFailureWeights.lean
+Files ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean and ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean differ
+Files ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean and ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean differ

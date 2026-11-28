@@ -1,0 +1,9 @@
+import Matmul4x4.Proofs.NestedInputReserve
+#check List.nodup_append
+#check List.count_pos_iff
+#check Matmul4x4.Proofs.Pigeonhole.noDup_append
+#check Matmul4x4.Proofs.Pigeonhole.noDup_filter
+#check Matmul4x4.Proofs.Pigeonhole.NoDup
+#check Matmul4x4.Proofs.CutwidthM1.unreadIdxs
+#check Matmul4x4.Proofs.CutwidthM1.unread_isolation_at_tau
+#check Matmul4x4.Proofs.CutwidthM1.mem_dedupNat

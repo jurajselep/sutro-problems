@@ -1,0 +1,16 @@
+import Matmul4x4.Proofs.PhysicalMajorCuts
+#check List.perm_ext
+#check List.perm_ext_iff
+#check List.Perm.ext
+#check List.Nodup.ext
+#check List.Perm.length_eq
+#check List.filter_filter
+#check List.Nodup.filter
+#check List.filter_sublist
+#check List.length_filter_add_length_filter_not
+#check List.length_filter_le
+#check List.countP_eq_length_filter
+#check List.mem_filter
+#check List.filter_congr
+#check Bool.and_eq_true
+#check Nat.testBit_or

@@ -1,0 +1,72 @@
+[
+  {
+    "group": [
+      36,
+      51,
+      0
+    ],
+    "baseline": 10459,
+    "excluded": 0,
+    "surviving": 10459
+  },
+  {
+    "group": [
+      37,
+      48,
+      0
+    ],
+    "baseline": 15,
+    "excluded": 0,
+    "surviving": 15
+  },
+  {
+    "group": [
+      38,
+      46,
+      0
+    ],
+    "baseline": 920,
+    "excluded": 0,
+    "surviving": 920
+  },
+  {
+    "group": [
+      39,
+      43,
+      0
+    ],
+    "baseline": 105,
+    "excluded": 0,
+    "surviving": 105
+  },
+  {
+    "group": [
+      36,
+      52,
+      1
+    ],
+    "baseline": 3216,
+    "excluded": 0,
+    "surviving": 3216
+  },
+  {
+    "group": [
+      38,
+      47,
+      1
+    ],
+    "baseline": 105,
+    "excluded": 0,
+    "surviving": 105
+  },
+  {
+    "group": [
+      40,
+      44,
+      2
+    ],
+    "baseline": 816,
+    "excluded": 0,
+    "surviving": 816
+  }
+]

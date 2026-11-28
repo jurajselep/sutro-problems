@@ -1,0 +1,333 @@
+Only in ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs: MajorLeafFailureWeights.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean	2026-11-28 02:29:21.874118723 +0100
++++ ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalFrontierCuts.lean	2026-11-28 03:32:27.766948572 +0100
+@@ -1,5 +1,6 @@
+ import Matmul4x4.Proofs.PhysicalMajorCuts
+ import Matmul4x4.Proofs.MajorLeafCuts
++import Matmul4x4.Proofs.LeafEndpointProfile
+ 
+ namespace Matmul4x4.Proofs.PhysicalFrontierCuts
+ open Matmul4x4.Spec Pigeonhole Algebra CharacterRows CharacterIntersection TaggedAdjacency
+@@ -61,12 +62,27 @@
+     obtain ⟨f,hf,ann⟩ := three_cut m zero (size.trans three)
+     exact one_from_point rs ks nd he hk f hf ann
+   · intro four
+-    rcases four_cut m zero (size.trans four) with ⟨f,hf,ann⟩|⟨_,form⟩
+-    · exact Or.inl (one_from_point rs ks nd he hk f hf ann)
++    by_cases span : Annihilator m
++    · obtain ⟨f,hf,ann⟩ := span
++      exact Or.inl (one_from_point rs ks nd he hk f hf ann)
+     · right
+       intro hb hu
+-      exact weighted_budget rs ks nd he hk used hb hu (weighted (tags m)) form.1
+-        (weighted_nonzero _) (fun t ht => form.2.1 t ((actual_eligible rs ks t).2 ht)) form.2.2
++      let q := weighted (tags m)
++      have empty : (cutChars q).filter (fun f => decide ((active rs f ks).length=33)) = [] := by
++        apply List.filter_eq_nil_iff.mpr
++        intro f hf hit
++        have pos := weighted_nonzero _ f (List.mem_filter.mp hf).2
++        have mem : f ∈ AllLeafFailures.near rs ks :=
++          List.mem_filter.mpr ⟨mem_finList f, decide_eq_true ⟨pos,of_decide_eq_true hit⟩⟩
++        rw [List.length_eq_zero_iff.mp hu] at mem
++        exact List.not_mem_nil mem
++      have budget := weighted_near_budget rs ks nd he hk used four span
++      change 320≤4*ks.length+5*ContractedEndpointBudget.N rs ks+
++        ContractedEndpointBudget.B rs ks+(1+ContractedEndpointBudget.B rs ks)*
++          ((cutChars q).filter (fun f => decide ((active rs f ks).length=33))).length at budget
++      simp [empty,hb] at budget
++      have ndir : ContractedEndpointBudget.N rs ks ≤ ks.length := List.length_filter_le _ _
++      omega
+ 
+ theorem program_cuts (p : Program) (hv : ValidMatmul4x4 p) :
+     ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
+@@ -85,4 +101,50 @@
+   obtain ⟨rs,hp,he,_⟩ := AllLeafFailures.program_double_count p hv
+   exact ⟨rs,hp,he,fun ks nd hk used => physical_cuts rs ks nd he hk used⟩
+ 
++
++/-- Two archived cap-448 direction groups have no full-span four-major realization. -/
++theorem four_major_groups (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
++    (p : rs.length=36)
++    (groups : ks.length=51 ∨ (ks.length=52 ∧ 1≤ContractedEndpointBudget.C rs ks))
++    (four : (AllLeafFailures.high rs ks).length=4) : Annihilator (actualMajor rs ks) := by
++  classical
++  apply Classical.byContradiction
++  intro span
++  let q := weighted (tags (actualMajor rs ks))
++  let B := ContractedEndpointBudget.B rs ks
++  let N := ContractedEndpointBudget.N rs ks
++  let U := (AllLeafFailures.near rs ks).length
++  let near := fun f : Fin 16 => decide (0<f.val ∧ (active rs f ks).length=33)
++  let nearCut := (cutChars q).filter (fun f => decide ((active rs f ks).length=33))
++  have sub : nearCut.length≤U := by
++    have eq : nearCut = (cutChars q).filter near := by
++      apply List.filter_congr
++      intro f hf
++      have pos := weighted_nonzero _ f (List.mem_filter.mp hf).2
++      simp [near,pos]
++    rw [eq]
++    have smaller := (List.filter_sublist (p := fun f : Fin 16 => q.testBit f.val)
++      (l := points)).filter near
++    simpa only [cutChars,U,AllLeafFailures.near,points_eq_finList] using smaller.length_le
++  have cut := weighted_near_budget rs ks nd he hk used four span
++  change 320 ≤ 4*ks.length+5*N+B+(1+B)*nearCut.length at cut
++  have upper := Nat.mul_le_mul_left (1+B) sub
++  have rank : 320 ≤ 4*ks.length+5*N+B+(1+B)*U := by omega
++  rcases groups with d|⟨d,hc⟩
++  · obtain ⟨endpoints,_,spent,_⟩ := ContractedEndpointBudget.leaf_profile rs ks nd he hk used 0 (Nat.zero_le _)
++    change ks.length + N + B = 2*rs.length at endpoints
++    change 480+2*(AllLeafFailures.high rs ks).length+U+2*B+0+
++      8*ContractedEndpointBudget.Z rs ks ≤ 4*ks.length+8*rs.length at spent
++    have cases : B=0 ∨ B=1 ∨ B=2 := by omega
++    rcases cases with h|h|h <;> simp only [h,Nat.reduceAdd,Nat.one_mul] at rank <;> omega
++  · obtain ⟨endpoints,branch,spent,_⟩ := ContractedEndpointBudget.leaf_profile rs ks nd he hk used 1 hc
++    change ks.length + N + B = 2*rs.length at endpoints
++    change 2*1≤B at branch
++    change 480+2*(AllLeafFailures.high rs ks).length+U+2*B+1+
++      8*ContractedEndpointBudget.Z rs ks ≤ 4*ks.length+8*rs.length at spent
++    have cases : B=2 ∨ B=3 := by omega
++    rcases cases with h|h <;> simp only [h,Nat.reduceAdd] at rank <;> omega
++
+ end Matmul4x4.Proofs.PhysicalFrontierCuts
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean	2026-11-28 02:28:31.031812775 +0100
++++ ../attempt_0229_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs/PhysicalMajorCuts.lean	2026-11-28 03:30:39.649643426 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.MajorLeafFailureWeights
+ import Matmul4x4.Proofs.ContractedEndpointBudget
+ import Matmul4x4.Proofs.MajorLeafWeights
+ import Matmul4x4.Proofs.AnnihilatorLeafBudget
+@@ -262,4 +263,230 @@
+     (fun _ _ _ => List.length_filter_le ..)
+   simpa only [List.length_cons,List.length_nil,Nat.zero_add,Nat.one_mul,same_nonleaves rs ks nd] using charge
+ 
++
++omit [DecidableEq LinVec] in
++private theorem sum_swap_cut {α β : Type} (xs : List α) (ys : List β) (w : α → β → Nat) :
++    sumList (fun y => sumList (fun x => w x y) xs) ys =
++      sumList (fun x => sumList (w x) ys) xs := by
++  induction xs with
++  | nil => simp [sumList_const]
++  | cons x xs ih => simp only [sumList_cons,sumList_add,ih]
++
++omit [DecidableEq LinVec] in
++private theorem pair_cut_hits (q : Nat) (t u : F) :
++    ((cutChars q).filter (fun f => charBit f t || charBit f u)).length =
++      pop (q &&& (seen t ||| seen u)) := by
++  simp only [cutChars,List.filter_filter,pop_spec,Nat.testBit_and,Nat.testBit_or,seen_spec,
++    bool_count,count_indicator]
++  congr 1
++  apply List.filter_congr
++  intro f _
++  apply Bool.and_comm
++
++/-- The cut-local failures of one endpoint. On the full-span cut every such
++failure occurs at a near character with exactly 33 active endpoints. -/
++private noncomputable def selectedFailures (rs : List Row) (q : Nat) (x : LinVec) : Nat :=
++  sumList (fun f => b2n (fails rs f x)) (cutChars q)
++
++omit [DecidableEq LinVec] in
++private theorem selectedFailures_eq (rs : List Row) (q : Nat) (x : LinVec) :
++    selectedFailures rs q x = MajorLeafFailureWeights.cutFailures q (label rs x).tag
++      (InversePairingCharacter.functional x (label rs x).partner) := by
++  have id (xs : List F) :
++      sumList (fun f => b2n (fails rs f x)) (xs.filter (fun f => q.testBit f.val)) =
++      sumList (fun f => (q.testBit f.val && fails rs f x).toNat) xs := by
++    induction xs with
++    | nil => rfl
++    | cons f fs ih =>
++      cases h : q.testBit f.val <;> simp [h,bool_count,ih]
++  unfold selectedFailures cutChars MajorLeafFailureWeights.cutFailures
++  rw [id]
++  simp only [fails,InversePairingCharacter.failed,InversePairingCharacter.pairing_as_character]
++
++private theorem failure_count_on_cover (rs : List Row) (ks : List LinVec) (nd : ks.Nodup) (f : F) :
++    sumList (fun x => b2n (fails rs f x)) ks = misses rs ks f := by
++  classical
++  rw [count_indicator]
++  apply List.Perm.length_eq
++  apply (List.perm_ext_iff_of_nodup (List.Pairwise.filter _ nd)
++    (List.Pairwise.filter _ (leaves_nodup rs ks))).mpr
++  intro x
++  simp only [List.mem_filter,mem_leaves]
++  constructor
++  · rintro ⟨hx,fail⟩
++    refine ⟨⟨hx,?_⟩,fail⟩
++    apply Classical.byContradiction
++    intro no
++    have zero : ∀ f : F, charBit f 0=false := by decide
++    simp [fails,label,dite_eq_right no,zero] at fail
++  · rintro ⟨⟨hx,_⟩,fail⟩
++    exact ⟨hx,fail⟩
++
++/-- Extends the four-major endpoint inequality to near characters and to
++vertices of degree at least three. The failures are charged only on the
++exactly-two cut, where they can occur only at size 33. -/
++theorem weighted_failure_budget (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
++    (four : (AllLeafFailures.high rs ks).length=4)
++    (span : ¬ MajorLeafCuts.Annihilator (actualMajor rs ks)) :
++    let q := weighted (MajorLeafCatalogue.tags (actualMajor rs ks))
++    let U := ((cutChars q).filter (fun f => decide ((active rs f ks).length=33))).length
++    320 + U ≤ 4*ks.length + 5*ContractedEndpointBudget.N rs ks +
++      ContractedEndpointBudget.B rs ks +
++      sumList (misses rs ks) ((cutChars q).filter (fun f => decide ((active rs f ks).length=33))) := by
++  classical
++  let m := actualMajor rs ks
++  let q := weighted (MajorLeafCatalogue.tags m)
++  let cs := cutChars q
++  let star := GlobalEndpointBudget.tags rs
++  let deg := ContractedEndpointBudget.degree rs
++  let middle := fun x => b2n (decide (2≤deg x))
++  let light := fun f x => b2n ((star x).any (charBit f))
++  let near := fun f => decide ((active rs f ks).length=33)
++  have size : MajorLeafCatalogue.size m=4 := (actual_size rs ks).trans four
++  obtain ⟨noMajor,leafCap⟩ := MajorLeafFailureWeights.leaf_failure_charge m (actual_zero rs ks) size span
++  obtain dead|⟨_,qsize,_,pairCap⟩ := MajorLeafCuts.four_cut m (actual_zero rs ks) size
++  · exact (span dead).elim
++  have qlen : cs.length=10 := (cut_size q).trans qsize
++  have lower := sumList_le (fun f => 32+b2n (near f))
++      (fun f => sumList (light f) ks) cs (by
++    intro f hf
++    have qf := (List.mem_filter.mp hf).2
++    have pos := weighted_nonzero _ f qf
++    obtain ⟨_,ab,ba⟩ := f16Mat_invertible f pos
++    have floor := invertible_mat4_imDim_32 ab ba (active rs f ks) (fun i => by
++      rw [←he f]; exact selected_iota f rs _ (active_cover rs f ks hk) i)
++    have cnt : (active rs f ks).length = sumList (light f) ks := by
++      rw [active,active_filter ks _ nd,count_indicator]
++      rfl
++    rw [←cnt]
++    by_cases hit : (active rs f ks).length=33
++    · simp [near,hit]
++    · simpa [near,hit] using floor)
++  rw [sumList_add,sumList_const,qlen,count_indicator,sum_swap_cut ks cs (fun x f => light f x)] at lower
++  have upper := sumList_le (fun x => sumList (fun f => light f x) cs)
++      (fun x => 4 + 5*middle x + (deg x-2) + selectedFailures rs q x) ks (by
++    intro x hx
++    have pos : 0 < deg x := used x hx
++    have hdeg : deg x = (star x).length := rfl
++    have hits : sumList (fun f => light f x) cs = (cs.filter (fun f => (star x).any (charBit f))).length :=
++      (count_indicator _ _)
++    rw [hits]
++    cases tags : star x with
++    | nil => simp [hdeg,tags] at pos
++    | cons t ts =>
++      cases ts with
++      | nil =>
++        have eq : deg x=1 := by simp [hdeg,tags]
++        have vis : (cs.filter (fun f => [t].any (charBit f))).length = pop (q &&& seen t) := by
++          simpa using cut_hits q t
++        rw [vis]
++        by_cases zero : t=0
++        · subst t
++          simp [show seen 0=0 by decide,show pop 0=0 by decide]
++        · have key : 0<t.val := Nat.pos_of_ne_zero (fun ez => zero (Fin.ext ez))
++          have present : t ∈ star x := tags ▸ List.Mem.head _
++          obtain ⟨r,hr,tag,side⟩ := tags_mem rs x t present
++          have leaf := (operational_leaf rs ks x).mpr
++            ⟨hx,(same_degree rs x).symm.trans eq,r,hr,tag ▸ key,side⟩
++          have labelTag := (label_of_incident rs ks x leaf r hr side).trans tag
++          have cap := leafCap t (InversePairingCharacter.functional x (label rs x).partner)
++          rw [selectedFailures_eq,labelTag]
++          simpa [middle,eq] using cap
++      | cons u ts =>
++        cases ts with
++        | nil =>
++          have eq : deg x=2 := by simp [hdeg,tags]
++          have vis : (cs.filter (fun f => [t,u].any (charBit f))).length =
++              pop (q &&& (seen t ||| seen u)) := by
++            simpa using pair_cut_hits q t u
++          rw [vis]
++          have cap := pairCap t u
++          change pop (q &&& (seen t ||| seen u)) ≤ 9 at cap
++          simp [middle,eq,b2n]
++          omega
++        | cons v vs =>
++          have large : 3≤deg x := by simp [hdeg,tags]
++          have cap := List.length_filter_le (fun f => (t::u::v::vs).any (charBit f)) cs
++          rw [qlen] at cap
++          simp only [List.any_cons] at cap
++          have d2 : 2≤deg x := by omega
++          simp [middle,d2,b2n]
++          omega)
++  have mul (xs : List LinVec) : sumList (fun x => 5*middle x) xs = 5*sumList middle xs := by
++    induction xs with
++    | nil => rfl
++    | cons x xs ih => simp [ih,Nat.mul_add]
++  simp only [sumList_add,sumList_const,mul] at upper
++  rw [show sumList middle ks = ContractedEndpointBudget.N rs ks from count_indicator _ _] at upper
++  change _ ≤ 4*ks.length + 5*ContractedEndpointBudget.N rs ks +
++    ContractedEndpointBudget.B rs ks + sumList (selectedFailures rs q) ks at upper
++  have summed := Nat.le_trans lower upper
++  have swap : sumList (selectedFailures rs q) ks = sumList (misses rs ks) cs := by
++    change sumList (fun x => sumList (fun f => b2n (fails rs f x)) cs) ks = _
++    rw [←sum_swap_cut ks cs (fun x f => b2n (fails rs f x))]
++    simp only [failure_count_on_cover rs ks nd]
++  have partition := filter_partition_sumList (misses rs ks) near (fun f => !near f) cs
++    (fun _ _ => rfl)
++  have blank : sumList (misses rs ks) (cs.filter (fun f => !near f)) = 0 := by
++    have bound := sumList_le (misses rs ks) (fun _ => 0) (cs.filter (fun f => !near f)) (by
++      intro f hf
++      obtain ⟨hc,hn⟩ := List.mem_filter.mp hf
++      have hfc := (List.mem_filter.mp hc).2
++      have notMajor := noMajor f hfc
++      have not33 : (active rs f ks).length≠33 := by simpa [near] using hn
++      apply Nat.le_of_eq
++      change ((leaves rs ks).filter (fails rs f)).length = 0
++      apply List.length_eq_zero_iff.mpr
++      apply List.filter_eq_nil_iff.mpr
++      intro x hx
++      intro fail
++      obtain ⟨pos,ge33⟩ := fail_excess rs ks f x he hk hx fail
++      have ge34 : 34≤(active rs f ks).length := by omega
++      have yes : has m f=true := by simp [m,actualMajor,has_ofPredicate,pos,ge34]
++      simp [yes] at notMajor)
++    simpa [sumList_const] using Nat.eq_zero_of_le_zero
++      (by simpa [sumList_const] using bound :
++        sumList (misses rs ks) (cs.filter (fun f => !near f)) ≤ 0)
++  rw [swap,partition,blank,Nat.add_zero] at summed
++  exact summed
++
++
++/-- The near-character component bound gives a scalar version of the cut. -/
++theorem weighted_near_budget (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
++    (four : (AllLeafFailures.high rs ks).length=4)
++    (span : ¬ MajorLeafCuts.Annihilator (actualMajor rs ks)) :
++    let q := weighted (MajorLeafCatalogue.tags (actualMajor rs ks))
++    let U := ((cutChars q).filter (fun f => decide ((active rs f ks).length=33))).length
++    320 ≤ 4*ks.length + 5*ContractedEndpointBudget.N rs ks +
++      ContractedEndpointBudget.B rs ks + (1+ContractedEndpointBudget.B rs ks)*U := by
++  let q := weighted (MajorLeafCatalogue.tags (actualMajor rs ks))
++  let nearCut := (cutChars q).filter (fun f => decide ((active rs f ks).length=33))
++  let B := ContractedEndpointBudget.B rs ks
++  have cut := weighted_failure_budget rs ks nd he hk used four span
++  change 320 + nearCut.length ≤ 4*ks.length + 5*ContractedEndpointBudget.N rs ks + B +
++    sumList (misses rs ks) nearCut at cut
++  have cap := sumList_le (misses rs ks) (fun _ => 2+B) nearCut (by
++    intro f hf
++    obtain ⟨hc,hn⟩ := List.mem_filter.mp hf
++    have pos := weighted_nonzero _ f (List.mem_filter.mp hc).2
++    have on : f ∈ AllLeafFailures.near rs ks :=
++      List.mem_filter.mpr ⟨mem_finList f, decide_eq_true ⟨pos,of_decide_eq_true hn⟩⟩
++    have missesBound := near_cap rs ks f he hk on
++    dsimp only [capacity] at missesBound
++    have branches := GlobalEndpointBudget.selected_total ks rs nd f
++    dsimp only at branches
++    rw [branches] at missesBound
++    have branch := sumList_le (fun k => ((GlobalEndpointBudget.tags rs k).filter (charBit f)).length-2)
++      (fun k => (GlobalEndpointBudget.tags rs k).length-2) ks
++      (fun k _ => Nat.sub_le_sub_right (List.length_filter_le _ _) 2)
++    change _ ≤ B at branch
++    omega)
++  rw [sumList_const,show 2+B=1+(1+B) by omega,Nat.add_mul,Nat.one_mul] at cap
++  change 320 ≤ 4*ks.length + 5*ContractedEndpointBudget.N rs ks + B + (1+B)*nearCut.length
++  omega
++
+ end Matmul4x4.Proofs.PhysicalMajorCuts

@@ -1,0 +1,11 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.CoefficientOrigins.isolated_birth_partition
+#print axioms Matmul4x4.Proofs.RelayElimination.bypass_relay
+#print axioms Matmul4x4.Proofs.RelayElimination.delay_to_relay
+#print axioms Matmul4x4.LowerBound.lower_bound_with_delayable_relay
+#print axioms Matmul4x4.Proofs.RelayElimination.remove_unread_write
+#print axioms Matmul4x4.LowerBound.lower_bound_with_bypassable_relay
+#print axioms Matmul4x4.LowerBound.lower_bound_with_unread_birth
+#print axioms Matmul4x4.LowerBound.minimum_relay_dependencies
+#print axioms Matmul4x4.LowerBound.minimum_birth_read_before_overwrite
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

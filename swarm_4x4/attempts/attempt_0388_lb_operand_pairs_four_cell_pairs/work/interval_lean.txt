@@ -1,0 +1,174 @@
+/-- Pre-write memory at instruction offset (n), including the final boundary. -/
+def boundaryAt (m : Mem) (ops : List Inst) (n : Nat) : Option Mem :=
+  match n, ops with
+  | 0, _ => some m
+  | _ + 1, [] => none
+  | k + 1, i :: rest => (stepInst m 0 i).bind fun (next, _) => boundaryAt next rest k
+
+def availableAt (S : Nat) (m : Mem) (ops : List Inst) (n : Nat) (x : LinVec) : Prop :=
+  ∃ b, boundaryAt m ops n = some b ∧ OperandAvailable S b x
+
+/-- The finite trace records at most one returning direction at each write. -/
+private def Returned (S : Nat) : List Mem → Mem → List Inst → Nat → LinVec → Prop
+  | _, _, [], _, _ => False
+  | past, m, i :: rest, n, x =>
+    match stepInst m 0 i with
+    | none => False
+    | some (next, _) =>
+      match n with
+      | 0 => PastAvailable S past x ∧ ¬ OperandAvailable S m x ∧ OperandAvailable S next x
+      | k + 1 => Returned S (m :: past) next rest k x
+
+private noncomputable def returnPositions (S : Nat) : List Mem → Mem → List Inst → List Nat
+  | _, _, [] => []
+  | past, m, i :: rest =>
+    match stepInst m 0 i with
+    | none => []
+    | some (next, _) =>
+      (if returnAt S past m next = 1 then [0] else []) ++
+        (returnPositions S (m :: past) next rest).map Nat.succ
+
+private theorem returnPositions_length (S : Nat) (ops : List Inst) (past : List Mem) (m : Mem) :
+    (returnPositions S past m ops).length = operandReturns S past m ops := by
+  induction ops generalizing past m with
+  | nil => rfl
+  | cons i rest ih =>
+    cases h : stepInst m 0 i with
+    | none => simp [returnPositions, operandReturns, h]
+    | some step =>
+      obtain ⟨next, c⟩ := step
+      simp only [returnPositions, operandReturns, h, List.length_append, List.length_map, ih]
+      have hr : returnAt S past m next = 0 ∨ returnAt S past m next = 1 := by
+        unfold returnAt
+        split <;> simp
+      rcases hr with h | h <;> simp [h]
+
+private theorem returned_mem (S : Nat) (ops : List Inst) {past : List Mem} {m : Mem}
+    {n : Nat} {x : LinVec} (h : Returned S past m ops n x) :
+    n ∈ returnPositions S past m ops := by
+  induction ops generalizing past m n with
+  | nil => exact False.elim h
+  | cons i rest ih =>
+    cases hs : stepInst m 0 i with
+    | none => simp [Returned, hs] at h
+    | some step =>
+      obtain ⟨next, c⟩ := step
+      cases n with
+      | zero =>
+        simp only [Returned, hs] at h
+        have hr : returnAt S past m next = 1 := by
+          unfold returnAt
+          rw [if_pos ⟨x, h⟩]
+        simp [returnPositions, hs, hr]
+      | succ n =>
+        simp only [Returned, hs] at h
+        simp only [returnPositions, hs]
+        exact List.mem_append_right _ (List.mem_map.mpr ⟨n, ih h, rfl⟩)
+
+private theorem returned_unique (S : Nat) (ops : List Inst) {past : List Mem} {m : Mem}
+    {n : Nat} {x y : LinVec} (hx : Returned S past m ops n x)
+    (hy : Returned S past m ops n y) : x = y := by
+  induction ops generalizing past m n with
+  | nil => exact False.elim hx
+  | cons i rest ih =>
+    cases hs : stepInst m 0 i with
+    | none => simp [Returned, hs] at hx
+    | some step =>
+      obtain ⟨next, c⟩ := step
+      cases n with
+      | zero =>
+        simp only [Returned, hs] at hx hy
+        obtain ⟨d, v, rfl⟩ := step_writes_one hs
+        exact (arrives_of_write hx.2.1 hx.2.2).2.2.2.symm.trans
+          (arrives_of_write hy.2.1 hy.2.2).2.2.2
+      | succ n =>
+        simp only [Returned, hs] at hx hy
+        exact ih hx hy
+
+private theorem availableAt_zero {S m ops x} :
+    availableAt S m ops 0 x ↔ OperandAvailable S m x := by
+  simp [availableAt, boundaryAt]
+
+private theorem availableAt_succ {S m i rest n x next c} (h : stepInst m 0 i = some (next,c)) :
+    availableAt S m (i :: rest) (n+1) x ↔ availableAt S next rest n x := by
+  simp [availableAt, boundaryAt, h]
+
+private theorem return_after_absence (S : Nat) (ops : List Inst) {past : List Mem} {m : Mem}
+    {hi : Nat} {x : LinVec} (seen : PastAvailable S past x) (absent : ¬ OperandAvailable S m x)
+    (later : availableAt S m ops hi x) :
+    ∃ n < hi, Returned S past m ops n x := by
+  induction ops generalizing past m hi with
+  | nil =>
+    cases hi with
+    | zero => exact False.elim (absent (availableAt_zero.mp later))
+    | succ hi => simp [availableAt, boundaryAt] at later
+  | cons i rest ih =>
+    cases hi with
+    | zero => exact False.elim (absent (availableAt_zero.mp later))
+    | succ hi =>
+      cases hs : stepInst m 0 i with
+      | none => simp [availableAt, boundaryAt, hs] at later
+      | some step =>
+        obtain ⟨next, c⟩ := step
+        by_cases hn : OperandAvailable S next x
+        · exact ⟨0, by omega, by simpa only [Returned, hs] using And.intro seen ⟨absent, hn⟩⟩
+        · obtain ⟨old, hm, ha⟩ := seen
+          obtain ⟨n, hlt, hret⟩ := ih ⟨old, List.mem_cons_of_mem _ hm, ha⟩ hn
+            ((availableAt_succ hs).mp later)
+          exact ⟨n+1, by omega, by simpa only [Returned, hs] using hret⟩
+
+private theorem return_after_cut (S : Nat) (cut : Nat) {ops : List Inst}
+    {past : List Mem} {m : Mem} {hi : Nat} {x : LinVec}
+    (seen : PastAvailable S past x) (absent : ¬ availableAt S m ops cut x)
+    (later : availableAt S m ops hi x) (hhi : cut < hi) :
+    ∃ n, cut ≤ n ∧ n < hi ∧ Returned S past m ops n x := by
+  induction cut generalizing ops past m hi with
+  | zero =>
+    obtain ⟨n, hn, hr⟩ := return_after_absence S ops seen
+      (fun h => absent (availableAt_zero.mpr h)) later
+    exact ⟨n, Nat.zero_le _, hn, hr⟩
+  | succ cut ih =>
+    obtain ⟨j, rfl⟩ : ∃ j, hi = j+1 := ⟨hi-1, by omega⟩
+    cases ops with
+    | nil => simp [availableAt, boundaryAt] at later
+    | cons i rest =>
+      cases hs : stepInst m 0 i with
+      | none => simp [availableAt, boundaryAt, hs] at later
+      | some step =>
+        obtain ⟨next, c⟩ := step
+        obtain ⟨old, hm, ha⟩ := seen
+        obtain ⟨n, hl, hr, he⟩ := ih
+          ⟨old, List.mem_cons_of_mem _ hm, ha⟩
+          (fun h => absent ((availableAt_succ hs).mpr h))
+          ((availableAt_succ hs).mp later) (by omega)
+        exact ⟨n+1, by omega, by omega, by simpa only [Returned, hs] using he⟩
+
+private theorem returned_in_gap (S : Nat) (ops : List Inst) {past : List Mem} {m : Mem}
+    {lo cut hi : Nat} {x : LinVec} (hlt : lo < cut)
+    (earlier : availableAt S m ops lo x) (absent : ¬ availableAt S m ops cut x)
+    (later : availableAt S m ops hi x) (hhi : cut < hi) :
+    ∃ n, cut ≤ n ∧ n < hi ∧ Returned S past m ops n x := by
+  induction ops generalizing past m lo cut hi with
+  | nil =>
+    cases hi with
+    | zero => omega
+    | succ hi => simp [availableAt, boundaryAt] at later
+  | cons i rest ih =>
+    obtain ⟨k, rfl⟩ : ∃ k, cut = k+1 := ⟨cut-1, by omega⟩
+    obtain ⟨j, rfl⟩ : ∃ j, hi = j+1 := ⟨hi-1, by omega⟩
+    cases hs : stepInst m 0 i with
+    | none => simp [availableAt, boundaryAt, hs] at later
+    | some step =>
+      obtain ⟨next, c⟩ := step
+      have habs := fun h => absent ((availableAt_succ hs).mpr h)
+      have hend := (availableAt_succ hs).mp later
+      suffices ∃ n, k ≤ n ∧ n < j ∧ Returned S (m :: past) next rest n x by
+        obtain ⟨n, hl, hr, he⟩ := this
+        exact ⟨n+1, by omega, by omega, by simpa only [Returned, hs] using he⟩
+      cases lo with
+      | succ lo => exact ih (by omega) ((availableAt_succ hs).mp earlier) habs hend (by omega)
+      | zero =>
+        -- Shift the cut while carrying the earlier sighting in the history.
+        have seen : PastAvailable S (m :: past) x :=
+          ⟨m, List.mem_cons_self, availableAt_zero.mp earlier⟩
+        exact return_after_cut S k seen habs hend (by omega)

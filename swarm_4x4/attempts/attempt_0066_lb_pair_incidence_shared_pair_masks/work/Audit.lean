@@ -1,0 +1,4 @@
+import Matmul4x4.Proofs.SaturationProjection
+#print axioms Matmul4x4.Proofs.SaturationProjection.exact_saturated_binary_rank
+#print axioms Matmul4x4.Proofs.SaturationAdjacency.specialized_image_cover
+#print axioms Matmul4x4.Proofs.SaturationProjection.exact_list_saturation_of_graph_images

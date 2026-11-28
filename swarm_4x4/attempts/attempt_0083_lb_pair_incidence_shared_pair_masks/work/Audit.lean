@@ -1,0 +1,2 @@
+import Matmul4x4.Proofs.WeightedCharacterProjection
+#print axioms Matmul4x4.Proofs.WeightedCharacterProjection.exclude_cap

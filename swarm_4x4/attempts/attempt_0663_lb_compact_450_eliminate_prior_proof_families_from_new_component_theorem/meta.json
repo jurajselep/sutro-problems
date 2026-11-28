@@ -1,0 +1,8 @@
+{
+  "attempt_id": 663,
+  "lane": "lb_compact_450",
+  "slug": "eliminate_prior_proof_families_from_new_component_theorem",
+  "task": "Minimize the full transitive size and clean time of the newly certified 450 proof: isolate its used component theorem, remove dead proof families, and verify at the unchanged clean locked evaluator.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:14:13Z"
+}

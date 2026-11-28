@@ -1,0 +1,612 @@
+{
+  "rows_baseline": [
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 28,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    }
+  ],
+  "rows_join": [
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 28,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    }
+  ],
+  "cap_only_join": [
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 28,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "UNKNOWN",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    }
+  ],
+  "all_originals": [
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 28,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "INFEASIBLE",
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    }
+  ],
+  "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0354_lb_minimizers_extremal_counts/candidate/best_4x4.ir": {
+    "cost": 665,
+    "status": "OPTIMAL",
+    "deficient": 0,
+    "one_touch_deficient": 0,
+    "fixed_high_deficient": 0
+  },
+  "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0112_lb_cheap_eviction_high_read_counterexample/work/best_r25.ir": {
+    "cost": 1038,
+    "status": "OPTIMAL",
+    "deficient": 0,
+    "one_touch_deficient": 0,
+    "fixed_high_deficient": 0
+  }
+}

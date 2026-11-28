@@ -1,0 +1,36 @@
+--- ../../snapshots/snap_0073_adeae94f_f19fb804/lean/Matmul4x4/LowerBound.lean	2026-11-27 23:48:25.273680901 +0100
++++ ../attempt_0082_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:05:43.708518112 +0100
+@@ -38,9 +38,10 @@
+     (hreserve₀ : n₀ + 3*prod + 32 + d ≤ t₀)
+     (hreserve₁ : prod + 32 + 2*d ≤ 2*q₁)
+     (hdual : 960 + 10*c ≤ 4*(n₀+m₄+36) + 16*prod + 8*d)
+-    (hpair₉ : 564 + c ≤ 4*(r₉+n₁+d)+8*prod) :
++    (hpair₉ : 564 + c ≤ 4*(r₉+n₁+d)+8*prod)
++    (hhall : 264 ≤ 2*(m₄+n₀+d)+4*prod) :
+ 
+-    379 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
++    380 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
+   by_cases hq : q₄ ≤ 2
+   · have ho := hoverlap hq
+@@ -48,7 +49,7 @@
+   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
+ 
+ /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
+-def bestLBScore : Nat := 438
++def bestLBScore : Nat := 439
+ 
+ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
+     p.cost ≥ bestLBScore := by
+@@ -207,9 +208,10 @@
+         + 4*r₉ + frequent.length + 4*prod := by
+     dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
+     omega
++  have hhall := CheapScan.hall_bound p hlen_in hrun hcol
+   have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
+     (htouched 4) hread₀ hproduct hcover hjoint hcharged hapaired hcut3 hexit4 hspill hoverlap
+-    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9
++    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9 hhall
+   unfold opsReadsAbove at hsmall htier hcw9 hcw16 hspill25
+   unfold bestLBScore
+   dsimp only [prod, initMem] at *

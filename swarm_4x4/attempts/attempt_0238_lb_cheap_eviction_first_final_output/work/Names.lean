@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.LoomisWhitney
+#check List.eraseDups
+#check List.mem_eraseDups
+#check List.length_eraseDups_le
+#check List.dedup
+#check List.mem_dedup
+#check List.length_dedup_le
+#check List.Nodup.eraseDups
+#check Classical.decEq
+#check List.eraseDups_sublist

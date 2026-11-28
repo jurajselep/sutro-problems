@@ -1,0 +1,10 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../attempt_0109_lb_operand_pairs_isolated_high_inputs/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:41:22.032681781 +0100
+@@ -10,6 +10,7 @@
+ import Matmul4x4.Proofs.CreationCluster
+ import Matmul4x4.Proofs.CutwidthM1
+ import Matmul4x4.Proofs.CheapForms
++import Matmul4x4.Proofs.OneShotPair
+ 
+ namespace Matmul4x4.LowerBound
+ 

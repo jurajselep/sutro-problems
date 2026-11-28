@@ -1,0 +1,14 @@
+import Matmul4x4.Proofs.CopyCharge
+#check List.count_append
+#check List.countP_append
+#check List.countP_mono_left
+#check List.countP_eq_length_filter
+#check List.countP_filter
+#check List.mem_of_countP_pos
+#check List.length_filter_le
+#check List.filter_append
+#check List.countP_cons
+#check List.countP_eq_zero
+#check List.Perm.countP_eq
+#check List.countP_congr
+#check List.filter_partition

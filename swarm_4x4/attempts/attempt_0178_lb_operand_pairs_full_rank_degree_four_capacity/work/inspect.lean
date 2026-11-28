@@ -1,0 +1,16 @@
+import Matmul4x4.Proofs.CharacterRows
+#check List.length_filter_eq_length_iff
+#check List.length_filter_eq_length
+#check List.length_filter_le
+#check List.length_eq_countP_add_countP
+#check List.all_eq_true
+#check List.any_eq_true
+#check List.count_cons
+#check List.count_le_one_of_nodup
+#check List.Nodup.count_le_one
+#check List.countP_eq_length_filter
+#check List.filter_eq_self
+#check List.Sublist.eq_of_length
+#check List.filter_sublist
+#check Matmul4x4.Proofs.Pigeonhole.sumList_add
+#check Matmul4x4.Proofs.Pigeonhole.forall_fin_of_all

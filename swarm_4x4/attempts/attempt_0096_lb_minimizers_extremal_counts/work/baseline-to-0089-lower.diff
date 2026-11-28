@@ -1,0 +1,80 @@
+--- ../../snapshots/snap_0073_adeae94f_f19fb804/lean/Matmul4x4/LowerBound.lean	2026-11-27 23:48:25.273680901 +0100
++++ ../../snapshots/snap_0089_adeae94f_55cbaa4b/lean/Matmul4x4/LowerBound.lean	2026-11-27 23:59:44.767047976 +0100
+@@ -29,26 +29,28 @@
+     (hpaired : 528 + 5*c ≤ 4*(n₁ + m₄ + q₁) + 6*prod)
+     (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
+     (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
+-    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+2*q₄)
++    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+q₄+2*(q₄-1))
+     (hmix : 196 ≤ t₀ + m₄) (hr₉ : 34 ≤ r₉)
+     (hcopy₄ : 656+3*c ≤ 2*t₀+2*n₀+4*m₄+4*prod)
+-    (hcopy₉ : 756 ≤ 2*t₀+2*n₀+4*r₉+c+4*prod)
+-    (hcharge₉ : 588 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
+-      522 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod)
++    (hcopy₉ : 760 ≤ 2*t₀+2*n₀+4*r₉+c+4*prod)
++    (hcharge₉ : 590 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
++      524 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod)
+     (hreserve₀ : n₀ + 3*prod + 32 + d ≤ t₀)
+     (hreserve₁ : prod + 32 + 2*d ≤ 2*q₁)
+     (hdual : 960 + 10*c ≤ 4*(n₀+m₄+36) + 16*prod + 8*d)
+-    (hpair₉ : 564 + c ≤ 4*(r₉+n₁+d)+8*prod) :
++    (hpair₉ : 568 + c ≤ 4*(r₉+n₁+d)+8*prod) :
+ 
+-    379 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
++    380 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
+   have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
+   by_cases hq : q₄ ≤ 2
+   · have ho := hoverlap hq
+-    rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
++    have hcases : q₄ = 0 ∨ q₄ = 1 ∨ q₄ = 2 := by omega
++    rcases hcases with rfl | rfl | rfl <;>
++      rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
+   · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
+ 
+ /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
+-def bestLBScore : Nat := 438
++def bestLBScore : Nat := 439
+ 
+ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
+     p.cost ≥ bestLBScore := by
+@@ -149,13 +151,10 @@
+   have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
+   -- The nine-cell tier has at least 23 − c nonmultiplication reads and
+   -- seven exit reads, leaving only its remaining budget for product operands.
+-  have hexit9 : 7 ≤ exitReadsAbove 9 p := by
+-    have h := countGt_ge_sub 9 p.outputs hout_pos hnd_out
+-    unfold exitReadsAbove
+-    omega
++  have hspill9 := ResidentCut.exit_or_spill_at 9 (by decide) p hrun hcol
+   have hsplit9 := opsReadsAbove_eq_two_split 9 p.ops hrun
+   have hqz_sp9 := traceQZero_eq_nonMul_add_mul 9 p.ops initMem
+-  have hbudget9 : 30 + traceMulQZero 9 initMem p.ops ≤
++  have hbudget9 : 31 + traceMulQZero 9 initMem p.ops ≤
+       frequent.length + (opsReadsAbove 9 p + exitReadsAbove 9 p) := by
+     have htouch9 := htouched 9
+     unfold opsReadsAbove
+@@ -181,12 +180,12 @@
+     omega
+   obtain ⟨cover9, hcover9, hcost9⟩ := CopyCharge.paired_cover 9 (by decide) p hrun
+   have hinc9 := FreshForms.frequent_operand_cover _ cover9 frequent hspan hcover9 hnd hfreq
+-  have hpaired9 : 564 + frequent.length ≤
++  have hpaired9 : 568 + frequent.length ≤
+       4 * (r₉ + traceNonMulQZero 1 initMem p.ops + cancels) + 8 * prod := by
+     dsimp only [prod, initMem, cancels, r₉] at hcost9 hinc9 hbudget9 ⊢
+     omega
+-  have hcharged9 : 588 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 4 * prod ∨
+-      522 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 2 * prod := by
++  have hcharged9 : 590 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 4 * prod ∨
++      524 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 2 * prod := by
+     have hcharge9 := (CheapForms.cheap_reads_exact 9 p hrun hcol frequent hnd hfreq).2
+     dsimp only [prod, initMem, r₉] at hcharge9 hbudget9 hproduct hrecs_32 ⊢
+     rcases hcharge9 with h | h
+@@ -203,7 +202,7 @@
+         2*traceNonMulQZero 0 initMem p.ops + 4*traceMulQZero 4 initMem p.ops + 4*prod := by
+     dsimp only [prod, initMem] at hc4 hrecs_32 ⊢
+     omega
+-  have hcopy9 : 756 ≤ 2*opsReadsAbove 0 p + 2*traceNonMulQZero 0 initMem p.ops
++  have hcopy9 : 760 ≤ 2*opsReadsAbove 0 p + 2*traceNonMulQZero 0 initMem p.ops
+         + 4*r₉ + frequent.length + 4*prod := by
+     dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
+     omega

@@ -1,0 +1,74 @@
+[
+  {
+    "graph": 0,
+    "covers": 256,
+    "links": 1920,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 2,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 3,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 4,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 5,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 6,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 7,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  },
+  {
+    "graph": 8,
+    "covers": 0,
+    "links": 0,
+    "bad_single": 0,
+    "bad_pairs": 0,
+    "single_example": [],
+    "pair_example": []
+  }
+]

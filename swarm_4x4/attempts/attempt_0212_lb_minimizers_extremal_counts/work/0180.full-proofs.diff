@@ -1,0 +1,451 @@
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/CopyCharge.lean ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CopyCharge.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/CopyCharge.lean	2026-11-27 23:13:29.525120638 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CopyCharge.lean	2026-11-28 02:20:46.756479829 +0100
+@@ -1,11 +1,12 @@
+ import Matmul4x4.Proofs.CopyChargeCounts
+ import Matmul4x4.Proofs.ExactProducts
++import Matmul4x4.Proofs.HighOperandLog
+ import Matmul4x4.Proofs.FreshForms
+ 
+ namespace Matmul4x4.Proofs.CopyCharge
+ open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
+ open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
+-open Classical
++open Classical Matmul4x4.Proofs.HighOperandLog
+ 
+ private def Known (pick : Nat → Prop) (ks : List LinVec) (mem : Mem) :=
+   ∀ a v, pick a → memGet mem a = some v → isQZero v → lOfPoly v ≠ vZero → lOfPoly v ∈ ks
+@@ -314,14 +315,15 @@
+       (∀ a v, memGet m a = some v → ValidDeg v) →
+       Known (fun a => 0 < a ∧ a ≤ S) cheap m →
+       ∃ cc : List LinVec, cheap ⊆ cc ∧
+-        (∀ w ∈ collectEssMulWedgesExact m ops out, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+-        cc.length ≤ cheap.length + traceMulQZero S m ops +
++        (∀ w ∈ collectEssMulWedgesExact m ops out, w.1 ∈ cc ++ highMulDirections S m ops ∧
++          w.2 ∈ cc ++ highMulDirections S m ops) ∧
++        cc.length ≤ cheap.length +
+           traceNonMulQZero 1 m ops + cancellationReads m ops := by
+   induction ops with
+   | nil =>
+     intro m f c cf out cheap _ _ _
+     exact ⟨cheap, fun _ h => h, by simp [collectEssMulWedgesExact],
+-      by simp [traceMulQZero, traceNonMulQZero, cancellationReads]⟩
++      by simp [traceNonMulQZero, cancellationReads]⟩
+   | cons inst rest ih =>
+     intro m f c cf out cheap hr hvd hc
+     unfold runOps at hr
+@@ -337,8 +339,8 @@
+       | copy d s =>
+         have hpos : 0 < s := (hsrc s (by simp [instSrcs])).1
+         obtain ⟨v, hm, rfl⟩ := stepInst_copy_inv hs
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
+-          isMulInst, hs0, Bool.false_eq_true, ite_false, Nat.zero_add]
++        simp only [collectEssMulWedgesExact, highMulDirections, traceNonMulQZero, cancellationReads,
++          isMulInst, hs0, Bool.false_eq_true, ite_false, Nat.zero_add, List.nil_append]
+         by_cases hz : S < s ∧ isQZero v ∧ lOfPoly v ≠ vZero
+         · obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := v) hc)
+           have hlen := recordCheap_length S d v cheap
+@@ -357,35 +359,37 @@
+         obtain ⟨_, hl, hq, hq0⟩ := polyMulChecked_props (hvd s v1 hm1) (hvd t v2 hm2) hp
+         have hc' := write hc (ks' := cheap) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
+         obtain ⟨cc, hcsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
++        simp only [collectEssMulWedgesExact, highMulDirections, traceNonMulQZero, cancellationReads,
+           isMulInst, hs0, hm1, hm2, memGet_memSet_eq, ite_true, Nat.zero_add]
++        have hold : cc ++ highMulDirections S (memSet m d p) rest ⊆
++            cc ++ (highReadDirections S m (instSrcs (.mul d s t)) ++
++              highMulDirections S (memSet m d p) rest) := by
++          intro x hx
++          rcases List.mem_append.mp hx with h | h
++          · exact List.mem_append_left _ h
++          · exact List.mem_append_right _ (List.mem_append_right _ h)
++        refine ⟨cc, hcsub, ?_, hcost⟩
+         split
+         · rename_i he
+           have hn := (of_decide_eq_true he).2
+           have hw : wedge (lOfPoly v1) (lOfPoly v2) ≠ qZero := hq ▸ hn
+           obtain ⟨hq1,hq2⟩ := hq0 hn
+-          have hl1 : lOfPoly v1 ≠ vZero := fun e => hw (e ▸ (zero_wedge _).1)
+-          have hl2 : lOfPoly v2 ≠ vZero := fun e => hw (e ▸ (zero_wedge _).2)
+-          let extra := outside S s v1 ++ outside S t v2
+-          have hx : extra.length = readPredCount isQZero S m (instSrcs (.mul d s t)) := by
+-            rw [show extra.length = _ from List.length_append]; exact outside_cost hm1 hm2 hq1 hq2
+-          have hold : cc ⊆ extra ++ cc := fun _ h => List.mem_append_right _ h
+-          have h1 : lOfPoly v1 ∈ extra ++ cc := by
+-            rcases operand_mem hc hspos hm1 hq1 hl1 with h | h
+-            · exact List.mem_append_left _ (List.mem_append_left _ h)
+-            · exact hold (hcsub h)
+-          have h2 : lOfPoly v2 ∈ extra ++ cc := by
+-            rcases operand_mem hc htpos hm2 hq2 hl2 with h | h
+-            · exact List.mem_append_left _ (List.mem_append_right _ h)
+-            · exact hold (hcsub h)
+-          refine ⟨extra ++ cc, hcsub.trans hold, ?_, ?_⟩
+-          · intro w hm
+-            rcases List.mem_cons.mp hm with rfl | h
+-            · exact ⟨h1,h2⟩
+-            · exact ⟨hold (hmem _ h).1, hold (hmem _ h).2⟩
+-          · simp only [List.length_append]
+-            omega
+-        · exact ⟨cc, hcsub, hmem, by omega⟩
++          have hport (a : Nat) (v : Poly) (ha : a ∈ instSrcs (.mul d s t))
++              (hpos : 0 < a) (hm : memGet m a = some v) (hz : isQZero v)
++              (hl : lOfPoly v ≠ vZero) :
++              lOfPoly v ∈ cc ++ (highReadDirections S m (instSrcs (.mul d s t)) ++
++                highMulDirections S (memSet m d p) rest) := by
++            by_cases hh : S < a
++            · exact List.mem_append_right _ (List.mem_append_left _ (mem_highReadDirections ha hm hh hz))
++            · exact List.mem_append_left _ (hcsub (hc a v ⟨hpos, by omega⟩ hm hz hl))
++          intro w hm
++          rcases List.mem_cons.mp hm with rfl | h
++          · exact ⟨hport _ _ (by simp [instSrcs]) hspos hm1 hq1
++                (fun e => hw (e ▸ (zero_wedge _).1)),
++              hport _ _ (by simp [instSrcs]) htpos hm2 hq2
++                (fun e => hw (e ▸ (zero_wedge _).2))⟩
++          · exact ⟨hold (hmem _ h).1, hold (hmem _ h).2⟩
++        · exact fun w h => ⟨hold (hmem w h).1, hold (hmem w h).2⟩
+       | add d s t | sub d s t =>
+         have hspos := (hsrc s (by simp [instSrcs])).1
+         have htpos := (hsrc t (by simp [instSrcs])).1
+@@ -402,21 +406,22 @@
+         change ∀ a p, memGet (memSet m d z) a = some p → ValidDeg p at hvd'
+         obtain ⟨next,hsub,hknown,hlen⟩ := pair_arrival hc hspos htpos hm hn (d := d) hz
+         obtain ⟨cc,hnext,hmem,hcost⟩ := ih out next hr hvd' hknown
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
++        simp only [collectEssMulWedgesExact, highMulDirections, traceNonMulQZero, cancellationReads,
+           isMulInst, hs0, instSrcs, memGet_memSet_eq, Option.map_some, Option.getD_some,
+-          Bool.false_eq_true, ite_false, Nat.zero_add, decide_eq_true_eq]
++          Bool.false_eq_true, ite_false, decide_eq_true_eq]
+         refine ⟨cc, hsub.trans hnext, hmem, ?_⟩
+         dsimp only [z] at hcost hlen
+         omega
+ 
+ /-- Both sources are inspected in the pre-write memory. A novel cheap direction
+     needs an above-one nonmultiplication read, including in a quadratic cancellation. -/
+-theorem paired_cover (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++theorem paired_events (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
+     (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
+     let m := List.zip p.inputs (symbolicInputs 4)
+     let ws := collectEssMulWedgesExact m p.ops p.outputs
+-    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+-      cc.length ≤ S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops +
++    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ++ highMulDirections S m p.ops ∧
++      w.2 ∈ cc ++ highMulDirections S m p.ops) ∧
++      cc.length ≤ S + traceNonMulQZero 1 m p.ops +
+         cancellationReads m p.ops := by
+   let m := List.zip p.inputs (symbolicInputs 4)
+   let cheap := (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
+@@ -428,4 +433,17 @@
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc
+   exact ⟨cc, hmem, by simpa only [show cheap.length = S by simp [cheap]] using hcost⟩
+ 
++/-- Each high multiplication operand pays one port in the uncompressed cover. -/
++theorem paired_cover (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
++      cc.length ≤ S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops +
++        cancellationReads m p.ops := by
++  obtain ⟨events, hmem, hlen⟩ := paired_events S hS p hr
++  refine ⟨events ++ highMulDirections S _ p.ops, hmem, ?_⟩
++  rw [List.length_append, length_highMulDirections]
++  omega
++
+ end Matmul4x4.Proofs.CopyCharge
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/FourCellHall.lean ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/FourCellHall.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/FourCellHall.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/FourCellHall.lean	2026-11-28 02:23:48.262579084 +0100
+@@ -0,0 +1,116 @@
++import Matmul4x4.Proofs.CopyCharge
++import Matmul4x4.Proofs.UntouchedRank
++import Matmul4x4.Proofs.NearTierCovers
++
++namespace Matmul4x4.Proofs.FourCellHall
++
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
++open Matmul4x4.Proofs.HighOperandLog
++open Classical
++
++/-- A direction uses one supply vertex even when four required products read
++    it at an untouched high input's original address. -/
++theorem compressed_cover (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32) (hpos : ∀ a ∈ p.inputs, a ≥ 1)
++    (hnd : NoDup p.inputs)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
++      cc.length + (if traceNonMulQZero S m p.ops < 32-S then 3 else 0) ≤
++        S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops + cancellationReads m p.ops := by
++  intro m ws
++  by_cases short : traceNonMulQZero S m p.ops < 32-S
++  · obtain ⟨e, hfour⟩ := UntouchedRank.repeated_high_supply S p hin hpos hnd hr hc short
++    obtain ⟨events, hmem, hcap⟩ := CopyCharge.paired_events S hS p hr
++    let reads := highMulDirections S m p.ops
++    let keep := reads.filter (fun x => !(decide (x = e)))
++    have hcount : 4 ≤ (reads.filter (fun x => decide (x = e))).length := by
++      simpa only [← List.countP_eq_length_filter, reads, m] using hfour
++    have part := filter_partition_length (fun x : LinVec => decide (x = e))
++      (fun x => !(decide (x = e))) reads (fun _ _ => rfl)
++    change reads.length = (reads.filter (fun x => decide (x = e))).length + keep.length at part
++    have hlen := length_highMulDirections S m p.ops
++    change reads.length = _ at hlen
++    have sub : events ++ reads ⊆ events ++ (e :: keep) := by
++      intro x hx
++      rcases List.mem_append.mp hx with h | h
++      · exact List.mem_append_left _ h
++      · apply List.mem_append_right
++        by_cases he : x = e
++        · exact List.mem_cons.mpr (Or.inl he)
++        · exact List.mem_cons.mpr (Or.inr (List.mem_filter.mpr ⟨h, by simp [he]⟩))
++    refine ⟨events ++ (e :: keep), fun w hw => ⟨sub (hmem w hw).1, sub (hmem w hw).2⟩, ?_⟩
++    simp only [List.length_append, List.length_cons, ite_eq_left short]
++    change events.length ≤ S + traceNonMulQZero 1 m p.ops + cancellationReads m p.ops at hcap
++    omega
++  · obtain ⟨cc, hmem, hcap⟩ := CopyCharge.paired_cover S hS p hr
++    exact ⟨cc, hmem, by simpa only [ite_eq_right short, Nat.add_zero, m] using hcap⟩
++
++/-- Distinct demanded directions match distinct occurrences of the same
++    direction among the supply vertices. -/
++theorem match_supply (demand supply : List LinVec) (covers : demand ⊆ supply) :
++    ∃ port : {x // x ∈ demand} → Fin supply.length,
++      (∀ x, supply[port x] = x.val) ∧ Function.Injective port := by
++  have locate (x : {x // x ∈ demand}) : ∃ i : Fin supply.length, supply[i] = x.val :=
++    by
++      obtain ⟨i, hi, he⟩ := List.mem_iff_getElem.mp (covers x.property)
++      exact ⟨⟨i, hi⟩, he⟩
++  let port := fun x => (locate x).choose
++  have hport (x : {x // x ∈ demand}) : supply[port x] = x.val := (locate x).choose_spec
++  refine ⟨port, hport, ?_⟩
++  intro x y h
++  apply Subtype.ext
++  calc
++    x.val = supply[port x] := (hport x).symm
++    _ = supply[port y] := congrArg (fun i : Fin supply.length => supply[i]) h
++    _ = y.val := hport y
++
++/-- A matching from the distinct exact-product directions of a valid trace
++    into the compressed supply graph. -/
++theorem trace_matching (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32) (hpos : ∀ a ∈ p.inputs, a ≥ 1)
++    (hnd : NoDup p.inputs)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let demand := (collectEssMulWedgesExact m p.ops p.outputs).flatMap (fun w => [w.1, w.2])
++    ∃ supply : List LinVec,
++      supply.length + (if traceNonMulQZero S m p.ops < 32-S then 3 else 0) ≤
++        S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops + cancellationReads m p.ops ∧
++      ∃ port : {x // x ∈ demand} → Fin supply.length,
++        (∀ x, supply[port x] = x.val) ∧ Function.Injective port := by
++  intro m demand
++  obtain ⟨supply, hcov, hcount⟩ := compressed_cover S hS p hin hpos hnd hr hc
++  refine ⟨supply, hcount, match_supply demand supply ?_⟩
++  intro x hx
++  obtain ⟨w, hw, hx⟩ := List.mem_flatMap.mp hx
++  rcases List.mem_cons.mp hx with he | ht
++  · exact he ▸ (hcov w hw).1
++  · have he : x = w.2 := List.mem_singleton.mp ht
++    exact he ▸ (hcov w hw).2
++
++/-- Apply the incidence floor to the compressed supply graph. -/
++theorem pair_incidence (S : Nat) (hS : 1 ≤ S) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32) (hpos : ∀ a ∈ p.inputs, a ≥ 1)
++    (hnd : NoDup p.inputs)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∀ freq : List LinVec, freq.Nodup →
++      (∀ e ∈ freq, 4 ≤ (ws.filter (fun w => decide (w.1 = e ∨ w.2 = e))).length) →
++      NearTierCovers.incidence freq.length ws.length +
++        (if traceNonMulQZero S m p.ops < 32-S then 3 else 0) ≤
++      S + traceMulQZero S m p.ops + traceNonMulQZero 1 m p.ops +
++        cancellationReads m p.ops + 2*ws.length := by
++  intro m ws freq nd hf
++  obtain ⟨cc, hcov, hlen⟩ := compressed_cover S hS p hin hpos hnd hr hc
++  have inc := NearTierCovers.cover_incidence NearTierCovers.stronger ws cc freq
++    (ExactProducts.spans_outputs p hr hc) hcov nd hf
++  dsimp only [m] at hlen ⊢
++  omega
++
++end Matmul4x4.Proofs.FourCellHall
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/HighOperandLog.lean ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/HighOperandLog.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/HighOperandLog.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/HighOperandLog.lean	2026-11-28 02:20:46.748507447 +0100
+@@ -0,0 +1,47 @@
++import Matmul4x4.Proofs.ExactProducts
++
++namespace Matmul4x4.Proofs.HighOperandLog
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
++open Classical
++
++/-- The high-address operand log retains individual source occurrences. -/
++noncomputable def highReadDirections (S : Nat) (m : Mem) (srcs : List Nat) : List LinVec :=
++  srcs.filterMap (fun a => (memGet m a).bind fun v =>
++    if S < a ∧ isQZero v then some (lOfPoly v) else none)
++
++theorem mem_highReadDirections {S a : Nat} {m : Mem} {srcs : List Nat} {v : Poly}
++    (ha : a ∈ srcs) (hm : memGet m a = some v) (hS : S < a) (hz : isQZero v) :
++    lOfPoly v ∈ highReadDirections S m srcs :=
++  List.mem_filterMap.mpr ⟨a, ha, by simp [hm, hS, hz]⟩
++
++theorem length_highReadDirections (S : Nat) (m : Mem) (srcs : List Nat) :
++    (highReadDirections S m srcs).length = readPredCount isQZero S m srcs := by
++  induction srcs with
++  | nil => rfl
++  | cons a rest ih =>
++    cases hm : memGet m a with
++    | none => simpa [highReadDirections, readPredCount, sumList_cons, hm] using ih
++    | some v =>
++      by_cases h : S < a ∧ isQZero v <;>
++        simp [highReadDirections, readPredCount, sumList_cons, hm, h, b2n] at ih ⊢ <;> omega
++
++noncomputable def highMulDirections (S : Nat) : Mem → List Inst → List LinVec
++  | _, [] => []
++  | m, i :: rest =>
++    (if isMulInst i then highReadDirections S m (instSrcs i) else []) ++
++      match stepInst m 0 i with
++      | some (next, _) => highMulDirections S next rest
++      | none => []
++
++theorem length_highMulDirections (S : Nat) (m : Mem) (ops : List Inst) :
++    (highMulDirections S m ops).length = traceMulQZero S m ops := by
++  induction ops generalizing m with
++  | nil => rfl
++  | cons i rest ih =>
++    simp only [highMulDirections, traceMulQZero, List.length_append]
++    congr 1
++    · split <;> simp [length_highReadDirections]
++    · split <;> rename_i he <;> simp [he, ih]
++
++end Matmul4x4.Proofs.HighOperandLog
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/NearTierCovers.lean ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/NearTierCovers.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/NearTierCovers.lean	2026-11-28 01:29:11.945958300 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/NearTierCovers.lean	2026-11-28 02:23:48.249366755 +0100
+@@ -34,7 +34,7 @@
+       (if 4*p < 152+3*d+(d+3)/4 then 122+d+d/4 else 0)
+     omega
+ 
+-private theorem cover_incidence (strong : StrongerCover)
++theorem cover_incidence (strong : StrongerCover)
+     (ws : List (LinVec × LinVec)) (cc freq : List LinVec)
+     (hs : ∀ i j : Fin 4, InSpan quadXorMod (ws.map (fun w => wedge w.1 w.2)) (cOut i j))
+     (hc : ∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) (nd : freq.Nodup)
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/UntouchedRank.lean ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/UntouchedRank.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/UntouchedRank.lean	2026-11-27 20:59:16.106035941 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/UntouchedRank.lean	2026-11-28 02:21:20.673289183 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.HighOperandLog
+ import Matmul4x4.Proofs.ExactProducts
+ import Matmul4x4.Proofs.CreationCluster
+ 
+@@ -398,4 +399,105 @@
+   obtain ⟨ds, hnd, hall, hfreq⟩ := missed_directions_all p hlen_in hpos_in hnd_in hrun hcol
+   exact ⟨ds, hnd, hall 0, hall 1, hfreq⟩
+ 
++open Matmul4x4.Proofs.HighOperandLog
++
++private theorem high_missed_count (S : Nat) (u : Fin 32) (addr : Nat)
++    (hS : S < addr) (ops : List Inst) :
++    ∀ {m f : Mem} {c cf : Nat} (out : List Nat),
++      runOps m c ops = some (f,cf) →
++      (∀ a v, memGet m a = some v → ValidDeg v) →
++      pureAt u addr m → traceNonMulQZHits addr m ops = 0 →
++      (collectEssMulWedgesExact m ops out).countP (hasU u) ≤
++        (highMulDirections S m ops).countP (fun x => decide (x = unitVec u)) := by
++  induction ops with
++  | nil => simp [collectEssMulWedgesExact, highMulDirections]
++  | cons inst rest ih =>
++    intro m f c cf out hrun hvd hp hzero
++    unfold runOps at hrun
++    cases hs : stepInst m c inst with
++    | none => rw [hs] at hrun; contradiction
++    | some mc =>
++      rcases mc with ⟨next, cn⟩
++      rw [hs] at hrun
++      obtain ⟨_, hs0⟩ := stepInst_zero_of_some hs
++      simp only [traceNonMulQZHits, hs0] at hzero
++      have hstep : (if isMulInst inst then 0 else addrQZHits addr m (instSrcs inst)) = 0 := by omega
++      have htail : traceNonMulQZHits addr next rest = 0 := by omega
++      have hb := ih out hrun (stepInst_preserves_validDeg hvd hs) (pure_step hs hvd hp hstep) htail
++      cases inst with
++      | copy | add | sub =>
++        simpa only [collectEssMulWedgesExact, highMulDirections, hs0, isMulInst,
++          Bool.false_eq_true, ite_false, List.nil_append] using hb
++      | mul d s t =>
++        obtain ⟨v,w,z,hm,hn,_,rfl⟩ := stepInst_mul_inv hs
++        simp only [collectEssMulWedgesExact, highMulDirections, isMulInst, ite_true, hs0,
++          hm, hn, memGet_memSet_eq, List.countP_append]
++        split
++        · rw [List.countP_cons]
++          split
++          · rename_i hu
++            change (lOfPoly v u || lOfPoly w u) = true at hu
++            have found : unitVec u ∈ highReadDirections S m (instSrcs (.mul d s t)) := by
++              rcases Bool.or_eq_true_iff.mp hu with h | h
++              · obtain ⟨ha,hq,hl⟩ := hp s v hm h
++                simpa only [hl] using mem_highReadDirections (by simp [instSrcs] :
++                  s ∈ instSrcs (.mul d s t)) hm (ha.symm ▸ hS) hq
++              · obtain ⟨ha,hq,hl⟩ := hp t w hn h
++                simpa only [hl] using mem_highReadDirections (by simp [instSrcs] :
++                  t ∈ instSrcs (.mul d s t)) hn (ha.symm ▸ hS) hq
++            have hcount : 1 ≤ (highReadDirections S m (instSrcs (.mul d s t))).countP
++                (fun x => decide (x = unitVec u)) := by
++              apply Classical.byContradiction
++              intro h
++              have hz : (highReadDirections S m (instSrcs (.mul d s t))).countP
++                  (fun x => decide (x = unitVec u)) = 0 := by omega
++              exact (List.countP_eq_zero.mp hz _ found) (by simp)
++            omega
++          · omega
++        · omega
++
++/-- An untouched high input occupies at least four source occurrences in the
++    high-address multiplication operand log. -/
++theorem repeated_high_supply (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32) (hpos : ∀ a ∈ p.inputs, a ≥ 1)
++    (hnd : NoDup p.inputs)
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hshort : traceNonMulQZero S (List.zip p.inputs (symbolicInputs 4)) p.ops < 32-S) :
++    ∃ e : LinVec, 4 ≤ (highMulDirections S (List.zip p.inputs (symbolicInputs 4)) p.ops).countP
++      (fun x => decide (x = e)) := by
++  let m := List.zip p.inputs (symbolicInputs 4)
++  let high := p.inputs.filter (fun a => decide (S < a))
++  have hl : 32-S ≤ high.length := by
++    have h := countGt_ge_sub S p.inputs hpos hnd
++    rw [hin, ← filter_gt_len_eq_countGt] at h
++    exact h
++  have hgt : ∀ a ∈ high, S < a := fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2
++  have hmiss : ∃ a ∈ high, traceNonMulQZHits a m p.ops = 0 := by
++    apply Classical.byContradiction
++    intro h
++    have hb := sumList_nonMulHits_le S p.ops (noDup_filter _ hnd) hgt m
++    have hsum := sumList_le (fun _ : Nat => 1) (fun a => traceNonMulQZHits a m p.ops) high (by
++      intro a ha
++      apply Classical.byContradiction
++      intro he
++      exact h ⟨a,ha,by omega⟩)
++    rw [sumList_const, Nat.one_mul] at hsum
++    change sumList (fun a => traceNonMulQZHits a m p.ops) high ≤ traceNonMulQZero S m p.ops at hb
++    change traceNonMulQZero S m p.ops < 32-S at hshort
++    exact (by omega : False)
++  obtain ⟨a,ha,hzero⟩ := hmiss
++  obtain ⟨i,hi,he⟩ := exists_nthDef_of_mem 0 p.inputs (mem_filter_imp _ ha).1
++  have hi32 : i < 32 := by omega
++  let u : Fin 32 := ⟨i,hi32⟩
++  have hp := pure_init p.inputs hin u
++  change pureAt u (nthDef 0 p.inputs i) m at hp
++  rw [he] at hp
++  have hvd : ∀ a v, memGet m a = some v → ValidDeg v :=
++    fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
++  have hfour := wedges_filter_hasU_ge_4 u (collectEssMulWedgesExact m p.ops p.outputs)
++    (ExactProducts.spans_outputs p hr hc)
++  rw [← List.countP_eq_length_filter] at hfour
++  exact ⟨unitVec u, Nat.le_trans hfour (high_missed_count S u a (hgt a ha) p.ops p.outputs hr hvd hp hzero)⟩
++
+ end Matmul4x4.Proofs.UntouchedRank

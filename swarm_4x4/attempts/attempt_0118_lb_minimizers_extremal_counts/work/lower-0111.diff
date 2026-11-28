@@ -1,0 +1,11 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../attempt_0111_lb_quadratic_lifetimes_multi_cut_annihilator/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:48:27.534804411 +0100
+@@ -11,6 +11,8 @@
+ import Matmul4x4.Proofs.CutwidthM1
+ import Matmul4x4.Proofs.CheapForms
+ 
++import Matmul4x4.Proofs.MultiCutPorts
++
+ namespace Matmul4x4.LowerBound
+ 
+ open Matmul4x4.Spec

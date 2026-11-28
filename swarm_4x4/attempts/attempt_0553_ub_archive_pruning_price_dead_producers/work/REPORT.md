@@ -1,0 +1,6 @@
+RESULT The best program after pruning the prefix is 665. The best recorded raw splice cost 668, and deleting its unused producers saved three read-cost units.
+CHANGE Built an SSA ancestor bitset per stored value, then removed one boundary obligation and charged only the union of instruction ancestors still required by the suffix. Joined each archive prefix to the shortest matching free-seam suffix at the actual address tiers.
+CHECKS Indexed 24,580 compatible programs and 298,606 seam states with drop targets. Repriced 1,022,823 prefix/address cases; 1,015,638 had a cheaper prefix after removal. Independently rebuilt the recorded minimum, performed physical read-before-write dead-code elimination and verified the result with the canonical symbolic scorer. The 500-program pilot also reached 665.
+DID NOT WORK Even pricing the change before picking the winning splice did not close a unit of the gap.
+RISKS The calculation starts from a single archived prefix and removes one live obligation. Remaining suffix paths preserve the tested semantic and tier signatures. Other arithmetic decompositions and unarchived schedules are possible.
+NEXT LEVER Allow the suffix to request a partial sum absent from the prefix and build that sum from two cheaper, disjoint resident partials at the seam. Charge both reads and prove placement by emitting the complete IR.

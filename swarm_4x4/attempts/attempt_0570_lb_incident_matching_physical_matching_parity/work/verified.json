@@ -1,0 +1,11 @@
+{
+  "lean_jobs": 254,
+  "gate": {
+    "lb": 448,
+    "ub": 665,
+    "gap": 217,
+    "ub_axioms": "[propext, Classical.choice, Quot.sound]",
+    "lb_axioms": "[propext, Classical.choice, Quot.sound]",
+    "axioms_ok": true
+  }
+}

@@ -1,0 +1,1 @@
+{"width": 35, "certificates": 6006, "price_vectors": 1430, "distinct_floors": 158, "winners": [[155, [1, 2, 3, 4, 5, 6, 6], 6, [5, 4, 3, 2, 1, 0, 0]], [155, [1, 2, 3, 4, 5, 6, 7], 6, [5, 4, 3, 2, 1, 0, 0]]], "seconds": 0.024202806991524994, "certificates_per_second": 248153.03456756475}

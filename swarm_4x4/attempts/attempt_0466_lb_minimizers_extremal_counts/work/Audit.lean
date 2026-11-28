@@ -1,0 +1,7 @@
+import Matmul4x4
+#print axioms Matmul4x4.Proofs.FinalizedOperandWindows.window_after_final_outputs
+#print axioms Matmul4x4.Proofs.FinalizedOperandWindows.product_read_before_overwrite
+#print axioms Matmul4x4.Proofs.OperandWindows.reserved_cells_budget
+#print axioms Matmul4x4.Proofs.OrderedResidency.tierScan_of_twelve_high_exits
+#print axioms Matmul4x4.Proofs.SharedLeafEquality.impossible_counts
+#print axioms Matmul4x4.Proofs.ResidualImage.trace_floor

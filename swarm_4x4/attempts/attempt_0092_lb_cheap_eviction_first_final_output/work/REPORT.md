@@ -1,0 +1,6 @@
+RESULT       Lean checks the unconditional lower bound 440, up from 439. The two-cut inequality excludes all ten cost-439 projected rows and leaves ten at 440.
+CHANGE       TwoFinalCuts.lean anchors the first cut at the third permanent output write and tests the eighth, ninth and tenth writes for the second cut. Each pair uses three disjoint read budgets. Boundary outputs enter an earlier rank estimate only when their quadratic sources are already covered there. For Q4=0,1,2 this proves N4+M4 ≥ 43,42,39 respectively. LowerBound.lean integrates those floors.
+CHECKS       Replayed all 120 write pairs on the incumbent and swept quadratic-read placements. Lean 4.36 checked the candidate proof against matching cached dependencies and reported only propext, Classical.choice and Quot.sound. The count scan leaves 0, 10 and 211 rows at caps 439, 440 and 441.
+DID NOT WORK Fixed late cuts lose strength when the boundary instruction reads a quadratic above four. Using only cuts nine and ten leaves a 36-read Q4=2 case. Adding cut eight raises that floor to 39.
+RISKS        Local checks used cached dependencies. The independent harness rebuild and scoring decision are pending.
+NEXT LEVER   Refine the interval rank accounting by tracking the identities of carried quadratics in the ten surviving cost-440 rows.

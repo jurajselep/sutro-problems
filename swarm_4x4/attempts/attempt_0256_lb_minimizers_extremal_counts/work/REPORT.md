@@ -1,0 +1,6 @@
+RESULT       All nine archived cap-448 count lifts survive exact output shapes at five address thresholds tied to the same permanent-write order and rank-loss gap. The universal bound remains 448.
+CHANGE       Merged the four named peer source deltas in a private replay. The new ordered_cut_join.py shares the quadratic and linear read inventories and the rank-loss gap across the 1, 4, 9, 16 and 25 thresholds. Separately, the physical-profile join applies the two-major and 36-product restrictions to one tagged operand list.
+CHECKS       Reproduced 622 frozen integer tuples, verified byte-identical frozen witness IRs, and compared complete proof trees. The nine shared-order witnesses satisfy every tested Z3 assertion. Lean source replay and profile audit are running.
+DID NOT WORK Neither the common-order shape probe nor the extra coupling of rank-loss rank boundary to one permanent-write gap eliminates an archived tuple.
+RISKS        The nine count lifts use the archived experimental frontier. Witnesses certify feasibility only in the read-count model and do not realize a program or a shared physical graph.
+NEXT LEVER   Prove a second residual quadratic direction at the saturated rank-loss boundary or derive a checked shared-tag exclusion for the surviving endpoint families.

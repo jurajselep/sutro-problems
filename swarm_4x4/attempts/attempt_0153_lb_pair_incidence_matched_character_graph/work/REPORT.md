@@ -1,0 +1,6 @@
+RESULT       A 36-product, 50-direction matching passes all fifteen binary rank tests. Its 28 leaf operands require at least 56 failed inverse pairings, but the fifteen adjacency images allow only 14. This excludes the saved graph as a representation of the physical forms.
+CHANGE       Pair half-edges of equal tag from attempt 149, require a size-16 matching in every active graph, cut even cycles and verify each resulting binary adjacency rank. Test membership of each visible leaf basis vector in the image of each matrix with exact binary elimination.
+CHECKS       Seed 153 tested eight matchings and cut sixteen cycles in 0.763 seconds on one core. Each final matrix has rank 32. An independent replay checks every endpoint tag and computes the minimum hitting set of the inverse-zero triples for each leaf tag.
+DID NOT WORK The fifteen separate rank tests admit the graph. Enforcing one physical operand map across characters rules it out.
+RISKS        The saved matching is one realization of one histogram. This finite exclusion supplies research evidence about that realization. The ledger's certified cost is unchanged.
+NEXT LEVER   Prove a bound on exceptional leaves in any degree-two graph from its kernel dimension, and transfer it to the program's common operand map.

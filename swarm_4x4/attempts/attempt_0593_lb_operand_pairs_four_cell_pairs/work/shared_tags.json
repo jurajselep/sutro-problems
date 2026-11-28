@@ -1,0 +1,285 @@
+[
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "events": [
+      3,
+      4,
+      5
+    ],
+    "restrictions": 14,
+    "rank": 0,
+    "separate_pooled": true,
+    "separate_max_rank": 0,
+    "separate_pass": true,
+    "separate_exclusion": false,
+    "options": [
+      1,
+      1,
+      1
+    ],
+    "status": "pass",
+    "checked": 1,
+    "pairs": [
+      [
+        256,
+        2147483648
+      ],
+      [
+        256,
+        2147483648
+      ],
+      [
+        256,
+        2147483648
+      ]
+    ],
+    "masks": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "name": "anchor-171 retimed quotient-search labels",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "events": [
+      33,
+      35
+    ],
+    "restrictions": 13,
+    "rank": 1,
+    "separate_pooled": true,
+    "separate_max_rank": 1,
+    "separate_pass": true,
+    "separate_exclusion": false,
+    "options": [
+      17,
+      17
+    ],
+    "status": "pass",
+    "checked": 4,
+    "pairs": [
+      [
+        3,
+        16
+      ],
+      [
+        3,
+        128
+      ]
+    ],
+    "masks": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "name": "anchor-171 retimed relabeled",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "events": [
+      3,
+      4,
+      5
+    ],
+    "restrictions": 14,
+    "rank": 0,
+    "separate_pooled": true,
+    "separate_max_rank": 0,
+    "separate_pass": true,
+    "separate_exclusion": false,
+    "options": [
+      1,
+      1,
+      1
+    ],
+    "status": "pass",
+    "checked": 1,
+    "pairs": [
+      [
+        256,
+        2147483648
+      ],
+      [
+        256,
+        2147483648
+      ],
+      [
+        256,
+        2147483648
+      ]
+    ],
+    "masks": [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7
+    ]
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "events": [
+      2,
+      3
+    ],
+    "restrictions": 17,
+    "rank": 0,
+    "separate_pooled": true,
+    "separate_max_rank": 0,
+    "separate_pass": true,
+    "separate_exclusion": false,
+    "options": [
+      1,
+      1
+    ],
+    "status": "pass",
+    "checked": 1,
+    "pairs": [
+      [
+        256,
+        2147483648
+      ],
+      [
+        256,
+        2147483648
+      ]
+    ],
+    "masks": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  {
+    "name": "anchor-175 retimed quotient-search labels",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "events": [
+      1,
+      20,
+      34
+    ],
+    "restrictions": 10,
+    "rank": 1,
+    "separate_pooled": true,
+    "separate_max_rank": 1,
+    "separate_pass": true,
+    "separate_exclusion": false,
+    "options": [
+      20,
+      20,
+      20
+    ],
+    "status": "pass",
+    "checked": 92,
+    "pairs": [
+      [
+        1,
+        16
+      ],
+      [
+        1,
+        256
+      ],
+      [
+        268435520,
+        16
+      ]
+    ],
+    "masks": [
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

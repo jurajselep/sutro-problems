@@ -1,0 +1,28 @@
+{
+  "seconds": 5.892,
+  "touched": [
+    2,
+    3,
+    15
+  ],
+  "unique": 164,
+  "stats": {
+    "reshape": 111,
+    "slides": 53
+  },
+  "history": [
+    [
+      0,
+      2,
+      "reshape",
+      673
+    ],
+    [
+      0,
+      2,
+      "reshape",
+      672
+    ]
+  ],
+  "best": 672
+}

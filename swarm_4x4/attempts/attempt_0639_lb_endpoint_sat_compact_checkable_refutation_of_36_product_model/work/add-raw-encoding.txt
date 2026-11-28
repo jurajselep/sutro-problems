@@ -1,0 +1,1 @@
+{'tag': 'raw', 'variables': 37287, 'clauses': 124205, 'bytes': 2234914, 'seconds': 0.20298488999833353}

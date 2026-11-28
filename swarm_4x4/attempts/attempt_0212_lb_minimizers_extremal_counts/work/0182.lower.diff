@@ -1,0 +1,74 @@
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:30:25.388045062 +0100
++++ ../../attempts/attempt_0182_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:22:06.502052041 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.ComponentLifetime
+ import Matmul4x4.Proofs.SurplusCounts
+ import Matmul4x4.Proofs.NearTierCovers
+ import Matmul4x4.Proofs.RankLossResult
+@@ -26,8 +27,9 @@
+ /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
+ def bestLBScore : Nat := 447
+ 
+-theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
+-    p.cost ≥ bestLBScore := by
++private theorem lower_bound_with_spill (p : Program) (hv : ValidMatmul4x4 p)
++    (extra : Nat) (hspill25 : 10 + extra ≤ opsReadsAbove 25 p + exitReadsAbove 25 p) :
++    p.cost ≥ 447 + extra := by
+   obtain ⟨hlen_in, hpos_in, hnd_in, finalMem, opsCost, hrun, hcol⟩ := unpack_valid p hv
+   let initMem := List.zip p.inputs (symbolicInputs 4)
+   have hops_pos := runOps_srcs_pos p.ops hrun
+@@ -52,8 +54,6 @@
+   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
+   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+-  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+-    RankLossResult.rank_loss_reads p hv 25
+   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
+     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=
+@@ -117,7 +117,7 @@
+     have h := TwoFinalCuts.small_quadratic_budget p hlen_in hnd_in hrun hcol hq
+     exact hqz_sp4 ▸ h
+ 
+-  by_cases reached : 447 ≤ p.cost
++  by_cases reached : 447 + extra ≤ p.cost
+   · exact reached
+   have hcap : opsReadsAbove 0 p +
+       (traceNonMulQZero 1 initMem p.ops + prod + traceCount isQNonZero 1 initMem p.ops) +
+@@ -186,4 +186,36 @@
+       omega
+     · exact Or.inl (by dsimp only [G]; omega)
+ 
++theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
++    p.cost ≥ bestLBScore :=
++  lower_bound_with_spill p hv 0 (RankLossResult.rank_loss_reads p hv 25)
++
++theorem lower_bound_of_extra_rank_cut_read (p : Program) (hv : ValidMatmul4x4 p)
++    {pre post : List Inst} (hp : p.ops = pre ++ post)
++    {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
++    (hwidth : 35 ≤ (CutwidthM1.liveTau post p.outputs).length)
++    (hevent : (∃ a ∈ CutwidthM1.allSrcs pre, 25 < a) ∨
++      ∃ left right a, CutwidthM1.allSrcs post ++ p.outputs = left ++ a :: right ∧
++        a ∈ left ++ right ∧ 25 < a) :
++    p.cost ≥ 448 := by
++  obtain ⟨_,_,_,_,_,_,hcol⟩ := unpack_valid p hv
++  have hout := (collectOutputs_props p.outputs hcol).2.1
++  exact lower_bound_with_spill p hv 1 (ComponentLifetime.disjoint_charge 25 p hp hr hout hwidth hevent)
++
++/-- A discarded multiplication with no consumer costs at least two reads
++    beyond the bound of the valid program obtained by removing it. -/
++theorem lower_bound_of_unread_product (p : Program) (hv : ValidMatmul4x4 p)
++    (pre post : List Inst) (dst a b : Nat)
++    (hp : p.ops = pre ++ Inst.mul dst a b :: post)
++    (hdead : dst ∉ CutwidthM1.liveAt post p.outputs) :
++    p.cost ≥ 449 := by
++  obtain ⟨q,hq,hsave⟩ :=
++    ComponentLifetime.remove_unread_write p hv pre post (.mul dst a b) hp hdead
++  have hcost := matmul_4x4_lower_bound q hq
++  change 447 ≤ q.cost at hcost
++  have ha : 1 ≤ addrCost a := ceilSqrtAux_ge_self a a 1
++  have hb : 1 ≤ addrCost b := ceilSqrtAux_ge_self b b 1
++  simp only [instReadCost] at hsave
++  omega
++
+ end Matmul4x4.LowerBound

@@ -1,0 +1,14 @@
+Run from the attempt directory.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+PY=../../.venv/bin/python
+"$PY" work/exchange.py --limit 30
+"$PY" work/certify.py partial
+"$PY" work/certify.py quadratic --limit 3000
+"$PY" work/relax.py --paired
+"$PY" work/project.py partial-sum.ir 136 106 105 107
+bash work/check.sh work/control.ir
+bash work/check.sh work/partial-sum.ir
+bash work/check.sh work/partial-single.ir
+bash work/check.sh work/partial-double.ir
+cmp candidate/best_4x4.ir work/control.ir

@@ -1,0 +1,105 @@
+private def expensiveValues (m : Mem) (srcs : List Nat) : List Poly :=
+  srcs.filterMap (fun a => if 4 < a then memGet m a else none)
+
+private def terminalValues : Mem → List Inst → List Poly
+  | _, [] => []
+  | m, i :: ops =>
+    let tail := match stepInst m 0 i with
+      | none => []
+      | some (m', _) => terminalValues m' ops
+    if (i :: ops).any cheapMul then tail else expensiveValues m (instSrcs i) ++ tail
+
+private theorem readPredCount_eq_value_length (P : Poly → Prop) (m : Mem) (srcs : List Nat) :
+    readPredCount P 4 m srcs = ((expensiveValues m srcs).filter (fun v => decide (P v))).length := by
+  induction srcs with
+  | nil => rfl
+  | cons a srcs ih =>
+    simp only [readPredCount, sumList_cons] at ih ⊢
+    rw [ih]
+    by_cases ha : 4 < a <;> cases hm : memGet m a with
+    | none => simp [expensiveValues, ha, hm]
+    | some v =>
+      by_cases hp : P v <;> simp [expensiveValues, ha, hm, hp, b2n, Nat.add_comm]
+
+private theorem terminalTraceCount_eq_value_length (P : Poly → Prop) (m : Mem) (ops : List Inst) :
+    terminalTraceCount P m ops = ((terminalValues m ops).filter (fun v => decide (P v))).length := by
+  induction ops generalizing m with
+  | nil => rfl
+  | cons i rest ih =>
+    cases hs : stepInst m 0 i with
+    | none =>
+      simp only [terminalTraceCount, terminalValues, hs]
+      split <;> simp [readPredCount_eq_value_length]
+    | some mc =>
+      obtain ⟨m',c'⟩ := mc
+      simp only [terminalTraceCount, terminalValues, hs]
+      split <;> simp [ih, readPredCount_eq_value_length]
+
+private theorem zero_quad_imInSpan (base : List LinVec) : ImInSpan base qZero := by
+  intro i
+  have hi : iota qZero i = vZero := rfl
+  rw [hi]
+  exact inSpan_zero linXorMod base
+
+/-- When four outputs occupy the cheap cells and at most one expensive
+    quadratic read occurs, that read is after the last cheap multiplication
+    and its quadratic image has dimension greater than five. -/
+theorem singleton_terminal_rank (p : Program) {f : Mem} {cf : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
+    (he : exitReadsAbove 4 p = 12)
+    (hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops ≤ 1) :
+    0 < terminalTraceCount (fun v => ¬ ImDimLe (qOfPoly v) 5)
+      (List.zip p.inputs (symbolicInputs 4)) p.ops := by
+  let m := List.zip p.inputs (symbolicInputs 4)
+  let vs := terminalValues m p.ops
+  have hlen := terminalTraceCount_le isQNonZero p.ops m
+  rw [terminalTraceCount_eq_value_length] at hlen
+  have hqLen : (vs.filter (fun v => decide (isQNonZero v))).length ≤ 1 := by omega
+  apply Nat.pos_of_ne_zero
+  intro hrank
+  rw [terminalTraceCount_eq_value_length] at hrank
+  have hlow : ∀ v ∈ vs, ImDimLe (qOfPoly v) 5 := by
+    intro v hv
+    by_contra hn
+    have hmem : v ∈ vs.filter (fun v => decide (¬ ImDimLe (qOfPoly v) 5)) :=
+      List.mem_filter.mpr ⟨hv, decide_eq_true hn⟩
+    have heq := List.eq_nil_of_length_eq_zero hrank
+    change vs.filter _ = [] at heq
+    rw [heq] at hmem
+    simp at hmem
+  have hb : ∃ base : List LinVec, base.length ≤ 5 ∧ ∀ v ∈ vs, ImInSpan base (qOfPoly v) := by
+    cases hvs : vs.filter (fun v => decide (isQNonZero v)) with
+    | nil =>
+      refine ⟨[], by decide, fun v hv => ?_⟩
+      by_cases hz : qOfPoly v = qZero
+      · rw [hz]; exact zero_quad_imInSpan []
+      · have hmem := List.mem_filter.mpr (p := fun v => decide (isQNonZero v))
+          ⟨hv, decide_eq_true hz⟩
+        rw [hvs] at hmem
+        simp at hmem
+    | cons v rest =>
+      rw [hvs] at hqLen
+      have hrest : rest = [] := List.eq_nil_of_length_eq_zero (by simpa using hqLen)
+      rw [hrest] at hvs
+      have hv : v ∈ vs := (List.mem_filter.mp (hvs ▸ List.mem_cons_self)).1
+      obtain ⟨base,hbase,hspan⟩ := hlow v hv
+      refine ⟨base,hbase,fun w hw => ?_⟩
+      by_cases hz : qOfPoly w = qZero
+      · rw [hz]; exact zero_quad_imInSpan base
+      · have hmem := List.mem_filter.mpr (p := fun v => decide (isQNonZero v))
+          ⟨hw, decide_eq_true hz⟩
+        rw [hvs] at hmem
+        have hwv : w = v := by simpa using hmem
+        subst w
+        exact hspan
+  obtain ⟨base,hbase,hspan⟩ := hb
+  have hcut := four_cheap_exits_require_external p hr hc he base hbase
+  rw [terminalTraceCount_eq_value_length] at hcut
+  have hnil : vs.filter (fun v => decide (¬ ImInSpan base (qOfPoly v))) = [] := by
+    apply List.filter_eq_nil_iff.mpr
+    intro v hv
+    simp [hspan v hv]
+  change 0 < (vs.filter _).length at hcut
+  simp [hnil] at hcut
+

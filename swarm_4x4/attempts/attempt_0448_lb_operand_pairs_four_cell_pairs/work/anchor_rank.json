@@ -1,0 +1,48 @@
+{
+  "anchor-168": {
+    "same_stage": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "import_free": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "raw_q4_budget": 1
+  },
+  "anchor-171": {
+    "same_stage": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "import_free": {
+      "minimum": 1,
+      "by_stage": {
+        "0": 1
+      }
+    },
+    "raw_q4_budget": 2
+  },
+  "anchor-175": {
+    "same_stage": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "import_free": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "raw_q4_budget": 2
+  },
+  "anchor-176": {
+    "same_stage": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "import_free": {
+      "minimum": 0,
+      "by_stage": {}
+    },
+    "raw_q4_budget": 3
+  }
+}

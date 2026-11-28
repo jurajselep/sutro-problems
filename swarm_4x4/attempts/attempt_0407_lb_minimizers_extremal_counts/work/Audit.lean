@@ -1,0 +1,12 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.FinalSupport.program_checked_trace
+#print axioms Matmul4x4.Proofs.PermanentOutputCuts.blocked_of_permanent_outputs
+#print axioms Matmul4x4.Proofs.PermanentOutputCuts.interval_hall_with_permanent_outputs
+#print axioms Matmul4x4.Proofs.NearTierCovers.interval_hall_budget
+#print axioms Matmul4x4.Proofs.EpochResidualRanks.high_rank_floor
+#print axioms Matmul4x4.Proofs.SimultaneousLeafRank.isolated_leaf_in_image
+#print axioms Matmul4x4.Proofs.SimultaneousLeafRank.nonisolated_count
+#print axioms Matmul4x4.Proofs.SimultaneousLeafRank.missing_count_bound
+#print axioms Matmul4x4.Proofs.SimultaneousLeafRank.strict_count_budget
+#print axioms Matmul4x4.Proofs.SimultaneousLeafRank.one_frequent_profile
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

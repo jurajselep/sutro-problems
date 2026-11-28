@@ -1,0 +1,11 @@
+import Matmul4x4.Proofs.StrictIncidence
+#check Nat.xor_lt_two_pow
+#check List.Perm
+#check List.Perm.append_left
+#check List.Perm.append_right
+#check List.Perm.middle
+#check List.perm_middle
+#check List.pairwise_cons
+#check List.append_of_mem
+#check List.Perm.mem_iff
+#check List.Perm.length_eq

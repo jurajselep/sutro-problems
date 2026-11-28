@@ -1,0 +1,2 @@
+import Matmul4x4.Proofs.RankLossResult
+#print axioms Matmul4x4.Proofs.RankLossResult.rank_loss_critical_product

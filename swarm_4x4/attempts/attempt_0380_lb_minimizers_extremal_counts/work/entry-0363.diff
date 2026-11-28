@@ -1,0 +1,10 @@
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0363_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 09:12:55.443533934 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.FootprintCuts
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs

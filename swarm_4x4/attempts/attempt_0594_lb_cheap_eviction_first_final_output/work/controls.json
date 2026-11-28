@@ -1,0 +1,108 @@
+[
+  {
+    "path": "best_4x4.ir",
+    "cost": 665,
+    "pivot": 4,
+    "arrival": [
+      4
+    ],
+    "strict_rank": 31,
+    "strict_live": 35,
+    "bands": {
+      "16": {
+        "pivot": 0,
+        "strict_tail": 39,
+        "excess": 20
+      },
+      "25": {
+        "pivot": 0,
+        "strict_tail": 20,
+        "excess": 10
+      }
+    }
+  },
+  {
+    "path": "dense_baseline.ir",
+    "cost": 723,
+    "pivot": 8,
+    "arrival": [
+      4
+    ],
+    "strict_rank": 31,
+    "strict_live": 35,
+    "bands": {
+      "16": {
+        "pivot": 0,
+        "strict_tail": 39,
+        "excess": 20
+      },
+      "25": {
+        "pivot": 0,
+        "strict_tail": 20,
+        "excess": 10
+      }
+    }
+  },
+  {
+    "path": "square_control.ir",
+    "cost": 686,
+    "pivot": 6,
+    "arrival": [],
+    "strict_rank": 31,
+    "strict_live": 36,
+    "bands": {
+      "16": {
+        "pivot": 1,
+        "strict_tail": 40,
+        "excess": 21
+      },
+      "25": {
+        "pivot": 1,
+        "strict_tail": 21,
+        "excess": 11
+      }
+    }
+  },
+  {
+    "path": "width_two_arrival.ir",
+    "cost": 1772,
+    "pivot": 9,
+    "arrival": [
+      13
+    ],
+    "strict_rank": 31,
+    "strict_live": 39,
+    "bands": {
+      "16": {
+        "pivot": 1,
+        "strict_tail": 180,
+        "excess": 161
+      },
+      "25": {
+        "pivot": 0,
+        "strict_tail": 147,
+        "excess": 137
+      }
+    }
+  },
+  {
+    "path": "reordered_positive.ir",
+    "cost": 1018,
+    "pivot": 27,
+    "arrival": [],
+    "strict_rank": 31,
+    "strict_live": 36,
+    "bands": {
+      "16": {
+        "pivot": 1,
+        "strict_tail": 103,
+        "excess": 84
+      },
+      "25": {
+        "pivot": 1,
+        "strict_tail": 68,
+        "excess": 58
+      }
+    }
+  }
+]

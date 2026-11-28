@@ -1,0 +1,16 @@
+import Matmul4x4.Proofs.DependencyPaths
+#check List.Sublist.length_le
+#check List.filter_sublist
+#check List.Nodup.sublist
+#check List.Subset.antisymm
+#check List.Nodup.length_le_of_subset
+#check List.length_le_of_subset
+#check List.length_filter_add_length_filter_not
+#check List.length_filter_add_length_filter_neg
+#check List.mem_filter
+#check List.filter_append
+#check List.mem_map
+#check List.filter_eq_self
+#check List.Subperm
+#check List.Nodup.subperm
+#check List.Subperm.length_le

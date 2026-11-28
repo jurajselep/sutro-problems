@@ -1,0 +1,94 @@
+[
+  {
+    "profile": [
+      37,
+      0,
+      48,
+      0,
+      0,
+      4,
+      0
+    ],
+    "rank_two_allowed": {
+      "minimum_touching": 8,
+      "prefix_products": 3,
+      "suffix_touching": 8,
+      "rank_two": 8
+    },
+    "rank_two_forbidden": {
+      "minimum_touching": 16,
+      "prefix_products": 3,
+      "suffix_touching": 16,
+      "rank_two": 0
+    }
+  },
+  {
+    "profile": [
+      38,
+      0,
+      46,
+      0,
+      0,
+      3,
+      1
+    ],
+    "rank_two_allowed": {
+      "minimum_touching": 8,
+      "prefix_products": 3,
+      "suffix_touching": 8,
+      "rank_two": 8
+    },
+    "rank_two_forbidden": {
+      "minimum_touching": 16,
+      "prefix_products": 3,
+      "suffix_touching": 16,
+      "rank_two": 0
+    }
+  },
+  {
+    "profile": [
+      38,
+      0,
+      46,
+      0,
+      0,
+      3,
+      2
+    ],
+    "rank_two_allowed": {
+      "minimum_touching": 8,
+      "prefix_products": 3,
+      "suffix_touching": 8,
+      "rank_two": 8
+    },
+    "rank_two_forbidden": {
+      "minimum_touching": 16,
+      "prefix_products": 3,
+      "suffix_touching": 16,
+      "rank_two": 0
+    }
+  },
+  {
+    "profile": [
+      38,
+      0,
+      46,
+      0,
+      0,
+      4,
+      0
+    ],
+    "rank_two_allowed": {
+      "minimum_touching": 8,
+      "prefix_products": 3,
+      "suffix_touching": 8,
+      "rank_two": 8
+    },
+    "rank_two_forbidden": {
+      "minimum_touching": 16,
+      "prefix_products": 3,
+      "suffix_touching": 16,
+      "rank_two": 0
+    }
+  }
+]

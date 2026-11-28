@@ -1,0 +1,1 @@
+{'tag': 'sym', 'variables': 38817, 'clauses': 129673, 'bytes': 2333312, 'seconds': 0.20853510301094502}

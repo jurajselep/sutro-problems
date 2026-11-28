@@ -1,0 +1,17 @@
+Run from the attempt directory with the pinned shared environment.
+
+export PYTHONPATH=../../..
+py=../../.venv/bin/python
+"$py" -B work/frontier.py --active 121 --band 4 --cap 665 --seconds 12 --output work/positive.ir
+bash work/verify.sh work/positive.ir
+bash work/run11.sh
+"$py" -B work/scopes.py
+
+The main suffix is [80,137) with zero-based instruction indices. run11.sh
+enumerates all feasible-by-domain owner identities plus an empty address 1 after
+slot 85, with the original prefix/suffix physical mapping. run*.sh and scopes.py
+record the other CP-SAT settings. Branches are independently time bounded.
+The first eight numbered frontier snapshots (frontier_v1.py through v8.py)
+retain the incremental implementations; frontier.py is the final implementation.
+Each experiment's log captures the canonical score for every emitted incumbent,
+plus CP-SAT's status, bound, branches and elapsed seconds.

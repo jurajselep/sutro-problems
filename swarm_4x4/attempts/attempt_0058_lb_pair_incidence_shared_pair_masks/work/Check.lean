@@ -1,0 +1,17 @@
+import Matmul4x4.Proofs.CharacterRows
+#check Nat.testBit_eq_decide_div_mod_eq
+#check Nat.testBit_to_div_mod
+#check Nat.testBit_mod_two_pow
+#check Nat.mod_eq_of_lt
+#check testBit_fin
+#check Nat.eq_of_testBit_eq
+#check Nat.xor_lt_two_pow
+#check Bool.xor_assoc
+#check Nat.testBit_false_of_lt
+#check Nat.testBit_two_pow
+#check Nat.testBit_lt_two_pow
+#check Fin.xor_assoc
+#check List.contains_eq_mem
+#check List.mem_cons
+#check List.eraseDups
+#check List.mem_eraseDups

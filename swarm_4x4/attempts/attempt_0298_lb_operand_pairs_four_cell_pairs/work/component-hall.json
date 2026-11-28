@@ -1,0 +1,233 @@
+[
+  {
+    "row": 91,
+    "distinct": 51,
+    "products": 36,
+    "cancellations": 4,
+    "merge_cap": 15,
+    "components": 17,
+    "demand": null,
+    "deficit": null,
+    "old": 0
+  },
+  {
+    "row": 95,
+    "distinct": 51,
+    "products": 36,
+    "cancellations": 4,
+    "merge_cap": 15,
+    "components": 17,
+    "demand": null,
+    "deficit": null,
+    "old": 0
+  },
+  {
+    "row": 166,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 22,
+    "old": 0
+  },
+  {
+    "row": 167,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 22,
+    "old": 0
+  },
+  {
+    "row": 168,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 22,
+    "old": 0
+  },
+  {
+    "row": 169,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 22,
+    "old": 0
+  },
+  {
+    "row": 170,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 22,
+    "old": 0
+  },
+  {
+    "row": 171,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 1,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 12,
+    "old": 0
+  },
+  {
+    "row": 172,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 1,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 12,
+    "old": 0
+  },
+  {
+    "row": 173,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 2,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": null,
+    "deficit": null,
+    "old": 0
+  },
+  {
+    "row": 174,
+    "distinct": 48,
+    "products": 37,
+    "cancellations": 0,
+    "merge_cap": 17,
+    "components": 15,
+    "demand": 90,
+    "deficit": 16,
+    "old": 0
+  },
+  {
+    "row": 175,
+    "distinct": 46,
+    "products": 38,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 20,
+    "old": 0
+  },
+  {
+    "row": 176,
+    "distinct": 43,
+    "products": 39,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 96,
+    "deficit": 18,
+    "old": 0
+  },
+  {
+    "row": 263,
+    "distinct": 52,
+    "products": 36,
+    "cancellations": 5,
+    "merge_cap": 15,
+    "components": 17,
+    "demand": null,
+    "deficit": null,
+    "old": 3
+  },
+  {
+    "row": 267,
+    "distinct": 52,
+    "products": 36,
+    "cancellations": 5,
+    "merge_cap": 15,
+    "components": 17,
+    "demand": null,
+    "deficit": null,
+    "old": 3
+  },
+  {
+    "row": 348,
+    "distinct": 47,
+    "products": 38,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 94,
+    "deficit": 18,
+    "old": 3
+  },
+  {
+    "row": 349,
+    "distinct": 47,
+    "products": 38,
+    "cancellations": 0,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 94,
+    "deficit": 18,
+    "old": 3
+  },
+  {
+    "row": 350,
+    "distinct": 47,
+    "products": 38,
+    "cancellations": 1,
+    "merge_cap": 16,
+    "components": 16,
+    "demand": 94,
+    "deficit": 8,
+    "old": 3
+  },
+  {
+    "row": 458,
+    "distinct": 44,
+    "products": 40,
+    "cancellations": 0,
+    "merge_cap": 14,
+    "components": 18,
+    "demand": 104,
+    "deficit": 24,
+    "old": 6
+  },
+  {
+    "row": 461,
+    "distinct": 44,
+    "products": 40,
+    "cancellations": 0,
+    "merge_cap": 14,
+    "components": 18,
+    "demand": 104,
+    "deficit": 24,
+    "old": 6
+  },
+  {
+    "row": 463,
+    "distinct": 44,
+    "products": 40,
+    "cancellations": 1,
+    "merge_cap": 14,
+    "components": 18,
+    "demand": 104,
+    "deficit": 14,
+    "old": 6
+  }
+]

@@ -1,0 +1,6 @@
+RESULT       Lean proves that each of the 15 nonzero product tags selects three invertible output forms whose inverse matrices XOR to zero. The certified score in this stand-alone submission remains 443.
+CHANGE       LeafCharacterInverses.lean stores 16 packed binary row and inverse-column tables. It proves the finite forms are exactly omegaMat4(f16Mat f), checks their right inverses entry by entry using a proved packed parity rule, and checks each inverse-zero triple across all columns.
+CHECKS       The pinned Lean kernel checked form_eq, apply_inverse and inverse_zero_triple with #128's generic LeafContraction definitions. work/axioms.log records their axioms, and work/gen_inverse.py recreates both source tables and the triple witnesses.
+DID NOT WORK Attempt #116's original 32×32×32 expansion did not compile. The packed approach uses one bitwise AND per tested matrix entry, followed by a scalar parity fold.
+RISKS       The unchanged cost theorem still needs the universal saturated-list and leaf-removal arguments to rule out a 443-cost program.
+NEXT LEVER  Feed inverse_zero_triple into the generic leaf-deletion lemma: three independent single-base contractions should equal one on the common edge, contradicting additivity.

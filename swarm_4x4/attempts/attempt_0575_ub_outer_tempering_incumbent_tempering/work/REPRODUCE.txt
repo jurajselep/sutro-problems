@@ -1,0 +1,22 @@
+Run from the attempt root.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+../../.venv/bin/python work/partition_join.py 500
+../../.venv/bin/python work/partition_join.py 24740 --color 800
+../../.venv/bin/python work/partition_join.py 24740 --regroup-color 300
+bash work/check.sh work/marked-500.ir
+bash work/check.sh work/marked-24740.ir
+bash work/check.sh work/regrouped-24740.ir
+../../.venv/bin/python work/audit_novelty.py work/regrouped-500.ir work/regrouped-24740.ir
+
+The graph invariants are per-cut. For each output, the live quadratic
+polynomials are a disjoint partition of the already evaluated terms.
+Linear values keep their variable labels. Under a switch, match each
+live source address to an address of the same tier and abstract label.
+A future MUL then reads the same two input variables. A future ADD
+merges two disjoint subsets for the same output. No new MUL repeats
+a term, because the built support agrees. This preserves the invariant
+at every subsequent edge, including after another switch. The final
+one-token-per-output interface gives all four terms in every output.
+The within-tier bijection of remaining cells preserves write legality
+and all read costs.

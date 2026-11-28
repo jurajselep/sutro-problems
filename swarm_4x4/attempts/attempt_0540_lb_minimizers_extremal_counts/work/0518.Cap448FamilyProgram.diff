@@ -1,0 +1,126 @@
+--- candidate/lean/Matmul4x4/Proofs/Cap448FamilyProgram.lean	2026-11-28 16:20:15.477719231 +0100
++++ ../../attempts/attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/Cap448FamilyProgram.lean	2026-11-28 15:28:12.404396492 +0100
+@@ -80,14 +80,53 @@
+       omega
+     · omega
+ 
++/-- The surviving product and direction counts leave insufficient read supply
++for a disjoint component ledger. The inequality uses the same exact products,
++cancellation reads and pure arrivals as the program census. -/
++def ResidualSupply (p : Program) (prod directions : Nat) : Prop :=
++  let mem := List.zip p.inputs (symbolicInputs 4)
++  let supply := 4 + traceMulQZero 4 mem p.ops + traceNonMulQZero 0 mem p.ops
++  ((prod = 37 ∧ directions = 48) ∨ (prod = 38 ∧ directions = 46)) →
++    (opsReadsAbove 16 p + exitReadsAbove 16 p ≤ 20) ∧
++    (∀ clean : Nat, 485 + 5*clean ≤ 4*directions + 8*prod →
++      6*(32+directions) > 6*(supply+cancellationReads mem p.ops)+2*clean+2*prod)
++
++private theorem residual_arithmetic (n₀ n₁ n₄ m q t p q₁ e r d D : Nat)
++    (touch4 : 28 ≤ n₄) (spill : 13 ≤ q+e)
++    (reserve0 : n₀+3*p+d+32 ≤ t) (reserve1 : p+2*d+32 ≤ 2*q₁)
++    (cap : n₁+n₄+m+q+t+p+q₁+e+r ≤ 387)
++    (cover9 : D+22 ≤ n₁+r+d)
++    (small : (p = 37 ∧ D = 48) ∨ (p = 38 ∧ D = 46))
++    (clean : Nat) (vis : 485+5*clean ≤ 4*D+8*p) :
++    6*(32+D) > 6*(4+m+n₀+d)+2*clean+2*p := by
++  rcases small with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
++
++private theorem residual_tier16 (n₀ n₁ n₄ m q t p q₁ e r d D clean mix : Nat)
++    (touch1 : 31 ≤ n₁) (touch4 : 28 ≤ n₄) (exit4 : 12 ≤ e)
++    (reserve0 : n₀+3*p+d+32 ≤ t) (reserve1 : p+2*d+32 ≤ 2*q₁)
++    (cover9 : D+22 ≤ n₁+r+d) (combined9 : 2*D ≤ n₀+r+2*d+10)
++    (finals : q ≤ 2 → TwoFinalCuts.loss q ≤ n₄+m)
++    (small : (p = 37 ∧ D = 48) ∨ (p = 38 ∧ D = 46))
++    (vis : 485+5*clean ≤ 4*D+8*p)
++    (raw : 32+2*D+mix ≤ clean+2*(4+m+n₀+d)) :
++    387 ≤ n₁+n₄+m+q+t+p+q₁+e+r := by
++  rcases small with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;>
++    (rcases (show q=0 ∨ q=1 ∨ q=2 ∨ 3≤q by omega) with h | h | h | h
++     · subst q; have bound := finals (by decide); simp [TwoFinalCuts.loss] at bound; omega
++     · subst q; have bound := finals (by decide); simp [TwoFinalCuts.loss] at bound; omega
++     · subst q; have bound := finals (by decide); simp [TwoFinalCuts.loss] at bound; omega
++     · omega)
++
+ /-- Every program at cost at most 448 has one of eighteen physical endpoint profiles.
+ The product list and its distinct endpoint count belong to the given program. -/
+-theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 448) :
++theorem program_families_with_supply (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 448) :
+     let ws := collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs
+     ∃ freq : List LinVec, freq.Nodup ∧
+       (∀ e ∈ freq, 4 ≤ (ws.filter (fun w : LinVec × LinVec => decide (w.1=e ∨ w.2=e))).length) ∧
+       Cap448FamilyCounts.Family ws.length freq.length (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd) ∧
+-      ¬ Removed ws.length freq.length (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd) := by
++      ¬ Removed ws.length freq.length (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd) ∧
++      (freq.length = 0 → ResidualSupply p ws.length
++        (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd)) := by
+   dsimp only
+   obtain ⟨hlen_in, hpos_in, hnd_in, finalMem, opsCost, hrun, hcol⟩ := unpack_valid p hv
+   let initMem := List.zip p.inputs (symbolicInputs 4)
+@@ -224,7 +263,7 @@
+   have dc4 := vmin cheap4 hcheap4
+   have hcopyR9 := (SmallProductTierCovers.creation_reserve 9 p hlen_in hrun hcol frequent hnd hfreq).1
+   have hcopyR4 := (SmallProductTierCovers.creation_reserve 4 p hlen_in hrun hcol frequent hnd hfreq).1
+-  refine ⟨frequent,hnd,hfreq,?_,?_⟩
++  refine ⟨frequent,hnd,hfreq,?_,?_,?_⟩
+   · apply Cap448FamilyCounts.classify frequent.length (traceNonMulQZero 0 initMem p.ops)
+       (traceNonMulQZero 1 initMem p.ops) (traceNonMulQZero 4 initMem p.ops)
+       (traceMulQZero 4 initMem p.ops) (traceCount isQNonZero 4 initMem p.ops) (opsReadsAbove 0 p)
+@@ -300,4 +339,58 @@
+     · exact raw
+     · exact mask
+ 
++  · intro zero
++    dsimp only [ResidualSupply]
++    intro family
++    change (prod = 37 ∧ vertices = 48) ∨ (prod = 38 ∧ vertices = 46) at family
++    have touch1 : 31 ≤ traceNonMulQZero 1 initMem p.ops := by
++      have h := htouched 1
++      change 31 ≤ frequent.length + traceNonMulQZero 1 initMem p.ops at h
++      omega
++    have touch4 : 28 ≤ traceNonMulQZero 4 initMem p.ops := by
++      have h := htouched 4
++      change 28 ≤ frequent.length + traceNonMulQZero 4 initMem p.ops at h
++      omega
++    constructor
++    · obtain ⟨clean, _, vis, _, raw⟩ := MixedSupply.program_budget 4 p hv
++      have small : prod ≤ 38 := by rcases family with ⟨hp,_⟩ | ⟨hp,_⟩ <;> omega
++      have strong := vis (Or.inl small)
++      have lo := residual_tier16 (traceNonMulQZero 0 initMem p.ops)
++        (traceNonMulQZero 1 initMem p.ops) (traceNonMulQZero 4 initMem p.ops)
++        (traceMulQZero 4 initMem p.ops) (traceCount isQNonZero 4 initMem p.ops)
++        (opsReadsAbove 0 p) prod (traceCount isQNonZero 1 initMem p.ops)
++        (exitReadsAbove 4 p) r₉ cancels vertices clean (MixedSupply.mixed initMem p.ops)
++        touch1 touch4 hexit4 (by omega)
++        (by dsimp only [prod,cancels,initMem] at hreserve ⊢; omega)
++        (by dsimp only [initMem,cancels,r₉] at hbudget9 bound9 ⊢; omega)
++        (by dsimp only [initMem,cancels,r₉] at hbudget9 both ⊢; omega)
++        htwo family strong raw
++      dsimp only [prod, initMem, r₉] at *
++      unfold opsReadsAbove at lo hspill25 htier ⊢
++      omega
++    · intro clean vis
++      apply residual_arithmetic (traceNonMulQZero 0 initMem p.ops)
++        (traceNonMulQZero 1 initMem p.ops) (traceNonMulQZero 4 initMem p.ops)
++        (traceMulQZero 4 initMem p.ops) (traceCount isQNonZero 4 initMem p.ops)
++        (opsReadsAbove 0 p) prod (traceCount isQNonZero 1 initMem p.ops)
++        (exitReadsAbove 4 p) r₉ cancels vertices _ _ _ _ _ _ family clean vis
++      · exact touch4
++      · dsimp only [initMem] at *
++        omega
++      · omega
++      · dsimp only [prod, cancels, initMem] at hreserve ⊢
++        omega
++      · omega
++      · dsimp only [initMem,cancels,r₉] at hbudget9 bound9 ⊢
++        omega
++
++theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 448) :
++    let ws := collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs
++    ∃ freq : List LinVec, freq.Nodup ∧
++      (∀ e ∈ freq, 4 ≤ (ws.filter (fun w : LinVec × LinVec => decide (w.1=e ∨ w.2=e))).length) ∧
++      Cap448FamilyCounts.Family ws.length freq.length (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd) ∧
++      ¬ Removed ws.length freq.length (SaturatedLeafRows.distinctCount ws Prod.fst Prod.snd) := by
++  obtain ⟨freq, nd, degree, family, removed, _⟩ := program_families_with_supply p hv cost
++  exact ⟨freq, nd, degree, family, removed⟩
++
+ end Matmul4x4.Proofs.Cap448FamilyProgram

@@ -1,0 +1,120 @@
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean ../../attempts/attempt_0537_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 00:31:39.674525371 +0100
++++ ../../attempts/attempt_0537_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 16:26:54.158147443 +0100
+@@ -119,13 +119,12 @@
+ 
+ /-- A suffix with a certificate for n independent projected ports and at
+     most k new seed vectors requires n-k live cells at the cut. -/
+-theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
++theorem certified_suffix_width (p : Program) (post : List Inst) (n : Nat)
+     (project : Poly → Nat → Bool)
+     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+     (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+     (seeds : List (Nat → Bool))
+     {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
+-    (hout : ∀ a ∈ p.outputs, a ≥ 1)
+     (hgate : ∀ pre i rest m₁ m₂ c₁ c₂,
+       post = pre ++ i :: rest → runOps m c pre = some (m₁,c₁) →
+       stepInst m₁ c₁ i = some (m₂,c₂) → MulPorts project seeds i m₁ m₂)
+@@ -137,7 +136,7 @@
+         runOps m c pre = some (m₁,c₁) → a ∈ instSrcs i → memGet m₁ a = some v →
+         InSpan portSpace gs (project v)) →
+        ∀ w ∈ witnesses, InSpan portSpace gs w) :
+-    n - (S + seeds.length) ≤ countGt S (allSrcs post) + exitReadsAbove S p := by
++    n ≤ (liveTau post p.outputs).length + seeds.length := by
+   let gs := (liveTau post p.outputs).map (fun a => project ((memGet m a).getD [])) ++ seeds
+   obtain ⟨hfinal, hreads⟩ := replay_ports project hadd hsub seeds gs
+     (fun _ h => List.mem_append_right _ h) post p.outputs hr hgate (by
+@@ -148,11 +147,33 @@
+   have hdim := pivots_le_length portSpace gs witnesses (fun j v => v j)
+     (fun _ => rfl) (fun _ _ _ => rfl) (by simpa only [hlen] using hpiv)
+     (hcert gs hfinal hreads)
+-  have hcharge := suffix_exit_reads_ge S p post hr hout
+   simp only [hlen, gs, List.length_append, List.length_map] at hdim
+-  omega
++  exact hdim
+ 
+ 
++theorem certified_suffix_reads (p : Program) (post : List Inst) (S n : Nat)
++    (project : Poly → Nat → Bool)
++    (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
++    (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
++    (seeds : List (Nat → Bool))
++    {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
++    (hout : ∀ a ∈ p.outputs, a ≥ 1)
++    (hgate : ∀ pre i rest m₁ m₂ c₁ c₂,
++      post = pre ++ i :: rest → runOps m c pre = some (m₁,c₁) →
++      stepInst m₁ c₁ i = some (m₂,c₂) → MulPorts project seeds i m₁ m₂)
++    (witnesses : List (Nat → Bool)) (hlen : witnesses.length = n)
++    (hpiv : ∀ i j, i < n → j < n → nthDef portSpace.zero witnesses i j = (i == j))
++    (hcert : ∀ gs : List (Nat → Bool),
++       (∀ a ∈ p.outputs, ∀ v, memGet f a = some v → InSpan portSpace gs (project v)) →
++       (∀ pre i rest m₁ c₁ a v, post = pre ++ i :: rest →
++        runOps m c pre = some (m₁,c₁) → a ∈ instSrcs i → memGet m₁ a = some v →
++        InSpan portSpace gs (project v)) →
++       ∀ w ∈ witnesses, InSpan portSpace gs w) :
++    n - (S + seeds.length) ≤ countGt S (allSrcs post) + exitReadsAbove S p := by
++  have width := certified_suffix_width p post n project hadd hsub seeds hr hgate witnesses hlen hpiv hcert
++  have charge := suffix_exit_reads_ge S p post hr hout
++  omega
++
+ private def aCoord (i k : Fin 4) : Fin 32 := ⟨4*i.val+k.val, by omega⟩
+ private def bCoord (k j : Fin 4) : Fin 32 := ⟨16+4*k.val+j.val, by omega⟩
+ 
+Only in ../../attempts/attempt_0537_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: NestedLabelSupport.lean
+diff -ru /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean ../../attempts/attempt_0537_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 00:32:02.495550935 +0100
++++ ../../attempts/attempt_0537_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 16:26:54.158331342 +0100
+@@ -26,7 +26,7 @@
+     funext j
+     by_cases hj : j < 32
+     · simp [hj, rankLossProjection, linearPorts]
+-    · simp only [rankLossProjection, linearPorts, dif_neg hj, hq]
++    · simp only [rankLossProjection, linearPorts, dite_eq_right hj, hq]
+       split
+       · exact hz
+       · rfl
+@@ -34,8 +34,11 @@
+ 
+ /-- At the last boundary where pure suffix reads still span all input units,
+ the linear and contracted quadratic output pivots share the same cut memory. -/
+-theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
+-    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++theorem rank_loss_cut (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ pre i tail, p.ops = pre ++ i :: tail ∧
++      35 ≤ (liveTau (i :: tail) p.outputs).length ∧
++      ∀ S, countGt S (allSrcs pre) + (liveTau (i :: tail) p.outputs).length ≤
++        S + (opsReadsAbove S p + exitReadsAbove S p) := by
+   obtain ⟨pre,i,tail,m,c,next,c',f,cf,hp,hr,hs,ht,hcol,hfull,u,hu⟩ :=
+     Matmul4x4.Proofs.RankLossBoundary.boundary p hv
+   obtain ⟨dual,hz,hadd,hkill,hunit⟩ :=
+@@ -49,17 +52,26 @@
+   let proj := rankLossProjection dual coord
+   let seeds := [proj ((memGet next (instDst i)).getD [])]
+   have hg := Matmul4x4.Proofs.RankLossGates.single_seed_gate dual coord hz hadd i tail hs hd hkill
+-  have hcut := certified_suffix_reads p (i :: tail) S 36 proj
++  have width := certified_suffix_width p (i :: tail) 36 proj
+     (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
+-    seeds hrpost hout hg witnesses witnesses_len witnesses_pivot (by
++    seeds hrpost hg witnesses witnesses_len witnesses_pivot (by
+       intro gs hfinal hreads
+       exact witnesses_span p hcol dual coord row col hcols _ hfull gs
+         (pure_read_ports dual hz coord hrpost gs hreads) hfinal)
++  simp only [seeds, List.length_cons, List.length_nil] at width
++  refine ⟨pre, i, tail, hp, by omega, ?_⟩
++  intro S
++  have hcut := suffix_exit_reads_ge S p (i :: tail) hrpost hout
+   have htotal : opsReadsAbove S p = countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
+     unfold opsReadsAbove
+     rw [hp, sumList_append, Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs,
+         Matmul4x4.Proofs.CutwidthM1.sumList_ops_eq_countGt_allSrcs]
+-  simp only [seeds, List.length_cons, List.length_nil] at hcut
++  omega
++
++theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
++    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++  obtain ⟨_, _, _, _, width, cut⟩ := rank_loss_cut p hv
++  have bound := cut S
+   omega
+ 
+ end Matmul4x4.Proofs.RankLossResult

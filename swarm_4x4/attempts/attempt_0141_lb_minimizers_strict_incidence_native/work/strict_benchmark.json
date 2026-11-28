@@ -1,0 +1,151 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 454.328948,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "048e5e3e792c5d1c1762a7e36f00df3ddc4dc1cf391841aac7cc1e42e9a877bc",
+  "reference_sha256": "255b253793f750517a102e0a33eb51582b8960ff09e967876aa853ae228bc941",
+  "caps": {
+    "443": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 8.391827,
+      "binary_median_ms": 1.369254,
+      "launcher_median_ms": 19.516153,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rounded_rows": 18,
+      "excluded": 18,
+      "frequent_directions": {},
+      "cancellations": {},
+      "exit_reads_above_four": {},
+      "operand_groups": []
+    },
+    "444": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 16.514375,
+      "binary_median_ms": 1.444773,
+      "launcher_median_ms": 19.415793,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "rounded_rows": 305,
+      "excluded": 305,
+      "frequent_directions": {},
+      "cancellations": {},
+      "exit_reads_above_four": {},
+      "operand_groups": []
+    },
+    "445": {
+      "rows": 38,
+      "rows_sha256": "c9d65f8ac25f220e260b4e4b50a774fd9197501677e7721759df6db60ea6bb7e",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        14,
+        1,
+        187,
+        36,
+        35,
+        12,
+        40,
+        20,
+        10,
+        1
+      ],
+      "products": {
+        "35": 1,
+        "36": 25,
+        "37": 1,
+        "38": 11
+      },
+      "r25": {
+        "10": 38
+      },
+      "r16_plus_r25": {
+        "30": 38
+      },
+      "reference_median_ms": 76.360031,
+      "binary_median_ms": 1.534434,
+      "launcher_median_ms": 18.269939,
+      "native_rows_sha256": "c9d65f8ac25f220e260b4e4b50a774fd9197501677e7721759df6db60ea6bb7e",
+      "rounded_rows": 2635,
+      "excluded": 2597,
+      "frequent_directions": {
+        "0": 11,
+        "1": 10,
+        "2": 7,
+        "4": 10
+      },
+      "cancellations": {
+        "0": 2,
+        "1": 7,
+        "2": 10,
+        "3": 10,
+        "4": 6,
+        "5": 2,
+        "6": 1
+      },
+      "exit_reads_above_four": {
+        "12": 38
+      },
+      "operand_groups": [
+        {
+          "products": 35,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 1
+        },
+        {
+          "products": 36,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 10
+        },
+        {
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 10
+        },
+        {
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 5
+        },
+        {
+          "products": 37,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 1
+        },
+        {
+          "products": 38,
+          "distinct_min": 47,
+          "distinct_max": 47,
+          "rows": 1
+        },
+        {
+          "products": 38,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 10
+        }
+      ]
+    }
+  },
+  "mode": "strict-incidence",
+  "reference_method": "CP-SAT encodes D>P at D+2P=120 and feeds the required cover floor into every rounded four- and nine-cell inequality.",
+  "scope": "Conditional strict-incidence projection; the benchmark does not certify a bound."
+}

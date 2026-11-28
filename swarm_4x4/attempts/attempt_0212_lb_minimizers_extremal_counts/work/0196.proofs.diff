@@ -1,0 +1,87 @@
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: AllLeafFailures.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: AnnihilatorLeafBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: ConnectedLeafBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: ContractedEndpointBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: EndpointStarBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase00.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase01.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase10.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase11.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase20.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase21.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase30.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCase31.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCounts.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyCuts.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyGraph.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyProgram.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: FiveFamilyTypes.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: GlobalEndpointBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: InversePairingCharacter.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: LeafEndpointProfile.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: LocalBranch.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafCatalogue.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafCensus.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafCensusDefinition.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafCuts.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafMaskData.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage0.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage10.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage12.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage14.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage2.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage4.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage6.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafPage8.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafTables.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MajorLeafWeights.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: MatrixLeafBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: NullConfinement.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: PhysicalBranchTotals.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: PhysicalCharacterBudget.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: PhysicalFrontierCuts.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: PhysicalMajorCuts.lean
+diff -ru ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean	2026-11-28 01:27:24.725191695 +0100
++++ ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs/SaturatedLeafRows.lean	2026-11-28 02:25:56.118140941 +0100
+@@ -191,6 +191,37 @@
+   · apply (keys_mem _ _).mpr; exact List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
+   · apply (keys_mem _ _).mpr; exact List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
+ 
++/-- An exact cover has each distinct operand direction once, with a witnessing product. -/
++theorem exact_cover : ∃ ks : List α, ks.Nodup ∧ ks.length = distinctCount rows u v ∧
++    (∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks) ∧
++    (∀ k ∈ ks, ∃ r ∈ rows, u r = k ∨ v r = k) := by
++  refine ⟨keys (ends rows u v), keys_nodup _, rfl, ?_, ?_⟩
++  · intro r hr
++    exact ⟨(keys_mem _ _).mpr (List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)),
++      (keys_mem _ _).mpr (List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩))⟩
++  · intro k hk
++    rcases List.mem_append.mp ((keys_mem _ _).mp hk) with h | h
++    · obtain ⟨r,hr,hu⟩ := List.mem_map.mp h
++      exact ⟨r,hr,Or.inl hu⟩
++    · obtain ⟨r,hr,hv⟩ := List.mem_map.mp h
++      exact ⟨r,hr,Or.inr hv⟩
++
++/-- Every cover of all physical endpoints has at least the distinct count. -/
++theorem distinct_le_cover (ys : List α) (h : ∀ r ∈ rows, u r ∈ ys ∧ v r ∈ ys) :
++    distinctCount rows u v ≤ ys.length := by
++  apply (keys_nodup (ends rows u v)).length_le_of_subset
++  intro k hk
++  have hm := (keys_mem k _).mp hk
++  rcases List.mem_append.mp hm with hu|hv
++  · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hu
++    exact (h r hr).1
++  · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hv
++    exact (h r hr).2
++
++theorem distinct_map_pairs : distinctCount (rows.map (fun r => (u r,v r))) Prod.fst Prod.snd =
++    distinctCount rows u v := by
++  simp [distinctCount,ends,List.map_map,Function.comp_def]
++
+ private theorem shared_weight (bag xs : List α) (hmem : ∀ t ∈ xs, t ∈ bag) :
+     xs.length + (xs.filter (fun t => decide (2 ≤ bag.count t))).length ≤
+       sumList (fun t => bag.count t) xs := by
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: SharedImageLeaf.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: SmallProductTierCovers.lean
+Only in ../../attempts/attempt_0196_lb_minimizers_parallel_character_replay/candidate/lean/Matmul4x4/Proofs: TaggedAdjacency.lean

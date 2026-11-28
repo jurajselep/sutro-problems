@@ -1,0 +1,98 @@
+Only in ../../attempts/attempt_0526_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: QuadraticEvaluation.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean ../../attempts/attempt_0526_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../../attempts/attempt_0526_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 15:55:57.919934746 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossPivots.lean ../../attempts/attempt_0526_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 00:30:04.552935921 +0100
++++ ../../attempts/attempt_0526_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 16:00:03.652221572 +0100
+@@ -77,6 +77,65 @@
+         rw [beq_false_of_ne' hdiff, beq_false_of_ne' hij]
+     · simp [rankLossProjection, portUnit, hj, hk, show i.val ≠ j by omega]
+ 
++private theorem contraction_unit_span (p : Program) {f : Mem} {cf : Nat}
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (dual : LinVec → Bool) (coord : Fin 4 → Fin 32) (row col : Fin 4 → Fin 4)
++    (hp : ∀ j t : Fin 4, dual (iota (cOut (row j) (col j)) (coord t)) = (j == t))
++    (gs : List (Nat → Bool))
++    (hfinal : ∀ a ∈ p.outputs, ∀ v, memGet f a = some v →
++      InSpan portSpace gs (rankLossProjection dual coord v))
++    (i : Fin 36) (hi : 32 ≤ i.val) : InSpan portSpace gs (portUnit i) := by
++  let t : Fin 4 := ⟨i.val-32, by omega⟩
++  rw [← upper_unit dual coord row col hp i hi t rfl]
++  let idx := 4*(row t).val + (col t).val
++  obtain ⟨hlen, _, hout⟩ := collectOutputs_props p.outputs hc
++  rw [expectedMatmulOutputs4_len] at hlen
++  have hidx : idx < p.outputs.length := by
++    change 4*(row t).val + (col t).val < p.outputs.length
++    omega
++  exact hfinal _ (nthDef_mem 0 p.outputs idx hidx) _ (hout idx hidx)
++
++/-- The four selected outputs generate every vector supported on the
++    contraction ports, regardless of its linear provenance. -/
++theorem contraction_ports_span (p : Program) {f : Mem} {cf : Nat}
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (dual : LinVec → Bool) (coord : Fin 4 → Fin 32) (row col : Fin 4 → Fin 4)
++    (hp : ∀ j t : Fin 4, dual (iota (cOut (row j) (col j)) (coord t)) = (j == t))
++    (gs : List (Nat → Bool))
++    (hfinal : ∀ a ∈ p.outputs, ∀ v, memGet f a = some v →
++      InSpan portSpace gs (rankLossProjection dual coord v))
++    (v : Nat → Bool) (hv : ∀ j, j < 32 ∨ 36 ≤ j → v j = false) :
++    InSpan portSpace gs v := by
++  let delta (i : Fin 36) := if v i.val then portUnit i else portSpace.zero
++  have member (i : Fin 36) (hi : 32 ≤ i.val) : InSpan portSpace gs (delta i) := by
++    unfold delta
++    split
++    · exact contraction_unit_span p hc dual coord row col hp gs hfinal i hi
++    · exact inSpan_zero _ _
++  have point (i : Fin 36) (j : Nat) : delta i j = (v i.val && (i.val == j)) := by
++    cases e : v i.val <;> simp [delta, portUnit, portSpace, e]
++  have eq : v = portSpace.add (delta 32)
++      (portSpace.add (delta 33) (portSpace.add (delta 34) (delta 35))) := by
++    funext j
++    change v j = bxor (delta 32 j) (bxor (delta 33 j) (bxor (delta 34 j) (delta 35 j)))
++    simp only [point]
++    change v j = bxor (v 32 && (32 == j)) (bxor (v 33 && (33 == j))
++      (bxor (v 34 && (34 == j)) (v 35 && (35 == j))))
++    by_cases h : j < 32 ∨ 36 ≤ j
++    · rw [hv j h]
++      have n32 : (32 : Nat) ≠ j := by omega
++      have n33 : (33 : Nat) ≠ j := by omega
++      have n34 : (34 : Nat) ≠ j := by omega
++      have n35 : (35 : Nat) ≠ j := by omega
++      simp [bxor_false, beq_false_of_ne' n32, beq_false_of_ne' n33,
++        beq_false_of_ne' n34, beq_false_of_ne' n35]
++    · have hj : j = 32 ∨ j = 33 ∨ j = 34 ∨ j = 35 := by omega
++      rcases hj with rfl | rfl | rfl | rfl <;>
++        simp [bxor_false, false_bxor]
++  rw [eq]
++  exact inSpan_add _ _ (member 32 (by decide)) (inSpan_add _ _ (member 33 (by decide))
++    (inSpan_add _ _ (member 34 (by decide)) (member 35 (by decide))))
++
+ /-- The pure operand directions and four observed output contractions span the
+     same list of 36 coordinate units for every choice of cut generators. -/
+ theorem witnesses_span (p : Program) {f : Mem} {cf : Nat}
+@@ -95,14 +154,6 @@
+     obtain ⟨mask, _, hm⟩ := hunits ⟨i.val,hi⟩
+     rw [← hm]
+     exact linearPorts_comb_span gs ops hreads mask
+-  · let t : Fin 4 := ⟨i.val-32, by omega⟩
+-    rw [← upper_unit dual coord row col hp i (by omega) t rfl]
+-    let idx := 4*(row t).val + (col t).val
+-    obtain ⟨hlen, _, hout⟩ := collectOutputs_props p.outputs hc
+-    rw [expectedMatmulOutputs4_len] at hlen
+-    have hidx : idx < p.outputs.length := by
+-      change 4*(row t).val + (col t).val < p.outputs.length
+-      omega
+-    exact hfinal _ (nthDef_mem 0 p.outputs idx hidx) _ (hout idx hidx)
++  · exact contraction_unit_span p hc dual coord row col hp gs hfinal i (by omega)
+ 
+ end Matmul4x4.Proofs.RankLossPivots

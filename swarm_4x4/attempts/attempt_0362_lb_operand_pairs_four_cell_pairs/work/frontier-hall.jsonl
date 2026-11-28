@@ -1,0 +1,21 @@
+{"row": 91, "clean_upper": 1, "mixed_upper": -1, "stage": "arrival", "hall_deficit": 1}
+{"row": 95, "clean_upper": 1, "mixed_upper": -1, "stage": "arrival", "hall_deficit": 1}
+{"row": 166, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 22}
+{"row": 167, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 22}
+{"row": 168, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 22}
+{"row": 169, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 22}
+{"row": 170, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 22}
+{"row": 171, "clean_upper": 0, "mixed_upper": 0, "stage": "arrival", "hall_deficit": 1}
+{"row": 172, "clean_upper": 0, "mixed_upper": 0, "stage": "arrival", "hall_deficit": 1}
+{"row": 173, "clean_upper": 0, "mixed_upper": 0, "stage": "arrival", "hall_deficit": 2}
+{"row": 174, "clean_upper": 0, "mixed_upper": 2, "stage": "operand occurrences", "hall_deficit": 16}
+{"row": 175, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 20}
+{"row": 176, "clean_upper": 0, "mixed_upper": 0, "stage": "operand occurrences", "hall_deficit": 18}
+{"row": 263, "clean_upper": 2, "mixed_upper": 0, "stage": "arrival", "hall_deficit": 5}
+{"row": 267, "clean_upper": 2, "mixed_upper": 0, "stage": "arrival", "hall_deficit": 5}
+{"row": 348, "clean_upper": 1, "mixed_upper": 1, "stage": "operand occurrences", "hall_deficit": 18}
+{"row": 349, "clean_upper": 1, "mixed_upper": 1, "stage": "operand occurrences", "hall_deficit": 18}
+{"row": 350, "clean_upper": 1, "mixed_upper": 1, "stage": "operand occurrences", "hall_deficit": 18}
+{"row": 458, "clean_upper": 2, "mixed_upper": -2, "stage": "arrival", "hall_deficit": 1}
+{"row": 461, "clean_upper": 2, "mixed_upper": -2, "stage": "arrival", "hall_deficit": 1}
+{"row": 463, "clean_upper": 2, "mixed_upper": -2, "stage": "arrival", "hall_deficit": 1}

@@ -1,0 +1,11 @@
+Only in ../../attempts/attempt_0465_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs: PrimeQuadraticCut.lean
+Only in ../../attempts/attempt_0465_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs: TorsionChannels.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0465_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 13:23:52.882443054 +0100
+@@ -1,4 +1,5 @@
+ import Matmul4x4.Proofs.FiveFamilyGraph
++import Matmul4x4.Proofs.TorsionChannels
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
+IR identical

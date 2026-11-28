@@ -1,0 +1,24 @@
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/DependencyPaths.lean and ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean differ
+Only in ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs: NestedRankResidency.lean
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossPivots.lean and ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossResult.lean and ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean and ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/DependencyPaths.lean and ../../attempts/attempt_0136_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossGates.lean and ../../attempts/attempt_0136_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/RankLossResult.lean and ../../attempts/attempt_0136_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean differ
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CharacterRows.lean and ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs/CharacterRows.lean differ
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: InverseLeaf.lean
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: LeafCharacterInverses.lean
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: LeafContraction.lean
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: SaturatedLeafRows.lean
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: StrictIncidence.lean
+Only in ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/Proofs: StrictTierCovers.lean
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean and ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/LowerBound.lean differ
+Only in ../../attempts/attempt_0133_lb_pair_incidence_shared_pair_masks/candidate/lean/Matmul4x4/Proofs: Cap443WeightedWitness.lean
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CharacterRows.lean and ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/CharacterRows.lean differ
+Only in ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: LeafCharacterInverses.lean
+Only in ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: LeafContraction.lean
+Only in ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: RoundedCovers.lean
+Only in ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: SaturatedLeafRows.lean
+Only in ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: StrictIncidence.lean
+Files ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean and ../../attempts/attempt_0137_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/LowerBound.lean differ

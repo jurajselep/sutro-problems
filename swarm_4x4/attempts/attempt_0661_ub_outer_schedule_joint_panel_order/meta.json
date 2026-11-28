@@ -1,0 +1,15 @@
+{
+  "attempt_id": 661,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Attempt 636 optimized address cycles on 257,822 legal instruction orders of the 664 program without finding a strict gain. Try algebraically different subproducts, a coupled dataflow rewrite or dynamically introduced replicas. Check the complete program and report distinct candidates separately from repeated proposals.",
+  "approach_id": "adjoint_schedule_compiler",
+  "approach_title": "Trilinear adjoint schedules",
+  "pivot_reason": "Attempt 620 used open_ub_outer_schedule_0620 and ended REJECT_UNCHANGED. Switch to adjoint_schedule_compiler, tried 0 times at ub_score 664 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}

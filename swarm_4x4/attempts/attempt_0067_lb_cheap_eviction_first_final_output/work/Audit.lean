@@ -1,0 +1,4 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.LowerBound.matmul_4x4_residency_counts
+#print axioms Matmul4x4.LowerBound.tight_residency_row_reader
+#print axioms Matmul4x4.Proofs.ResidentCut.expensive_outputs_resident_after_reader

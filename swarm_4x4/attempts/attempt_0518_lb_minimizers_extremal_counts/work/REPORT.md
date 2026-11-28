@@ -1,0 +1,6 @@
+RESULT       The integer conjunction retains four cap-448 profiles. An exclusive pivot observer, a high lifetime charge, or two intermediate reads before a width-35 cut individually reduce that count to zero when imposed on the same trace.
+CHANGE       Joined the four named peer sources with 0504's physical census and weighted tier bound. Added arithmetic connecting the four physical profiles to the above-16 cap and to a deficit against the disjoint component supply inequality.
+CHECKS       Complete recursive source diffs against snapshot 0196 are saved for all five parents. All parent IRs match the frozen witness. The cached integer scan gives 622 raw rows. work/joint_probe.py tests the four-profile conjunction with actual ADD/SUB reservations and one shared high-read budget. A clean private source replay is in progress.
+DID NOT WORK Four profiles remain when the pivot and lifetime hypotheses and the unproved component budget are left free. The integer model therefore cannot justify a universal 449.
+RISKS        A finite counter assignment does not specify the actual operand directions, physical versions, or the existence of a charged window. The component inequality still needs its trace-level disjointness proof.
+NEXT LEVER   Use the exact pure ADD/SUB occupancy of the residual families to construct the disjoint component ledger on the chosen program.

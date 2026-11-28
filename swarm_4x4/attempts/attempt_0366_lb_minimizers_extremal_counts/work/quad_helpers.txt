@@ -1,0 +1,71 @@
+private theorem filter_partition_length (keep : Nat → Bool) (xs : List Nat) :
+    (xs.filter keep).length + (xs.filter fun a => !keep a).length = xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons a tail ih =>
+    cases h : keep a <;> simp [h, List.filter_cons] <;> omega
+
+private theorem quadratic_generators (p : Program) (hv : ValidMatmul4x4 p)
+    (pre post : List Inst) (hops : p.ops = pre ++ post)
+    {m : Mem} {c : Nat}
+    (hpre : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
+    (h25 : countGt 25 (allSrcs pre) = 0)
+    (budget : opsReadsAbove 25 p + exitReadsAbove 25 p ≤ 10)
+    (project : Poly → Nat → Bool)
+    (hzero : ∀ v, qOfPoly v = qZero → project v = portSpace.zero) :
+    ∃ gs : List (Nat → Bool), gs.length ≤ 3 ∧
+      ∀ a, 25 < a → a ∈ allSrcs post ++ p.outputs →
+        InSpan portSpace gs (project ((memGet m a).getD [])) := by
+  obtain ⟨hlen, hpos, hnd, _, _, _, _⟩ := unpack_valid p hv
+  let high := (allSrcs post ++ p.outputs).filter fun a => decide (25 < a)
+  let original := fun a : Nat => decide (a ∈ p.inputs)
+  let kept := high.filter fun a => !original a
+  let gs := kept.map fun a => project ((memGet m a).getD [])
+  have hcount : high.length ≤ 10 := by
+    dsimp [high]
+    rw [filter_gt_len_eq_countGt, countGt_append]
+    unfold opsReadsAbove exitReadsAbove at budget
+    rw [hops, sumList_append, sumList_ops_eq_countGt_allSrcs,
+      sumList_ops_eq_countGt_allSrcs] at budget
+    omega
+  have hsurvives (a : Nat) (ha : a ∈ p.inputs) (hg : 25 < a) :
+      a ∈ allSrcs post ∧
+      memGet m a = memGet (p.inputs.zip (symbolicInputs 4)) a := by
+    have hn : a ∉ allSrcs pre := by
+      intro h
+      have hmem : a ∈ (allSrcs pre).filter (fun b => decide (25 < b)) :=
+        List.mem_filter.mpr ⟨h, decide_eq_true hg⟩
+      have hp := List.length_pos_of_mem hmem
+      rw [filter_gt_len_eq_countGt, h25] at hp
+      omega
+    have hb := original_before_write p hv a ha
+    rw [hops] at hb
+    obtain ⟨nw, read⟩ := unread_prefix_excludes_write a pre post hn hb
+    exact ⟨readBeforeWrite_sub_allSrcs post read, runOps_not_dst_eq pre hpre nw⟩
+  have horiginal : 7 ≤ (high.filter original).length := by
+    have hb := countGt_ge_sub 25 p.inputs hpos hnd
+    have hs := noDup_sublist_le 0 (noDup_filter (fun a => decide (25 < a)) hnd)
+      (ys := high.filter original) (by
+        intro a ha
+        obtain ⟨hi, hg⟩ := List.mem_filter.mp ha
+        exact List.mem_filter.mpr ⟨List.mem_filter.mpr
+          ⟨List.mem_append_left _ (hsurvives a hi (of_decide_eq_true hg)).1, hg⟩,
+          decide_eq_true hi⟩)
+    rw [filter_gt_len_eq_countGt] at hs
+    omega
+  have hpartition := filter_partition_length original high
+  refine ⟨gs, ?_, ?_⟩
+  · simp only [gs, List.length_map]
+    change (high.filter original).length + kept.length = high.length at hpartition
+    omega
+  · intro a hg ha
+    by_cases horig : a ∈ p.inputs
+    · obtain ⟨v, hv⟩ := memGet_zip_of_mem_keys
+        (show p.inputs.length = (symbolicInputs 4).length by rw [hlen]; decide) horig
+      rw [(hsurvives a horig hg).2, hv, Option.getD_some,
+        hzero v (initMem_validDeg_and_qZero p.inputs a v hv).2]
+      exact inSpan_zero portSpace gs
+    · apply inSpan_mem portSpace
+      exact List.mem_map.mpr ⟨a, List.mem_filter.mpr
+        ⟨List.mem_filter.mpr ⟨ha, decide_eq_true hg⟩, by simp [original, horig]⟩, rfl⟩
+

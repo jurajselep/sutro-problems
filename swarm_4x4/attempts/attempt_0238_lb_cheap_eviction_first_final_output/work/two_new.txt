@@ -1,0 +1,103 @@
+
+/-- Outputs that a block must supply at its right endpoint. A previously
+    finalized output also counts when it still occupies a cheap cell there. -/
+noncomputable def intervalTargets (S : Nat) (outs : List Nat) (body suffix : List Inst) :
+    List (Fin 16) :=
+  (unwrittenOutIdxs outs suffix).filter (fun idx =>
+    decide (nthDef 0 outs idx.val ≤ S ∨ nthDef 0 outs idx.val ∈ body.map instDst))
+
+noncomputable def prefixInputs (S : Nat) (inputs : List Nat) (pre : List Inst) : Nat :=
+  let m := List.zip inputs (symbolicInputs 4)
+  sumList (fun a => b2n (decide
+    (traceUnwNonMulHits a m [] pre + traceUnwMulHits a m [] pre > 0)))
+    (inputs.filter (fun a => decide (a > S)))
+
+private theorem interval_target_rank {p : Program} {m n final : Mem} {c d cf : Nat}
+    (S : Nat) (pre body suffix : List Inst)
+    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
+    (hb : runOps m c body = some (n,d))
+    (ht : runOps n d suffix = some (final,cf))
+    (hc : collectOutputs final cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
+    ∃ e : Nat, e ≤ (intervalHybrids S m body).length ∧
+      minDimLW ((intervalTargets S p.outputs body suffix).length - e) + e ≤
+        (intervalHybrids S m body).length +
+        (intervalLinears S p.inputs pre body m).length := by
+  obtain ⟨e, gs, qs, he, heq, hbudget, hspan, _⟩ :=
+    interval_entry_span S p.inputs pre body hp hb
+  obtain ⟨hlen, _, hv⟩ := collectOutputs_props p.outputs hc
+  obtain ⟨hlen', hpos, _⟩ := noDup_outputs_of_valid hc
+  have hrank := loomis_whitney_minDim (intervalTargets S p.outputs body suffix) qs gs
+    (noDup_filter _ (noDup_filter _ (noDup_finList 16))) (by
+    intro idx hi
+    obtain ⟨ha, hcharge⟩ := List.mem_filter.mp hi
+    have hvalue := hv idx.val (by rw [hlen,expectedMatmulOutputs4_len]; exact idx.isLt)
+    rw [runOps_not_dst_eq suffix ht (absent ha)] at hvalue
+    rw [← expected_quad idx]
+    apply hspan _ _ hvalue
+    rcases of_decide_eq_true hcharge with hcheap | hw
+    · refine Or.inl ⟨?_,hcheap⟩
+      apply hpos
+      exact nthDef_mem 0 p.outputs idx.val (by rw [hlen']; exact idx.isLt)
+    · exact Or.inr hw)
+  rw [heq] at hrank
+  exact ⟨e,he,by omega⟩
+
+/-- Two after-write cuts. Each of the three disjoint blocks has its own
+    inventory. An imported projection is counted once within its block;
+    a value produced inside the block never enters its import list. -/
+theorem disjoint_entry_ranks {p : Program} {m n final : Mem} {c d cf : Nat}
+    (S : Nat) (pre middle suffix : List Inst)
+    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
+    (hm : runOps m c middle = some (n,d))
+    (ht : runOps n d suffix = some (final,cf))
+    (hc : collectOutputs final cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
+    let e₀ := (unwrittenOutIdxs p.outputs (middle ++ suffix)).length
+    let t₁ := (intervalTargets S p.outputs middle suffix).length
+    let t₂ := (intervalTargets S p.outputs suffix []).length
+    let h₁ := (intervalHybrids S m middle).length
+    let h₂ := (intervalHybrids S n suffix).length
+    let w₀ := prefixInputs S p.inputs pre
+    let w₁ := (intervalLinears S p.inputs pre middle m).length
+    let w₂ := (intervalLinears S p.inputs (pre ++ middle) suffix n).length
+    ∃ e₁ e₂ : Nat, e₁ ≤ h₁ ∧ e₂ ≤ h₂ ∧
+      minDimLW e₀ ≤ S + w₀ ∧
+      minDimLW (t₁-e₁) + e₁ ≤ h₁ + w₁ ∧
+      minDimLW (t₂-e₂) + e₂ ≤ h₂ + w₂ ∧
+      minDimLW e₀ + (minDimLW (t₁-e₁) + e₁) + (minDimLW (t₂-e₂) + e₂)
+        ≤ S + h₁ + h₂ + w₀ + w₁ + w₂ := by
+  dsimp only
+  obtain ⟨gs, hg, hspan⟩ := seg1_dedup_span S p.inputs pre hp
+  change gs.length ≤ S + prefixInputs S p.inputs pre at hg
+  obtain ⟨hlen, _, hv⟩ := collectOutputs_props p.outputs hc
+  have htail := runOps_join hm ht
+  have hrank := loomis_whitney_minDim (unwrittenOutIdxs p.outputs (middle ++ suffix))
+    [] gs (noDup_filter _ (noDup_finList 16)) (by
+      intro idx hi
+      have hvalue := hv idx.val (by rw [hlen,expectedMatmulOutputs4_len]; exact idx.isLt)
+      rw [runOps_not_dst_eq (middle ++ suffix) htail (absent hi)] at hvalue
+      rw [← expected_quad idx]
+      exact mixed_of_im (hspan _ _ hvalue))
+  simp only [List.length_nil, Nat.sub_zero] at hrank
+  obtain ⟨e₁, h₁, hw₁⟩ := interval_target_rank S pre middle suffix hp hm ht hc
+  obtain ⟨e₂, h₂, hw₂⟩ := interval_target_rank S (pre ++ middle) suffix [] (runOps_join hp hm)
+    ht (by simp [runOps]) hc
+  exact ⟨e₁,e₂,h₁,h₂,by omega,hw₁,hw₂,by omega⟩
+
+/-- Every pair of distinct permanent-write ordinals has a corresponding
+    ordered split, with the boundary writes assigned to the earlier blocks. -/
+theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
+    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
+    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
+    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
+      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
+      (unwrittenOutIdxs p.outputs suffix).length = b := by
+  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
+  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
+  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
+    cut_at hlen hnd (a-1) (by omega) rest (by omega)
+  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
+    cut_at hlen hnd (b-1) (by omega) tail (by omega)
+  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
+  · simp [he, he₁, he₂, List.append_assoc]
+  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'

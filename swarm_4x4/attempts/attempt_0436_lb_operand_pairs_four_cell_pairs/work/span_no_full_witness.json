@@ -1,0 +1,102 @@
+{
+  "score": 1755,
+  "products": 78,
+  "tags": [
+    2,
+    4,
+    8,
+    1
+  ],
+  "near": [
+    2,
+    5,
+    7,
+    9,
+    11,
+    12,
+    14
+  ],
+  "characters": {
+    "1": {
+      "active": 34,
+      "x_degree": 1
+    },
+    "2": {
+      "active": 33,
+      "x_degree": 1,
+      "component": 9,
+      "component_rank": 8,
+      "failed_leaves": 0
+    },
+    "3": {
+      "active": 34,
+      "x_degree": 2
+    },
+    "4": {
+      "active": 34,
+      "x_degree": 1
+    },
+    "5": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 16,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "6": {
+      "active": 34,
+      "x_degree": 2
+    },
+    "7": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "8": {
+      "active": 34,
+      "x_degree": 1
+    },
+    "9": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 8,
+      "component_rank": 8,
+      "failed_leaves": 0
+    },
+    "10": {
+      "active": 34,
+      "x_degree": 2
+    },
+    "11": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "12": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 16,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "13": {
+      "active": 34,
+      "x_degree": 3
+    },
+    "14": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "15": {
+      "active": 34,
+      "x_degree": 4
+    }
+  }
+}

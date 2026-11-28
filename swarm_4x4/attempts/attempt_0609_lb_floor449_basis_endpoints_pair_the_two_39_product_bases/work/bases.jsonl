@@ -1,0 +1,2 @@
+{"case": [39, 45, 1, 2, 5260, 0, 14, 30, [4]], "leaves": 8, "pairs": 189, "available_branch_labels": 130, "status": "INFEASIBLE", "seconds": 0.053, "branches": 1345}
+{"case": [39, 45, 1, 2, 13576, 0, 14, 30, [4]], "leaves": 10, "pairs": 177, "available_branch_labels": 128, "status": "INFEASIBLE", "seconds": 0.051, "branches": 1605}

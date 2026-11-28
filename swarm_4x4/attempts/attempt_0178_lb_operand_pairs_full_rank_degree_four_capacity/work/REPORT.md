@@ -1,0 +1,6 @@
+RESULT       Lean verifies the U+1 bound on the joint excess of four full-rank incident tags over any U distinct near characters. This discharges the degree-four refinement in the Rust count for the cost-447 frontier.
+CHANGE       Two different characters selecting all four tags would have a nonzero binary sum invisible to the full-rank tag list. The kernel checks the four-bit character addition table. At most one character contributes two branch units, and the other selected characters contribute at most one each.
+CHECKS       The pinned Lean kernel checks unique_full and four_sum with the standard axioms. The independent integer replay checks all 840 unordered full-rank four-tag bases. Their sorted excess contributions are 2,1,1,1,1 followed by ten zeros.
+DID NOT WORK Counting two branch units independently for each near character gives 2U. At four near characters this permits eight units where the actual maximum is five.
+RISKS        The local rank premise must be established from zero unused incidence capacity in a program's global count. The remaining aggregate integer proof still needs to be verified.
+NEXT LEVER   Prove that zero spare incidence forces each degree-four vertex to realize all fifteen character visibilities, then combine four_sum with the program's total failed-leaf budget.

@@ -1,0 +1,1 @@
+Compare the frozen 664 trajectory with independently constructed A-leg and B-leg adjoint schedules under the same native search time and seed. Probe whether combining a semantic block move with replica restaging reaches a lower basin than a conventional mixture of moves. Refute the measured hypothesis if neither adjoint trajectory beats the frozen score in the matched run.

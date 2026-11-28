@@ -1,0 +1,6 @@
+RESULT Adding one paid tier-changing COPY to the fixed-label archive graph did not produce a score below 665.
+CHANGE Computed exact shortest source and sink distances through the free-seam graph. Considered moving one live value to a free address in a different tier before switching to a suffix. Charged its original address tier for the copy. Pruned with the smallest sink distance over the full matching live-polynomial multiset.
+CHECKS The full pass indexed 24,580 programs, 1,089,028 physical seam states, and 61,175 polynomial multisets. It expanded 500,419 seam states, performed 48,712,895 exact state lookups and found 216,922 matches in the tested part of the graph. The symbolic scorer verified a rebuilt paid-copy control at 670. A separate 90-program test rebuilt a paid-copy control at 665. See work/summary-24740-2000.json and work/bridge.py.
+DID NOT WORK No single paid tier change with arbitrary free seams before and after beat the certified program in this graph.
+RISKS Old and new cuts need the same live multiset, and use the archive's unpermuted tensor labels. Other copy topologies, operation orders and unarchived seams remain open.
+NEXT LEVER Permit one suffix to require fewer live values than the prefix offers, or pay to fork a live value into two copies demanded at the next cut.

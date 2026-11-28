@@ -1,0 +1,218 @@
+[
+  {
+    "cut": 0,
+    "producer": -32,
+    "read": 13,
+    "address": 23,
+    "target": -32,
+    "dual": "0x80000000"
+  },
+  {
+    "cut": 0,
+    "producer": -29,
+    "read": 6,
+    "address": 22,
+    "target": -29,
+    "dual": "0x10000000"
+  },
+  {
+    "cut": 0,
+    "producer": -19,
+    "read": 28,
+    "address": 21,
+    "target": -19,
+    "dual": "0x40000"
+  },
+  {
+    "cut": 0,
+    "producer": -18,
+    "read": 32,
+    "address": 20,
+    "target": -18,
+    "dual": "0x20000"
+  },
+  {
+    "cut": 0,
+    "producer": -16,
+    "read": 122,
+    "address": 33,
+    "target": -16,
+    "dual": "0x8000"
+  },
+  {
+    "cut": 0,
+    "producer": -15,
+    "read": 106,
+    "address": 32,
+    "target": -15,
+    "dual": "0x4000"
+  },
+  {
+    "cut": 0,
+    "producer": -14,
+    "read": 101,
+    "address": 31,
+    "target": -14,
+    "dual": "0x2000"
+  },
+  {
+    "cut": 0,
+    "producer": -13,
+    "read": 113,
+    "address": 30,
+    "target": -13,
+    "dual": "0x1000"
+  },
+  {
+    "cut": 0,
+    "producer": -12,
+    "read": 61,
+    "address": 29,
+    "target": -12,
+    "dual": "0x800"
+  },
+  {
+    "cut": 0,
+    "producer": -11,
+    "read": 70,
+    "address": 37,
+    "target": -11,
+    "dual": "0x400"
+  },
+  {
+    "cut": 0,
+    "producer": -10,
+    "read": 90,
+    "address": 19,
+    "target": -10,
+    "dual": "0x200"
+  },
+  {
+    "cut": 0,
+    "producer": -9,
+    "read": 81,
+    "address": 28,
+    "target": -9,
+    "dual": "0x100"
+  },
+  {
+    "cut": 0,
+    "producer": -8,
+    "read": 56,
+    "address": 27,
+    "target": -8,
+    "dual": "0x80"
+  },
+  {
+    "cut": 0,
+    "producer": -7,
+    "read": 36,
+    "address": 18,
+    "target": -7,
+    "dual": "0x40"
+  },
+  {
+    "cut": 0,
+    "producer": -6,
+    "read": 47,
+    "address": 26,
+    "target": -6,
+    "dual": "0x20"
+  },
+  {
+    "cut": 0,
+    "producer": -5,
+    "read": 26,
+    "address": 17,
+    "target": -5,
+    "dual": "0x10"
+  },
+  {
+    "cut": 3,
+    "producer": 1,
+    "read": 43,
+    "address": 24,
+    "target": 1,
+    "dual": "0x10000"
+  },
+  {
+    "cut": 4,
+    "producer": 2,
+    "read": 48,
+    "address": 25,
+    "target": 2,
+    "dual": "0x100000"
+  },
+  {
+    "cut": 10,
+    "producer": 9,
+    "read": 133,
+    "address": 34,
+    "target": 9,
+    "dual": "0x1000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 17,
+    "producer": 16,
+    "read": 133,
+    "address": 35,
+    "target": 16,
+    "dual": "0x8000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 32,
+    "producer": 31,
+    "read": 133,
+    "address": 36,
+    "target": 31,
+    "dual": "0x4000000000000"
+  },
+  {
+    "cut": 36,
+    "producer": 35,
+    "read": 133,
+    "address": 17,
+    "target": 35,
+    "dual": "0x2000000000000"
+  },
+  {
+    "cut": 59,
+    "producer": 58,
+    "read": 133,
+    "address": 26,
+    "target": 58,
+    "dual": "0x400000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 62,
+    "producer": 60,
+    "read": 133,
+    "address": 27,
+    "target": 60,
+    "dual": "0x200000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 66,
+    "producer": 65,
+    "read": 133,
+    "address": 29,
+    "target": 65,
+    "dual": "0x100000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 70,
+    "producer": 69,
+    "read": 133,
+    "address": 18,
+    "target": 69,
+    "dual": "0x800000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+    "cut": 93,
+    "producer": 92,
+    "read": 133,
+    "address": 19,
+    "target": 92,
+    "dual": "0x20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  }
+]

@@ -1,0 +1,6 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.ProductTagSpectrum.program_character_expansion
+#print axioms Matmul4x4.Proofs.ProductTagSpectrum.program_invertible_character_weight
+#print axioms Matmul4x4.Proofs.ProductTagSpectrum.program_output_weight
+#print axioms Matmul4x4.Proofs.ProductTagSpectrum.preserves_character
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

@@ -1,0 +1,17 @@
+[swarm/matmul-4x4-lean-bounds 720c352] Measure coordinated contraction permutations and input recapture on the 665 schedule
+ 15 files changed, 2034 insertions(+)
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/REPORT.md
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/candidate/best_4x4.ir
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/meta.json
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/best_changed.ir
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/capture.cpp
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/capture.json
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/cuts.json
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/final_changed.ir
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/price.py
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/price_retime.py
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/pricing.json
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/relabel.cpp
+ create mode 100755 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/reproduce.sh
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/retime.cpp
+ create mode 100644 swarm_4x4/attempts/attempt_0195_ub_outer_schedule_masked_contraction_permutations/work/retime.json

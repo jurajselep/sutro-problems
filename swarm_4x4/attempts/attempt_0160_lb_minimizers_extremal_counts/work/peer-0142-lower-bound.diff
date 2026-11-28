@@ -1,0 +1,7 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../../attempts/attempt_0142_lb_operand_pairs_strict_tier_covers/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:18:10.768752921 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.StrictTierCovers
+ import Matmul4x4.Proofs.RankLossResult
+ import Matmul4x4.Proofs.TwoFinalCuts
+ import Matmul4x4.Proofs.QuadraticReserve

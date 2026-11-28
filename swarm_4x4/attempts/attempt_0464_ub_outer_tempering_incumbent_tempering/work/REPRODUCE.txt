@@ -1,0 +1,21 @@
+Run commands from the attempt directory. No shared files are edited.
+
+Control and cached Lean replay:
+  bash work/certify.sh work/control.ir work/Control.lean
+  ../../.venv/bin/python -B work/joint.py --left 101 --band 3 --cap 665 --color boundary --seconds 10
+
+Search branches and their literal model options appear in work/first.sh through
+work/eleventh.sh, in that order. sixth.sh and eighth.sh need the C[0,2] tie
+from fifth.sh; ninth.sh and tenth.sh also need the C[2,2] tie from fifth.sh.
+
+After eleventh.sh, run the finite A[0,3] staging sweep, then its two joint
+retiming branches:
+  ../../.venv/bin/python -B work/stage_sweep.py
+  bash work/twelfth.sh
+
+Replay the two changed 665 witnesses:
+  bash work/certify.sh work/fast-c02.ir work/VerifiedTie.lean
+  bash work/certify.sh work/fast-c22.ir work/VerifiedTie22.lean
+
+Each CP-SAT branch logs the option-specific bounds, status and exact canonical
+score of any returned witness. Time-limited bounds may vary with machine load.

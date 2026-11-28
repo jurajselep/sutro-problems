@@ -1,0 +1,106 @@
+[
+  {
+    "file": "swarm_4x4/snapshots/snap_0100_adeae94f_cd402534/best_4x4.ir",
+    "low_output_relabel_score": 779,
+    "new_e4": 12,
+    "r25": 20,
+    "frequency_relabel_score": 665,
+    "min_R16_R25": 59
+  },
+  {
+    "file": "matmul/submissions/best_667.ir",
+    "low_output_relabel_score": 917,
+    "new_e4": 12,
+    "r25": 15,
+    "frequency_relabel_score": 667,
+    "min_R16_R25": 53
+  },
+  {
+    "file": "matmul/submissions/best_675.ir",
+    "low_output_relabel_score": 967,
+    "new_e4": 12,
+    "r25": 15,
+    "frequency_relabel_score": 675,
+    "min_R16_R25": 57
+  },
+  {
+    "file": "matmul/submissions/hkkk_ilp_4x4.ir",
+    "low_output_relabel_score": 962,
+    "new_e4": 12,
+    "r25": 15,
+    "frequency_relabel_score": 683,
+    "min_R16_R25": 60
+  },
+  {
+    "file": "matmul/submissions/baseline_4x4.ir",
+    "low_output_relabel_score": 1316,
+    "new_e4": 16,
+    "r25": 140,
+    "frequency_relabel_score": 1052,
+    "min_R16_R25": 228
+  },
+  {
+    "file": "matmul/submissions/outer_product_4x4.ir",
+    "low_output_relabel_score": 1292,
+    "new_e4": 12,
+    "r25": 29,
+    "frequency_relabel_score": 800,
+    "min_R16_R25": 85
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0112_lb_cheap_eviction_high_read_counterexample/work/best_r25.ir",
+    "low_output_relabel_score": 1099,
+    "new_e4": 12,
+    "r25": 13,
+    "frequency_relabel_score": 938,
+    "min_R16_R25": 82
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_00_fam_outer_k_sc682_cp23_bal5_dA8_dB8.ir",
+    "low_output_relabel_score": 926,
+    "new_e4": 12,
+    "r25": 17,
+    "frequency_relabel_score": 682,
+    "min_R16_R25": 54
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_01_fam_col_hybrid_sc688_cp18_bal1_dA0_dB8.ir",
+    "low_output_relabel_score": 964,
+    "new_e4": 12,
+    "r25": 17,
+    "frequency_relabel_score": 688,
+    "min_R16_R25": 61
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_03_fam_greedy_lookahead_sc691_cp13_bal5_dA8_dB0.ir",
+    "low_output_relabel_score": 817,
+    "new_e4": 12,
+    "r25": 18,
+    "frequency_relabel_score": 691,
+    "min_R16_R25": 66
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0015_ub_constructive_pt_global_basin_escape_parallel_tempering/work/pt_basins/basin_15_fam_morton_2x2_sc734_cp15_bal6_dA5_dB6.ir",
+    "low_output_relabel_score": 895,
+    "new_e4": 12,
+    "r25": 24,
+    "frequency_relabel_score": 734,
+    "min_R16_R25": 78
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0084_ub_outer_tempering_incumbent_tempering/work/sym_1_strassen.ir",
+    "low_output_relabel_score": 881,
+    "new_e4": 12,
+    "r25": 24,
+    "frequency_relabel_score": 769,
+    "min_R16_R25": 66
+  },
+  {
+    "file": "swarm_4x4/attempts/attempt_0084_ub_outer_tempering_incumbent_tempering/work/winograd1_8401.ir",
+    "low_output_relabel_score": 855,
+    "new_e4": 12,
+    "r25": 22,
+    "frequency_relabel_score": 735,
+    "min_R16_R25": 63
+  }
+]

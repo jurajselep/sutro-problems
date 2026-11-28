@@ -1,0 +1,12 @@
+{"cycle": 0, "coords": [0, 4, 10, 38, 43, 49], "screen_bound": 644.0, "relaxation": 686.0, "checked_dual": 686.0, "integer_oracle": null}
+{"cycle": 0, "coords": [0, 4, 10, 39, 43, 49], "screen_bound": 645.0, "relaxation": 683.0000000000005, "checked_dual": 683.0, "integer_oracle": null}
+{"cycle": 0, "coords": [0, 4, 10, 37, 43, 49], "screen_bound": 646.0, "relaxation": 680.0, "checked_dual": 680.0, "integer_oracle": null}
+{"cycle": 0, "coords": [38, 43, 49, 70, 75, 80], "screen_bound": 646.5, "relaxation": 695.5, "checked_dual": 695.5, "integer_oracle": null}
+{"cycle": 0, "coords": [38, 43, 49, 69, 75, 80], "screen_bound": 646.5, "relaxation": 691.0, "checked_dual": 691.0, "integer_oracle": null}
+{"cycle": 0, "coords": [0, 4, 10, 69, 75, 80], "screen_bound": 646.5, "relaxation": 683.9999999999998, "checked_dual": 684.0, "integer_oracle": null}
+{"cycle": 0, "coords": [39, 43, 49, 70, 75, 80], "screen_bound": 648.5, "relaxation": 694.0, "checked_dual": 694.0, "integer_oracle": null}
+{"cycle": 0, "coords": [6, 9, 15, 38, 43, 49], "screen_bound": 649.0, "relaxation": 687.0, "checked_dual": 687.0, "integer_oracle": null}
+{"cycle": 0, "coords": [38, 43, 49, 71, 75, 79], "screen_bound": 649.0, "relaxation": 694.5, "checked_dual": 694.5, "integer_oracle": null}
+{"cycle": 0, "coords": [0, 4, 10, 122, 127, 131], "screen_bound": 649.5, "relaxation": 678.0000000000002, "checked_dual": 677.99609375, "integer_oracle": null}
+{"cycle": 0, "coords": [39, 43, 49, 70, 75, 79], "screen_bound": 650.0, "relaxation": 693.0, "checked_dual": 693.0, "integer_oracle": null}
+{"cycle": 0, "coords": [38, 43, 49, 128, 129, 131], "screen_bound": 650.5, "relaxation": 680.0, "checked_dual": 680.0, "integer_oracle": null}

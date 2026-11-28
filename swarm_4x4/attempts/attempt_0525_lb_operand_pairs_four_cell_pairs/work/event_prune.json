@@ -1,0 +1,72 @@
+{
+  "665 control": [
+    "survives",
+    64,
+    null
+  ],
+  "anchor-168 retimed": [
+    "survives",
+    0,
+    null
+  ],
+  "anchor-168 retimed quotient-search labels": [
+    "survives",
+    0,
+    null
+  ],
+  "anchor-168 retimed relabeled": [
+    "survives",
+    0,
+    null
+  ],
+  "anchor-171 retimed": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-171 retimed quotient-search labels": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-171 retimed relabeled": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-175 retimed": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-175 retimed quotient-search labels": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-175 retimed relabeled": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-176 retimed": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-176 retimed quotient-search labels": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-176 retimed relabeled": [
+    "full-span",
+    0,
+    null
+  ],
+  "anchor-176 retimed cover": [
+    "full-span",
+    0,
+    null
+  ]
+}

@@ -1,0 +1,5 @@
+Only in ../attempt_0226_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: BandSignature.lean
+Only in ../attempt_0226_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448Signatures.lean
+Only in ../attempt_0226_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: ExactEndpointHall.lean
+Only in ../attempt_0226_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: ReadBands.lean
+Files ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/UntouchedRank.lean and ../attempt_0226_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/UntouchedRank.lean differ

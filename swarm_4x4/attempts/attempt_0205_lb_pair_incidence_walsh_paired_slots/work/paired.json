@@ -1,0 +1,87 @@
+[
+  {
+    "H": 3,
+    "Q": 2,
+    "L": 12,
+    "masks": 455,
+    "counts": {
+      "insufficient compatible leaves": 425,
+      "can supply enough leaves": 30
+    },
+    "largest_event_total": 24,
+    "above_100": 0,
+    "extremizers": [
+      1282,
+      4354,
+      33026,
+      5122,
+      33794,
+      36866,
+      140,
+      2060,
+      8204,
+      2180
+    ]
+  },
+  {
+    "H": 4,
+    "Q": 0,
+    "L": 16,
+    "masks": 1365,
+    "counts": {
+      "insufficient compatible leaves": 1350,
+      "can supply enough leaves": 15
+    },
+    "largest_event_total": 32,
+    "above_100": 0,
+    "extremizers": [
+      5378,
+      34050,
+      37122,
+      37890,
+      2188,
+      8332,
+      10252,
+      10372,
+      10376,
+      624
+    ]
+  },
+  {
+    "H": 4,
+    "Q": 0,
+    "L": 22,
+    "masks": 1365,
+    "counts": {
+      "insufficient compatible leaves": 1365,
+      "can supply enough leaves": 0
+    },
+    "largest_event_total": 0,
+    "above_100": 0,
+    "extremizers": []
+  },
+  {
+    "H": 6,
+    "Q": 0,
+    "L": 30,
+    "masks": 5005,
+    "counts": {
+      "insufficient compatible leaves": 4365,
+      "can supply enough leaves": 640
+    },
+    "largest_event_total": 100,
+    "above_100": 0,
+    "extremizers": [
+      462,
+      32974,
+      33166,
+      35862,
+      43030,
+      21030,
+      53286,
+      33222,
+      53766,
+      44038
+    ]
+  }
+]

@@ -1,0 +1,21 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../../attempts/attempt_0132_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:20:03.770343126 +0100
+@@ -1,4 +1,4 @@
+-import Matmul4x4.Proofs.RankLossResult
++import Matmul4x4.Proofs.NestedRankResidency
+ import Matmul4x4.Proofs.TwoFinalCuts
+ import Matmul4x4.Proofs.QuadraticReserve
+ import Matmul4x4.Proofs.FirstSpill
+@@ -85,8 +85,10 @@
+   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
+   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+-  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+-    RankLossResult.rank_loss_reads p hv 25
++  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p := by
++    obtain ⟨_, _, _, _, _, _, _, _, _, _, hlive, _, hcut⟩ := NestedRankResidency.nested_rank_cut p hv
++    obtain ⟨hcap, _, hwidth, _⟩ := hcut 25
++    omega
+   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
+     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=

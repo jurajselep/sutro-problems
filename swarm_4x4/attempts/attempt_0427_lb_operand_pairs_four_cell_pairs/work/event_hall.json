@@ -1,0 +1,687 @@
+{
+  "anchor-168 retime=False tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 14,
+    "matching": 11,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      0,
+      1,
+      6,
+      18,
+      24,
+      26,
+      27,
+      28,
+      33,
+      35,
+      36
+    ]
+  },
+  "anchor-168 retime=False tier=4 cutoff=1": {
+    "rank": 7,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "hall_right": []
+  },
+  "anchor-168 retime=False tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 9,
+    "matching": 8,
+    "hall_left": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      0,
+      1,
+      6,
+      18,
+      24,
+      33,
+      36
+    ]
+  },
+  "anchor-168 retime=False tier=9 cutoff=1": {
+    "rank": 8,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hall_right": []
+  },
+  "anchor-168 retime=True tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 14,
+    "matching": 14,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      0,
+      1,
+      6,
+      11,
+      12,
+      18,
+      24,
+      26,
+      27,
+      28,
+      30,
+      33,
+      35,
+      36
+    ]
+  },
+  "anchor-168 retime=True tier=4 cutoff=1": {
+    "rank": 0,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-168 retime=True tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 9,
+    "matching": 9,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      0,
+      1,
+      6,
+      11,
+      18,
+      24,
+      30,
+      33,
+      36
+    ]
+  },
+  "anchor-168 retime=True tier=9 cutoff=1": {
+    "rank": 0,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-171 retime=False tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 7,
+    "matching": 7,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      33,
+      35
+    ]
+  },
+  "anchor-171 retime=False tier=4 cutoff=1": {
+    "rank": 15,
+    "outside": 5,
+    "matching": 5,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "hall_right": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "anchor-171 retime=False tier=9 cutoff=0": {
+    "rank": 10,
+    "outside": 5,
+    "matching": 5,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "hall_right": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "anchor-171 retime=False tier=9 cutoff=1": {
+    "rank": 6,
+    "outside": 2,
+    "matching": 2,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "hall_right": [
+      6,
+      7
+    ]
+  },
+  "anchor-171 retime=True tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 7,
+    "matching": 7,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      33,
+      35
+    ]
+  },
+  "anchor-171 retime=True tier=4 cutoff=1": {
+    "rank": 0,
+    "outside": 5,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-171 retime=True tier=9 cutoff=0": {
+    "rank": 10,
+    "outside": 5,
+    "matching": 5,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "hall_right": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "anchor-171 retime=True tier=9 cutoff=1": {
+    "rank": 0,
+    "outside": 2,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-175 retime=False tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 7,
+    "matching": 6,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      20
+    ]
+  },
+  "anchor-175 retime=False tier=4 cutoff=1": {
+    "rank": 11,
+    "outside": 4,
+    "matching": 4,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "hall_right": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "anchor-175 retime=False tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 4,
+    "matching": 4,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "anchor-175 retime=False tier=9 cutoff=1": {
+    "rank": 8,
+    "outside": 2,
+    "matching": 2,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hall_right": [
+      4,
+      5
+    ]
+  },
+  "anchor-175 retime=True tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 7,
+    "matching": 7,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      20,
+      34
+    ]
+  },
+  "anchor-175 retime=True tier=4 cutoff=1": {
+    "rank": 0,
+    "outside": 4,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-175 retime=True tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 4,
+    "matching": 4,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "anchor-175 retime=True tier=9 cutoff=1": {
+    "rank": 0,
+    "outside": 2,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-176 retime=False tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 5,
+    "matching": 5,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      1,
+      2,
+      3,
+      14,
+      22
+    ]
+  },
+  "anchor-176 retime=False tier=4 cutoff=1": {
+    "rank": 16,
+    "outside": 3,
+    "matching": 3,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      1,
+      2,
+      3
+    ]
+  },
+  "anchor-176 retime=False tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 3,
+    "matching": 3,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      1,
+      2,
+      3
+    ]
+  },
+  "anchor-176 retime=False tier=9 cutoff=1": {
+    "rank": 8,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hall_right": []
+  },
+  "anchor-176 retime=True tier=4 cutoff=0": {
+    "rank": 16,
+    "outside": 5,
+    "matching": 5,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "hall_right": [
+      1,
+      2,
+      3,
+      14,
+      22
+    ]
+  },
+  "anchor-176 retime=True tier=4 cutoff=1": {
+    "rank": 0,
+    "outside": 3,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  },
+  "anchor-176 retime=True tier=9 cutoff=0": {
+    "rank": 12,
+    "outside": 3,
+    "matching": 3,
+    "hall_left": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "hall_right": [
+      1,
+      2,
+      3
+    ]
+  },
+  "anchor-176 retime=True tier=9 cutoff=1": {
+    "rank": 0,
+    "outside": 0,
+    "matching": 0,
+    "hall_left": [],
+    "hall_right": []
+  }
+}

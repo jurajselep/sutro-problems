@@ -1,0 +1,2424 @@
+[
+  {
+    "summary": {
+      "name": "attempt_0149_lb_operand_pairs_seven_orthogonal_characters/work/matched_barrier.json",
+      "pairs": 105,
+      "triples": 35,
+      "violated": 34,
+      "max_rank": 16
+    },
+    "triples": [
+      {
+        "chars": [
+          1,
+          2,
+          15
+        ],
+        "dimension": 13,
+        "rank": 10,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          3,
+          8
+        ],
+        "dimension": 15,
+        "rank": 12,
+        "witness": [
+          4294967296,
+          2147483648
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          1,
+          4,
+          10
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          5,
+          12
+        ],
+        "dimension": 12,
+        "rank": 12,
+        "witness": [
+          2097152,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          6,
+          7
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          68719476736,
+          562949953421312
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          9,
+          14
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          8589934592,
+          1073741856
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          11,
+          13
+        ],
+        "dimension": 12,
+        "rank": 10,
+        "witness": [
+          8589934592,
+          1073741825
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          3,
+          6
+        ],
+        "dimension": 8,
+        "rank": 6,
+        "witness": [
+          8,
+          4
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          4,
+          13
+        ],
+        "dimension": 9,
+        "rank": 8,
+        "witness": [
+          1024,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          5,
+          9
+        ],
+        "dimension": 10,
+        "rank": 6,
+        "witness": [
+          536870912,
+          1073741856
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          7,
+          8
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          10,
+          11
+        ],
+        "dimension": 8,
+        "rank": 6,
+        "witness": [
+          8,
+          4
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          12,
+          14
+        ],
+        "dimension": 0,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          4,
+          14
+        ],
+        "dimension": 18,
+        "rank": 16,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          5,
+          11
+        ],
+        "dimension": 14,
+        "rank": 8,
+        "witness": [
+          8589934592,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          7,
+          15
+        ],
+        "dimension": 14,
+        "rank": 12,
+        "witness": [
+          8589934592,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          9,
+          10
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          140737488355328,
+          4398046511104
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          3,
+          12,
+          13
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          1024,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          5,
+          7
+        ],
+        "dimension": 15,
+        "rank": 12,
+        "witness": [
+          4294967296,
+          2147483648
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          4,
+          6,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          34359738368,
+          18691697672192
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          8,
+          9
+        ],
+        "dimension": 17,
+        "rank": 14,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          11,
+          15
+        ],
+        "dimension": 12,
+        "rank": 12,
+        "witness": [
+          4294967296,
+          2147483648
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          6,
+          10
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          128,
+          64
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          8,
+          13
+        ],
+        "dimension": 11,
+        "rank": 10,
+        "witness": [
+          4294967296,
+          2147483648
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          5,
+          14,
+          15
+        ],
+        "dimension": 15,
+        "rank": 8,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          8,
+          15
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          2097152,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          9,
+          11
+        ],
+        "dimension": 14,
+        "rank": 10,
+        "witness": [
+          2748779069440,
+          274877906944
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          13,
+          14
+        ],
+        "dimension": 16,
+        "rank": 14,
+        "witness": [
+          128,
+          64
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          9,
+          13
+        ],
+        "dimension": 13,
+        "rank": 8,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          10,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          11,
+          14
+        ],
+        "dimension": 18,
+        "rank": 12,
+        "witness": [
+          8589934592,
+          1073741824
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          8,
+          10,
+          14
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          68719476736,
+          1099511627776
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          8,
+          11,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          2097152,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          9,
+          12,
+          15
+        ],
+        "dimension": 12,
+        "rank": 12,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          10,
+          13,
+          15
+        ],
+        "dimension": 14,
+        "rank": 10,
+        "witness": [
+          68719476736,
+          17179869184
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "name": "attempt_0153_lb_pair_incidence_matched_character_graph/work/matched.json",
+      "pairs": 105,
+      "triples": 35,
+      "violated": 34,
+      "max_rank": 16
+    },
+    "triples": [
+      {
+        "chars": [
+          1,
+          2,
+          15
+        ],
+        "dimension": 13,
+        "rank": 10,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          3,
+          8
+        ],
+        "dimension": 15,
+        "rank": 10,
+        "witness": [
+          8589934592,
+          4294967296
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          1,
+          4,
+          10
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          5,
+          12
+        ],
+        "dimension": 12,
+        "rank": 12,
+        "witness": [
+          4194304,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          6,
+          7
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          34359738368,
+          70368744177664
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          1,
+          9,
+          14
+        ],
+        "dimension": 16,
+        "rank": 10,
+        "witness": [
+          1073741824,
+          2147483648
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          11,
+          13
+        ],
+        "dimension": 12,
+        "rank": 10,
+        "witness": [
+          1073741824,
+          2147483650
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          3,
+          6
+        ],
+        "dimension": 8,
+        "rank": 6,
+        "witness": [
+          16,
+          4
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          4,
+          13
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          512,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          5,
+          9
+        ],
+        "dimension": 10,
+        "rank": 6,
+        "witness": [
+          128,
+          32
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          7,
+          8
+        ],
+        "dimension": 9,
+        "rank": 8,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          10,
+          11
+        ],
+        "dimension": 8,
+        "rank": 6,
+        "witness": [
+          16,
+          4
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          12,
+          14
+        ],
+        "dimension": 0,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          4,
+          14
+        ],
+        "dimension": 17,
+        "rank": 16,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          5,
+          11
+        ],
+        "dimension": 13,
+        "rank": 8,
+        "witness": [
+          512,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          7,
+          15
+        ],
+        "dimension": 13,
+        "rank": 6,
+        "witness": [
+          536870912,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          9,
+          10
+        ],
+        "dimension": 10,
+        "rank": 8,
+        "witness": [
+          281474976710656,
+          4398046511104
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          3,
+          12,
+          13
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          512,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          5,
+          7
+        ],
+        "dimension": 15,
+        "rank": 12,
+        "witness": [
+          8589934592,
+          4294967296
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          4,
+          6,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          2199023255552,
+          17179869184
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          8,
+          9
+        ],
+        "dimension": 18,
+        "rank": 14,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          11,
+          15
+        ],
+        "dimension": 11,
+        "rank": 10,
+        "witness": [
+          8589934592,
+          4294967296
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          6,
+          10
+        ],
+        "dimension": 16,
+        "rank": 14,
+        "witness": [
+          128,
+          32
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          8,
+          13
+        ],
+        "dimension": 12,
+        "rank": 12,
+        "witness": [
+          1073741824,
+          2147483648
+        ],
+        "pairings": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "chars": [
+          5,
+          14,
+          15
+        ],
+        "dimension": 15,
+        "rank": 10,
+        "witness": [
+          33554432,
+          16777216
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          8,
+          15
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          4194304,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          9,
+          11
+        ],
+        "dimension": 14,
+        "rank": 8,
+        "witness": [
+          281474976710656,
+          6597069766656
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          13,
+          14
+        ],
+        "dimension": 16,
+        "rank": 14,
+        "witness": [
+          128,
+          32
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          9,
+          13
+        ],
+        "dimension": 14,
+        "rank": 12,
+        "witness": [
+          1073741824,
+          2147483650
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          10,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          11,
+          14
+        ],
+        "dimension": 18,
+        "rank": 12,
+        "witness": [
+          1073741824,
+          2147483656
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          8,
+          10,
+          14
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          34359738368,
+          1099511627776
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          8,
+          11,
+          12
+        ],
+        "dimension": 16,
+        "rank": 14,
+        "witness": [
+          4194304,
+          1048576
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          9,
+          12,
+          15
+        ],
+        "dimension": 12,
+        "rank": 10,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          10,
+          13,
+          15
+        ],
+        "dimension": 14,
+        "rank": 8,
+        "witness": [
+          34359738368,
+          17179869184
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "name": "attempt_0262_lb_pair_incidence_shared_pair_masks/work/fresh_rank_only_counterexample.json",
+      "pairs": 55,
+      "triples": 13,
+      "violated": 12,
+      "max_rank": 20
+    },
+    "triples": [
+      {
+        "chars": [
+          1,
+          4,
+          10
+        ],
+        "dimension": 12,
+        "rank": 10,
+        "witness": [
+          134217728,
+          67108864
+        ],
+        "pairings": [
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          5,
+          12
+        ],
+        "dimension": 12,
+        "rank": 10,
+        "witness": [
+          32,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          6,
+          7
+        ],
+        "dimension": 16,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          11,
+          13
+        ],
+        "dimension": 16,
+        "rank": 12,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          3,
+          6
+        ],
+        "dimension": 20,
+        "rank": 20,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          4,
+          13
+        ],
+        "dimension": 14,
+        "rank": 8,
+        "witness": [
+          8192,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          10,
+          11
+        ],
+        "dimension": 14,
+        "rank": 12,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          5,
+          11
+        ],
+        "dimension": 14,
+        "rank": 12,
+        "witness": [
+          131072,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          12,
+          13
+        ],
+        "dimension": 14,
+        "rank": 12,
+        "witness": [
+          2097152,
+          5242880
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          5,
+          7
+        ],
+        "dimension": 8,
+        "rank": 8,
+        "witness": [
+          2684354560,
+          1342177280
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          6,
+          12
+        ],
+        "dimension": 22,
+        "rank": 16,
+        "witness": [
+          8,
+          4
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          6,
+          10
+        ],
+        "dimension": 18,
+        "rank": 16,
+        "witness": [
+          2,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          10,
+          12
+        ],
+        "dimension": 20,
+        "rank": 12,
+        "witness": [
+          32,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "name": "leaf-free 40-product cycle spread",
+      "pairs": 105,
+      "triples": 35,
+      "violated": 30,
+      "max_rank": 16
+    },
+    "triples": [
+      {
+        "chars": [
+          1,
+          2,
+          15
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          10,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          3,
+          8
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          2560,
+          1280
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          1,
+          4,
+          10
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          10,
+          5
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          1,
+          5,
+          12
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          2560,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          6,
+          7
+        ],
+        "dimension": 16,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          9,
+          14
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          2560,
+          1280
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          1,
+          11,
+          13
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          10,
+          5
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          3,
+          6
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          160,
+          80
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          4,
+          13
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          8,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          5,
+          9
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          160,
+          80
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          2,
+          7,
+          8
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          512,
+          256
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          2,
+          10,
+          11
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          8,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          2,
+          12,
+          14
+        ],
+        "dimension": 16,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          4,
+          14
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          160,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          5,
+          11
+        ],
+        "dimension": 16,
+        "rank": 8,
+        "witness": [
+          2,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          7,
+          15
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          2,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          3,
+          9,
+          10
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          12,
+          13
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          2,
+          5
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          5,
+          7
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          128,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          6,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          40960,
+          20480
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          8,
+          9
+        ],
+        "dimension": 16,
+        "rank": 8,
+        "witness": [
+          128,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          4,
+          11,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          5,
+          6,
+          10
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          128,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          5,
+          8,
+          13
+        ],
+        "dimension": 16,
+        "rank": 0
+      },
+      {
+        "chars": [
+          5,
+          14,
+          15
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          128,
+          16
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          6,
+          8,
+          15
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          8192,
+          20480
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          9,
+          11
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          32,
+          80
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          6,
+          13,
+          14
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          512,
+          256
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          9,
+          13
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          10,
+          5
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          7,
+          10,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          10,
+          5
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          7,
+          11,
+          14
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          32,
+          16
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          8,
+          10,
+          14
+        ],
+        "dimension": 24,
+        "rank": 16,
+        "witness": [
+          2048,
+          256
+        ],
+        "pairings": [
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "chars": [
+          8,
+          11,
+          12
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          32768,
+          4096
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          9,
+          12,
+          15
+        ],
+        "dimension": 16,
+        "rank": 16,
+        "witness": [
+          10,
+          1
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "chars": [
+          10,
+          13,
+          15
+        ],
+        "dimension": 16,
+        "rank": 8,
+        "witness": [
+          524288,
+          65536
+        ],
+        "pairings": [
+          1,
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  {
+    "summary": {
+      "name": "classical 64-product graph",
+      "pairs": 105,
+      "triples": 35,
+      "violated": 0,
+      "max_rank": 0
+    },
+    "triples": [
+      {
+        "chars": [
+          1,
+          2,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          3,
+          8
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          4,
+          10
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          5,
+          12
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          6,
+          7
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          9,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          1,
+          11,
+          13
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          3,
+          6
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          4,
+          13
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          5,
+          9
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          7,
+          8
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          10,
+          11
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          2,
+          12,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          4,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          5,
+          11
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          7,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          9,
+          10
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          3,
+          12,
+          13
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          4,
+          5,
+          7
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          4,
+          6,
+          12
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          4,
+          8,
+          9
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          4,
+          11,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          5,
+          6,
+          10
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          5,
+          8,
+          13
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          5,
+          14,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          6,
+          8,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          6,
+          9,
+          11
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          6,
+          13,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          7,
+          9,
+          13
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          7,
+          10,
+          12
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          7,
+          11,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          8,
+          10,
+          14
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          8,
+          11,
+          12
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          9,
+          12,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      },
+      {
+        "chars": [
+          10,
+          13,
+          15
+        ],
+        "dimension": 32,
+        "rank": 0
+      }
+    ]
+  }
+]

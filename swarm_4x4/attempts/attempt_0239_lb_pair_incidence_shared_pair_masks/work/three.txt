@@ -1,0 +1,103 @@
+private theorem cut_near_le (rs : List Row) (ks : List LinVec) (q : Nat)
+    (qpos : ∀ f : Fin 16, q.testBit f.val=true → 0<f.val) :
+    ((cutChars q).filter (fun f => decide ((active rs f ks).length=33))).length
+      ≤ (AllLeafFailures.near rs ks).length := by
+  let near := fun f : Fin 16 => decide (0<f.val ∧ (active rs f ks).length=33)
+  have eq : (cutChars q).filter (fun f => decide ((active rs f ks).length=33)) =
+      (cutChars q).filter near := by
+    apply List.filter_congr
+    intro f hf
+    have pos := qpos f (List.mem_filter.mp hf).2
+    simp [near,pos]
+  rw [eq]
+  have sub := (List.filter_sublist (p := fun f : Fin 16 => q.testBit f.val)
+    (l := points)).filter near
+  simpa only [cutChars,AllLeafFailures.near,points_eq_finList] using sub.length_le
+
+/-- The singleton-annihilator masks admit a disjoint ten-character cut.
+The other three-major masks have seven or fifteen annihilators. -/
+theorem three_major_group_cut (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
+    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
+    (three : (AllLeafFailures.high rs ks).length=3) :
+    let N := ContractedEndpointBudget.N rs ks
+    let B := ContractedEndpointBudget.B rs ks
+    let U := (AllLeafFailures.near rs ks).length
+    let F := sumList (AllLeafFailures.misses rs ks) (AllLeafFailures.near rs ks)
+    (224 ≤ 7*N+4*F) ∨ (480 ≤ 15*N+8*F) ∨
+      (320 ≤ 4*ks.length+5*N+B+(1+B)*U) := by
+  classical
+  let m := actualMajor rs ks
+  let q := orthogonal (tags m)
+  have size : MajorLeafCatalogue.size m=3 := (actual_size rs ks).trans three
+  have zero : m.q0.val % 2 = 0 := by
+    have z := actual_zero rs ks
+    change m.q0.val.testBit 0=false at z
+    rw [Nat.testBit_zero] at z
+    simp only [decide_eq_false_iff_not] at z
+    omega
+  have cert := MajorLeafCensus.checked m
+  simp [MajorLeafCensus.census,zero,size] at cert
+  have sizes : pop q=1 ∨ pop q=7 ∨ pop q=15 := cert.1
+  have qnz : pop q ≠ 0 := by rcases sizes with h|h|h <;> omega
+  have bound (t : Fin 16) : 2*pop (q &&& seen t) ≤ pop q+1 := by
+    have rhs := cert.2
+    have z : pop (orthogonal (tags m)) ≠ 0 := qnz
+    simp [z] at rhs
+    exact rhs t (all_points t)
+  have budget (K : Nat) (hits : ∀ t : Fin 16, pop (q &&& seen t) ≤ K) :=
+    AnnihilatorLeafBudget.annihilator_budget rs ks (cutChars q) K he hk
+      (fun f hf => (orthogonal_spec _ _ (List.mem_filter.mp hf).2).1)
+      (fun f hf t ht => (orthogonal_spec _ _ (List.mem_filter.mp hf).2).2 t ((actual_eligible rs ks t).2 ht))
+      (fun t _ _ => (cut_hits q t) ▸ hits t)
+  rcases sizes with one|seven|fifteen
+  · right; right
+    obtain ⟨w,n,pos,dark,leaf,pair⟩ := MajorLeafFailureWeights.three_singleton_cut m
+      (actual_zero rs ks) size one
+    have rank := ten_cut_near_budget rs ks nd he hk used w n pos dark leaf pair
+    dsimp only at rank ⊢
+    exact Nat.le_trans rank (Nat.add_le_add_left
+      (Nat.mul_le_mul_left _ (cut_near_le rs ks w pos)) _)
+  · left
+    simpa only [cut_size,seven,same_nonleaves rs ks nd] using
+      budget 4 (fun t => by have h := bound t; omega)
+  · right; left
+    simpa only [cut_size,fifteen,same_nonleaves rs ks nd] using
+      budget 8 (fun t => by have h := bound t; omega)
+
+/-- Apply the cut at the two 36-product endpoint profiles with three major characters. -/
+theorem three_major_groups_impossible (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
+    (used : ∀ x∈ks, 0<ContractedEndpointBudget.degree rs x)
+    (p : rs.length=36)
+    (groups : ks.length=51 ∨ (ks.length=52 ∧ 1≤ContractedEndpointBudget.C rs ks))
+    (three : (AllLeafFailures.high rs ks).length=3) : False := by
+  classical
+  let N := ContractedEndpointBudget.N rs ks
+  let B := ContractedEndpointBudget.B rs ks
+  let U := (AllLeafFailures.near rs ks).length
+  let F := sumList (AllLeafFailures.misses rs ks) (AllLeafFailures.near rs ks)
+  have cut := three_major_group_cut rs ks nd he hk used three
+  change (224≤7*N+4*F) ∨ (480≤15*N+8*F) ∨
+    (320≤4*ks.length+5*N+B+(1+B)*U) at cut
+  rcases groups with d|⟨d,hc⟩
+  · obtain ⟨endpoints,_,spent,capacity,_,_⟩ :=
+      ContractedEndpointBudget.leaf_profile rs ks nd he hk used 0 (Nat.zero_le _)
+    change ks.length+N+B=2*rs.length at endpoints
+    change 480+2*(AllLeafFailures.high rs ks).length+U+2*B+0+
+      8*ContractedEndpointBudget.Z rs ks ≤ 4*ks.length+8*rs.length at spent
+    change F ≤ (2+B)*U at capacity
+    have cases : B=0 ∨ B=1 ∨ B=2 ∨ B=3 := by omega
+    rcases cases with h|h|h|h <;>
+      simp only [h,Nat.reduceAdd,Nat.one_mul] at capacity cut <;> omega
+  · obtain ⟨endpoints,branch,spent,capacity,_,_⟩ :=
+      ContractedEndpointBudget.leaf_profile rs ks nd he hk used 1 hc
+    change ks.length+N+B=2*rs.length at endpoints
+    change 2*1≤B at branch
+    change 480+2*(AllLeafFailures.high rs ks).length+U+2*B+1+
+      8*ContractedEndpointBudget.Z rs ks ≤ 4*ks.length+8*rs.length at spent
+    change F ≤ (2+B)*U at capacity
+    have cases : B=2 ∨ B=3 ∨ B=4 := by omega
+    rcases cases with h|h|h <;>
+      simp only [h,Nat.reduceAdd] at capacity cut <;> omega
+

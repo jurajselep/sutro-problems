@@ -1,0 +1,301 @@
+[
+  {
+    "label": "anchor-168 retimed",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-168 retimed relabeled",
+    "cut": 4,
+    "quotient": 2,
+    "rank_bound": 2,
+    "character": 65535,
+    "killing_forms": [
+      2147483648,
+      1073741824,
+      536870912,
+      268435456,
+      134217728,
+      67108864,
+      33554432,
+      16777216,
+      8388608,
+      4194304,
+      2097152,
+      1048576,
+      524288,
+      262144,
+      131072,
+      65536,
+      32768,
+      16384,
+      8192,
+      4096,
+      2048,
+      1024,
+      512
+    ]
+  },
+  {
+    "label": "anchor-168 retimed relabeled",
+    "cut": 5,
+    "quotient": 1,
+    "rank_bound": 0,
+    "character": 65535,
+    "killing_forms": [
+      2147483648,
+      1073741824,
+      536870912,
+      268435456,
+      134217728,
+      67108864,
+      33554432,
+      16777216,
+      8388608,
+      4194304,
+      2097152,
+      1048576,
+      524288,
+      262144,
+      131072,
+      65536,
+      32768,
+      16384,
+      8192,
+      4096,
+      2048,
+      1024,
+      512,
+      264,
+      4,
+      2,
+      1
+    ]
+  },
+  {
+    "label": "anchor-171 retimed",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-171 retimed",
+    "cut": 4,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-171 retimed",
+    "cut": 6,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed quotient-search labels",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 12,
+    "character": 33810,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed",
+    "cut": 4,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed",
+    "cut": 6,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed quotient-search labels",
+    "cut": 6,
+    "quotient": 12,
+    "rank_bound": 12,
+    "character": 33810,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-175 retimed quotient-search labels",
+    "cut": 13,
+    "quotient": 2,
+    "rank_bound": 2,
+    "character": 65535,
+    "killing_forms": [
+      2147483648,
+      1073741824,
+      536870912,
+      268435456,
+      134217728,
+      67108864,
+      33554432,
+      16777216,
+      8388608,
+      4194304,
+      2097152,
+      1048576,
+      524288,
+      262144,
+      131072,
+      65536,
+      32768,
+      16384,
+      8192,
+      4096,
+      2048,
+      1024,
+      512,
+      8,
+      4,
+      2
+    ]
+  },
+  {
+    "label": "anchor-176 retimed",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-176 retimed quotient-search labels",
+    "cut": 2,
+    "quotient": 12,
+    "rank_bound": 12,
+    "character": 18465,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-176 retimed",
+    "cut": 4,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-176 retimed",
+    "cut": 6,
+    "quotient": 12,
+    "rank_bound": 11,
+    "character": 33839,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  },
+  {
+    "label": "anchor-176 retimed quotient-search labels",
+    "cut": 6,
+    "quotient": 12,
+    "rank_bound": 12,
+    "character": 18465,
+    "killing_forms": [
+      256,
+      128,
+      64,
+      32,
+      16
+    ]
+  }
+]

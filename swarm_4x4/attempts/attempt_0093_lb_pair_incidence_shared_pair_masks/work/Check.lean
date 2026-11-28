@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.ExactProducts
+#check Bool.eq_iff_iff
+#check Bool.eq_iff_eq_true
+#check Fin.ext_iff
+#check beq_iff_eq
+#check List.filter_eq_self
+#check List.filter_filter
+#check List.length_filter_le_length_filter
+#print instBEqOption
+#print instBEqProd

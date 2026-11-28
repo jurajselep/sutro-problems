@@ -1,0 +1,5 @@
+import Matmul4x4.Proofs.SuffixReadSignatures
+#print axioms Matmul4x4.Proofs.SuffixReadSignatures.forced_site
+#print axioms Matmul4x4.Proofs.SuffixReadSignatures.forced_sites_add_residual_rank
+#print axioms Matmul4x4.Proofs.SuffixReadSignatures.separating_site_adds_one
+#print axioms Matmul4x4.Proofs.SuffixReadSignatures.forced_classes_add_residual_rank

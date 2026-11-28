@@ -1,0 +1,1 @@
+91190 cycles 862019070 windows optimized 0.0400847 seconds 2.27493e+06 cycle optima/s

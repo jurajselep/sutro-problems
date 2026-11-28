@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.LastEntryRead
+#check List.max?_mem
+#check List.max?_eq_some_iff
+#check List.mem_map
+#check List.mem_append
+#check List.mem_filter
+#check List.getElem?_cons_succ
+#check List.getElem?_eq_none
+#check List.take_succ_cons
+#check List.mem_cons
+#check List.length_cons
+#check List.getElem?_cons_zero

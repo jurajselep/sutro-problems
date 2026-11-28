@@ -1,0 +1,236 @@
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase00.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase01.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase10.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase11.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase20.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase21.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase30.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCase31.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyCounts.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyGraph.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyProgram.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448FamilyTypes.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448Physical.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: Cap448Profiles.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean	2026-11-28 02:26:59.216789639 +0100
++++ ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyGraph.lean	2026-11-28 14:54:09.253218613 +0100
+@@ -3,7 +3,7 @@
+ 
+ namespace Matmul4x4.Proofs.FiveFamilyGraph
+ open Classical Matmul4x4.Spec Algebra Pigeonhole CharacterRows CharacterIntersection
+-open TaggedAdjacency GlobalEndpointBudget
++open TaggedAdjacency GlobalEndpointBudget TierDecomp
+ 
+ private theorem row_count (rs : List Row) (x : LinVec) :
+     ((rs.map (fun r => (r.u,r.v))).filter
+@@ -29,9 +29,10 @@
+   exact List.length_pos_of_mem (List.mem_filter.mpr
+     ⟨List.mem_map.mpr ⟨r,hr,rfl⟩,decide_eq_true hor⟩)
+ 
+-/-- Every program of cost at most 447 realizes one of the five families on
++/-- Every program within the adjusted tier budget realizes one of the five families on
+ the same tagged products that represent all fifteen multiplication matrices. -/
+-theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤447) :
++theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) 
++    (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
+     ∃ (rs : List Row) (ks : List LinVec) (c : Nat),
+       ks.Nodup ∧ (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
+       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean	2026-11-28 02:24:12.892760244 +0100
++++ ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/FiveFamilyProgram.lean	2026-11-28 14:54:09.253312965 +0100
+@@ -24,9 +24,10 @@
+ open Matmul4x4.Proofs.SpaceTime
+ open Matmul4x4.Proofs.FourUse
+ 
+-/-- Every program at cost at most 447 has one of five physical endpoint profiles.
++/-- Every program with a budget of 437 after subtracting reads above 25
++has one of five physical endpoint profiles.
+ The product list and its distinct endpoint count belong to the given program. -/
+-theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost ≤ 447) :
++theorem program_families (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost + 10 ≤ 447 + opsReadsAbove 25 p + exitReadsAbove 25 p) :
+     let ws := collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs
+     ∃ freq : List LinVec, freq.Nodup ∧
+       (∀ e ∈ freq, 4 ≤ (ws.filter (fun w : LinVec × LinVec => decide (w.1=e ∨ w.2=e))).length) ∧
+@@ -56,8 +57,6 @@
+   have hqz_sp4 := traceQZero_eq_nonMul_add_mul 4 p.ops initMem
+   obtain ⟨hm0, hm1⟩ := traceMulQZero_0_and_1_ge_ess p.ops initMem finalMem 0 opsCost p.outputs hrun
+     (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
+-  have hspill25 : 10 ≤ opsReadsAbove 25 p + exitReadsAbove 25 p :=
+-    RankLossResult.rank_loss_reads p hv 25
+   have hvd0 : ∀ a v, memGet initMem a = some v → ValidDeg v :=
+     fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1
+   have hseen0 : ∀ a v, memGet initMem a = some v → isH3 (qOfPoly v) → qOfPoly v ∈ ([] : List QuadForm) :=
+@@ -126,7 +125,7 @@
+       (traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops +
+        traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 386 := by
+     dsimp only [prod, initMem, r₉] at *
+-    unfold opsReadsAbove at hcw9 hcw16 hspill25 htier ⊢
++    unfold opsReadsAbove at hcw9 hcw16 htier cost ⊢
+     omega
+   let H := SmallProductTierCovers.incidence frequent.length prod
+   let G := (frequent.length + 3) / 4
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: HeadEviction.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: KernelSupportBranch.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: LeafPairTable.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: LifetimeCorridor.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-27 23:59:44.770514145 +0100
++++ ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-28 14:48:39.629758854 +0100
+@@ -778,14 +778,39 @@
+     | zero => rfl
+     | succ i' => simp only [List.length_cons] at hi; exact ih i' (by omega)
+ 
+-/-- Exterior Loomis-Whitney Quotient Lemma:
+-    Given `outs` (`NoDup` list of output indices in `Fin 16`), external quadratic generators `qs`,
+-    and linear generators `gs`, if every `idx ∈ outs` satisfies `ImInSpan gs (cOutIdx idx + q_ext)`
+-    for some `q_ext ∈ Span(qs)`, then `∃ a b ≤ 4`, `outs.length ≤ qs.length + a * b` and `4 * a + 4 * b ≤ gs.length`. -/
+-theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++/-- Coefficient positions from the output list inside the pivot rectangle. -/
++def targetPairs (outs : List (Fin 16)) (rows cols : List Nat) : List (Nat × Nat) :=
++  (rectPairs rows cols).filter (fun ij => (outs.map Fin.val).contains (4 * ij.1 + ij.2))
++
++private theorem matOfQuadNat_comb_off {i j : Nat} (hi : i < 4) (hj : j < 4)
++    (outs : List (Fin 16)) (y : Nat) (hoff : 4*i+j ∉ outs.map Fin.val) :
++    matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y) i j = false := by
++  induction outs generalizing y with
++  | nil => exact matOfQuadNat_zero _ _
++  | cons o os ih =>
++    simp only [List.map_cons, List.mem_cons, not_or] at hoff
++    have hb : matOfQuadNat (cOutIdx o) i j = false := by
++      unfold matOfQuadNat
++      rw [ite_eq_left ⟨hi,hj⟩]
++      have h := evalCOutPivot_cOutList o.val (4*i+j) o.isLt (by omega)
++      unfold cOutList at h
++      rw [nthDef_finList_map qZero cOutIdx o, beq_false_of_ne' (Ne.symm hoff.1)] at h
++      exact h
++    simp only [List.map_cons, comb]
++    by_cases h : (y % 2 == 1) = true
++    · rw [ite_eq_left h]
++      change matOfQuadNat (qAdd (cOutIdx o) _) i j = false
++      rw [matOfQuadNat_add, hb, ih _ hoff.2]
++      rfl
++    · rw [ite_eq_right h, ih _ hoff.2]
++
++theorem loomis_whitney_target_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+     (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
+-    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++    ∃ rows cols : List Nat, rows.length ≤ 4 ∧ cols.length ≤ 4 ∧
++      NoDup rows ∧ NoDup cols ∧ (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++      outs.length ≤ qs.length + (targetPairs outs rows cols).length ∧
++      4 * rows.length + 4 * cols.length ≤ gs.length := by
+   let c := outs.length
+   let q_len := qs.length
+   have hex_mask : ∀ r, r < c → ∃ m, m < pow2 q_len ∧
+@@ -1018,22 +1043,19 @@
+         exact hcol_gs u hu k
+       · obtain ⟨w, hw, k, rfl⟩ := expand4_mem rowEmbed hr
+         exact hrow_gs w hw k
+-  let rPairs := rectPairs colPivs rowPivs
+-  have hrPairs_len : rPairs.length = a * b := by
+-    rw [rectPairs_len, hd_col.1, hd_row.1]
++  let rPairs := targetPairs outs colPivs rowPivs
+   let phi (y : Nat) : Nat :=
+     combMaskXor q_len ms y + pow2 q_len * encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-  have hc_le : c ≤ q_len + a * b := by
++  have hc_le : c ≤ q_len + rPairs.length := by
+     apply le_of_pow2_le
+-    apply inj_le (pow2 (q_len + a * b)) (pow2 c) phi
++    apply inj_le (pow2 (q_len + rPairs.length)) (pow2 c) phi
+     · intro y _
+       dsimp [phi]
+       rw [pow2_add]
+       have h1 := combMaskXor_lt_pow2 q_len ms y
+       have h2 := encodePairs_lt_pow2 rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-      rw [hrPairs_len] at h2
+       have hle : pow2 q_len * (encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)) + 1) ≤
+-                 pow2 q_len * pow2 (a * b) := Nat.mul_le_mul_left _ (by omega)
++                 pow2 q_len * pow2 (rPairs.length) := Nat.mul_le_mul_left _ (by omega)
+       rw [Nat.mul_add, Nat.mul_one] at hle
+       omega
+     · intro y1 y2 hy1 hy2 heq
+@@ -1051,8 +1073,13 @@
+       let My := matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)
+       have hMy_rect0 : ∀ i ∈ colPivs, ∀ j ∈ rowPivs, My i j = false := by
+         intro i hi j hj
+-        have hij := encodePairs_inj_on hr_eq (i, j) (mem_rectPairs hi hj)
+-        dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        by_cases hon : 4*i+j ∈ outs.map Fin.val
++        · have hp : (i,j) ∈ rPairs := by
++            apply List.mem_filter.mpr
++            exact ⟨mem_rectPairs hi hj, List.contains_iff_mem.mpr hon⟩
++          have hij := encodePairs_inj_on hr_eq (i, j) hp
++          dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        · exact matOfQuadNat_comb_off (hd_col.2.2.1 i hi) (hd_row.2.2.1 j hj) _ _ hon
+       have hproj_zero : ∀ (ps : List Nat) (bs : List NatVec) (v : NatVec) (k : Nat),
+           (∀ p ∈ ps, v p = false) → projBasis ps bs v k = false := by
+         intro ps bs v k hall
+@@ -1127,7 +1154,20 @@
+           simp [encodeBits, hf0, ihk (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
+       have hy0 : y = 0 := by omega
+       exact maskXor_eq_zero_imp_eq c y1 y2 hy1 hy2 hy0
+-  exact ⟨a, b, ha4, hb4, hc_le, h4ab_le_gs⟩
++  exact ⟨colPivs,rowPivs,hd_col.1 ▸ ha4,hd_row.1 ▸ hb4,
++    hd_col.2.1,hd_row.2.1,hd_col.2.2.1,hd_row.2.2.1,hc_le,
++    hd_col.1 ▸ hd_row.1 ▸ h4ab_le_gs⟩
++
++theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++    (hnd : NoDup outs)
++    (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
++    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++  obtain ⟨rows,cols,hr,hc,_,_,_,_,ho,hg⟩ := loomis_whitney_target_quotient outs qs gs hnd him
++  have hp := List.length_filter_le (fun ij : Nat × Nat =>
++    (outs.map Fin.val).contains (4 * ij.1 + ij.2)) (rectPairs rows cols)
++  rw [rectPairs_len] at hp
++  exact ⟨rows.length,cols.length,hr,hc,
++    Nat.le_trans ho (Nat.add_le_add_left hp _),hg⟩
+ 
+ theorem loomis_whitney_minDim (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: MixedSupply.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: MixedSupplyRows.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: PivotObservation.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 15:21:33.230011476 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: ShortCycleProjection.lean
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: SlicedFinalCuts.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 00:32:30.826443419 +0100
++++ ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 14:48:39.631113761 +0100
+@@ -572,4 +572,23 @@
+     repeat' first | omega | split
+   omega
+ 
++/-- Every pair of distinct permanent-write ordinals has a corresponding
++    ordered split, with the boundary writes assigned to the earlier blocks. -/
++theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
++    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
++      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
++      (unwrittenOutIdxs p.outputs suffix).length = b := by
++  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
++  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
++  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
++    cut_at hlen hnd (a-1) (by omega) rest (by omega)
++  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
++    cut_at hlen hnd (b-1) (by omega) tail (by omega)
++  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
++  · simp [he, he₁, he₂, List.append_assoc]
++  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'
++
+ end Matmul4x4.Proofs.TwoFinalCuts
+Only in ../attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs: TwoMajorEndpointCut.lean

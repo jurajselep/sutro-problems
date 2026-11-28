@@ -1,0 +1,24 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../../attempts/attempt_0122_lb_operand_pairs_rounded_integer_covers/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:58:50.748128843 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.RoundedCovers
+ import Matmul4x4.Proofs.RankLossResult
+ import Matmul4x4.Proofs.TwoFinalCuts
+ import Matmul4x4.Proofs.QuadraticReserve
+@@ -177,14 +178,12 @@
+     unfold opsReadsAbove
+     dsimp only [prod, initMem, cancels] at *
+     omega
+-  obtain ⟨full, cheap, hfull, hcheapCover, hboth⟩ := CheapScan.combined_cover 4 p hrun
+   have hspan := ExactProducts.spans_outputs p hrun hcol
+-  have hfullInc := FreshForms.frequent_operand_cover _ full frequent hspan hfull hnd hfreq
+-  have hcheapInc := FreshForms.frequent_operand_cover _ cheap frequent hspan hcheapCover hnd hfreq
++  have hround4 := (RoundedCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq).1
+   have hdual : 960 + 10 * frequent.length ≤
+       4 * (traceNonMulQZero 0 initMem p.ops + traceMulQZero 4 initMem p.ops + 36) +
+         16 * prod + 8 * cancels := by
+-    dsimp only [prod, initMem, cancels] at hboth hfullInc hcheapInc ⊢
++    dsimp only [prod, initMem, cancels, RoundedCovers.incidence] at hround4 ⊢
+     omega
+   obtain ⟨cover9, hcover9, hcost9⟩ := CopyCharge.paired_cover 9 (by decide) p hrun
+   have hinc9 := FreshForms.frequent_operand_cover _ cover9 frequent hspan hcover9 hnd hfreq

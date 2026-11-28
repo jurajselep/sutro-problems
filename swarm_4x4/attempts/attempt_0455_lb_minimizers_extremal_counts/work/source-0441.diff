@@ -1,0 +1,92 @@
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/LowerBound.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 12:16:15.391314873 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.ProjectedLifetime
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+Only in ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs: ProjectedLifetime.lean
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 12:19:53.039202508 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossPivots.lean ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 00:30:04.552935921 +0100
++++ ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossPivots.lean	2026-11-28 12:19:53.039057064 +0100
+@@ -77,22 +77,23 @@
+         rw [beq_false_of_ne' hdiff, beq_false_of_ne' hij]
+     · simp [rankLossProjection, portUnit, hj, hk, show i.val ≠ j by omega]
+ 
+-/-- The pure operand directions and four observed output contractions span the
+-    same list of 36 coordinate units for every choice of cut generators. -/
+-theorem witnesses_span (p : Program) {f : Mem} {cf : Nat}
++/-- A linear pivot uses its corresponding pure direction. A quadratic pivot
++uses only the final outputs. -/
++theorem witness_at_span (p : Program) {f : Mem} {cf : Nat}
+     (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
+     (dual : LinVec → Bool) (coord : Fin 4 → Fin 32) (row col : Fin 4 → Fin 4)
+     (hp : ∀ j t : Fin 4, dual (iota (cOut (row j) (col j)) (coord t)) = (j == t))
+-    (ops : List LinVec) (hunits : ∀ i : Fin 32, InSpan linXorMod ops (unitVec i))
++    (ops : List LinVec) (i : Fin 36)
++    (hunit : ∀ hi : i.val < 32, InSpan linXorMod ops (unitVec ⟨i.val,hi⟩))
+     (gs : List (Nat → Bool)) (hreads : ∀ v ∈ ops, InSpan portSpace gs (linearPorts v))
+     (hfinal : ∀ a ∈ p.outputs, ∀ v, memGet f a = some v →
+       InSpan portSpace gs (rankLossProjection dual coord v)) :
+-    ∀ w ∈ witnesses, InSpan portSpace gs w := by
+-  intro w hw
+-  obtain ⟨i, _, rfl⟩ := List.mem_map.mp hw
++    InSpan portSpace gs (nthDef portSpace.zero witnesses i.val) := by
++  rw [show nthDef portSpace.zero witnesses i.val = portUnit i from
++    nthDef_finList_map portSpace.zero portUnit i]
+   by_cases hi : i.val < 32
+   · rw [← lower_unit i hi]
+-    obtain ⟨mask, _, hm⟩ := hunits ⟨i.val,hi⟩
++    obtain ⟨mask, _, hm⟩ := hunit hi
+     rw [← hm]
+     exact linearPorts_comb_span gs ops hreads mask
+   · let t : Fin 4 := ⟨i.val-32, by omega⟩
+@@ -105,4 +106,20 @@
+       omega
+     exact hfinal _ (nthDef_mem 0 p.outputs idx hidx) _ (hout idx hidx)
+ 
++/-- The pure directions and four contracted outputs span all 36 pivots. -/
++theorem witnesses_span (p : Program) {f : Mem} {cf : Nat}
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (dual : LinVec → Bool) (coord : Fin 4 → Fin 32) (row col : Fin 4 → Fin 4)
++    (hp : ∀ j t : Fin 4, dual (iota (cOut (row j) (col j)) (coord t)) = (j == t))
++    (ops : List LinVec) (hunits : ∀ i : Fin 32, InSpan linXorMod ops (unitVec i))
++    (gs : List (Nat → Bool)) (hreads : ∀ v ∈ ops, InSpan portSpace gs (linearPorts v))
++    (hfinal : ∀ a ∈ p.outputs, ∀ v, memGet f a = some v →
++      InSpan portSpace gs (rankLossProjection dual coord v)) :
++    ∀ w ∈ witnesses, InSpan portSpace gs w := by
++  intro w hw
++  obtain ⟨i, _, rfl⟩ := List.mem_map.mp hw
++  have h := witness_at_span p hc dual coord row col hp ops i
++    (fun hi => hunits ⟨i.val,hi⟩) gs hreads hfinal
++  simpa only [witnesses, nthDef_finList_map portSpace.zero portUnit i] using h
++
+ end Matmul4x4.Proofs.RankLossPivots
+diff -ru ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 00:32:02.495550935 +0100
++++ ../attempt_0441_lb_quadratic_lifetimes_terminal_span/candidate/lean/Matmul4x4/Proofs/RankLossResult.lean	2026-11-28 12:19:00.684592197 +0100
+@@ -12,7 +12,7 @@
+ open Matmul4x4.Proofs.RankLossPivots Matmul4x4.Proofs.SuffixTrace
+ open Matmul4x4.Proofs.CutwidthM1
+ 
+-private theorem pure_read_ports (dual : LinVec → Bool) (hz : dual vZero = false)
++theorem pure_read_ports (dual : LinVec → Bool) (hz : dual vZero = false)
+     (coord : Fin 4 → Fin 32) {m f : Mem} {c cf : Nat} {post : List Inst}
+     (hr : runOps m c post = some (f,cf)) (gs : List (Nat → Bool))
+     (hreads : ∀ pre i rest m₁ c₁ a v, post = pre ++ i :: rest →

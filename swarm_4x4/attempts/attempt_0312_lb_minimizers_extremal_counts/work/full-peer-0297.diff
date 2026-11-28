@@ -1,0 +1,921 @@
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 06:30:48.716608623 +0100
+@@ -2,10 +2,13 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.EntranceLoss
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+ 
++export EntranceLoss (permanent_pair_budgets untouched_high_loses_slot)
++
+ def bestLBScore : Nat := 448
+ 
+ /-- Each physical multiplication fixes both operand directions and a single four-bit
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/EntranceLoss.lean ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/EntranceLoss.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/EntranceLoss.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/EntranceLoss.lean	2026-11-28 06:30:17.976080170 +0100
+@@ -0,0 +1,384 @@
++import Matmul4x4.Proofs.TwoFinalCuts
++
++namespace Matmul4x4.Proofs.EntranceLoss
++
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
++open Matmul4x4.Proofs.LoomisWhitney Matmul4x4.Proofs.TwoFinalCuts Classical
++
++/-- High reads of addresses already overwritten in the current interval. -/
++noncomputable def localReads (P : Poly → Prop) (S : Nat) : Mem → List Nat → List Inst → Nat
++  | _, _, [] => 0
++  | m, written, i :: rest =>
++    readPredCount P S m ((instSrcs i).filter (fun a => decide (a ∈ written))) +
++      match stepInst m 0 i with
++      | some (m', _) => localReads P S m' (instDst i :: written) rest
++      | none => 0
++
++private theorem one_step {α : Type} (P : Poly → Prop) (S : Nat)
++    (m : Mem) (written src : List Nat) (entry : Nat → Option α)
++    (h : ∀ a x, entry a = some x →
++      ∃ v, memGet m a = some v ∧ a > S ∧ a ∉ written ∧ P v) :
++    (myFilterMap entry src).length +
++      readPredCount P S m (src.filter (fun a => decide (a ∈ written))) ≤
++        readPredCount P S m src := by
++  induction src with
++  | nil => exact Nat.le_refl 0
++  | cons a rest ih =>
++    by_cases hw : a ∈ written
++    · have he : entry a = none := by
++        cases he : entry a with
++        | none => rfl
++        | some x => exact False.elim ((h a x he).choose_spec.2.2.1 hw)
++      simp only [myFilterMap, he, List.filter_cons, decide_eq_true hw, ite_true,
++        readPredCount, sumList_cons] at *
++      omega
++    · simp only [List.filter_cons, decide_eq_false hw, Bool.false_eq_true, ite_false]
++      cases he : entry a with
++      | none =>
++        simp only [myFilterMap, he]
++        unfold readPredCount at ih ⊢
++        simp only [sumList_cons]
++        omega
++      | some x =>
++        obtain ⟨v, hv, hg, _, hp⟩ := h a x he
++        simp only [myFilterMap, he, List.length_cons]
++        unfold readPredCount at ih ⊢
++        simp only [sumList_cons, hv]
++        rw [b2n_decide_pos ⟨hg, hp⟩]
++        omega
++
++theorem quadratic_local_loss (S : Nat) (ops : List Inst) (m : Mem) (written : List Nat) :
++    (collectSeg2Hyb S m written ops).length + localReads isQNonZero S m written ops ≤
++      traceCount isQNonZero S m ops := by
++  induction ops generalizing m written with
++  | nil => exact Nat.le_refl 0
++  | cons i rest ih =>
++    have hs : (stepHybReads S written m (instSrcs i)).length +
++        readPredCount isQNonZero S m ((instSrcs i).filter (fun a => decide (a ∈ written))) ≤
++        readPredCount isQNonZero S m (instSrcs i) := by
++      unfold stepHybReads
++      apply one_step
++      intro a x hx
++      cases hm : memGet m a with
++      | none => simp [hm] at hx
++      | some v =>
++        simp only [hm] at hx
++        split at hx
++        · rename_i ht
++          obtain ⟨hg, hn, hq⟩ := of_decide_eq_true ht
++          exact ⟨v, rfl, hg, hn, hq⟩
++        · contradiction
++    simp only [collectSeg2Hyb, List.length_append, localReads, traceCount]
++    cases he : stepInst m 0 i with
++    | none => simpa [he] using hs
++    | some result =>
++      obtain ⟨m', c'⟩ := result
++      have hn := ih m' (instDst i :: written)
++      simp only []
++      omega
++
++private theorem linear_step (S : Nat) (m : Mem) (total written src : List Nat)
++    (sub : ∀ a ∈ written, a ∈ total) :
++    (stepWrQZReads S total written m src).length +
++      readPredCount isQZero S m (src.filter (fun a => decide (a ∈ written))) ≤
++        wrPredCount S total m src := by
++  induction src with
++  | nil => exact Nat.le_refl 0
++  | cons a rest ih =>
++    unfold stepWrQZReads wrPredCount at ih ⊢
++    by_cases hw : a ∈ written
++    · have ht := sub a hw
++      simp only [List.filter_cons, decide_eq_true hw, ite_true]
++      unfold readPredCount at ih ⊢
++      cases hm : memGet m a with
++      | none => simpa [myFilterMap, sumList_cons, hm] using ih
++      | some v =>
++        have hd : (a > S ∧ a ∈ total ∧ isQZero v) = (a > S ∧ isQZero v) :=
++          propext ⟨fun h => ⟨h.1, h.2.2⟩, fun h => ⟨h.1, ht, h.2⟩⟩
++        have hn : ¬ (a > S ∧ a ∈ total ∧ a ∉ written ∧ isQZero v) := fun h => h.2.2.1 hw
++        simp only [myFilterMap, sumList_cons, hm, decide_eq_false hn, Bool.false_eq_true,
++          ite_false, hd]
++        omega
++    · simp only [List.filter_cons, decide_eq_false hw, Bool.false_eq_true, ite_false]
++      cases hm : memGet m a with
++      | none => simpa [myFilterMap, sumList_cons, hm] using ih
++      | some v =>
++        by_cases h : a > S ∧ a ∈ total ∧ isQZero v
++        · have h' : a > S ∧ a ∈ total ∧ a ∉ written ∧ isQZero v :=
++            ⟨h.1, h.2.1, hw, h.2.2⟩
++          simp only [myFilterMap, sumList_cons, hm, decide_eq_true h', ite_true,
++            List.length_cons, b2n_decide_pos h]
++          omega
++        · have h' : ¬ (a > S ∧ a ∈ total ∧ a ∉ written ∧ isQZero v) :=
++            fun x => h ⟨x.1, x.2.1, x.2.2.2⟩
++          simpa [myFilterMap, sumList_cons, hm, h, h', b2n] using ih
++
++theorem linear_local_loss (S : Nat) (ops : List Inst) (m : Mem) (total written : List Nat)
++    (sub : ∀ a ∈ written, a ∈ total) :
++    (collectSeg2WrQZ S m total written ops).length + localReads isQZero S m written ops ≤
++      traceWrNonMulQZero S m total ops + traceWrMulQZero S m total ops := by
++  induction ops generalizing m total written with
++  | nil => exact Nat.le_refl 0
++  | cons i rest ih =>
++    have hs := linear_step S m total written (instSrcs i) sub
++    simp only [collectSeg2WrQZ, List.length_append, localReads, traceWrNonMulQZero, traceWrMulQZero]
++    cases he : stepInst m 0 i with
++    | none => cases isMulInst i <;> simpa [he] using hs
++    | some result =>
++      obtain ⟨m', c'⟩ := result
++      have hn := ih m' (instDst i :: total) (instDst i :: written) (by
++        intro a h
++        rcases List.mem_cons.mp h with rfl | h
++        · exact List.mem_cons_self
++        · exact List.mem_cons_of_mem _ (sub _ h))
++      cases isMulInst i <;> simp only [Bool.false_eq_true, ite_false, ite_true] <;> omega
++
++/-- Total high reads of still-original inputs, before collapsing repeated uses. -/
++noncomputable def originalReads (S : Nat) (inputs : List Nat) (m : Mem)
++    (written : List Nat) (ops : List Inst) : Nat :=
++  sumList (fun a => traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops)
++    (inputs.filter (fun a => decide (a > S)))
++
++private noncomputable def originalSlots (S : Nat) (inputs : List Nat) (m : Mem)
++    (written : List Nat) (ops : List Inst) : Nat :=
++  sumList (fun a => b2n (decide
++    (traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0)))
++    (inputs.filter (fun a => decide (a > S)))
++
++/-- Each interval uses one slot per original input, even if it reads that input
++    several times. Every use after the first belongs to the loss for this block. -/
++noncomputable def originalRepeats (S : Nat) (inputs : List Nat) (m : Mem)
++    (written : List Nat) (ops : List Inst) : Nat :=
++  originalReads S inputs m written ops - originalSlots S inputs m written ops
++
++private theorem slots_le_reads (S : Nat) (inputs : List Nat) (m : Mem)
++    (written : List Nat) (ops : List Inst) :
++    originalSlots S inputs m written ops ≤ originalReads S inputs m written ops := by
++  unfold originalSlots originalReads
++  apply sumList_le
++  intro a _
++  by_cases hh : traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0
++  · rw [b2n_decide_pos hh]; omega
++  · rw [b2n_decide_neg hh]; omega
++
++private theorem original_budget {p : Program} (S : Nat) (pre ops : List Inst)
++    {m : Mem} {c : Nat} (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
++    let w := writtenAfter [] pre
++    traceWrNonMulQZero S m w ops + traceWrMulQZero S m w ops +
++      originalReads S p.inputs m w ops ≤ traceCount isQZero S m ops := by
++  let high := p.inputs.filter (fun a => decide (a > S))
++  let w := writtenAfter [] pre
++  have hpay := wr_add_unw_le_traceQZero S ops (noDup_filter _ hnd : NoDup high)
++    (fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2) m w (by
++      intro a ha hn
++      rw [runOps_not_dst_eq pre hp (fun h =>
++        hn ((mem_writtenAfter_iff [] pre a).mpr (Or.inl h)))]
++      obtain ⟨v,hv⟩ := memGet_zip_of_mem_keys
++        (show p.inputs.length = (symbolicInputs 4).length from hlen)
++        (mem_filter_imp _ ha).1
++      exact ⟨v,hv,(initMem_validDeg_and_qZero p.inputs _ _ hv).2⟩)
++  have hpart := traceQZero_eq_nonMul_add_mul S ops m
++  change traceWrNonMulQZero S m w ops + traceWrMulQZero S m w ops +
++    originalReads S p.inputs m w ops ≤ _
++  unfold originalReads
++  rw [sumList_add]
++  omega
++
++theorem linear_entrance_budget {p : Program} (S : Nat) (pre ops : List Inst)
++    {m : Mem} {c : Nat} (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
++    (intervalLinears S p.inputs pre ops m).length + localReads isQZero S m [] ops +
++      originalRepeats S p.inputs m (writtenAfter [] pre) ops ≤ traceCount isQZero S m ops := by
++  let w := writtenAfter [] pre
++  have he := intervalLinears_le S p.inputs pre ops m
++  change (intervalLinears S p.inputs pre ops m).length ≤
++    originalSlots S p.inputs m w ops + (collectSeg2WrQZ S m w [] ops).length at he
++  have hlocal := linear_local_loss S ops m w [] (by simp)
++  have hraw := original_budget S pre ops hlen hnd hp
++  have hslot := slots_le_reads S p.inputs m w ops
++  change _ + originalRepeats S p.inputs m w ops ≤ _
++  unfold originalRepeats
++  change traceWrNonMulQZero S m w ops + traceWrMulQZero S m w ops +
++    originalReads S p.inputs m w ops ≤ _ at hraw
++  omega
++
++theorem quadratic_entrance_budget (S : Nat) (ops : List Inst) (m : Mem) :
++    (intervalHybrids S m ops).length + localReads isQNonZero S m [] ops ≤
++      S + traceCount isQNonZero S m ops := by
++  have hlocal := quadratic_local_loss S ops m []
++  have he := intervalHybrids_le S m ops
++  omega
++
++theorem prefix_entrance_budget {p : Program} (S : Nat) (pre : List Inst)
++    (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs) :
++    let initial := List.zip p.inputs (symbolicInputs 4)
++    prefixInputs S p.inputs pre + localReads isQZero S initial [] pre +
++      originalRepeats S p.inputs initial [] pre ≤ traceCount isQZero S initial pre := by
++  let initial := List.zip p.inputs (symbolicInputs 4)
++  let R := originalReads S p.inputs initial [] pre
++  let E := originalSlots S p.inputs initial [] pre
++  have hlocal := linear_local_loss S pre initial [] [] (by simp)
++  have hraw := original_budget S [] pre hlen hnd (m := initial) (c := 0) (by rfl)
++  have hslot := slots_le_reads S p.inputs initial [] pre
++  change E + localReads isQZero S initial [] pre + (R - E) ≤ _
++  change traceWrNonMulQZero S initial [] pre + traceWrMulQZero S initial [] pre +
++    R ≤ traceCount isQZero S initial pre at hraw
++  change _ ≤ traceCount isQZero S initial pre
++  change E ≤ R at hslot
++  omega
++
++private theorem join {m n f : Mem} {c d cf : Nat} {pre tail : List Inst}
++    (hp : runOps m c pre = some (n,d)) (ht : runOps n d tail = some (f,cf)) :
++    runOps m c (pre ++ tail) = some (f,cf) := by
++  induction pre generalizing m c with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hp
++    obtain ⟨rfl,rfl⟩ := hp
++    exact ht
++  | cons i pre ih =>
++    simp only [List.cons_append, runOps] at hp ⊢
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hp
++    | some next => rw [hs] at hp; exact ih hp
++
++noncomputable def linearLoss (S : Nat) (inputs : List Nat) (m : Mem)
++    (pre ops : List Inst) : Nat :=
++  localReads isQZero S m [] ops + originalRepeats S inputs m (writtenAfter [] pre) ops
++
++/-- The three cut inequalities retain local losses in the block that incurred them. -/
++def PairBudget (p : Program) (S : Nat) (pre mid tail : List Inst) (m n : Mem) : Prop :=
++    let init := List.zip p.inputs (symbolicInputs 4)
++    let w₀ := traceCount isQZero S init pre
++    let w₁ := traceCount isQZero S m mid
++    let w₂ := traceCount isQZero S n tail
++    let q₁ := traceCount isQNonZero S m mid
++    let q₂ := traceCount isQNonZero S n tail
++    let t₀ := unwrittenOutIdxs p.outputs (mid ++ tail)
++    let t₁ := intervalTargets S p.outputs mid tail
++    let t₂ := intervalTargets S p.outputs tail []
++    EntryRank t₀ 0 (S + w₀ - linearLoss S p.inputs init [] pre) ∧
++    EntryRank t₁ (S + q₁ - localReads isQNonZero S m [] mid)
++      (S + q₁ + w₁ - localReads isQNonZero S m [] mid - linearLoss S p.inputs m pre mid) ∧
++    EntryRank t₂ (S + q₂ - localReads isQNonZero S n [] tail)
++      (S + q₂ + w₂ - localReads isQNonZero S n [] tail - linearLoss S p.inputs n (pre ++ mid) tail)
++
++/-- The rank budget of each block keeps its own linear and quadratic losses. -/
++theorem pair_budgets {p : Program} {m n final : Mem} {c d cf : Nat}
++    (S : Nat) (pre mid tail : List Inst) (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
++    (hm : runOps m c mid = some (n,d))
++    (ht : runOps n d tail = some (final,cf))
++    (hc : collectOutputs final cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    PairBudget p S pre mid tail m n := by
++  obtain ⟨r₀,r₁,r₂⟩ := disjoint_entry_ranks S pre mid tail hp hm ht hc
++  have l₀ := prefix_entrance_budget (p := p) S pre hlen hnd
++  have l₁ := linear_entrance_budget S pre mid hlen hnd hp
++  have l₂ := linear_entrance_budget S (pre ++ mid) tail hlen hnd (join hp hm)
++  have q₁ := quadratic_entrance_budget S mid m
++  have q₂ := quadratic_entrance_budget S tail n
++  dsimp only at l₀
++  simp only [PairBudget, linearLoss, writtenAfter]
++  constructor
++  · obtain ⟨e,rs,cs,he,hr,hc,hnr,hnc,hpr,hpc,htot,hbudget⟩ := r₀
++    exact ⟨e,rs,cs,he,hr,hc,hnr,hnc,hpr,hpc,htot,by omega⟩
++  constructor
++  · obtain ⟨e,rs,cs,he,hr,hc,hnr,hnc,hpr,hpc,htot,hbudget⟩ := r₁
++    exact ⟨e,rs,cs,by omega,hr,hc,hnr,hnc,hpr,hpc,htot,by omega⟩
++  · obtain ⟨e,rs,cs,he,hr,hc,hnr,hnc,hpr,hpc,htot,hbudget⟩ := r₂
++    exact ⟨e,rs,cs,by omega,hr,hc,hnr,hnc,hpr,hpc,htot,by omega⟩
++
++/-- Every pair of permanent-write ordinals admits the blockwise inequalities. -/
++theorem permanent_pair_budgets (p : Program) (hv : ValidMatmul4x4 p)
++    (S a b : Nat) (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
++    ∃ pre mid tail m n c d,
++      p.ops = pre ++ mid ++ tail ∧
++      (unwrittenOutIdxs p.outputs (mid ++ tail)).length = a ∧
++      (unwrittenOutIdxs p.outputs tail).length = b ∧
++      runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c) ∧
++      runOps m c mid = some (n,d) ∧ PairBudget p S pre mid tail m n := by
++  obtain ⟨hlen, _, hnd, f, cf, hr, hc⟩ := unpack_valid p hv
++  obtain ⟨pre,mid,tail,he,h₁,h₂⟩ := split_after_permanent_pair p hr hc ha hab hb
++  rw [he,List.append_assoc] at hr
++  obtain ⟨m,c,hpre,hrest⟩ := runOps_append pre (mid ++ tail) hr
++  obtain ⟨n,d,hmid,htail⟩ := runOps_append mid tail hrest
++  exact ⟨pre,mid,tail,m,n,c,d,he,h₁,h₂,hpre,hmid,pair_budgets S pre mid tail hlen hnd hpre hmid htail hc⟩
++
++private theorem hit_le_repeat {S a : Nat} {inputs : List Nat} {m : Mem}
++    {written : List Nat} {ops : List Inst} (ha : a ∈ inputs) (hS : S < a) :
++    traceUnwMulHits a m written ops ≤
++      1 + originalRepeats S inputs m written ops := by
++  let hits (b : Nat) := traceUnwNonMulHits b m written ops + traceUnwMulHits b m written ops
++  let high := inputs.filter (fun b => decide (b > S))
++  let indicator (b : Nat) := b2n (decide (hits b > 0))
++  have hmem : a ∈ high := List.mem_filter.mpr ⟨ha,decide_eq_true hS⟩
++  have hpoint (b) : indicator b ≤ hits b := by
++    by_cases h : hits b > 0
++    · change b2n (decide (hits b > 0)) ≤ _
++      rw [b2n_decide_pos h]; omega
++    · change b2n (decide (hits b > 0)) ≤ _
++      rw [b2n_decide_neg h]; omega
++  have hbudget (xs : List Nat) (ha : a ∈ xs) :
++      hits a + sumList indicator xs ≤ 1 + sumList hits xs := by
++    induction xs with
++    | nil => simp at ha
++    | cons b rest ih =>
++      simp only [sumList_cons]
++      rcases List.mem_cons.mp ha with rfl | hm
++      · have htail := sumList_le _ _ rest (fun x _ => hpoint x)
++        have hb : indicator a ≤ 1 := by
++          change b2n (decide (hits a > 0)) ≤ 1
++          cases decide (hits a > 0) <;> decide
++        omega
++      · have hr := ih hm
++        have hb := hpoint b
++        omega
++  change traceUnwMulHits a m written ops ≤ 1 + (sumList hits high - sumList indicator high)
++  have hsum := hbudget high hmem
++  have hmul : traceUnwMulHits a m written ops ≤ hits a := by dsimp [hits]; omega
++  omega
++
++private theorem written_append (w : List Nat) (xs ys : List Inst) :
++    writtenAfter w (xs ++ ys) = writtenAfter (writtenAfter w xs) ys := by
++  induction xs generalizing w with
++  | nil => rfl
++  | cons i xs ih => exact ih (instDst i :: w)
++
++/-- An untouched high input requires four multiplication uses. At most three
++    of them can claim an entrance, even when its uses occupy all three blocks. -/
++theorem untouched_high_loses_slot {p : Program} (hv : ValidMatmul4x4 p) (S : Nat)
++    (u : Fin 32) (hhigh : S < nthDef 0 p.inputs u.val)
++    (pre mid tail : List Inst) (he : p.ops = pre ++ mid ++ tail)
++    (hclean : traceUnwNonMulHits (nthDef 0 p.inputs u.val)
++      (List.zip p.inputs (symbolicInputs 4)) [] p.ops = 0) :
++    ∃ m n c d,
++      runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c) ∧
++      runOps m c mid = some (n,d) ∧
++      1 ≤ originalRepeats S p.inputs (List.zip p.inputs (symbolicInputs 4)) [] pre +
++        originalRepeats S p.inputs m (writtenAfter [] pre) mid +
++        originalRepeats S p.inputs n (writtenAfter [] (pre ++ mid)) tail := by
++  obtain ⟨hlen, _, _, f, cf, hr, hc⟩ := unpack_valid p hv
++  let initial := List.zip p.inputs (symbolicInputs 4)
++  let a := nthDef 0 p.inputs u.val
++  have hmul := unw_input_4read p hlen hr hc u
++  change 4 ≤ 4 * traceUnwNonMulHits a initial [] p.ops +
++    traceUnwMulHits a initial [] p.ops at hmul
++  change traceUnwNonMulHits a initial [] p.ops = 0 at hclean
++  rw [hclean,he] at hmul
++  rw [he,List.append_assoc] at hr
++  obtain ⟨m,c,hp,hr'⟩ := runOps_append pre (mid ++ tail) hr
++  obtain ⟨n,d,hm,ht⟩ := runOps_append mid tail hr'
++  refine ⟨m,n,c,d,hp,hm,?_⟩
++  have h₁ := (traceUnwHits_append pre (mid ++ tail) a [] hp hr').2
++  have h₂ := (traceUnwHits_append mid tail a (writtenAfter [] pre) hm ht).2
++  have ha : a ∈ p.inputs := nthDef_mem 0 p.inputs u.val (by rw [hlen]; exact u.isLt)
++  have r₁ := hit_le_repeat (m := initial) (written := []) (ops := pre) ha hhigh
++  have r₂ := hit_le_repeat (m := m) (written := writtenAfter [] pre) (ops := mid) ha hhigh
++  have r₃ := hit_le_repeat (m := n) (written := writtenAfter [] (pre ++ mid)) (ops := tail) ha hhigh
++  rw [written_append] at r₃ ⊢
++  rw [List.append_assoc,h₁,h₂] at hmul
++  dsimp only [initial] at hmul r₁
++  omega
++
++end Matmul4x4.Proofs.EntranceLoss
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-27 23:59:44.770514145 +0100
++++ ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/LoomisWhitney.lean	2026-11-28 06:25:08.121799308 +0100
+@@ -778,14 +778,39 @@
+     | zero => rfl
+     | succ i' => simp only [List.length_cons] at hi; exact ih i' (by omega)
+ 
+-/-- Exterior Loomis-Whitney Quotient Lemma:
+-    Given `outs` (`NoDup` list of output indices in `Fin 16`), external quadratic generators `qs`,
+-    and linear generators `gs`, if every `idx ∈ outs` satisfies `ImInSpan gs (cOutIdx idx + q_ext)`
+-    for some `q_ext ∈ Span(qs)`, then `∃ a b ≤ 4`, `outs.length ≤ qs.length + a * b` and `4 * a + 4 * b ≤ gs.length`. -/
+-theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++/-- Coefficient positions from the output list inside the pivot rectangle. -/
++def targetPairs (outs : List (Fin 16)) (rows cols : List Nat) : List (Nat × Nat) :=
++  (rectPairs rows cols).filter (fun ij => (outs.map Fin.val).contains (4 * ij.1 + ij.2))
++
++private theorem matOfQuadNat_comb_off {i j : Nat} (hi : i < 4) (hj : j < 4)
++    (outs : List (Fin 16)) (y : Nat) (hoff : 4*i+j ∉ outs.map Fin.val) :
++    matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y) i j = false := by
++  induction outs generalizing y with
++  | nil => exact matOfQuadNat_zero _ _
++  | cons o os ih =>
++    simp only [List.map_cons, List.mem_cons, not_or] at hoff
++    have hb : matOfQuadNat (cOutIdx o) i j = false := by
++      unfold matOfQuadNat
++      rw [ite_eq_left ⟨hi,hj⟩]
++      have h := evalCOutPivot_cOutList o.val (4*i+j) o.isLt (by omega)
++      unfold cOutList at h
++      rw [nthDef_finList_map qZero cOutIdx o, beq_false_of_ne' (Ne.symm hoff.1)] at h
++      exact h
++    simp only [List.map_cons, comb]
++    by_cases h : (y % 2 == 1) = true
++    · rw [ite_eq_left h]
++      change matOfQuadNat (qAdd (cOutIdx o) _) i j = false
++      rw [matOfQuadNat_add, hb, ih _ hoff.2]
++      rfl
++    · rw [ite_eq_right h, ih _ hoff.2]
++
++theorem loomis_whitney_target_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+     (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
+-    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++    ∃ rows cols : List Nat, rows.length ≤ 4 ∧ cols.length ≤ 4 ∧
++      NoDup rows ∧ NoDup cols ∧ (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++      outs.length ≤ qs.length + (targetPairs outs rows cols).length ∧
++      4 * rows.length + 4 * cols.length ≤ gs.length := by
+   let c := outs.length
+   let q_len := qs.length
+   have hex_mask : ∀ r, r < c → ∃ m, m < pow2 q_len ∧
+@@ -1018,22 +1043,19 @@
+         exact hcol_gs u hu k
+       · obtain ⟨w, hw, k, rfl⟩ := expand4_mem rowEmbed hr
+         exact hrow_gs w hw k
+-  let rPairs := rectPairs colPivs rowPivs
+-  have hrPairs_len : rPairs.length = a * b := by
+-    rw [rectPairs_len, hd_col.1, hd_row.1]
++  let rPairs := targetPairs outs colPivs rowPivs
+   let phi (y : Nat) : Nat :=
+     combMaskXor q_len ms y + pow2 q_len * encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-  have hc_le : c ≤ q_len + a * b := by
++  have hc_le : c ≤ q_len + rPairs.length := by
+     apply le_of_pow2_le
+-    apply inj_le (pow2 (q_len + a * b)) (pow2 c) phi
++    apply inj_le (pow2 (q_len + rPairs.length)) (pow2 c) phi
+     · intro y _
+       dsimp [phi]
+       rw [pow2_add]
+       have h1 := combMaskXor_lt_pow2 q_len ms y
+       have h2 := encodePairs_lt_pow2 rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y))
+-      rw [hrPairs_len] at h2
+       have hle : pow2 q_len * (encodePairs rPairs (matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)) + 1) ≤
+-                 pow2 q_len * pow2 (a * b) := Nat.mul_le_mul_left _ (by omega)
++                 pow2 q_len * pow2 (rPairs.length) := Nat.mul_le_mul_left _ (by omega)
+       rw [Nat.mul_add, Nat.mul_one] at hle
+       omega
+     · intro y1 y2 hy1 hy2 heq
+@@ -1051,8 +1073,13 @@
+       let My := matOfQuadNat (comb quadXorMod (outs.map cOutIdx) y)
+       have hMy_rect0 : ∀ i ∈ colPivs, ∀ j ∈ rowPivs, My i j = false := by
+         intro i hi j hj
+-        have hij := encodePairs_inj_on hr_eq (i, j) (mem_rectPairs hi hj)
+-        dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        by_cases hon : 4*i+j ∈ outs.map Fin.val
++        · have hp : (i,j) ∈ rPairs := by
++            apply List.mem_filter.mpr
++            exact ⟨mem_rectPairs hi hj, List.contains_iff_mem.mpr hon⟩
++          have hij := encodePairs_inj_on hr_eq (i, j) hp
++          dsimp [My]; rw [hq_xor, matOfQuadNat_add, hij, bxor_self]
++        · exact matOfQuadNat_comb_off (hd_col.2.2.1 i hi) (hd_row.2.2.1 j hj) _ _ hon
+       have hproj_zero : ∀ (ps : List Nat) (bs : List NatVec) (v : NatVec) (k : Nat),
+           (∀ p ∈ ps, v p = false) → projBasis ps bs v k = false := by
+         intro ps bs v k hall
+@@ -1127,7 +1154,20 @@
+           simp [encodeBits, hf0, ihk (fun i => f (i + 1)) (fun j hj => hf (j + 1) (by omega))]
+       have hy0 : y = 0 := by omega
+       exact maskXor_eq_zero_imp_eq c y1 y2 hy1 hy2 hy0
+-  exact ⟨a, b, ha4, hb4, hc_le, h4ab_le_gs⟩
++  exact ⟨colPivs,rowPivs,hd_col.1 ▸ ha4,hd_row.1 ▸ hb4,
++    hd_col.2.1,hd_row.2.1,hd_col.2.2.1,hd_row.2.2.1,hc_le,
++    hd_col.1 ▸ hd_row.1 ▸ h4ab_le_gs⟩
++
++theorem loomis_whitney_quotient (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
++    (hnd : NoDup outs)
++    (him : ∀ idx ∈ outs, ∃ q_ext, InSpan quadXorMod qs q_ext ∧ ImInSpan gs (qAdd (cOutIdx idx) q_ext)) :
++    ∃ a b : Nat, a ≤ 4 ∧ b ≤ 4 ∧ outs.length ≤ qs.length + a * b ∧ 4 * a + 4 * b ≤ gs.length := by
++  obtain ⟨rows,cols,hr,hc,_,_,_,_,ho,hg⟩ := loomis_whitney_target_quotient outs qs gs hnd him
++  have hp := List.length_filter_le (fun ij : Nat × Nat =>
++    (outs.map Fin.val).contains (4 * ij.1 + ij.2)) (rectPairs rows cols)
++  rw [rectPairs_len] at hp
++  exact ⟨rows.length,cols.length,hr,hc,
++    Nat.le_trans ho (Nat.add_le_add_left hp _),hg⟩
+ 
+ theorem loomis_whitney_minDim (outs : List (Fin 16)) (qs : List QuadForm) (gs : List LinVec)
+     (hnd : NoDup outs)
+@@ -2245,25 +2285,82 @@
+     · simp only [ite_true, hybQuad_add, (hyb_unit hyb i.val i.isLt).1]
+       exact inSpan_add quadXorMod _ (inSpan_mem quadXorMod _ (List.Mem.head _)) hrest
+ 
+-/-- Segment 2 Hybrid Rank-Nullity Span Theorem:
+-    Starting from `mem_mid` with `written1 := writtenAfter [] seg1`, decomposes all cells modified
+-    in `seg2` into hybrid external reads (`H ≤ S + QNZ_S(seg2)`), `QZero` linear reads (`qzAll`),
+-    and `seg2` `.mul` wedges, then eliminates the `.mul`-operand kernel via `buildEchelon H`! -/
+-theorem seg2_hybrid_span_with_scratch (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
++/-- Keep a single representative of each projected operand within this interval. -/
++noncomputable def uniqueEntry {α : Type} : List α → List α
++  | [] => []
++  | x :: xs => if x ∈ xs then uniqueEntry xs else x :: uniqueEntry xs
++
++theorem mem_uniqueEntry {α : Type} {x : α} {xs : List α} :
++    x ∈ uniqueEntry xs ↔ x ∈ xs := by
++  induction xs with
++  | nil => rfl
++  | cons y ys ih =>
++    by_cases h : y ∈ ys
++    · simp only [uniqueEntry, if_pos h, ih, List.mem_cons]
++      exact ⟨Or.inr, fun ht => ht.elim (fun e => e ▸ h) id⟩
++    · simp [uniqueEntry, h, ih]
++
++theorem uniqueEntry_length_le {α : Type} (xs : List α) : (uniqueEntry xs).length ≤ xs.length := by
++  induction xs with
++  | nil => exact Nat.le_refl _
++  | cons x xs ih =>
++    by_cases h : x ∈ xs <;> simp [uniqueEntry, h] <;> omega
++
++noncomputable def intervalHybrids (S : Nat) (m : Mem) (ops : List Inst) :=
++  uniqueEntry (scratchInitHyb S m ++ collectSeg2Hyb S m [] ops)
++
++noncomputable def intervalLinears (S : Nat) (inputs : List Nat) (pre ops : List Inst)
++    (m : Mem) :=
++  let initial := List.zip inputs (symbolicInputs 4)
++  let written := writtenAfter [] pre
++  let entered := (inputs.filter (fun a => decide (a > S))).filter (fun a =>
++    decide (traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0))
++  uniqueEntry (myFilterMap (fun a => (memGet initial a).map lOfPoly) entered ++
++    collectSeg2WrQZ S m written [] ops)
++
++theorem intervalHybrids_le (S : Nat) (m : Mem) (ops : List Inst) :
++    (intervalHybrids S m ops).length ≤ S +
++      (collectSeg2Hyb S m [] ops).length := by
++  have h := uniqueEntry_length_le (scratchInitHyb S m ++ collectSeg2Hyb S m [] ops)
++  rw [List.length_append] at h
++  have hs := scratchInitHyb_len_le S m
++  exact Nat.le_trans h (Nat.add_le_add_right hs _)
++
++theorem intervalLinears_le (S : Nat) (inputs : List Nat) (pre ops : List Inst) (m : Mem) :
++    let written := writtenAfter [] pre
++    let inGtS := inputs.filter (fun a => decide (a > S))
++    (intervalLinears S inputs pre ops m).length ≤
++      sumList (fun a => b2n (decide (traceUnwNonMulHits a m written ops +
++        traceUnwMulHits a m written ops > 0))) inGtS +
++      (collectSeg2WrQZ S m written [] ops).length := by
++  let written := writtenAfter [] pre
++  let inGtS := inputs.filter (fun a => decide (a > S))
++  let hit (a : Nat) := decide (traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops > 0)
++  have hf : (inGtS.filter hit).length = sumList (fun a => b2n (hit a)) inGtS := by
++    induction inGtS with
++    | nil => rfl
++    | cons x tl ih =>
++      cases hx : hit x
++      · rw [filter_cons_neg _ x tl hx, sumList_cons, hx, b2n_false, Nat.zero_add, ih]
++      · rw [filter_cons_pos _ x tl hx, List.length_cons, sumList_cons, hx, b2n_true, ih]
++        omega
++  dsimp only
++  unfold intervalLinears
++  apply Nat.le_trans (uniqueEntry_length_le _)
++  rw [List.length_append]
++  apply Nat.add_le_add_right
++  exact Nat.le_trans (myFilterMap_len_le _ _) (hf ▸ Nat.le_refl _)
++
++theorem interval_entry_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
+     {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
+     (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
+     (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
+-    let initMem := List.zip inputs (symbolicInputs 4)
+-    let written1 := writtenAfter [] seg1
+-    let inGtS := inputs.filter (fun a => decide (a > S))
+-    let g2 (a : Nat) : Nat :=
+-      b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
+-    let Q2 := (collectSeg2Hyb S mem_mid [] seg2).length
+-    let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
++    let H := (intervalHybrids S mem_mid seg2).length
++    let W := (intervalLinears S inputs seg1 seg2 mem_mid).length
+     ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
+-      q_eff ≤ S + Q2 ∧
++      q_eff ≤ H ∧
+       qs2.length = q_eff ∧
+-      gs2.length + q_eff ≤ S + Q2 + W2 ∧
++      gs2.length + q_eff ≤ H + W ∧
+       (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
+         ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
+       (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
+@@ -2276,27 +2373,9 @@
+   let g2List := inGtS.filter g2Pred
+   let unwVecs2 := myFilterMap (fun a => (memGet initMem a).map lOfPoly) g2List
+   let wrVecs2 := collectSeg2WrQZ S mem_mid written1 [] seg2
+-  let qzAll : List LinVec := unwVecs2 ++ wrVecs2
+-  let hyb : List (QuadForm × LinVec) := scratchInitHyb S mem_mid ++ collectSeg2Hyb S mem_mid [] seg2
++  let qzAll := intervalLinears S inputs seg1 seg2 mem_mid
++  let hyb := intervalHybrids S mem_mid seg2
+   let H := hyb.length
+-  have hg2_len : g2List.length = sumList (fun a => b2n (g2Pred a)) inGtS := by
+-    dsimp [g2List]
+-    induction inGtS with
+-    | nil => rfl
+-    | cons x tl ih =>
+-      cases hx : g2Pred x
+-      · rw [filter_cons_neg _ x tl hx, sumList_cons, hx, b2n_false, Nat.zero_add, ih]
+-      · rw [filter_cons_pos _ x tl hx, List.length_cons, sumList_cons, hx, b2n_true, ih]; omega
+-  have hH_le : H ≤ S + (collectSeg2Hyb S mem_mid [] seg2).length := by
+-    dsimp [H, hyb]; rw [List.length_append]
+-    have h1 := scratchInitHyb_len_le S mem_mid
+-    omega
+-  have hqz_le : qzAll.length ≤ sumList (fun a => b2n (g2Pred a)) inGtS +
+-      traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2 := by
+-    dsimp [qzAll, unwVecs2, wrVecs2]; rw [List.length_append]
+-    have h1 := myFilterMap_len_le (fun a => (memGet initMem a).map lOfPoly) g2List
+-    have h2 := collectSeg2WrQZ_len_le S seg2 mem_mid written1 []
+-    omega
+   have hvd_mid : ∀ a v, memGet mem_mid a = some v → ValidDeg v :=
+     runOps_preserves_validDeg seg1 hrun1 (fun a v hm => (initMem_validDeg_and_qZero inputs a v hm).1)
+   have hunw_mid : ∀ a, a ∉ written1 → memGet mem_mid a = memGet initMem a := by
+@@ -2338,15 +2417,15 @@
+             ∃ μ, SuppLt H μ ∧
+               InSpan quadXorMod (mulWedges2.map (fun uv => wedge uv.1 uv.2)) (qAdd (qOfPoly v) (hybQuad hyb μ))) by
+       obtain ⟨mw, mk, h1, h2, h3⟩ := this seg2 mem_mid cost_mid written1 [] [] [] hrun2 hvd_mid hunw_mid
+-        (fun x hx => List.mem_append_right _ hx)
+-        (fun x hx => List.mem_append_right _ hx)
++        (fun x hx => mem_uniqueEntry.mpr (List.mem_append_right _ hx))
++        (fun x hx => mem_uniqueEntry.mpr (List.mem_append_right _ hx))
+         (fun _ _ h => h)
+         (fun _ h => by cases h)
+         (fun _ h => by cases h)
+         (fun a v hm hsw => by
+           rcases hsw with ⟨ha1, hle⟩ | hw
+           · have hmem_h : (qOfPoly v, lOfPoly v) ∈ hyb :=
+-              List.mem_append_left _ (mem_scratchInitHyb S mem_mid ha1 hle hm)
++              mem_uniqueEntry.mpr (List.mem_append_left _ (mem_scratchInitHyb S mem_mid ha1 hle hm))
+             obtain ⟨k, hk, heq_k⟩ := exists_nthDef_of_mem (qZero, vZero) hyb hmem_h
+             obtain ⟨hq_u, hl_u⟩ := hyb_unit hyb k hk
+             rw [heq_k] at hq_u hl_u
+@@ -2405,8 +2484,9 @@
+                   have hpos_seg2 := hunw_lift s hwt hpos_here
+                   have hsg2 : s ∈ g2List := mem_filter_of _ hsinGt (decide_eq_true hpos_seg2)
+                   apply inSpan_mem linXorMod qzAll
++                  apply mem_uniqueEntry.mpr
+                   apply List.mem_append_left
+-                  exact mem_myFilterMap_of _ hsg2 (by simp [hvs_init])
++                  exact mem_myFilterMap_of (fun a => (memGet initMem a).map lOfPoly) hsg2 (by simp [hvs_init])
+               · rw [hybQuad_zero, show qOfPoly vs = qZero from hqz, qAdd_zero_lw]
+                 exact inSpan_zero quadXorMod _
+             · have hnqz : isQNonZero vs := hqz
+@@ -2733,15 +2813,17 @@
+     exact hybQuad_sumUnits_inSpan hyb nonPivs rem
+ 
+   refine ⟨q_eff, gs2, qs2, ?_, by simp [qs2, q_eff], ?_, ?_, ?_⟩
+-  · omega
++  · change q_eff ≤ H
++    omega
+   · have hgslen : gs2.length = kerBasis.length + qzAll.length := by simp [gs2]
+-    dsimp [q_eff, H, g2Pred, inGtS, written1, initMem] at hpart_H hH_le hqz_le hgslen ⊢
++    change gs2.length + q_eff ≤ H + qzAll.length
++    dsimp [q_eff] at hpart_H hgslen ⊢
+     omega
+   · intro a v hm ha_dst
+     obtain ⟨μ, hμ_supp, hq_sp⟩ := hfin_sp a v hm ha_dst
+     exact hreduce (qOfPoly v) μ hμ_supp (hspan_wedges_im hq_sp)
+   · intro q l h
+-    have hh : (q,l) ∈ hyb := List.mem_append_right _ h
++    have hh : (q,l) ∈ hyb := mem_uniqueEntry.mpr (List.mem_append_right _ h)
+     obtain ⟨k, hk, heq⟩ := exists_nthDef_of_mem (qZero, vZero) hyb hh
+     obtain ⟨hq, _⟩ := hyb_unit hyb k hk
+     rw [heq] at hq
+@@ -2750,6 +2832,32 @@
+     intro j
+     exact inSpan_zero linXorMod gs2
+ 
++theorem seg2_hybrid_span_with_scratch (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
++    {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
++    (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
++    (hrun2 : runOps mem_mid cost_mid seg2 = some (finalMem, finalCost)) :
++    let initMem := List.zip inputs (symbolicInputs 4)
++    let written1 := writtenAfter [] seg1
++    let inGtS := inputs.filter (fun a => decide (a > S))
++    let g2 (a : Nat) : Nat :=
++      b2n (decide (traceUnwNonMulHits a mem_mid written1 seg2 + traceUnwMulHits a mem_mid written1 seg2 > 0))
++    let Q2 := (collectSeg2Hyb S mem_mid [] seg2).length
++    let W2 := sumList g2 inGtS + traceWrNonMulQZero S mem_mid written1 seg2 + traceWrMulQZero S mem_mid written1 seg2
++    ∃ (q_eff : Nat) (gs2 : List LinVec) (qs2 : List QuadForm),
++      q_eff ≤ S + Q2 ∧
++      qs2.length = q_eff ∧
++      gs2.length + q_eff ≤ S + Q2 + W2 ∧
++      (∀ a v, memGet finalMem a = some v → ((1 ≤ a ∧ a ≤ S) ∨ a ∈ seg2.map instDst) →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd (qOfPoly v) q_ext)) ∧
++      (∀ q l, (q, l) ∈ collectSeg2Hyb S mem_mid [] seg2 →
++        ∃ q_ext, InSpan quadXorMod qs2 q_ext ∧ ImInSpan gs2 (qAdd q q_ext)) := by
++  obtain ⟨q, gs, qs, hq, he, hg, hm, hr⟩ := interval_entry_span S inputs seg1 seg2 hrun1 hrun2
++  have hh := intervalHybrids_le S mem_mid seg2
++  have hw := intervalLinears_le S inputs seg1 seg2 mem_mid
++  have hc := collectSeg2WrQZ_len_le S seg2 mem_mid (writtenAfter [] seg1) []
++  dsimp only at hq hg hw ⊢
++  exact ⟨q, gs, qs, by omega, he, by omega, hm, hr⟩
++
+ theorem seg2_hybrid_span (S : Nat) (inputs : List Nat) (seg1 seg2 : List Inst)
+     {mem_mid finalMem : Mem} {cost_mid finalCost : Nat}
+     (hrun1 : runOps (List.zip inputs (symbolicInputs 4)) 0 seg1 = some (mem_mid, cost_mid))
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 00:32:30.826443419 +0100
++++ ../../attempts/attempt_0297_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/TwoFinalCuts.lean	2026-11-28 06:25:08.121889097 +0100
+@@ -572,4 +572,187 @@
+     repeat' first | omega | split
+   omega
+ 
++/-- Outputs that a block must supply at its right endpoint. A previously
++    finalized output also counts when it still occupies a cheap cell there. -/
++noncomputable def intervalTargets (S : Nat) (outs : List Nat) (body suffix : List Inst) :
++    List (Fin 16) :=
++  (unwrittenOutIdxs outs suffix).filter (fun idx =>
++    decide (nthDef 0 outs idx.val ≤ S ∨ nthDef 0 outs idx.val ∈ body.map instDst))
++
++noncomputable def prefixInputs (S : Nat) (inputs : List Nat) (pre : List Inst) : Nat :=
++  let m := List.zip inputs (symbolicInputs 4)
++  sumList (fun a => b2n (decide
++    (traceUnwNonMulHits a m [] pre + traceUnwMulHits a m [] pre > 0)))
++    (inputs.filter (fun a => decide (a > S)))
++
++private theorem prefix_inputs_le {p : Program} {m : Mem} {c : Nat}
++    (S : Nat) (pre : List Inst) (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
++    (_ : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
++    prefixInputs S p.inputs pre ≤
++      traceCount isQZero S (List.zip p.inputs (symbolicInputs 4)) pre := by
++  let initial := List.zip p.inputs (symbolicInputs 4)
++  let high := p.inputs.filter (fun a => decide (a > S))
++  let hits (a : Nat) := traceUnwNonMulHits a initial [] pre + traceUnwMulHits a initial [] pre
++  have hle := sumList_le _ _ high (fun a _ => show b2n (decide (hits a > 0)) ≤ hits a by
++    by_cases hh : hits a > 0
++    · rw [b2n_decide_pos hh]; omega
++    · rw [b2n_decide_neg hh]; omega)
++  change sumList (fun a => b2n (decide (hits a > 0))) high ≤ sumList hits high at hle
++  unfold hits at hle
++  rw [sumList_add] at hle
++  have hpay := wr_add_unw_le_traceQZero S pre (noDup_filter _ hnd : NoDup high)
++    (fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2) initial [] (by
++      intro a ha _
++      obtain ⟨v,hv⟩ := memGet_zip_of_mem_keys
++        (show p.inputs.length = (symbolicInputs 4).length from hlen)
++        (mem_filter_imp _ ha).1
++      exact ⟨v,hv,(initMem_validDeg_and_qZero p.inputs _ _ hv).2⟩)
++  change prefixInputs S p.inputs pre ≤ traceCount isQZero S initial pre
++  unfold prefixInputs
++  have hpartition := traceQZero_eq_nonMul_add_mul S pre initial
++  dsimp only [initial, high] at hle hpay hpartition ⊢
++  omega
++
++private theorem interval_linears_le {p : Program} {m : Mem} {c : Nat}
++    (S : Nat) (pre ops : List Inst) (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
++    (intervalLinears S p.inputs pre ops m).length ≤ traceCount isQZero S m ops := by
++  let high := p.inputs.filter (fun a => decide (a > S))
++  let written := writtenAfter [] pre
++  let hits (a : Nat) := traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops
++  have hle := sumList_le _ _ high (fun a _ => show b2n (decide (hits a > 0)) ≤ hits a by
++    by_cases hh : hits a > 0
++    · rw [b2n_decide_pos hh]; omega
++    · rw [b2n_decide_neg hh]; omega)
++  change sumList (fun a => b2n (decide (hits a > 0))) high ≤ sumList hits high at hle
++  unfold hits at hle
++  rw [sumList_add] at hle
++  have hpay := wr_add_unw_le_traceQZero S ops (noDup_filter _ hnd : NoDup high)
++    (fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2) m written (by
++      intro a ha hn
++      rw [runOps_not_dst_eq pre hp (fun h =>
++        hn ((mem_writtenAfter_iff [] pre a).mpr (Or.inl h)))]
++      obtain ⟨v,hv⟩ := memGet_zip_of_mem_keys
++        (show p.inputs.length = (symbolicInputs 4).length from hlen)
++        (mem_filter_imp _ ha).1
++      exact ⟨v,hv,(initMem_validDeg_and_qZero p.inputs _ _ hv).2⟩)
++  have hb := intervalLinears_le S p.inputs pre ops m
++  have hw := collectSeg2WrQZ_len_le S ops m written []
++  have hpartition := traceQZero_eq_nonMul_add_mul S ops m
++  dsimp only [high, written] at hle hpay hb hw
++  omega
++
++/-- Each charged linear obligation is bounded by the actual source reads
++    in its own block, so the three bounds fit one global read budget. -/
++theorem disjoint_entry_linear_budget {p : Program} {m n final : Mem} {c d cf : Nat}
++    (S : Nat) (pre middle suffix : List Inst) (hlen : p.inputs.length = 32)
++    (hnd : NoDup p.inputs)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
++    (hm : runOps m c middle = some (n,d))
++    (ht : runOps n d suffix = some (final,cf)) :
++    prefixInputs S p.inputs pre + (intervalLinears S p.inputs pre middle m).length +
++      (intervalLinears S p.inputs (pre ++ middle) suffix n).length ≤
++      traceCount isQZero S (List.zip p.inputs (symbolicInputs 4)) (pre ++ middle ++ suffix) := by
++  have h₀ := prefix_inputs_le S pre hlen hnd hp
++  have h₁ := interval_linears_le S pre middle hlen hnd hp
++  have h₂ := interval_linears_le S (pre ++ middle) suffix hlen hnd (runOps_join hp hm)
++  rw [List.append_assoc, traceCount_append isQZero S pre (middle ++ suffix) hp (runOps_join hm ht),
++    traceCount_append isQZero S middle suffix hm ht]
++  omega
++
++/-- The exact target support inside the rectangle, with an independent
++    allowance for external quadratic directions. -/
++def EntryRank (targets : List (Fin 16)) (hybrids budget : Nat) : Prop :=
++  ∃ e : Nat, ∃ rows cols : List Nat,
++    e ≤ hybrids ∧ rows.length ≤ 4 ∧ cols.length ≤ 4 ∧ NoDup rows ∧ NoDup cols ∧
++    (∀ i ∈ rows, i < 4) ∧ (∀ j ∈ cols, j < 4) ∧
++    targets.length ≤ e + (targetPairs targets rows cols).length ∧
++    4 * rows.length + 4 * cols.length + e ≤ budget
++
++private theorem entry_rank_of_span (targets : List (Fin 16)) (qs : List QuadForm)
++    (gs : List LinVec) {H B : Nat} (hq : qs.length ≤ H)
++    (hb : gs.length + qs.length ≤ B) (hnd : NoDup targets)
++    (hspan : ∀ idx ∈ targets, Mixed qs gs (cOutIdx idx)) : EntryRank targets H B := by
++  obtain ⟨rows,cols,hr,hc,hnr,hnc,hpr,hpc,ht,hg⟩ :=
++    loomis_whitney_target_quotient targets qs gs hnd hspan
++  exact ⟨qs.length,rows,cols,hq,hr,hc,hnr,hnc,hpr,hpc,ht,by omega⟩
++
++private theorem interval_target_rank {p : Program} {m n final : Mem} {c d cf : Nat}
++    (S : Nat) (pre body suffix : List Inst)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
++    (hb : runOps m c body = some (n,d))
++    (ht : runOps n d suffix = some (final,cf))
++    (hc : collectOutputs final cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    EntryRank (intervalTargets S p.outputs body suffix)
++      (intervalHybrids S m body).length
++      ((intervalHybrids S m body).length + (intervalLinears S p.inputs pre body m).length) := by
++  obtain ⟨e, gs, qs, he, heq, hbudget, hspan, _⟩ :=
++    interval_entry_span S p.inputs pre body hp hb
++  obtain ⟨hlen, _, hv⟩ := collectOutputs_props p.outputs hc
++  obtain ⟨hlen', hpos, _⟩ := noDup_outputs_of_valid hc
++  apply entry_rank_of_span _ qs gs (heq.symm ▸ he) (heq.symm ▸ hbudget)
++    (noDup_filter _ (noDup_filter _ (noDup_finList 16)))
++  intro idx hi
++  obtain ⟨ha, hcharge⟩ := List.mem_filter.mp hi
++  have hvalue := hv idx.val (by rw [hlen,expectedMatmulOutputs4_len]; exact idx.isLt)
++  rw [runOps_not_dst_eq suffix ht (absent ha)] at hvalue
++  rw [← expected_quad idx]
++  apply hspan _ _ hvalue
++  rcases of_decide_eq_true hcharge with hcheap | hw
++  · refine Or.inl ⟨?_,hcheap⟩
++    apply hpos
++    exact nthDef_mem 0 p.outputs idx.val (by rw [hlen']; exact idx.isLt)
++  · exact Or.inr hw
++
++/-- Two after-write cuts give three rank requirements with disjoint
++    inventories. A projected operand is charged once per interval. -/
++theorem disjoint_entry_ranks {p : Program} {m n final : Mem} {c d cf : Nat}
++    (S : Nat) (pre middle suffix : List Inst)
++    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
++    (hm : runOps m c middle = some (n,d))
++    (ht : runOps n d suffix = some (final,cf))
++    (hc : collectOutputs final cf p.outputs = some (expectedMatmulOutputs 4,p.cost)) :
++    let t₀ := unwrittenOutIdxs p.outputs (middle ++ suffix)
++    let t₁ := intervalTargets S p.outputs middle suffix
++    let t₂ := intervalTargets S p.outputs suffix []
++    let h₁ := (intervalHybrids S m middle).length
++    let h₂ := (intervalHybrids S n suffix).length
++    let w₀ := prefixInputs S p.inputs pre
++    let w₁ := (intervalLinears S p.inputs pre middle m).length
++    let w₂ := (intervalLinears S p.inputs (pre ++ middle) suffix n).length
++    EntryRank t₀ 0 (S + w₀) ∧ EntryRank t₁ h₁ (h₁ + w₁) ∧ EntryRank t₂ h₂ (h₂ + w₂) := by
++  dsimp only
++  obtain ⟨gs, hg, hspan⟩ := seg1_dedup_span S p.inputs pre hp
++  change gs.length ≤ S + prefixInputs S p.inputs pre at hg
++  obtain ⟨hlen, _, hv⟩ := collectOutputs_props p.outputs hc
++  have htail := runOps_join hm ht
++  refine ⟨?_, interval_target_rank S pre middle suffix hp hm ht hc,
++    interval_target_rank S (pre ++ middle) suffix [] (runOps_join hp hm) ht (by simp [runOps]) hc⟩
++  apply entry_rank_of_span _ [] gs (Nat.le_refl _) (by simpa using hg)
++    (noDup_filter _ (noDup_finList 16))
++  intro idx hi
++  have hvalue := hv idx.val (by rw [hlen,expectedMatmulOutputs4_len]; exact idx.isLt)
++  rw [runOps_not_dst_eq (middle ++ suffix) htail (absent hi)] at hvalue
++  rw [← expected_quad idx]
++  exact mixed_of_im (hspan _ _ hvalue)
++
++/-- Every pair of distinct permanent-write ordinals has a corresponding
++    ordered split, with the boundary writes assigned to the earlier blocks. -/
++theorem split_after_permanent_pair (p : Program) {f : Mem} {cf a b : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (ha : 1 ≤ a) (hab : a < b) (hb : b ≤ 16) :
++    ∃ pre middle suffix, p.ops = pre ++ middle ++ suffix ∧
++      (unwrittenOutIdxs p.outputs (middle ++ suffix)).length = a ∧
++      (unwrittenOutIdxs p.outputs suffix).length = b := by
++  obtain ⟨hlen, _, hnd⟩ := noDup_outputs_of_valid hc
++  obtain ⟨initial, rest, he, hstart, _⟩ := exists_output_split p hr hc (a-1) (by omega)
++  obtain ⟨left, i, tail, he₁, _, ha'⟩ :=
++    cut_at hlen hnd (a-1) (by omega) rest (by omega)
++  obtain ⟨mid, j, post, he₂, _, hb'⟩ :=
++    cut_at hlen hnd (b-1) (by omega) tail (by omega)
++  refine ⟨initial ++ left ++ [i],mid ++ [j],post,?_,?_,by omega⟩
++  · simp [he, he₁, he₂, List.append_assoc]
++  · simpa [← he₂, List.append_assoc, show a-1+1 = a by omega] using ha'
++
+ end Matmul4x4.Proofs.TwoFinalCuts

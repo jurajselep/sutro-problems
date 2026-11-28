@@ -1,0 +1,6 @@
+{"file": "pilot-a-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.28720020400942303, "direct": 665}
+{"file": "pilot-b-adjoint-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.26165537199995015, "direct": 665}
+{"file": "pilot-incumbent-best.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "score": 664, "seconds": 0.2709058089967584, "direct": 664}
+{"file": "pilot-incumbent.ir", "status": "OPTIMAL", "restricted_lower_bound": 664.0, "score": 664, "seconds": 0.29741067900613416, "direct": 664}
+{"file": "pilot-a-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.29887705500004813, "direct": 665}
+{"file": "pilot-b-adjoint.ir", "status": "OPTIMAL", "restricted_lower_bound": 665.0, "score": 665, "seconds": 0.29444939499080647, "direct": 665}

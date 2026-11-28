@@ -1,0 +1,17 @@
+import Matmul4x4.Proofs.DependencyPaths
+#check Nat.find
+#check Nat.strongRecOn
+#check List.Perm.ofFn
+#check List.Perm.length_eq
+#check List.Perm.filter
+#check List.nodup_append
+#check List.Nodup.append
+#check List.Pairwise.append
+#check List.filter_filter
+#check List.mem_filter
+#check List.filter_congr
+#check List.filter_eq_self
+#check Matmul4x4.Proofs.Pigeonhole.inSpan_mono
+#check List.length_filter_add_length_filter_neg_eq
+#check List.find?_eq_some
+#check List.Perm.ext

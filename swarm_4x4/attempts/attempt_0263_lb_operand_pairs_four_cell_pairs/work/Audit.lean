@@ -1,0 +1,7 @@
+import Matmul4x4.LowerBound
+
+#print axioms Matmul4x4.Proofs.CheapScan.OperandWindows.le_returns
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.program_spills_le_reads
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.valid_program_window_budget
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.valid_program_saturated_budget
+#print axioms Matmul4x4.Proofs.ProductWindowSpill.one_quadratic_read_no_spills

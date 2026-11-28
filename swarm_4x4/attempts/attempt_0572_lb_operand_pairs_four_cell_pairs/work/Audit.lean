@@ -1,0 +1,3 @@
+import Matmul4x4.Proofs.RestrictedOutputPencil
+
+#print axioms Matmul4x4.Proofs.RestrictedOutputPencil.projected_pencil

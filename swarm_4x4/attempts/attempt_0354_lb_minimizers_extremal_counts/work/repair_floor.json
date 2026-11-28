@@ -1,0 +1,411 @@
+{
+  "traces448.json": [
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 8.0,
+      "lower": 8.0,
+      "deficient": 28,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "FEASIBLE",
+      "repairs": 7.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    }
+  ],
+  "repaired_traces.json": [
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 31,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 22,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 8.0,
+      "lower": 8.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 8
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 29,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 28,
+      "one_touch_deficient": 23,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 24,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 29,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 7.0,
+      "lower": 7.0,
+      "deficient": 30,
+      "one_touch_deficient": 26,
+      "fixed_high_deficient": 7
+    },
+    {
+      "cost": 448,
+      "status": "OPTIMAL",
+      "repairs": 6.0,
+      "lower": 6.0,
+      "deficient": 30,
+      "one_touch_deficient": 25,
+      "fixed_high_deficient": 7
+    }
+  ]
+}

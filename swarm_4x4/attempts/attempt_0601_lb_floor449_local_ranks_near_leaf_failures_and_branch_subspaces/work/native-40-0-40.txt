@@ -1,0 +1,2 @@
+40 40 0 0 0 0 0 40 []
+{"P":40,"D":40,"c":0,"profiles":1,"configurations":1,"survivors":1,"first":[0,0,0,40],"ms":0.06}

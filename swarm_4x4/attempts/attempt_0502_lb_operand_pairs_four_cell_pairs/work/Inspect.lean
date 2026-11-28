@@ -1,0 +1,12 @@
+import Matmul4x4.Proofs.PhysicalBranchTotals
+#check List.Perm.length_eq
+#check List.Perm.filter
+#check List.Perm.any_eq
+#check List.Perm.cons_erase
+#check List.perm_cons_erase
+#check List.length_filter_eq_length_iff
+#check List.any_eq_true
+#check List.mem_finRange
+#check Matmul4x4.Proofs.Pigeonhole.parity
+#check Matmul4x4.Proofs.Algebra.parity
+#check Matmul4x4.Proofs.Algebra.parity_congr

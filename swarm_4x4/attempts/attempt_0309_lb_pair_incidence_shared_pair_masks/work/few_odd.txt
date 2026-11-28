@@ -1,0 +1,63 @@
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 4000000 in
+private theorem separate (x y : Fin 16) (hy : y ≠ 0) (ne : x ≠ y) :
+    ∃ normal, charBit x normal = false ∧ charBit y normal = true := by
+  have check : (finList 16).all (fun a => (finList 16).all (fun b =>
+      (b == 0 || a == b) || (finList 16).any (fun g => !charBit a g && charBit b g))) =
+      true := by decide
+  have h := forall_fin_of_all _ (forall_fin_of_all _ check x) y
+  simp only [beq_iff_eq, Bool.or_eq_true, hy, ne, false_or] at h
+  obtain ⟨g, _, hg⟩ := List.any_eq_true.mp h
+  simp only [Bool.and_eq_true, Bool.not_eq_true'] at hg
+  exact ⟨g,hg⟩
+
+/-- Two exceptional characters cannot be the only odd sizes of a bivalent
+component. Take ks to be its distinct physical directions and keep all slots. -/
+theorem physical_even_of_two (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
+    (short : ∀ k∈ks, (tags rs k).length ≤ 2)
+    (a b : Fin 16)
+    (few : ∀ f, (active rs f ks).length % 2 = 1 → f = a ∨ f = b) :
+    ∀ f, (active rs f ks).length % 2 = 0 := by
+  intro f
+  apply Classical.byContradiction
+  intro hf
+  have odd : (active rs f ks).length % 2 = 1 := by omega
+  have nozero (c : Fin 16) (h : (active rs c ks).length % 2 = 1) : c ≠ 0 := by
+    intro he
+    subst c
+    rw [PhysicalFrontierCuts.zero_active rs ks nd] at h
+    contradiction
+  have isolate (x y : Fin 16) (h : ∀ c, (active rs c ks).length % 2 = 1 → c = x ∨ c = y)
+      (ox : (active rs x ks).length % 2 = 1) : False := by
+    have choice : ∃ g, charBit x g = false ∧
+        (y ≠ x → (active rs y ks).length % 2 = 1 → charBit y g = true) := by
+      by_cases hy : (active rs y ks).length % 2 = 1
+      · by_cases eq : y = x
+        · have hz : charBit x 0 = false :=
+            of_decide_eq_true (forall_fin_of_all (fun t => decide (charBit t 0 = false)) (by decide) x)
+          exact ⟨0,hz,fun hn _ => (hn eq).elim⟩
+        · obtain ⟨g,hx,hy⟩ := separate x y (nozero y hy) (Ne.symm eq)
+          exact ⟨g,hx,fun _ _ => hy⟩
+      · have hz : charBit x 0 = false :=
+          of_decide_eq_true (forall_fin_of_all (fun t => decide (charBit t 0 = false)) (by decide) x)
+        exact ⟨0,hz,fun _ ho => (hy ho).elim⟩
+    obtain ⟨g,hx,hy⟩ := choice
+    have member : x ∈ hyperplane g := by simp [hyperplane, mem_finList, hx]
+    have nh : (hyperplane g).Nodup := (show (finList 16).Nodup by decide).filter _
+    have ho := single_odd (hyperplane g) (fun c => (active rs c ks).length) x member nh ox (by
+      intro c hc ne
+      apply Classical.byContradiction
+      intro he
+      have odd : (active rs c ks).length % 2 = 1 := by omega
+      have same := (h c odd).resolve_left ne
+      subst c
+      have hits := (List.mem_filter.mp hc).2
+      simp [hy ne odd] at hits)
+    have even := physical_hyperplane_even rs ks nd short g
+    omega
+  rcases few f odd with q | q
+  · subst f
+    exact isolate a b few odd
+  · subst f
+    exact isolate b a (fun c hc => (few c hc).symm) odd
+

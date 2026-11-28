@@ -1,0 +1,73 @@
+private theorem prefix_inputs_le {p : Program} {m : Mem} {c : Nat}
+    (S : Nat) (pre : List Inst) (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
+    (_ : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
+    prefixInputs S p.inputs pre ≤
+      traceCount isQZero S (List.zip p.inputs (symbolicInputs 4)) pre := by
+  let initial := List.zip p.inputs (symbolicInputs 4)
+  let high := p.inputs.filter (fun a => decide (a > S))
+  let hits (a : Nat) := traceUnwNonMulHits a initial [] pre + traceUnwMulHits a initial [] pre
+  have hle := sumList_le _ _ high (fun a _ => show b2n (decide (hits a > 0)) ≤ hits a by
+    by_cases hh : hits a > 0
+    · rw [b2n_decide_pos hh]; omega
+    · rw [b2n_decide_neg hh]; omega)
+  change sumList (fun a => b2n (decide (hits a > 0))) high ≤ sumList hits high at hle
+  unfold hits at hle
+  rw [sumList_add] at hle
+  have hpay := wr_add_unw_le_traceQZero S pre (noDup_filter _ hnd : NoDup high)
+    (fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2) initial [] (by
+      intro a ha _
+      obtain ⟨v,hv⟩ := memGet_zip_of_mem_keys
+        (show p.inputs.length = (symbolicInputs 4).length from hlen)
+        (mem_filter_imp _ ha).1
+      exact ⟨v,hv,(initMem_validDeg_and_qZero p.inputs _ _ hv).2⟩)
+  change prefixInputs S p.inputs pre ≤ traceCount isQZero S initial pre
+  unfold prefixInputs
+  dsimp only [initial, high] at hle hpay ⊢
+  omega
+
+private theorem interval_linears_le {p : Program} {m : Mem} {c : Nat}
+    (S : Nat) (pre ops : List Inst) (hlen : p.inputs.length = 32) (hnd : NoDup p.inputs)
+    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c)) :
+    (intervalLinears S p.inputs pre ops m).length ≤ traceCount isQZero S m ops := by
+  let high := p.inputs.filter (fun a => decide (a > S))
+  let written := writtenAfter [] pre
+  let hits (a : Nat) := traceUnwNonMulHits a m written ops + traceUnwMulHits a m written ops
+  have hle := sumList_le _ _ high (fun a _ => show b2n (decide (hits a > 0)) ≤ hits a by
+    by_cases hh : hits a > 0
+    · rw [b2n_decide_pos hh]; omega
+    · rw [b2n_decide_neg hh]; omega)
+  change sumList (fun a => b2n (decide (hits a > 0))) high ≤ sumList hits high at hle
+  unfold hits at hle
+  rw [sumList_add] at hle
+  have hpay := wr_add_unw_le_traceQZero S ops (noDup_filter _ hnd : NoDup high)
+    (fun a ha => of_decide_eq_true (mem_filter_imp _ ha).2) m written (by
+      intro a ha hn
+      rw [runOps_not_dst_eq pre hp (fun h =>
+        hn ((mem_writtenAfter_iff [] pre a).mpr (Or.inl h)))]
+      obtain ⟨v,hv⟩ := memGet_zip_of_mem_keys
+        (show p.inputs.length = (symbolicInputs 4).length from hlen)
+        (mem_filter_imp _ ha).1
+      exact ⟨v,hv,(initMem_validDeg_and_qZero p.inputs _ _ hv).2⟩)
+  have hb := intervalLinears_le S p.inputs pre ops m
+  have hw := collectSeg2WrQZ_len_le S ops m written []
+  dsimp only [high, written] at hle hpay hb hw
+  omega
+
+/-- Each charged linear obligation is bounded by the actual source reads
+    in its own block, so the three bounds fit one global read budget. -/
+theorem disjoint_entry_linear_budget {p : Program} {m n final : Mem} {c d cf : Nat}
+    (S : Nat) (pre middle suffix : List Inst) (hlen : p.inputs.length = 32)
+    (hnd : NoDup p.inputs)
+    (hp : runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c))
+    (hm : runOps m c middle = some (n,d))
+    (ht : runOps n d suffix = some (final,cf)) :
+    prefixInputs S p.inputs pre + (intervalLinears S p.inputs pre middle m).length +
+      (intervalLinears S p.inputs (pre ++ middle) suffix n).length ≤
+      traceCount isQZero S (List.zip p.inputs (symbolicInputs 4)) (pre ++ middle ++ suffix) := by
+  have h₀ := prefix_inputs_le S pre hlen hnd hp
+  have h₁ := interval_linears_le S pre middle hlen hnd hp
+  have h₂ := interval_linears_le S (pre ++ middle) suffix hlen hnd (runOps_join hp hm)
+  rw [List.append_assoc, traceCount_append isQZero S pre (middle ++ suffix) hp (runOps_join hm ht),
+    traceCount_append isQZero S middle suffix hm ht]
+  omega
+

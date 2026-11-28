@@ -1,0 +1,2731 @@
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/AllLeafFailures.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/AllLeafFailures.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/AllLeafFailures.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/AllLeafFailures.lean	2026-11-28 02:25:35.291345246 +0100
+@@ -0,0 +1,417 @@
++import Matmul4x4.Proofs.PhysicalCharacterBudget
++import Matmul4x4.Proofs.InversePairingCharacter
++
++namespace Matmul4x4.Proofs.AllLeafFailures
++open Matmul4x4.Spec Pigeonhole Algebra CharacterRows CharacterIntersection InverseLeaf
++open TaggedAdjacency PhysicalCharacterBudget
++
++structure LeafLabel where
++  partner : LinVec
++  tag : Fin 16
++
++/-- A single occurrence of a non-loop physical product at x, with a nonzero output tag. -/
++def IsLeaf (rs : List Row) (x : LinVec) (l : LeafLabel) : Prop :=
++  0 < l.tag.val ∧ x ≠ l.partner ∧ ∃ pre r post, rs=pre++r::post ∧ r.tag=l.tag ∧
++    ((r.u=x ∧ r.v=l.partner) ∨ (r.u=l.partner ∧ r.v=x)) ∧
++    ∀ s∈pre++post, s.u≠x ∧ s.v≠x
++
++noncomputable def label (rs : List Row) (x : LinVec) : LeafLabel := by
++  classical
++  exact if h : ∃ l, IsLeaf rs x l then Classical.choose h else ⟨vZero,0⟩
++
++private theorem label_spec (rs : List Row) (x : LinVec) (h : ∃ l, IsLeaf rs x l) :
++    IsLeaf rs x (label rs x) := by
++  classical
++  simpa only [label, dite_eq_left h] using Classical.choose_spec h
++
++private def dedup {α : Type} [DecidableEq α] : List α → List α
++  | [] => []
++  | x::xs => if x∈xs then dedup xs else x::dedup xs
++
++private theorem dedup_mem {α : Type} [DecidableEq α] (xs : List α) (a : α) :
++    a∈dedup xs ↔ a∈xs := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih =>
++    by_cases hx : x∈xs
++    · rw [dedup,ite_eq_left hx,ih,List.mem_cons]
++      exact ⟨Or.inr,fun h => h.elim (fun e => e ▸ hx) id⟩
++    · simp only [dedup,ite_eq_right hx,List.mem_cons,ih]
++
++private theorem dedup_nodup {α : Type} [DecidableEq α] (xs : List α) : (dedup xs).Nodup := by
++  induction xs with
++  | nil => exact List.nodup_nil
++  | cons x xs ih =>
++    by_cases hx : x∈xs
++    · simpa only [dedup,ite_eq_left hx] using ih
++    · simpa only [dedup,ite_eq_right hx,List.nodup_cons,dedup_mem] using And.intro hx ih
++
++variable [DecidableEq LinVec]
++
++/-- The list includes every distinct covered physical endpoint with exactly one occurrence
++and a nonzero tag; its order follows the last occurrence in the supplied cover. -/
++noncomputable def leaves (rs : List Row) (ks : List LinVec) : List LinVec := by
++  classical
++  exact (dedup ks).filter (fun x => decide (∃ l, IsLeaf rs x l))
++
++theorem mem_leaves (rs : List Row) (ks : List LinVec) (x : LinVec) :
++    x∈leaves rs ks ↔ x∈ks ∧ ∃ l, IsLeaf rs x l := by
++  classical
++  simp [leaves, dedup_mem]
++
++theorem leaves_nodup (rs : List Row) (ks : List LinVec) : (leaves rs ks).Nodup := by
++  classical
++  exact List.Pairwise.filter _ (dedup_nodup ks)
++
++noncomputable def fails (rs : List Row) (f : Fin 16) (x : LinVec) :=
++  let l := label rs x
++  charBit f l.tag && !(pairing l.partner (applyForm (invForm f) x))
++
++private theorem failing_leaf_data (rs : List Row) (ks : List LinVec) (f : Fin 16) (x : LinVec)
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hx : x∈leaves rs ks) (hm : fails rs f x=true) :
++    ∃ hx : x∈active rs f ks, MissedLeaf (active rs f ks) f rs (index _ x hx) := by
++  have hl := label_spec rs x ((mem_leaves rs ks x).mp hx).2
++  obtain ⟨_,hne,pre,r,post,hrows,htag,ori,alone⟩ := hl
++  simp only [fails,Bool.and_eq_true,Bool.not_eq_true'] at hm
++  have lit : charBit f r.tag=true := htag ▸ hm.1
++  have hr : r∈rs := hrows ▸ List.mem_append_right _ (List.Mem.head _)
++  obtain ⟨hu,hv⟩ := active_cover rs f ks hk r hr lit
++  have ha : x∈active rs f ks := ori.elim (fun e => e.1 ▸ hu) (fun e => e.2 ▸ hv)
++  exact ⟨ha,pre,r,post,x,(label rs x).partner,ha,hrows,rfl,hne,lit,ori,
++    fun s hs _ => alone s hs, hm.2⟩
++
++/-- A failed physical leaf is inaccessible to all 32-dimensional characters. -/
++theorem fail_excess (rs : List Row) (ks : List LinVec) (f : Fin 16) (x : LinVec)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hx : x∈leaves rs ks) (hm : fails rs f x=true) :
++    0<f.val ∧ 33 ≤ (active rs f ks).length := by
++  have hl := label_spec rs x ((mem_leaves rs ks x).mp hx).2
++  obtain ⟨_,hne,pre,r,post,hrows,htag,ori,alone⟩ := hl
++  have on := hm
++  simp only [fails,Bool.and_eq_true,Bool.not_eq_true'] at on
++  have hf : 0<f.val := by
++    apply Classical.byContradiction
++    intro zero
++    have z : f=0 := Fin.ext (by omega)
++    have dark : ∀ t : Fin 16, charBit 0 t=false := by decide
++    rw [z,dark] at on
++    exact Bool.noConfusion on.1
++  refine ⟨hf,?_⟩
++  let as := active rs f ks
++  have hc := active_cover rs f ks hk
++  obtain ⟨_,ab,ba⟩ := f16Mat_invertible f hf
++  have size := invertible_mat4_imDim_32 ab ba as (fun i => by
++    rw [← he f]; exact selected_iota f rs as hc i)
++  obtain ⟨ha,_⟩ := failing_leaf_data rs ks f x hk hx hm
++  have hn (s : Row) (hs : s∈rs) : (s.u=x → s.v=(label rs x).partner) ∧
++      (s.v=x → s.u=(label rs x).partner) := by
++    have off (ho : s∈pre++post) := alone s ho
++    rw [hrows] at hs
++    rcases List.mem_append.mp hs with h|h
++    · obtain ⟨a,b⟩ := off (List.mem_append_left _ h)
++      exact ⟨fun e => (a e).elim, fun e => (b e).elim⟩
++    · rcases List.mem_cons.mp h with eq|h
++      · subst s
++        rcases ori with ⟨a,b⟩|⟨a,b⟩ <;> simp [a,b,hne,Ne.symm hne]
++      · obtain ⟨a,b⟩ := off (List.mem_append_right _ h)
++        exact ⟨fun e => (a e).elim, fun e => (b e).elim⟩
++  have impossible (small : as.length=32) : False := by
++    have hit := pairing_of_leaf f hf rs as x (label rs x).partner (applyForm (invForm f) x)
++      ha small hc hn (he f) (by rw [he, ←form_eq]; exact apply_inverse f hf x)
++    rw [on.2] at hit
++    contradiction
++  change 33≤as.length
++  have hn32 : as.length≠32 := impossible
++  have floor : 32≤as.length := size
++  omega
++
++
++
++def near (rs : List Row) (ks : List LinVec) :=
++  (finList 16).filter (fun f => decide (0<f.val ∧ (active rs f ks).length=33))
++
++def high (rs : List Row) (ks : List LinVec) :=
++  (finList 16).filter (fun f => decide (0<f.val ∧ 34≤(active rs f ks).length))
++
++noncomputable def misses (rs : List Row) (ks : List LinVec) (f : Fin 16) : Nat :=
++  ((leaves rs ks).filter (fails rs f)).length
++
++def capacity (rs : List Row) (ks : List LinVec) (f : Fin 16) : Nat :=
++  let as := active rs f ks
++  2 + sumList (fun i => selectedDegree as f rs i - 2) (finList as.length)
++
++theorem near_cap (rs : List Row) (ks : List LinVec) (f : Fin 16)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hnear : f∈near rs ks) :
++    misses rs ks f ≤ capacity rs ks f := by
++  have ⟨hf,len⟩ : 0<f.val ∧ (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hnear).2
++  let as := active rs f ks
++  let bad := (leaves rs ks).filter (fails rs f)
++  have get (x : LinVec) (hx : x∈bad) := failing_leaf_data rs ks f x hk
++    (List.mem_filter.mp hx).1 (List.mem_filter.mp hx).2
++  let encode := fun (a : {x // x∈bad}) => index as a.val (get a.val a.property).choose
++  let ids := bad.attach.map encode
++  have recover (a : {x // x∈bad}) : as.get (encode a) = a.val :=
++    direction_index as a.val (get a.val a.property).choose
++  have back : ids.map as.get = bad := by
++    change (bad.attach.map encode).map as.get = bad
++    simp only [List.map_map]
++    calc
++      _ = bad.attach.map (fun a => a.val) := List.map_congr_left (fun a _ => recover a)
++      _ = bad := by simp
++  have nd : ids.Nodup := by
++    have returned : (ids.map as.get).Nodup := back ▸ List.Pairwise.filter _ (leaves_nodup rs ks)
++    exact (List.pairwise_map.mp returned).imp (fun hn h => hn (congrArg as.get h))
++  have missed (i) (hi : i∈ids) : MissedLeaf as f rs i := by
++    obtain ⟨a,_,rfl⟩ := List.mem_map.mp hi
++    exact (get a.val a.property).choose_spec
++  have e := physical_budget as len f hf rs (he f) (active_cover rs f ks hk) ids nd missed
++  simpa [ids,List.length_attach,bad,misses,capacity,as] using e
++
++omit [DecidableEq LinVec] in
++private theorem sum_filter {α : Type} (xs : List α) (p : α → Bool) (g : α → Nat) :
++    sumList g (xs.filter p) = sumList (fun x => if p x then g x else 0) xs := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih => cases h : p x <;> simp [h,ih]
++
++omit [DecidableEq LinVec] in
++private theorem count_as_sum {α : Type} (xs : List α) (p : α → Bool) :
++    (xs.filter p).length = sumList (fun x => b2n (p x)) xs := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih => cases h : p x <;> simp [h,ih,Nat.add_comm]
++
++omit [DecidableEq LinVec] in
++private theorem sum_swap {α β : Type} (xs : List α) (ys : List β) (g : α → β → Nat) :
++    sumList (fun x => sumList (g x) ys) xs =
++      sumList (fun y => sumList (fun x => g x y) xs) ys := by
++  induction xs with
++  | nil => simp [sumList_const]
++  | cons x xs ih => simp only [sumList_cons, sumList_add, ih]
++
++/-- Each physical leaf has one common inverse functional across all fifteen characters.
++Of the at least two failed visible characters, at most one per high character can be absorbed there. -/
++theorem leaf_near_min (rs : List Row) (ks : List LinVec) (x : LinVec)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f))
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hx : x∈leaves rs ks) :
++    2-(high rs ks).length ≤ sumList (fun f => b2n (fails rs f x)) (near rs ks) := by
++  have spec := label_spec rs x ((mem_leaves rs ks x).mp hx).2
++  let l := label rs x
++  have all := InversePairingCharacter.degree_one_failures x l.partner l.tag spec.1
++  change 2 ≤ sumList (fun f => b2n (fails rs f x)) (finList 16) at all
++  let isNear := fun f : Fin 16 => decide (0<f.val ∧ (active rs f ks).length=33)
++  let isHigh := fun f : Fin 16 => decide (0<f.val ∧ 34≤(active rs f ks).length)
++  have decomp (f) : b2n (fails rs f x) ≤ (if isNear f then b2n (fails rs f x) else 0) + b2n (isHigh f) := by
++    cases h : fails rs f x with
++    | false => simp
++    | true =>
++      obtain ⟨hf,hn⟩ := fail_excess rs ks f x he hk hx h
++      by_cases n : (active rs f ks).length=33
++      · simp [isNear,hf,n]
++      · have large : 34≤(active rs f ks).length := by omega
++        simp [isNear,isHigh,hf,n,large]
++  have total := sumList_le _ _ (finList 16) (fun f _ => decomp f)
++  rw [sumList_add, ←sum_filter, ←count_as_sum (finList 16) isHigh] at total
++  change 2-((finList 16).filter isHigh).length ≤
++    sumList (fun f => b2n (fails rs f x)) ((finList 16).filter isNear)
++  omega
++
++/-- The complete, deduplicated physical leaf family obeys the two-sided bound at the
++same time, on the same four-bit product tagging and the same fifteen matrices. -/
++theorem double_count (rs : List Row) (ks : List LinVec)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    (leaves rs ks).length * (2-(high rs ks).length) ≤ sumList (misses rs ks) (near rs ks) ∧
++    sumList (misses rs ks) (near rs ks) ≤ sumList (capacity rs ks) (near rs ks) := by
++  constructor
++  · have lower := sumList_le _ _ (leaves rs ks) (fun x hx => leaf_near_min rs ks x he hk hx)
++    rw [sumList_const,Nat.mul_comm (2-(high rs ks).length),sum_swap] at lower
++    change _ ≤ sumList (fun f => ((leaves rs ks).filter (fails rs f)).length) (near rs ks)
++    simpa only [count_as_sum] using lower
++  · exact sumList_le _ _ (near rs ks) (fun f hf => near_cap rs ks f he hk hf)
++
++theorem program_double_count (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
++      FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
++      (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
++      ∀ ks : List LinVec, (∀ r∈rs, r.u∈ks ∧ r.v∈ks) →
++        (leaves rs ks).length * (2-(high rs ks).length) ≤ sumList (misses rs ks) (near rs ks) ∧
++        sumList (misses rs ks) (near rs ks) ≤ sumList (capacity rs ks) (near rs ks) := by
++  obtain ⟨_,_,_,m,c,hr,hc⟩ := TierDecomp.unpack_valid p hv
++  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p hr hc)
++  exact ⟨rs,hp,he,fun ks hk => double_count rs ks he hk⟩
++
++
++
++omit [DecidableEq LinVec] in
++theorem label_unique (rs : List Row) (x : LinVec) (a b : LeafLabel)
++    (ha : IsLeaf rs x a) (hb : IsLeaf rs x b) : a=b := by
++  obtain ⟨_,na,pre,r,post,eq,ta,oa,other⟩ := ha
++  obtain ⟨_,nb,pre',s,post',eq',tb,ob,_⟩ := hb
++  have incident : s.u=x ∨ s.v=x := ob.elim (fun e => Or.inl e.1) (fun e => Or.inr e.2)
++  have inside : s∈rs := eq' ▸ List.mem_append_right _ (List.Mem.head _)
++  have same : s=r := by
++    rw [eq] at inside
++    have no (h : s∈pre++post) := incident.elim (other s h).1 (other s h).2
++    rcases List.mem_append.mp inside with h|h
++    · exact (no (List.mem_append_left _ h)).elim
++    · rcases List.mem_cons.mp h with h|h
++      · exact h
++      · exact (no (List.mem_append_right _ h)).elim
++  subst s
++  have partner : a.partner=b.partner := by
++    rcases oa with ⟨u,v⟩|⟨u,v⟩ <;> rcases ob with ⟨u',v'⟩|⟨u',v'⟩ <;>
++      first | exact v.symm.trans v' | exact u.symm.trans u' | exact (nb (u.symm.trans u')).elim |
++        exact (nb (v.symm.trans v')).elim
++  cases a; cases b; simp_all
++
++omit [DecidableEq LinVec] in
++theorem label_eq (rs : List Row) (x : LinVec) (l : LeafLabel) (h : IsLeaf rs x l) :
++    label rs x=l := label_unique rs x _ l (label_spec rs x ⟨l,h⟩) h
++
++/-- Failures of a fixed four-bit functional outside an arbitrary high-character set. -/
++def outsideCount (H : List (Fin 16)) (t l : Fin 16) : Nat :=
++  sumList (fun f => if f∈H then 0 else b2n (InversePairingCharacter.failed t l f)) (finList 16)
++
++/-- Exact finite minimum over all sixteen possibilities for the physical inverse functional. -/
++def minOutside (H : List (Fin 16)) (t : Fin 16) : Nat :=
++  (finList 16).foldr (fun l acc => min (outsideCount H t l) acc) 16
++
++omit [DecidableEq LinVec] in
++theorem minOutside_le (H : List (Fin 16)) (t l : Fin 16) :
++    minOutside H t ≤ outsideCount H t l := by
++  have bound (ls : List (Fin 16)) (hl : l∈ls) :
++      ls.foldr (fun m acc => min (outsideCount H t m) acc) 16 ≤ outsideCount H t l := by
++    induction ls with
++    | nil => contradiction
++    | cons m ms ih =>
++      rcases List.mem_cons.mp hl with rfl|hm
++      · exact Nat.min_le_left _ _
++      · exact Nat.le_trans (Nat.min_le_right _ _) (ih hm)
++  exact bound _ (mem_finList l)
++
++/-- The measured failures outside H are exactly the near-character failures of the same
++one program, even though the computable table searches over four-bit functionals only. -/
++theorem near_exact (rs : List Row) (ks : List LinVec) (x : LinVec)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f))
++    (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) (hx : x∈leaves rs ks) :
++    sumList (fun f => b2n (fails rs f x)) (near rs ks) =
++      outsideCount (high rs ks) (label rs x).tag
++        (InversePairingCharacter.functional x (label rs x).partner) := by
++  unfold near outsideCount
++  rw [sum_filter]
++  congr 1
++  funext f
++  have failure (f) : InversePairingCharacter.failed (label rs x).tag
++      (InversePairingCharacter.functional x (label rs x).partner) f = fails rs f x := by
++    simp only [InversePairingCharacter.failed, fails, InversePairingCharacter.pairing_as_character]
++  simp only [failure]
++  cases h : fails rs f x with
++  | false => simp
++  | true =>
++    obtain ⟨hf,hn⟩ := fail_excess rs ks f x he hk hx h
++    by_cases n : (active rs f ks).length=33
++    · simp [high,List.mem_filter,mem_finList,hf,n]
++    · have hl : 34≤(active rs f ks).length := by omega
++      simp [high,List.mem_filter,mem_finList,hf,n,hl]
++
++/-- A stronger source-level bound uses the exact tag multiplicities and the high masks.
++For example, a tag admitting no compatible inverse functional outside H contributes
++at least one near failure even if H has two or more characters. -/
++theorem mask_budget (rs : List Row) (ks : List LinVec)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    sumList (fun x => minOutside (high rs ks) (label rs x).tag) (leaves rs ks)
++        ≤ sumList (misses rs ks) (near rs ks) := by
++  have lo := sumList_le (fun x => minOutside (high rs ks) (label rs x).tag)
++    (fun x => sumList (fun f => b2n (fails rs f x)) (near rs ks)) (leaves rs ks)
++    (fun x hx => (near_exact rs ks x he hk hx).symm ▸ minOutside_le _ _ _)
++  rw [sum_swap] at lo
++  change _ ≤ sumList (fun f => ((leaves rs ks).filter (fails rs f)).length) (near rs ks)
++  simpa only [count_as_sum] using lo
++
++
++
++omit [DecidableEq LinVec] in
++theorem compatible_iff (H : List (Fin 16)) (t : Fin 16) :
++    minOutside H t=0 ↔ ∃ l : Fin 16, outsideCount H t l=0 := by
++  constructor
++  · have find (ls : List (Fin 16)) (h : ls.foldr (fun m acc => min (outsideCount H t m) acc) 16=0) :
++        ∃ l, outsideCount H t l=0 := by
++      induction ls with
++      | nil => contradiction
++      | cons m ms ih =>
++        by_cases hz : outsideCount H t m=0
++        · exact ⟨m,hz⟩
++        · apply ih
++          change min (outsideCount H t m) _ = 0 at h
++          omega
++    exact find _
++  · rintro ⟨l,hl⟩
++    have le := minOutside_le H t l
++    omega
++
++def compatibleTags (H : List (Fin 16)) :=
++  (finList 16).filter (fun t => decide (0<t.val ∧ minOutside H t=0))
++
++theorem incompatible_leaf_count (rs : List Row) (ks : List LinVec)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (hk : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    ((leaves rs ks).filter (fun x => decide ((label rs x).tag∉compatibleTags (high rs ks)))).length
++      ≤ sumList (misses rs ks) (near rs ks) := by
++  rw [count_as_sum]
++  apply Nat.le_trans _ (mask_budget rs ks he hk)
++  apply sumList_le
++  intro x hx
++  have pos := (label_spec rs x ((mem_leaves rs ks x).mp hx).2).1
++  by_cases hz : minOutside (high rs ks) (label rs x).tag=0
++  · simp [compatibleTags,mem_finList,pos,hz]
++  · simp [compatibleTags,mem_finList,pos,hz]
++    omega
++
++
++
++/-- Raw endpoint multiplicity on all products, with both ends of a loop counted. -/
++def degree (rs : List Row) (x : LinVec) :=
++  sumList (fun r => (if r.u=x then 1 else 0) + (if r.v=x then 1 else 0)) rs
++
++private theorem degree_zero (rs : List Row) (x : LinVec) :
++    degree rs x=0 ↔ ∀ r∈rs, r.u≠x ∧ r.v≠x := by
++  induction rs with
++  | nil => simp [degree]
++  | cons r rs ih =>
++    change (if r.u=x then 1 else 0) + (if r.v=x then 1 else 0) + degree rs x=0 ↔ _
++    by_cases hu : r.u=x <;> by_cases hv : r.v=x <;> simp [hu,hv,ih]
++
++private theorem split_degree (pre : List Row) (r : Row) (post : List Row) (x : LinVec) :
++    degree (pre++r::post) x =
++      (if r.u=x then 1 else 0) + (if r.v=x then 1 else 0) + degree (pre++post) x := by
++  simp only [degree,sumList_append,sumList_cons]
++  omega
++
++/-- Membership in the canonical list is equivalent to the raw test used by the native
++degree profiler: one physical incidence and a nonzero tag on that incident row. -/
++theorem operational_leaf (rs : List Row) (ks : List LinVec) (x : LinVec) :
++    x∈leaves rs ks ↔ x∈ks ∧ degree rs x=1 ∧
++      ∃ r∈rs, 0<r.tag.val ∧ (r.u=x ∨ r.v=x) := by
++  rw [mem_leaves]
++  constructor
++  · rintro ⟨hx,l,pos,hne,pre,r,post,e,t,ori,alone⟩
++    have zero := (degree_zero _ _).2 alone
++    have d : degree rs x=1 := by
++      rw [e,split_degree,zero]
++      rcases ori with ⟨hu,hv⟩|⟨hu,hv⟩ <;> simp [hu,hv,Ne.symm hne]
++    exact ⟨hx,d,r,e ▸ List.mem_append_right _ (List.Mem.head _),t ▸ pos,
++      ori.elim (fun b => Or.inl b.1) (fun b => Or.inr b.2)⟩
++  · rintro ⟨hx,hd,r,hr,pos,inc⟩
++    obtain ⟨pre,post,e⟩ := List.append_of_mem hr
++    rw [e,split_degree] at hd
++    have alone : ∀ s∈pre++post, s.u≠x ∧ s.v≠x := by
++      apply (degree_zero _ _).mp
++      rcases inc with h|h <;> simp [h] at hd <;> omega
++    refine ⟨hx,?_⟩
++    rcases inc with hu|hv
++    · have hn : r.v≠x := by intro hv; simp [hu,hv] at hd; omega
++      exact ⟨⟨r.v,r.tag⟩,pos,Ne.symm hn,pre,r,post,e,rfl,Or.inl ⟨hu,rfl⟩,alone⟩
++    · have hn : r.u≠x := by intro hu; simp [hu,hv] at hd; omega
++      exact ⟨⟨r.u,r.tag⟩,pos,Ne.symm hn,pre,r,post,e,rfl,Or.inr ⟨rfl,hv⟩,alone⟩
++
++end Matmul4x4.Proofs.AllLeafFailures
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/ConnectedLeafBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/ConnectedLeafBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/ConnectedLeafBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/ConnectedLeafBudget.lean	2026-11-28 02:17:29.360845672 +0100
+@@ -0,0 +1,295 @@
++import Matmul4x4.Proofs.Pigeonhole
++
++namespace Matmul4x4.Proofs.ConnectedLeafBudget
++open Pigeonhole
++variable {V : Type} [DecidableEq V]
++
++def Crosses (us : List V) (e : V × V) : Prop :=
++  (e.1 ∈ us ∧ e.2 ∉ us) ∨ (e.2 ∈ us ∧ e.1 ∉ us)
++
++/-- Each nontrivial cut of the listed vertices has an edge. Edges can repeat. -/
++def Connected (vs : List V) (es : List (V × V)) : Prop :=
++  ∀ us : List V, (∃ v ∈ vs, v ∈ us) → (∃ v ∈ vs, v ∉ us) → ∃ e ∈ es, Crosses us e
++
++/-- Reachability treats each physical edge as undirected. -/
++inductive Reach (es : List (V × V)) (v : V) : V → Prop where
++  | here : Reach es v v
++  | step {a b : V} : Reach es v a → ((a,b) ∈ es ∨ (b,a) ∈ es) → Reach es v b
++
++omit [DecidableEq V] in
++private theorem reach_cut (es : List (V × V)) (us : List V) (v b : V)
++    (hv : v ∈ us) (hr : Reach es v b) : b ∈ us ∨ ∃ e ∈ es, Crosses us e := by
++  induction hr with
++  | here => exact Or.inl hv
++  | @step a b _ he ih =>
++    rcases ih with ha | hcut
++    · by_cases hb : b ∈ us
++      · exact Or.inl hb
++      · rcases he with hf | hf
++        · exact Or.inr ⟨(a,b),hf,Or.inl ⟨ha,hb⟩⟩
++        · exact Or.inr ⟨(b,a),hf,Or.inr ⟨ha,hb⟩⟩
++    · exact Or.inr hcut
++
++omit [DecidableEq V] in
++theorem connected_of_reach (vs : List V) (es : List (V × V))
++    (hr : ∀ a ∈ vs, ∀ b ∈ vs, Reach es a b) : Connected vs es := by
++  rintro us ⟨a,ha,ha'⟩ ⟨b,hb,hb'⟩
++  exact (reach_cut es us a b ha' (hr a ha b hb)).resolve_left hb'
++
++/-- Binary adjacency may be supplied as neighbor lists, retaining repetitions. -/
++def parityOn (z : V → Bool) : List V → Bool
++  | [] => false
++  | v::vs => z v ^^ parityOn z vs
++
++omit [DecidableEq V] in
++private theorem parity_congr (vs : List V) (y z : V → Bool)
++    (h : ∀ v ∈ vs, y v = z v) : parityOn y vs = parityOn z vs := by
++  induction vs with
++  | nil => rfl
++  | cons v vs ih =>
++    simp only [parityOn, h v (.head _), ih (fun a ha => h a (.tail _ ha))]
++
++omit [DecidableEq V] in
++private theorem parity_zero (vs : List V) : parityOn (fun _ => false) vs = false := by
++  induction vs with
++  | nil => rfl
++  | cons v vs ih => simp [parityOn, ih]
++
++omit [DecidableEq V] in
++/-- The unique binary kernel vector with a 1 at the root has its whole
++support in the root's component. The neighbor lists define adjacency and
++can include parallel occurrences or either orientation of an edge. -/
++theorem root_reaches_support (es : List (V × V)) (neighbors : V → List V)
++    (hedge : ∀ a, ∀ b ∈ neighbors a, (a,b) ∈ es ∨ (b,a) ∈ es)
++    (root : V) (z : V → Bool) (hroot : z root = true)
++    (hz : ∀ a, parityOn z (neighbors a) = false)
++    (huniq : ∀ y : V → Bool, (∀ a, parityOn y (neighbors a) = false) → y root = true → y = z)
++    (b : V) (hb : z b = true) : Reach es root b := by
++  classical
++  let y := fun a => if Reach es root a then z a else false
++  have hstable (a v : V) (hv : v ∈ neighbors a) : Reach es root a ↔ Reach es root v := by
++    have adj := hedge a v hv
++    exact ⟨fun h => h.step adj, fun h => h.step adj.symm⟩
++  have hy (a : V) : parityOn y (neighbors a) = false := by
++    by_cases hr : Reach es root a
++    · rw [parity_congr _ y z (fun v hv => ite_eq_left ((hstable a v hv).mp hr))]
++      exact hz a
++    · rw [parity_congr _ y (fun _ => false)
++        (fun v hv => ite_eq_right (fun h => hr ((hstable a v hv).mpr h)))]
++      exact parity_zero _
++  have eq : y = z := huniq y hy (by simp [y, Reach.here, hroot])
++  apply Classical.byContradiction
++  intro hn
++  have q := congrFun eq b
++  simp [y, hn, hb] at q
++
++def degree (es : List (V × V)) (v : V) : Nat :=
++  sumList (fun e => (if v = e.1 then 1 else 0) + (if v = e.2 then 1 else 0)) es
++
++private theorem grow (vs : List V) (nd : vs.Nodup) (us : List V) (todo : List (V × V))
++    (cross : ∀ ts : List V, us ⊆ ts → (∃ v ∈ vs, v ∉ ts) → ∃ e ∈ todo, Crosses ts e) :
++    vs.length ≤ us.length + todo.length := by
++  classical
++  by_cases missing : ∃ v ∈ vs, v ∉ us
++  · obtain ⟨e, he, hu⟩ := cross us (fun _ h => h) missing
++    have expand (v : V) (ends : e.1 ∈ v::us ∧ e.2 ∈ v::us) :
++        vs.length ≤ us.length + todo.length := by
++      have lt := List.length_erase_of_mem he
++      have next := grow vs nd (v::us) (todo.erase e) (by
++        intro ts hx hm
++        have old : us ⊆ ts := fun x h => hx (List.Mem.tail v h)
++        obtain ⟨f,hf,hfcut⟩ := cross ts old hm
++        have ne : f ≠ e := by
++          rintro rfl
++          rcases hfcut with ⟨_,ha⟩ | ⟨_,ha⟩
++          · exact ha (hx ends.2)
++          · exact ha (hx ends.1)
++        exact ⟨f,(List.mem_erase_of_ne ne).2 hf,hfcut⟩)
++      simp only [List.length_cons] at next
++      have hp : 0 < todo.length := List.length_pos_of_mem he
++      omega
++    rcases hu with ⟨ha,_⟩ | ⟨ha,_⟩
++    · exact expand e.2 ⟨.tail _ ha,.head _⟩
++    · exact expand e.1 ⟨.head _,.tail _ ha⟩
++  · have hsub : vs ⊆ us := by
++      intro v hv
++      exact Classical.byContradiction fun hn => missing ⟨v,hv,hn⟩
++    have bound := nd.length_le_of_subset hsub
++    omega
++termination_by todo.length
++decreasing_by
++  rw [List.length_erase_of_mem he]
++  have hp := List.length_pos_of_mem he
++  omega
++
++/-- A connected edge list on distinct vertices contains at least n−1 physical edges. -/
++theorem edge_floor (vs : List V) (es : List (V × V)) (nd : vs.Nodup)
++    (hc : Connected vs es) : vs.length ≤ es.length + 1 := by
++  cases vs with
++  | nil => simp
++  | cons v vs =>
++    have h := grow (v::vs) nd [v] es (fun ts hsub hm =>
++      hc ts ⟨v,.head _,hsub (.head _)⟩ hm)
++    simpa only [List.length_singleton, Nat.add_comm 1] using h
++
++private theorem oneSum (vs : List V) (v : V) :
++    sumList (fun u => if u = v then 1 else 0) vs = vs.count v := by
++  induction vs with
++  | nil => rfl
++  | cons u xs ih => by_cases he : u=v <;> simp [he, ih, Nat.add_comm]
++
++private theorem handshake (vs : List V) (es : List (V × V)) (nd : vs.Nodup)
++    (hend : ∀ e ∈ es, e.1 ∈ vs ∧ e.2 ∈ vs) : sumList (degree es) vs = 2*es.length := by
++  induction es with
++  | nil =>
++    change sumList (fun _ => 0) vs = _
++    simp [sumList_const]
++  | cons e es ih =>
++    have hg : degree (e::es) = fun v => ((if v=e.1 then 1 else 0) + (if v=e.2 then 1 else 0)) + degree es v := rfl
++    obtain ⟨h1,h2⟩ := hend e (.head _)
++    rw [hg, sumList_add, sumList_add, oneSum, oneSum, List.nodup_iff_count_of_mem.mp nd _ h1,
++      List.nodup_iff_count_of_mem.mp nd _ h2, ih (fun f hf => hend f (.tail _ hf))]
++    simp; omega
++
++omit [DecidableEq V] in
++private theorem leaf_balance (vs : List V) (d : V → Nat) :
++    (vs.filter (fun v => d v == 1)).length + sumList d vs ≤
++    2*vs.length + sumList (fun v => d v-2) vs := by
++  induction vs with
++  | nil => exact Nat.le_refl _
++  | cons v vs ih =>
++    by_cases h : d v = 1 <;> simp [h] <;> omega
++
++/-- In any finite connected undirected multigraph, leaves number at most two
++plus the sum of degrees in excess of two. A loop counts twice at its endpoint. -/
++theorem leaves_le_branching (vs : List V) (es : List (V × V)) (nd : vs.Nodup)
++    (hend : ∀ e ∈ es, e.1 ∈ vs ∧ e.2 ∈ vs) (hc : Connected vs es) :
++    (vs.filter (fun v => degree es v == 1)).length ≤ 2+sumList (fun v => degree es v-2) vs := by
++  have n := edge_floor vs es nd hc
++  have h := handshake vs es nd hend
++  have B := leaf_balance vs (degree es)
++  omega
++
++private theorem sum_erase {xs : List V} (w : V → Nat) {v : V} (hv : v ∈ xs) :
++    w v + sumList w (xs.erase v) = sumList w xs := by
++  induction xs with
++  | nil => cases hv
++  | cons a xs ih =>
++    by_cases he : a=v
++    · subst a; simp
++    · have ht : v ∈ xs := (List.mem_cons.mp hv).resolve_left (Ne.symm he)
++      have h := ih ht
++      rw [List.erase_cons_tail (by simpa using he : ¬(a == v) = true)]
++      simp only [sumList_cons]
++      omega
++
++private theorem sum_subset {xs ys : List V} (nd : xs.Nodup) (sub : xs ⊆ ys) (w : V → Nat) :
++    sumList w xs ≤ sumList w ys := by
++  induction xs generalizing ys with
++  | nil => simp
++  | cons a xs ih =>
++    have hn := List.nodup_cons.mp nd
++    have hm : a ∈ ys := sub (.head _)
++    have ht : xs ⊆ ys.erase a := by
++      intro v hv
++      have ne : v ≠ a := fun h => hn.1 (h ▸ hv)
++      exact (List.mem_erase_of_ne ne).2 (sub (.tail _ hv))
++    have h := ih hn.2 ht
++    have eq := sum_erase w hm
++    simp only [sumList_cons]
++    omega
++
++/-- A subset of leaves in one parity component is bounded by the ambient
++physical branching, even when cancellations deleted edges and split components. -/
++theorem component_leaf_budget (vs : List V) (es : List (V × V)) (nd : vs.Nodup)
++    (hend : ∀ e ∈ es, e.1 ∈ vs ∧ e.2 ∈ vs) (hc : Connected vs es)
++    (failed ambient : List V) (nf : failed.Nodup)
++    (hf : ∀ v ∈ failed, v ∈ vs ∧ degree es v = 1)
++    (sub : vs ⊆ ambient) (physical : V → Nat) (hd : ∀ v ∈ vs, degree es v ≤ physical v) :
++    failed.length ≤ 2+sumList (fun v => physical v-2) ambient := by
++  have hc1 := leaves_le_branching vs es nd hend hc
++  have hl : failed.length ≤ (vs.filter (fun v => degree es v == 1)).length :=
++    nf.length_le_of_subset (fun v h => List.mem_filter.mpr ⟨(hf v h).1, beq_iff_eq.mpr (hf v h).2⟩)
++  have hm := sumList_le (fun v => degree es v-2) (fun v => physical v-2) vs
++    (fun v hv => Nat.sub_le_sub_right (hd v hv) 2)
++  have ht := sum_subset nd sub (fun v => physical v-2)
++  omega
++
++omit [DecidableEq V] in
++private theorem Reach.join {es : List (V × V)} {a b c : V} (ha : Reach es a b)
++    (hb : Reach es b c) : Reach es a c := by
++  induction hb with
++  | here => exact ha
++  | step _ e ih => exact ih.step e
++
++omit [DecidableEq V] in
++private theorem Reach.flip {es : List (V × V)} {a b : V} (h : Reach es a b) :
++    Reach es b a := by
++  induction h with
++  | here => exact .here
++  | step _ e ih => exact (Reach.here.step e.symm).join ih
++
++private theorem degree_filter (p : V × V → Bool) (es : List (V × V)) (v : V)
++    (keep : ∀ e ∈ es, v=e.1 ∨ v=e.2 → p e = true) : degree (es.filter p) v = degree es v := by
++  induction es with
++  | nil => rfl
++  | cons e es ih =>
++    have ht := ih (fun f hf => keep f (.tail _ hf))
++    by_cases hp : p e = true
++    · simp only [List.filter, hp]
++      change _ + degree (es.filter p) v = _ + degree es v
++      rw [ht]
++    · have hel : v ≠ e.1 := fun h => hp (keep e (.head _) (Or.inl h))
++      have her : v ≠ e.2 := fun h => hp (keep e (.head _) (Or.inr h))
++      simp only [List.filter, hp]
++      rw [ht]
++      simp [degree, hel, her]
++
++/-- In a binary adjacency with a one-dimensional kernel, the failed leaves
++on its unique nonzero kernel vector obey the ambient physical branching bound. -/
++theorem kernel_leaf_budget (ambient : List V) (es : List (V × V))
++    (nd : ambient.Nodup) (ends : ∀ e ∈ es, e.1 ∈ ambient ∧ e.2 ∈ ambient)
++    (neighbors : V → List V) (hedge : ∀ a, ∀ b ∈ neighbors a, (a,b) ∈ es ∨ (b,a) ∈ es)
++    (root : V) (z : V → Bool) (hroot : z root = true)
++    (hz : ∀ a, parityOn z (neighbors a) = false)
++    (huniq : ∀ y : V → Bool, (∀ a, parityOn y (neighbors a) = false) → y root = true → y = z)
++    (failed : List V) (nf : failed.Nodup)
++    (hf : ∀ v ∈ failed, v ∈ ambient ∧ degree es v = 1 ∧ z v = true)
++    (physical : V → Nat) (hd : ∀ v ∈ ambient, degree es v ≤ physical v) :
++    failed.length ≤ 2+sumList (fun v => physical v-2) ambient := by
++  classical
++  let vs := ambient.filter (fun v => decide (Reach es root v))
++  let edges := es.filter (fun e => decide (Reach es root e.1))
++  have vertex (v : V) : v ∈ vs ↔ v ∈ ambient ∧ Reach es root v := by simp [vs]
++  have edge (e : V × V) : e ∈ edges ↔ e ∈ es ∧ Reach es root e.1 := by simp [edges]
++  have reach (v : V) (h : Reach es root v) : Reach edges root v := by
++    induction h with
++    | here => exact .here
++    | @step a b ha adj ih =>
++      rcases adj with hb | hb
++      · exact ih.step (Or.inl ((edge _).mpr ⟨hb,ha⟩))
++      · exact ih.step (Or.inr ((edge _).mpr ⟨hb,ha.step (Or.inr hb)⟩))
++  have ec (e : V × V) (he : e ∈ edges) : e.1 ∈ vs ∧ e.2 ∈ vs := by
++    obtain ⟨hm,ha⟩ := (edge _).mp he
++    obtain ⟨hl,hr⟩ := ends _ hm
++    exact ⟨(vertex _).mpr ⟨hl,ha⟩,(vertex _).mpr ⟨hr,ha.step (Or.inl hm)⟩⟩
++  have deg (v : V) (hv : v ∈ vs) : degree edges v = degree es v := by
++    apply degree_filter
++    intro e he h
++    apply decide_eq_true
++    have hrv := ((vertex v).mp hv).2
++    rcases h with h | h
++    · exact h ▸ hrv
++    · exact (h ▸ hrv : Reach es root e.2).step (Or.inr he)
++  apply component_leaf_budget vs edges (List.filter_sublist.nodup nd) ec
++    (connected_of_reach _ _ (fun a ha b hb =>
++      (reach a ((vertex a).mp ha).2).flip.join (reach b ((vertex b).mp hb).2)))
++    failed ambient nf
++  · intro v hv
++    obtain ⟨ha,h1,hb⟩ := hf v hv
++    have hm := (vertex v).mpr ⟨ha,root_reaches_support es neighbors hedge root z hroot hz huniq v hb⟩
++    exact ⟨hm,(deg v hm).trans h1⟩
++  · exact fun v h => ((vertex v).mp h).1
++  · exact fun v h => (deg v h) ▸ hd v ((vertex v).mp h).1
++
++end Matmul4x4.Proofs.ConnectedLeafBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/ContractedEndpointBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/ContractedEndpointBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/ContractedEndpointBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/ContractedEndpointBudget.lean	2026-11-28 02:25:35.287919353 +0100
+@@ -0,0 +1,200 @@
++import Matmul4x4.Proofs.PhysicalBranchTotals
++
++namespace Matmul4x4.Proofs.ContractedEndpointBudget
++open Pigeonhole Algebra CharacterRows CharacterIntersection TaggedAdjacency EndpointStarBudget
++open PhysicalCharacterBudget GlobalEndpointBudget
++
++private theorem scale {V : Type} (xs : List V) (k : Nat) (w : V → Nat) :
++    sumList (fun x => k*w x) xs = k*sumList w xs := by
++  induction xs <;> simp [sumList,Nat.mul_add, *]
++
++private theorem scale_right {V : Type} (xs : List V) (k : Nat) (w : V → Nat) :
++    sumList (fun x => w x*k) xs = sumList w xs*k := by
++  induction xs <;> simp [sumList,Nat.add_mul, *]
++
++private def extra (d : Nat) := d-2
++private def nonleaf (d : Nat) := b2n (decide (2 ≤ d))
++private def big (d : Nat) := b2n (decide (4 ≤ d))
++private def zero (ts : List F) := b2n (ts == [0])
++
++private theorem numeric (d : Nat) : cap d + 2*extra d + big d ≤ 4+4*d := by
++  match d with
++  | 0 => decide
++  | 1 => decide
++  | 2 => decide
++  | 3 => decide
++  | k+4 => simp [cap,big,extra,b2n]; omega
++
++private theorem local_budget (ts : List F) :
++    weight ts+8*zero ts+2*extra ts.length+big ts.length ≤ 4+4*ts.length := by
++  by_cases iszero : ts=[0]
++  · subst ts; decide
++  have w := weight_le ts
++  have z : zero ts=0 := by simp [zero,b2n,iszero]
++  have n := numeric ts.length
++  rw [z]
++  omega
++
++private theorem locally_full (ts : List F) (large : 4≤ts.length)
++    (eq : weight ts+8*zero ts+2*extra ts.length+big ts.length = 4+4*ts.length) :
++    ts.length=4 ∧ weight ts=15 := by
++  have z : zero ts=0 := by
++    have ne : ts≠[0] := fun h => by simp [h] at large
++    simp [zero,b2n,ne]
++  have d : ts.length=(ts.length-4)+4 := by omega
++  have w := weight_le ts
++  have ce : cap ts.length=15 := (congrArg cap d).trans (by rfl)
++  rw [ce] at w
++  simp [z,extra,big,b2n,large] at eq
++  omega
++
++private theorem degree_parts (d : Nat) (h : 0<d) : 1+nonleaf d+extra d=d := by
++  unfold nonleaf extra b2n
++  by_cases he : 2≤d <;> simp [he] <;> omega
++
++private theorem minimum_branch (d : Nat) : 2*big d ≤ extra d := by
++  by_cases he : 4≤d <;> simp [big,extra,b2n,he] <;> omega
++
++variable [DecidableEq LinVec]
++
++def degree (rs : List Row) (k : LinVec) := (tags rs k).length
++def B (rs : List Row) (ks : List LinVec) := sumList (fun k => extra (degree rs k)) ks
++def N (rs : List Row) (ks : List LinVec) := (ks.filter (fun k => decide (2 ≤ degree rs k))).length
++def C (rs : List Row) (ks : List LinVec) := (ks.filter (fun k => decide (4 ≤ degree rs k))).length
++def Z (rs : List Row) (ks : List LinVec) := (zeroLeaves ks rs).length
++
++private theorem failure_to_stars (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (failed : (f : F) → List (Fin (active rs f ks).length))
++    (ndf : ∀ f, (failed f).Nodup) (miss : ∀ f, ∀ i∈failed f, MissedLeaf (active rs f ks) f rs i) :
++    let u := near (fun f => (active rs f ks).length)
++    sumList (fun f => (failed f).length) u ≤ 2*u.length +
++      sumList (fun k => sumList (fun f => ((tags rs k).filter (charBit f)).length-2) u) ks := by
++  let u := near (fun f => (active rs f ks).length)
++  let b := fun f => sumList (fun k => ((tags rs k).filter (charBit f)).length-2) ks
++  have h := sumList_le (fun f => (failed f).length) (fun f => 2+b f) u (by
++    intro f hf
++    have len : (active rs f ks).length=33 := of_decide_eq_true (List.mem_filter.mp hf).2
++    have pos : 0<f.val := by
++      by_cases z : f=0
++      · subst f
++        have clear : active rs 0 ks = [] := by
++          rw [active,active_filter ks _ nd]
++          apply List.filter_eq_nil_iff.mpr
++          intro k _
++          have off : ∀ t : F, charBit 0 t = false := by decide
++          simp [off]
++        rw [clear] at len; contradiction
++      · exact Nat.pos_of_ne_zero (fun h => z (Fin.ext h))
++    have actual := physical_budget _ len f pos rs (he f) (active_cover rs f ks cover) _ (ndf f) (miss f)
++    simpa only [selected_total ks rs nd] using actual)
++  rw [sumList_add,sumList_const] at h
++  simpa only [b,swap u ks] using h
++
++/-- Contract the exact physical degree profile to the scalars used by the finite
++frontier. c can be any certified lower bound on the number of frequent directions. -/
++theorem profile_of_capacity (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (used : ∀ k∈ks, 0<degree rs k) (c : Nat) (hc : c≤C rs ks)
++    (failCount : Nat)
++    (counted : let u := near (fun f => (active rs f ks).length)
++      failCount ≤ 2*u.length + sumList (fun k => sumList
++        (fun f => ((tags rs k).filter (charBit f)).length-2) u) ks) :
++    let size := fun f => (active rs f ks).length
++    let H := (major size).length
++    let U := (near size).length
++    let Fails := failCount
++    let spent := 480+2*H+U+2*B rs ks+c+8*Z rs ks
++    ks.length+N rs ks+B rs ks=2*rs.length ∧ 2*c≤B rs ks ∧
++    spent≤4*ks.length+8*rs.length ∧ Fails≤(2+B rs ks)*U ∧
++    (spent=4*ks.length+8*rs.length →
++      (∀ k∈ks, 4≤degree rs k → degree rs k=4 ∧ weight (tags rs k)=15) ∧
++      (0<U → Fails+c*(U-1)≤(2+B rs ks)*U)) := by
++  let size := fun f => (active rs f ks).length
++  let u := near size
++  let h := (major size).length
++  let full := fun k => weight (tags rs k)
++  let z := fun k => zero (tags rs k)
++  let w := degree rs
++  let b := fun k => extra (w k)
++  let large := fun k => big (w k)
++  let middle := fun k => nonleaf (w k)
++  let lo := fun k => full k+8*z k+2*b k+large k
++  let hi := fun k => 4+4*w k
++  let br := fun k => sumList (fun f => ((tags rs k).filter (charBit f)).length-2) u
++  have e1 : sumList w ks=2*rs.length := degree_total ks rs nd cover
++  have en : sumList middle ks=N rs ks := count_indicator _ _
++  have ec : sumList large ks=C rs ks := count_indicator _ _
++  have ez : sumList z ks=Z rs ks := count_indicator _ _
++  have eb : sumList b ks=B rs ks := rfl
++  have summing {p q : LinVec → Nat} (le : ∀ k∈ks,p k≤q k) := sumList_le p q ks le
++  have partition : sumList (fun k => (1+middle k)+b k) ks = sumList w ks := Nat.le_antisymm
++    (summing fun k hk => Nat.le_of_eq (degree_parts _ (used k hk)))
++    (summing fun k hk => Nat.le_of_eq (degree_parts _ (used k hk)).symm)
++  simp only [sumList_add,sumList_const,Nat.one_mul,en,eb,e1] at partition
++  have minb := summing (p:=fun k => 2*large k) (q:=b) (fun k _ => minimum_branch (w k))
++  rw [scale,ec,eb] at minb
++  have inc : sumList size (finList 16) = sumList full ks := incidence_total ks rs nd
++  have act (f : F) (hf : 0<f.val) : 32 ≤ size f := by
++    obtain ⟨_,hab,hba⟩ := f16Mat_invertible f hf
++    apply invertible_mat4_imDim_32 hab hba
++    intro i; rw [←he]; exact InverseLeaf.selected_iota _ _ _ (active_cover rs f ks cover) i
++  have needed : 480+2*h+u.length≤sumList full ks := Nat.le_trans (active_floor size act) (Nat.le_of_eq inc)
++  have point (k : LinVec) (_ : k∈ks) : lo k≤hi k := local_budget (tags rs k)
++  have cones := summing point
++  have elo : sumList lo ks=sumList full ks + 8*Z rs ks + 2*B rs ks + C rs ks := by
++    simp only [lo,sumList_add,scale,ez,eb,ec]
++  have ehi : sumList hi ks=4*ks.length+8*rs.length := by
++    simp only [hi,sumList_add,sumList_const,scale,e1]; omega
++  have failures : failCount ≤ 2*u.length+sumList br ks := counted
++  have per (k : LinVec) : br k ≤ b k*u.length := by
++    have hh := sumList_le (fun f => ((tags rs k).filter (charBit f)).length-2)
++      (fun _ => b k) u (fun f _ => Nat.sub_le_sub_right (List.length_filter_le _ _) 2)
++    simpa only [sumList_const] using hh
++  have coarse := summing (q:=fun k => b k*u.length) (fun k _ => per k)
++  rw [scale_right,eb] at coarse
++  change _ ∧ _ ∧ 480+2*h+u.length+2*B rs ks+c+8*Z rs ks ≤ _ ∧
++    failCount ≤ (2+B rs ks)*u.length ∧
++    (480+2*h+u.length+2*B rs ks+c+8*Z rs ks=_ → _ ∧
++      (0<u.length → failCount + c*(u.length-1) ≤ (2+B rs ks)*u.length))
++  refine ⟨partition,by omega,by omega,by rw [Nat.add_mul]; omega,?_⟩
++  intro equality
++  have ranks (k) (hk : k∈ks) (hl : 4≤w k) : w k=4 ∧ full k=15 := locally_full _ hl
++    (point_eq ks lo hi point (by omega) k hk)
++  refine ⟨ranks,?_⟩
++  intro positive
++  have fine := summing (p:=fun k => br k+large k*(u.length-1)) (q:=fun k => b k*u.length) (by
++    intro k hk
++    by_cases hl : 4≤w k
++    · obtain ⟨hd,hr⟩ := ranks k hk hl
++      have rk := LocalBranch.four_sum (tags rs k) u hd (List.filter_sublist.nodup (by decide))
++        (all_visible _ (Nat.le_of_eq hr.symm))
++      have b2 : b k=2 := by simp [b,extra,hd]
++      have one : large k=1 := by simp [large,big,b2n,hl]
++      change br k≤u.length+1 at rk
++      rw [b2,one]; omega
++    · have off : large k=0 := by simp [large,big,b2n,hl]
++      simpa [off] using per k)
++  rw [sumList_add,scale_right,scale_right,eb,ec] at fine
++  have ch := Nat.mul_le_mul_right (u.length-1) hc
++  rw [Nat.add_mul]; omega
++
++theorem profile (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (used : ∀ k∈ks, 0<degree rs k) (c : Nat) (hc : c≤C rs ks)
++    (failed : (f : F) → List (Fin (active rs f ks).length))
++    (ndf : ∀ f, (failed f).Nodup) (miss : ∀ f, ∀ i∈failed f, MissedLeaf (active rs f ks) f rs i) :
++    let size := fun f => (active rs f ks).length
++    let H := (major size).length
++    let U := (near size).length
++    let Fails := sumList (fun f => (failed f).length) (near size)
++    let spent := 480+2*H+U+2*B rs ks+c+8*Z rs ks
++    ks.length+N rs ks+B rs ks=2*rs.length ∧ 2*c≤B rs ks ∧
++    spent≤4*ks.length+8*rs.length ∧ Fails≤(2+B rs ks)*U ∧
++    (spent=4*ks.length+8*rs.length →
++      (∀ k∈ks, 4≤degree rs k → degree rs k=4 ∧ weight (tags rs k)=15) ∧
++      (0<U → Fails+c*(U-1)≤(2+B rs ks)*U)) := by
++  exact profile_of_capacity ks rs nd he cover used c hc _
++    (failure_to_stars ks rs nd he cover failed ndf miss)
++
++end Matmul4x4.Proofs.ContractedEndpointBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/EndpointStarBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/EndpointStarBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/EndpointStarBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/EndpointStarBudget.lean	2026-11-28 02:19:25.900708326 +0100
+@@ -0,0 +1,101 @@
++import Matmul4x4.Proofs.LocalBranch
++
++namespace Matmul4x4.Proofs.EndpointStarBudget
++open Pigeonhole CharacterRows
++abbrev F := Fin 16
++
++def cap : Nat → Nat
++  | 0 => 0 | 1 => 8 | 2 => 12 | 3 => 14 | _+4 => 15
++
++def weight (ts : List F) := sumList (fun f => b2n (ts.any (charBit f))) (finList 16)
++
++private theorem single : (finList 16).all (fun a => decide (weight [a] ≤ 8)) = true := by decide
++private theorem double : (finList 16).all (fun a => (finList 16).all (fun b =>
++    decide (weight [a,b] ≤ 12))) = true := by decide
++private theorem triple : (finList 16).all (fun a => (finList 16).all (fun b =>
++    (finList 16).all (fun c => decide (weight [a,b,c] ≤ 14)))) = true := by
++  set_option maxRecDepth 16384 in
++  set_option maxHeartbeats 4000000 in decide
++
++private theorem bit_zero (t : F) : charBit 0 t=false := of_decide_eq_true
++  (forall_fin_of_all (fun a => decide (charBit 0 a=false)) (by decide) t)
++
++private def nz (f : F) := if f=0 then 0 else 1
++
++private theorem visibility_le (ts : List F) (f : F) : b2n (ts.any (charBit f)) ≤ nz f := by
++  by_cases h : f=0
++  · subst f
++    have hz : ts.any (charBit 0) = false := List.any_eq_false.mpr (fun t _ => by simp [bit_zero])
++    simp [nz,b2n,hz]
++  · simp [nz,h,b2n]; split <;> decide
++
++theorem weight_le (ts : List F) : weight ts ≤ cap ts.length := by
++  rcases ts with _|⟨a,ts⟩
++  · simp [weight,cap,b2n,sumList_const]
++  rcases ts with _|⟨b,ts⟩
++  · exact of_decide_eq_true (forall_fin_of_all _ single a)
++  rcases ts with _|⟨c,ts⟩
++  · exact of_decide_eq_true (forall_fin_of_all _ (forall_fin_of_all _ double a) b)
++  rcases ts with _|⟨d,ts⟩
++  · exact of_decide_eq_true (forall_fin_of_all _ (forall_fin_of_all _
++      (forall_fin_of_all _ triple a) b) c)
++  exact Nat.le_trans (sumList_le _ _ _ (fun f _ => visibility_le (a::b::c::d::ts) f))
++    (show sumList nz (finList 16) ≤ 15 by decide)
++
++theorem point_eq {V : Type} (xs : List V) (p q : V → Nat)
++    (hle : ∀ x∈xs, p x ≤ q x) (hs : sumList q xs ≤ sumList p xs) :
++    ∀ x∈xs, p x=q x := by
++  induction xs with
++  | nil => simp
++  | cons a xs ih =>
++    have ha := hle a (.head _)
++    have ht (x) (hx : x ∈ xs) := hle x (.tail _ hx)
++    have hn := sumList_le _ _ xs ht
++    simp only [sumList_cons] at hs
++    intro x hx
++    rcases List.mem_cons.mp hx with e|h
++    · subst x; omega
++    · exact ih ht (by omega) _ h
++
++theorem all_visible (ts : List F) (h : 15 ≤ weight ts) (f : F) (hf : 0<f.val) :
++    ts.any (charBit f)=true := by
++  have en : sumList nz (finList 16)=15 := by decide
++  have q := point_eq (finList 16) (fun f => b2n (ts.any (charBit f))) nz (fun t _ => visibility_le ts t)
++    (by rw [en]; exact h) f (mem_finList _)
++  have ne : f ≠ 0 := fun he => Nat.lt_irrefl 0 (by simpa only [he, Fin.val_zero] using hf)
++  cases ht : ts.any (charBit f)
++  · simp [nz,b2n,ne,ht] at q
++  · rfl
++
++theorem swap {V K : Type} (xs : List V) (ys : List K) (w : V → K → Nat) :
++    sumList (fun x => sumList (w x) ys) xs = sumList (fun y => sumList (fun x => w x y) xs) ys := by
++  induction xs with
++  | nil => simp [sumList_const]
++  | cons x xs ih => simp only [sumList_cons,sumList_add,ih]
++
++/-- The maximum contribution of one physical endpoint to the U near characters. -/
++def branchCap (tight : Bool) (u d : Nat) :=
++  if tight && d==4 then min ((d-2)*u) (u+1) else (d-2)*u
++
++theorem branches {V : Type} (ks : List V) (tags : V → List F) (near : List F)
++    (nd : near.Nodup) (tight : Bool)
++    (h : tight=true → sumList (fun k => cap (tags k).length) ks ≤ sumList (fun k => weight (tags k)) ks) :
++    sumList (fun f => sumList (fun k => ((tags k).filter (charBit f)).length-2) ks) near ≤
++      sumList (fun k => branchCap tight near.length (tags k).length) ks := by
++  rw [swap near ks]
++  apply sumList_le
++  intro k hk
++  have ordinary := sumList_le (fun f => ((tags k).filter (charBit f)).length-2)
++    (fun _ => (tags k).length-2) near (fun f _ => Nat.sub_le_sub_right (List.length_filter_le _ _) 2)
++  rw [sumList_const] at ordinary
++  unfold branchCap
++  split
++  · rename_i branch
++    obtain ⟨ht,hd⟩ := Bool.and_eq_true_iff.mp branch
++    have d4 : (tags k).length = 4 := beq_iff_eq.mp hd
++    have atcap := point_eq ks _ _ (fun x _ => weight_le (tags x)) (h ht) k hk
++    have rk := all_visible (tags k) (by rw [atcap,d4]; decide)
++    exact Nat.le_min.mpr ⟨ordinary,LocalBranch.four_sum _ _ d4 nd rk⟩
++  · exact ordinary
++
++end Matmul4x4.Proofs.EndpointStarBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/GlobalEndpointBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/GlobalEndpointBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/GlobalEndpointBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/GlobalEndpointBudget.lean	2026-11-28 02:20:54.197038085 +0100
+@@ -0,0 +1,127 @@
++import Matmul4x4.Proofs.EndpointStarBudget
++import Matmul4x4.Proofs.PhysicalCharacterBudget
++
++namespace Matmul4x4.Proofs.GlobalEndpointBudget
++open Pigeonhole Algebra CharacterRows CharacterIntersection TaggedAdjacency EndpointStarBudget
++open PhysicalCharacterBudget
++variable {V : Type} [DecidableEq V]
++
++def star (x : V) (xs : List (V × F)) := (xs.filter (fun t => t.1==x)).map Prod.snd
++
++private theorem star_drop (k x : V) (ne : x ≠ k) (xs : List (V × F)) :
++    star x (xs.filter (fun o => !(o.1==k))) = star x xs := by
++  unfold star
++  rw [List.filter_filter]
++  congr 1
++  apply List.filter_congr
++  intro a _
++  by_cases he : a.1=x <;> simp [he,ne]
++
++theorem active_filter (ks : List V) (xs : List (V × F)) (nd : ks.Nodup) (f : F) :
++    CharacterCount.activeKeys charBit f ks xs = ks.filter (fun k => (star k xs).any (charBit f)) := by
++  induction ks generalizing xs with
++  | nil => rfl
++  | cons k ks ih =>
++    have hn := List.nodup_cons.mp nd
++    let rest := xs.filter (fun o => !(o.1==k))
++    have t := ih rest hn.2
++    have eq : ks.filter (fun x => (star x rest).any (charBit f)) =
++        ks.filter (fun x => (star x xs).any (charBit f)) := by
++      apply List.filter_congr
++      intro x hx
++      rw [show star x rest=star x xs from star_drop k x (fun e => hn.1 (e ▸ hx)) xs]
++    change (if (star k xs).any (charBit f) then k :: CharacterCount.activeKeys charBit f ks rest
++      else CharacterCount.activeKeys charBit f ks rest) = _
++    rw [t,eq]
++    simp only [List.filter_cons]
++
++omit [DecidableEq V] in
++theorem count_indicator (xs : List V) (p : V → Bool) :
++    sumList (fun x => b2n (p x)) xs = (xs.filter p).length := by
++  induction xs with
++  | nil => rfl
++  | cons x xs ih =>
++    simp only [sumList_cons,ih]
++    cases h : p x <;> simp [b2n,h,Nat.add_comm]
++
++private theorem singleton_hit (ks : List V) (x : V) :
++    sumList (fun k => b2n (x==k)) ks = ks.count x := by
++  induction ks with
++  | nil => rfl
++  | cons k ks ih =>
++    simp only [sumList_cons,ih]
++    by_cases h : x=k
++    · subst x; simp [b2n,Nat.add_comm]
++    · simp [b2n,h,Ne.symm h]
++
++private theorem star_length (x : V) (xs : List (V × F)) :
++    (star x xs).length = sumList (fun o => b2n (o.1==x)) xs := by
++  simp [star,count_indicator]
++
++theorem endpoint_total (ks : List V) (xs : List (V × F)) (nd : ks.Nodup)
++    (cover : ∀ o∈xs, o.1∈ks) : sumList (fun x => (star x xs).length) ks = xs.length := by
++  simp only [star_length,swap ks xs,singleton_hit]
++  have eq := sumList_le (fun o : V × F => ks.count o.1) (fun _ => 1) xs (fun o ho =>
++    Nat.le_of_eq (List.nodup_iff_count_of_mem.mp nd _ (cover o ho)))
++  have rev := sumList_le (fun _ => 1) (fun o : V × F => ks.count o.1) xs (fun o ho =>
++    Nat.le_of_eq (List.nodup_iff_count_of_mem.mp nd _ (cover o ho)).symm)
++  simp only [sumList_const,Nat.one_mul] at eq rev
++  omega
++
++variable [DecidableEq LinVec]
++
++def tags (rs : List Row) (x : LinVec) := star x (occurrences rs)
++
++theorem degree_total (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    sumList (fun x => (tags rs x).length) ks = 2*rs.length := by
++  have h := endpoint_total ks (occurrences rs) nd (by
++    intro o ho
++    rcases List.mem_append.mp ho with h|h
++    · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp h; exact (cover r hr).1
++    · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp h; exact (cover r hr).2)
++  simpa [tags,occurrences,Nat.two_mul] using h
++
++theorem incidence_total (ks : List LinVec) (rs : List Row) (nd : ks.Nodup) :
++    sumList (fun f => (active rs f ks).length) (finList 16) =
++      sumList (fun k => weight (tags rs k)) ks := by
++  simp only [active, active_filter ks _ nd, ←count_indicator, weight, tags, swap (finList 16) ks]
++
++def major (size : F → Nat) := (finList 16).filter (fun f => decide (34 ≤ size f))
++def near (size : F → Nat) := (finList 16).filter (fun f => decide (size f=33))
++
++omit [DecidableEq LinVec] in
++theorem active_floor (size : F → Nat) (full : ∀ f, 0<f.val → 32 ≤ size f) :
++    480 + 2*(major size).length + (near size).length ≤ sumList size (finList 16) := by
++  let base := fun f : F => if f=0 then 0 else 32
++  let high := fun f => b2n (decide (34 ≤ size f))
++  let mid := fun f => b2n (decide (size f=33))
++  have lower := sumList_le (fun f => (base f+(high f+high f))+mid f) size (finList 16) (by
++    intro f _
++    by_cases hz : f=0
++    · subst f
++      by_cases hm : 34 ≤ size 0 <;> by_cases hu : size 0=33 <;> simp [base,high,mid,b2n,hm,hu] <;> omega
++    · have lo := full f (Nat.pos_of_ne_zero (fun h => hz (Fin.ext h)))
++      by_cases hm : 34 ≤ size f <;> by_cases hu : size f=33 <;> simp [base,high,mid,b2n,hz,hm,hu] <;> omega)
++  have hb : sumList base (finList 16)=480 := by decide
++  simp only [sumList_add,hb,high,mid,count_indicator] at lower
++  change 480 + 2*_ + _ ≤ _
++  dsimp [major,near]
++  omega
++
++theorem local_saturation (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (tight : let n := fun f => (active rs f ks).length
++      sumList (fun k => cap (tags rs k).length) ks ≤ 480 + 2*(major n).length + (near n).length) :
++    ∀ k∈ks, weight (tags rs k)=cap (tags rs k).length := by
++  let n := fun f => (active rs f ks).length
++  have full (f : F) (hf : 0<f.val) : 32 ≤ n f := by
++    obtain ⟨_,hab,hba⟩ := f16Mat_invertible f hf
++    apply invertible_mat4_imDim_32 hab hba
++    intro i; rw [← he]; exact InverseLeaf.selected_iota _ _ _ (active_cover rs f ks cover) i
++  have lower := active_floor n full
++  have eq := incidence_total ks rs nd
++  apply point_eq ks _ _ (fun k _ => weight_le _)
++  exact Nat.le_trans tight (Nat.le_trans lower (Nat.le_of_eq eq))
++
++end Matmul4x4.Proofs.GlobalEndpointBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/InversePairingCharacter.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/InversePairingCharacter.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/InversePairingCharacter.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/InversePairingCharacter.lean	2026-11-28 02:25:35.292527633 +0100
+@@ -0,0 +1,80 @@
++import Matmul4x4.Proofs.LeafCharacterInverses
++import Matmul4x4.Proofs.InverseLeaf
++
++namespace Matmul4x4.Proofs.InversePairingCharacter
++open Pigeonhole Algebra CharacterRows CharacterIntersection InverseLeaf
++abbrev F := Fin 16
++set_option maxRecDepth 8192
++set_option maxHeartbeats 4000000
++
++/-- Field inversion in the companion basis x⁴+x+1, with zero sent to zero. -/
++def inverseCode (f : F) : F :=
++  (#[0,1,9,14,13,11,7,6,15,2,12,5,10,4,3,8] : Array F)[f.val]?.getD 0
++
++theorem inverseCode_spec : ∀ f : F, 0<f.val → ∀ i j : Fin 4,
++    matMul4 (f16Mat f) (f16Mat (inverseCode f)) i j = idMat4 i j := by decide
++
++private def bit (f : F) (i : Nat) := f.val.testBit i
++private def scaled (b : Bool) (q : QuadForm) : QuadForm := if b then q else qZero
++
++private theorem form_entries : ∀ (f : F) (i j : Fin 32),
++    let x := inverseCode f
++    invForm f i j = qAdd (qAdd (scaled (bit x 0) (invForm 1)) (scaled (bit x 1) (invForm 9)))
++      (qAdd (scaled (bit x 2) (invForm 13)) (scaled (bit x 3) (invForm 15))) i j := by decide
++
++private def pack (a b c d : Bool) : F :=
++  ⟨a.toNat+2*b.toNat+4*c.toNat+8*d.toNat,
++   by cases a <;> cases b <;> cases c <;> cases d <;> decide⟩
++
++private theorem bitDot : ∀ (x : F) (a b c d : Bool),
++    bxor (bxor (bit x 0 && a) (bit x 1 && b)) (bxor (bit x 2 && c) (bit x 3 && d)) =
++      charBit (pack a b c d) x := by decide
++
++private def eval (u v : LinVec) (q : QuadForm) := pairing v (applyForm q u)
++private theorem eval_add (u v : LinVec) (a b : QuadForm) :
++    eval u v (qAdd a b) = bxor (eval u v a) (eval u v b) := by
++  unfold eval
++  rw [applyForm_add,pairing_add]
++
++private theorem eval_scaled (u v : LinVec) (s : Bool) (q : QuadForm) :
++    eval u v (scaled s q) = (s && eval u v q) := by
++  cases s
++  · simp [eval, scaled, applyForm, pairing, qZero]
++  · rfl
++
++/-- For fixed operand directions the same four bits describe the inverse
++pairing at every character. The basis forms use indices 1, 9, 13 and 15:
++their field inverses are 1, 2, 4 and 8. -/
++def functional (u v : LinVec) : F :=
++  pack (eval u v (invForm 1)) (eval u v (invForm 9)) (eval u v (invForm 13)) (eval u v (invForm 15))
++
++theorem pairing_as_character (u v : LinVec) (f : F) :
++    pairing v (applyForm (invForm f) u) = charBit (functional u v) (inverseCode f) := by
++  let x := inverseCode f
++  have decomp : invForm f =
++      qAdd (qAdd (scaled (bit x 0) (invForm 1)) (scaled (bit x 1) (invForm 9)))
++        (qAdd (scaled (bit x 2) (invForm 13)) (scaled (bit x 3) (invForm 15))) :=
++    funext (fun i => funext (fun j => form_entries f i j))
++  change eval u v (invForm f) = _
++  rw [decomp,eval_add,eval_add,eval_add,eval_scaled,eval_scaled,eval_scaled,eval_scaled]
++  exact bitDot x _ _ _ _
++
++def failed (t l f : F) : Bool := charBit f t && !(charBit l (inverseCode f))
++def failures (t l : F) : Nat := sumList (fun f => b2n (failed t l f)) (finList 16)
++
++/-- Every nonzero row tag has at least two failures for every possible
++common inverse functional, including the zero functional. -/
++theorem minimum_failures : ∀ t l : F, 0<t.val → 2≤failures t l := by decide
++
++theorem degree_one_failures (u v : LinVec) (t : F) (ht : 0<t.val) :
++    2 ≤ sumList (fun f => b2n (charBit f t && !(pairing v (applyForm (invForm f) u)))) (finList 16) := by
++  simp only [pairing_as_character]
++  exact minimum_failures t _ ht
++
++/-- Exactly two of the sixteen candidate functionals attain the minimum
++for each nonzero tag. The remaining multiplicities are 4, 5, 4, and 1. -/
++theorem histogram : ∀ t : F, 0<t.val →
++    let count := fun n => (finList 16).countP (fun l => failures t l == n)
++    count 2 = 2 ∧ count 3=4 ∧ count 4=5 ∧ count 5=4 ∧ count 8=1 := by decide
++
++end Matmul4x4.Proofs.InversePairingCharacter
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/LeafEndpointProfile.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/LeafEndpointProfile.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/LeafEndpointProfile.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/LeafEndpointProfile.lean	2026-11-28 02:26:33.386570414 +0100
+@@ -0,0 +1,129 @@
++import Matmul4x4.Proofs.ContractedEndpointBudget
++import Matmul4x4.Proofs.AllLeafFailures
++
++namespace Matmul4x4.Proofs.ContractedEndpointBudget
++open Pigeonhole Algebra CharacterRows CharacterIntersection TaggedAdjacency EndpointStarBudget
++open PhysicalCharacterBudget GlobalEndpointBudget
++
++variable [DecidableEq LinVec]
++
++private theorem active_zero (rs : List Row) (ks : List LinVec) (nd : ks.Nodup) : active rs 0 ks=[] := by
++  rw [active,active_filter ks _ nd]
++  apply List.filter_eq_nil_iff.mpr
++  intro k _
++  have off : ∀ t : F, charBit 0 t=false := by decide
++  simp [off]
++
++theorem near_eq (rs : List Row) (ks : List LinVec) (nd : ks.Nodup) :
++    AllLeafFailures.near rs ks = near (fun f => (active rs f ks).length) := by
++  apply List.filter_congr
++  intro f _
++  by_cases z : f=0
++  · subst f; simp [active_zero rs ks nd]
++  · have pos := Nat.pos_of_ne_zero (fun h => z (Fin.ext h))
++    simp [pos]
++
++theorem high_eq (rs : List Row) (ks : List LinVec) (nd : ks.Nodup) :
++    AllLeafFailures.high rs ks = major (fun f => (active rs f ks).length) := by
++  apply List.filter_congr
++  intro f _
++  by_cases z : f=0
++  · subst f; simp [active_zero rs ks nd]
++  · have pos := Nat.pos_of_ne_zero (fun h => z (Fin.ext h))
++    simp [pos]
++
++omit [DecidableEq LinVec] in
++private theorem map_sum {V K : Type} (xs : List V) (g : V → K) (w : K → Nat) :
++    sumList w (xs.map g)=sumList (fun x => w (g x)) xs := by
++  induction xs <;> simp [sumList, *]
++
++theorem degree_eq (rs : List Row) (k : LinVec) : degree rs k=AllLeafFailures.degree rs k := by
++  simp only [degree,tags,star,List.length_map]
++  rw [←count_indicator (occurrences rs) (fun t => t.1==k)]
++  simp only [occurrences,sumList_append,map_sum,AllLeafFailures.degree,←sumList_add]
++  congr 1
++  funext r
++  by_cases hu : r.u=k <;> by_cases hv : r.v=k <;> simp [hu,hv,b2n]
++
++theorem tag_iff (rs : List Row) (k : LinVec) (t : F) :
++    t∈tags rs k ↔ ∃ r∈rs, r.tag=t ∧ (r.u=k ∨ r.v=k) := by
++  constructor
++  · intro h
++    obtain ⟨o,ho,eq⟩ := List.mem_map.mp h
++    obtain ⟨ho,hk⟩ := List.mem_filter.mp ho
++    rcases List.mem_append.mp ho with ho|ho
++    · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ho
++      exact ⟨r,hr,eq,Or.inl (beq_iff_eq.mp hk)⟩
++    · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ho
++      exact ⟨r,hr,eq,Or.inr (beq_iff_eq.mp hk)⟩
++  · rintro ⟨r,hr,rfl,hit⟩
++    apply List.mem_map.mpr
++    refine ⟨(k,r.tag),List.mem_filter.mpr ⟨?_,by simp⟩,rfl⟩
++    rcases hit with h|h
++    · apply List.mem_append_left
++      exact List.mem_map.mpr ⟨r,hr,by simp [h]⟩
++    · apply List.mem_append_right
++      exact List.mem_map.mpr ⟨r,hr,by simp [h]⟩
++
++theorem leaf_lower (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (used : ∀ k∈ks,0<degree rs k) :
++    ks.length-N rs ks-Z rs ks ≤ (AllLeafFailures.leaves rs ks).length := by
++  let p := fun k => decide (degree rs k=1 ∧ tags rs k≠[0])
++  have subset : ks.filter p ⊆ AllLeafFailures.leaves rs ks := by
++    intro k hk
++    obtain ⟨hm,hp⟩ := List.mem_filter.mp hk
++    obtain ⟨hd,hn⟩ := of_decide_eq_true hp
++    have len : (tags rs k).length=1 := hd
++    obtain ⟨t,ht⟩ := List.length_eq_one_iff.mp len
++    have ne : t≠0 := fun h => hn (h ▸ ht)
++    have inside : t∈tags rs k := ht ▸ List.Mem.head _
++    obtain ⟨r,hr,eq,inc⟩ := (tag_iff rs k t).mp inside
++    exact (AllLeafFailures.operational_leaf rs ks k).mpr ⟨hm,(degree_eq rs k).symm.trans hd,
++      r,hr,eq ▸ Nat.pos_of_ne_zero (fun h => ne (Fin.ext h)),inc⟩
++  let big := fun k => b2n (decide (2≤degree rs k))
++  let z := fun k => b2n (tags rs k==[0])
++  have bound := sumList_le (fun _ => 1) (fun k => big k + z k + b2n (p k)) ks (by
++    intro k hk
++    by_cases hg : 2≤degree rs k
++    · simp [big,hg,b2n]; omega
++    · have one : degree rs k=1 := by have := used k hk; omega
++      by_cases zero : tags rs k=[0] <;> simp [big,z,p,one,zero,b2n])
++  have bEq : sumList big ks=N rs ks := count_indicator _ _
++  have zEq : sumList z ks=Z rs ks := count_indicator _ _
++  have l := (List.filter_sublist.nodup nd).length_le_of_subset subset
++  rw [sumList_const,Nat.one_mul,sumList_add,sumList_add,bEq,zEq,count_indicator] at bound
++  omega
++
++/-- The complete frontier profile with the actual #187 failure count F on its
++canonical lists of high and near characters. -/
++theorem leaf_profile (rs : List Row) (ks : List LinVec) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs=omegaMat4 (f16Mat f)) (cover : ∀ r∈rs,r.u∈ks ∧ r.v∈ks)
++    (used : ∀ k∈ks,0<degree rs k) (c : Nat) (hc : c≤C rs ks) :
++    let H := (AllLeafFailures.high rs ks).length
++    let U := (AllLeafFailures.near rs ks).length
++    let Fails := sumList (AllLeafFailures.misses rs ks) (AllLeafFailures.near rs ks)
++    let spent := 480+2*H+U+2*B rs ks+c+8*Z rs ks
++    ks.length+N rs ks+B rs ks=2*rs.length ∧ 2*c≤B rs ks ∧
++    spent≤4*ks.length+8*rs.length ∧ Fails≤(2+B rs ks)*U ∧
++    (spent=4*ks.length+8*rs.length →
++      (∀ k∈ks,4≤degree rs k → degree rs k=4 ∧ weight (tags rs k)=15) ∧
++      (0<U → Fails+c*(U-1)≤(2+B rs ks)*U)) ∧
++    (ks.length-N rs ks-Z rs ks)*(2-H)≤Fails := by
++  have d := AllLeafFailures.double_count rs ks he cover
++  have ll := Nat.le_trans (Nat.mul_le_mul_right _ (leaf_lower ks rs nd used)) d.1
++  let u := near (fun f => (active rs f ks).length)
++  have count : sumList (AllLeafFailures.misses rs ks) (AllLeafFailures.near rs ks) ≤ 2*u.length+
++      sumList (fun k => sumList (fun f => ((tags rs k).filter (charBit f)).length-2) u) ks := by
++    apply Nat.le_trans d.2 (Nat.le_of_eq _)
++    rw [near_eq rs ks nd]
++    change sumList (fun f => 2+sumList
++      (fun i => selectedDegree (active rs f ks) f rs i-2) (finList (active rs f ks).length)) u=_
++    simp only [selected_total ks rs nd,sumList_add,sumList_const,swap u ks]
++  have core := profile_of_capacity ks rs nd he cover used c hc _ count
++  obtain ⟨p,b,s,f,r⟩ := core
++  dsimp only
++  rw [high_eq rs ks nd,near_eq rs ks nd] at ll ⊢
++  rw [near_eq rs ks nd] at f r
++  exact ⟨p,b,s,f,r,ll⟩
++
++end Matmul4x4.Proofs.ContractedEndpointBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/LocalBranch.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/LocalBranch.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/LocalBranch.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/LocalBranch.lean	2026-11-28 02:17:29.358614149 +0100
+@@ -0,0 +1,75 @@
++import Matmul4x4.Proofs.CharacterRows
++
++namespace Matmul4x4.Proofs.LocalBranch
++open Pigeonhole CharacterRows
++
++abbrev F := Fin 16
++def plus (a b : F) : F := ⟨(a.val ^^^ b.val) % 16, Nat.mod_lt _ (by decide)⟩
++
++private theorem table : (finList 16).all (fun a => (finList 16).all (fun b =>
++    decide ((plus a b).val = 0 ↔ a=b) && (finList 16).all (fun t =>
++    decide (charBit (plus a b) t = bxor (charBit a t) (charBit b t)))))=true := by
++  set_option maxRecDepth 16384 in
++  set_option maxHeartbeats 3000000 in decide
++
++/-- A full-rank local tag list admits at most one character selecting every tag. -/
++theorem unique_full (tags : List F) (rank : ∀ f : F, 0<f.val → tags.any (charBit f)=true)
++    (a b : F) (ha : ∀ t∈tags, charBit a t=true) (hb : ∀ t∈tags, charBit b t=true) : a=b := by
++  have test := forall_fin_of_all _ (forall_fin_of_all _ table a) b
++  simp only [Bool.and_eq_true_iff] at test
++  apply Classical.byContradiction
++  intro ne
++  have nz : 0<(plus a b).val := by
++    have nq : (plus a b).val≠0 := fun h => ne ((of_decide_eq_true test.1).mp h)
++    omega
++  obtain ⟨t,ht,selected⟩ := List.any_eq_true.mp (rank _ nz)
++  have same := of_decide_eq_true (forall_fin_of_all _ test.2 t)
++  rw [ha t ht,hb t ht] at same
++  rw [same] at selected
++  contradiction
++
++private theorem singleton_sum (a : F) (xs : List F) (nd : xs.Nodup) :
++    sumList (fun f => if f=a then 1 else 0) xs ≤ 1 := by
++  induction xs with
++  | nil => simp [sumList]
++  | cons f xs ih =>
++    rw [sumList_cons]
++    by_cases eq : f=a
++    · subst f
++      have hz := sumList_le (fun f : F => if f=a then 1 else 0) (fun _=>0) xs (by
++        intro f hf
++        have ne : f≠a := fun h => (List.nodup_cons.mp nd).1 (h ▸ hf)
++        simp [ne])
++      simp only [sumList_const,Nat.zero_mul] at hz
++      simp only [ite_true]; omega
++    · simp [eq,ih (List.nodup_cons.mp nd).2]
++
++/-- For U distinct near characters, the local branch excess of four fully
++independent incident tags is at most U+1. -/
++theorem four_sum (tags near : List F) (four : tags.length=4) (nd : near.Nodup)
++    (rank : ∀ f : F, 0<f.val → tags.any (charBit f)=true) :
++    sumList (fun f => (tags.filter (charBit f)).length - 2) near ≤ near.length+1 := by
++  let degree := fun f => (tags.filter (charBit f)).length
++  have cap (f : F) : degree f ≤ 4 := by simpa [degree,four] using List.length_filter_le (charBit f) tags
++  by_cases ex : ∃ a, degree a=4
++  · obtain ⟨a,ha⟩ := ex
++    have all_a := List.length_filter_eq_length_iff.mp (ha.trans four.symm)
++    have bound := sumList_le (fun f => degree f - 2) (fun f => 1 + if f=a then 1 else 0) near (by
++      intro f _
++      by_cases e : f=a
++      · subst f; simp [ha]
++      · have lt : degree f ≠ 4 := fun h => e (unique_full tags rank _ _
++            (List.length_filter_eq_length_iff.mp (h.trans four.symm)) all_a)
++        have hc := cap f
++        simp only [ite_eq_right e]; omega)
++    rw [sumList_add,sumList_const,Nat.one_mul] at bound
++    exact Nat.le_trans bound (Nat.add_le_add_left (singleton_sum a near nd) _)
++  · have h := sumList_le (fun f => degree f - 2) (fun _=>1) near (by
++      intro f _
++      have ne : degree f ≠ 4 := fun h => ex ⟨f,h⟩
++      have hc := cap f
++      omega)
++    rw [sumList_const,Nat.one_mul] at h
++    exact Nat.le_trans h (by omega)
++
++end Matmul4x4.Proofs.LocalBranch
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/MatrixLeafBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/MatrixLeafBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/MatrixLeafBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/MatrixLeafBudget.lean	2026-11-28 02:17:29.359923263 +0100
+@@ -0,0 +1,76 @@
++import Matmul4x4.Proofs.ConnectedLeafBudget
++import Matmul4x4.Proofs.NullConfinement
++
++namespace Matmul4x4.Proofs.MatrixLeafBudget
++open Pigeonhole Algebra CharacterIntersection InverseLeaf SharedImageLeaf ConnectedLeafBudget
++
++private theorem parity_filter {V : Type} (vs : List V) (z keep : V → Bool) :
++    parityOn z (vs.filter keep) = parity vs (fun i => keep i && z i) := by
++  induction vs with
++  | nil => rfl
++  | cons v vs ih =>
++    cases hm : keep v with
++    | false => simp [hm,ih,false_bxor]
++    | true =>
++      simp only [List.filter, hm, parityOn, parity_cons, Bool.true_and, ih]
++      cases z v <;> cases parity vs (fun i => keep i && z i) <;> rfl
++
++/-- A 33-vertex compressed character with a supplied nonzero null vector.
++The matrix may have been formed by canceling parallel occurrences in es. -/
++theorem budget (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w : Cube 33) (pivot : Fin 33) (hw : w pivot=true)
++    (hz : act (transpose M) w=fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (es : List (Fin 33 × Fin 33))
++    (hedge : ∀ i j, M i j=true → (i,j) ∈ es ∨ (j,i) ∈ es)
++    (failed : List (Fin 33)) (nd : failed.Nodup)
++    (hf : ∀ i ∈ failed, degree es i=1 ∧ ∃ j, (∀ k, M i k = (j==k)) ∧
++      pairing (fun k => X k j) (applyForm inv (fun k => X k i))=false)
++    (d : Fin 33 → Nat) (hd : ∀ v, degree es v ≤ d v) :
++    failed.length ≤ 2 + sumList (fun v => d v-2) (finList 33) := by
++  let ns := fun a => (finList 33).filter (fun j => M j a)
++  have acteq (z : Cube 33) (a : Fin 33) :
++      parityOn z (ns a) = act (transpose M) z a := parity_filter _ _ _
++  apply kernel_leaf_budget (finList 33) es (by decide)
++    (fun e _ => ⟨mem_finList _,mem_finList _⟩) ns
++    (fun a b h => (hedge b a (List.mem_filter.mp h).2).symm) pivot w hw
++  · intro a
++    rw [acteq,hz]
++  · intro y hy hp
++    have hny : act (transpose M) y = fun _ => false := funext fun a => (acteq y a).symm.trans (hy a)
++    funext i
++    simpa [hp] using NullConfinement.null_unique M X inv w pivot hw hz right y hny i
++  · exact nd
++  · intro i hi
++    obtain ⟨hd1,j,hj,hfailed⟩ := hf i hi
++    refine ⟨mem_finList _,hd1,?_⟩
++    cases hb : w i with
++    | true => rfl
++    | false =>
++      have ht := leaf_of_zero_kernel_bit M X inv w pivot i j hw hz right hj hb
++      rw [hfailed] at ht
++      contradiction
++  · exact fun v _ => hd v
++
++/-- Rank-32 compression of a genuine character on 33 active vertices limits the
++number of failing physical leaves to the available graph branching. -/
++theorem character_budget (f : Fin 16) (hf : 0<f.val)
++    (M : Matrix 33 33) (X : Matrix 32 33)
++    (hs : ∀ i j, M i j=M j i) (diag : ∀ i, M i i=false)
++    (factorization : mul X (mul M (transpose X))=omegaMat4 (f16Mat f))
++    (es : List (Fin 33 × Fin 33))
++    (hedge : ∀ i j, M i j=true → (i,j) ∈ es ∨ (j,i) ∈ es)
++    (failed : List (Fin 33)) (nd : failed.Nodup)
++    (leaf : ∀ i ∈ failed, degree es i=1 ∧ ∃ j, (∀ k, M i k=(j==k)) ∧
++      pairing (fun k => X k j) (applyForm (invForm f) (fun k => X k i))=false)
++    (d : Fin 33 → Nat) (hd : ∀ v, degree es v ≤ d v) :
++    failed.length ≤ 2 + sumList (fun v => d v-2) (finList 33) := by
++  have right (v) : act X (act M (act (transpose X) (applyForm (invForm f) v)))=v := by
++    rw [act_mul M (transpose X),act_mul X,factorization]
++    change applyForm (omegaMat4 (f16Mat f)) (applyForm (invForm f) v)=v
++    rw [← form_eq]
++    exact apply_inverse f hf v
++  obtain ⟨w,pivot,hw,hz,_⟩ := NullConfinement.one_null M X (invForm f) hs diag right
++  exact budget M X (invForm f) w pivot hw hz right es hedge failed nd leaf d hd
++
++end Matmul4x4.Proofs.MatrixLeafBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/NullConfinement.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/NullConfinement.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/NullConfinement.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/NullConfinement.lean	2026-11-28 02:17:29.359911643 +0100
+@@ -0,0 +1,175 @@
++import Matmul4x4.Proofs.SharedImageLeaf
++
++namespace Matmul4x4.Proofs.NullConfinement
++open Pigeonhole Algebra CharacterIntersection InverseLeaf SharedImageLeaf
++
++private theorem coord {α : Type} [DecidableEq α] (xs : List α) (hn : xs.Nodup)
++    (i : α) (v : α → Bool) :
++    parity xs (fun j => decide (i=j) && v j) = (decide (i∈xs) && v i) := by
++  induction xs with
++  | nil => simp
++  | cons j xs ih =>
++    rw [parity_cons, ih (List.nodup_cons.mp hn).2]
++    by_cases h : i=j
++    · subst j; simp [(List.nodup_cons.mp hn).1,bxor_false]
++    · simp [h,false_bxor]
++
++private theorem dot_unit (v : Cube 33) (j : Fin 33) : dot v (unit j)=v j := by
++  unfold dot unit
++  calc
++    _ = parity (finList 33) (fun i => decide (j=i) && v i) := by
++      apply parity_congr
++      intro i _
++      rw [Bool.beq_eq_decide_eq,Bool.and_comm]
++    _ = _ := by simpa [mem_finList] using coord (finList 33) (by decide) j v
++
++private theorem dot_xor (w u v : Cube 33) :
++    dot w (fun i => bxor (u i) (v i)) = bxor (dot w u) (dot w v) := by
++  unfold dot
++  rw [← parity_xor]
++  apply parity_congr
++  intro i _
++  cases w i <;> rfl
++
++/-- Every left-null vector is determined by its value at any true coordinate of w. -/
++theorem null_unique (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w : Cube 33) (pivot : Fin 33) (hw : w pivot=true)
++    (hz : act (transpose M) w=fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (z : Cube 33) (hn : act (transpose M) z=fun _ => false) :
++    ∀ i, z i = (w i && z pivot) := by
++  have orth (v : Cube 33) (zero : dot w v=false) : dot z v=false := by
++    obtain ⟨x,hx⟩ := image_of_zero_dot M X inv w pivot hw hz right v zero
++    rw [← hx,dot_act,hn]
++    simp [dot]
++  intro i
++  cases hi : w i with
++  | false => simpa only [dot_unit,Bool.false_and] using orth (unit i) (by simpa only [dot_unit] using hi)
++  | true =>
++    have same := orth (fun k => bxor (unit i k) (unit pivot k)) (by rw [dot_xor,dot_unit,dot_unit,hi,hw]; rfl)
++    rw [dot_xor,dot_unit,dot_unit] at same
++    cases hzi : z i <;> cases hzp : z pivot <;> simp_all [bxor]
++
++/-- Restricting to a union of adjacency components preserves a left-null vector. -/
++theorem restrict_null (M : Matrix 33 33) (w keep : Cube 33)
++    (hz : act (transpose M) w=fun _ => false)
++    (closed : ∀ i j, M i j=true → keep i=keep j) :
++    act (transpose M) (fun i => w i && keep i) = fun _ => false := by
++  funext j
++  have row := congrFun hz j
++  change parity (finList 33) (fun i => M i j && w i)=false at row
++  change parity (finList 33) (fun i => M i j && (w i && keep i))=false
++  calc
++    _ = parity (finList 33) (fun i => (M i j && w i) && keep j) := by
++      apply parity_congr
++      intro i _
++      cases h : M i j with
++      | false => rfl
++      | true => rw [closed i j h]; rfl
++    _ = _ := by rw [parity_and,row]; rfl
++
++/-- Every vertex with a true null bit belongs to every closed vertex set containing the pivot. -/
++theorem confined (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w keep : Cube 33) (pivot : Fin 33) (hw : w pivot=true) (hp : keep pivot=true)
++    (hz : act (transpose M) w=fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (closed : ∀ i j, M i j=true → keep i=keep j) :
++    ∀ i, w i=true → keep i=true := by
++  intro i hi
++  have h := null_unique M X inv w pivot hw hz right _ (restrict_null M w keep hz closed) i
++  simpa [hi,hw,hp] using h
++
++
++private theorem act_xor {n m : Nat} (A : Matrix n m) (u v : Cube m) :
++    act A (fun j => bxor (u j) (v j)) = fun i => bxor (act A u i) (act A v i) := by
++  funext i
++  simp only [act,and_bxor_distrib_left,parity_xor]
++
++/-- An alternating 33-vertex form with invertible 32-dimensional compression
++has a nonzero null direction. Construct it from a collision of X M. -/
++theorem exists_null (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (sym : transpose M=M) (alt : ∀ v, dot v (act M v)=false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v) :
++    ∃ (w : Cube 33) (pivot : Fin 33), w pivot=true ∧ act (transpose M) w=fun _ => false := by
++  let F := fun v => act X (act M v)
++  obtain ⟨a,b,ne,collision⟩ := compression_collision F
++  let w : Cube 33 := fun i => bxor (a i) (b i)
++  have fw : F w=fun _ => false := by
++    change act X (act M (fun j => bxor (a j) (b j)))=_
++    simp only [act_xor]
++    change (fun i => bxor (F a i) (F b i))=_
++    rw [collision]
++    simp only [bxor_self]
++  have hp : ∃ pivot, w pivot=true := by
++    apply Classical.byContradiction
++    intro hn
++    apply ne
++    funext i
++    have h : w i≠true := fun h => hn ⟨i,h⟩
++    change bxor (a i) (b i)≠true at h
++    cases ha : a i <;> cases hb : b i <;> simp_all [bxor]
++  obtain ⟨pivot,hw⟩ := hp
++  let S := fun y => act M (act (transpose X) (applyForm inv y))
++  have orth (y) : dot w (S y)=false := by
++    change dot w (act M (act (transpose X) (applyForm inv y)))=false
++    rw [dot_act,sym,dot_act]
++    change dot (F w) (applyForm inv y)=false
++    rw [fw]
++    simp [dot]
++  obtain ⟨y,hy⟩ := section_covers w pivot hw S (act X) right orth (act M w) (alt w)
++  have zero := (right y).symm.trans (congrArg (act X) hy)
++  change y=F w at zero
++  rw [fw] at zero
++  refine ⟨w,pivot,hw,?_⟩
++  rw [sym,← hy,zero]
++  funext i
++  simp [S,act,applyForm]
++
++
++private theorem symmetric_sum {α : Type} (xs : List α) (f : α → α → Bool)
++    (hs : ∀ i j, f i j=f j i) (hd : ∀ i, f i i=false) :
++    parity xs (fun i => parity xs (f i))=false := by
++  induction xs with
++  | nil => rfl
++  | cons a xs ih =>
++    simp only [parity_cons,hd,false_bxor,parity_xor,ih,bxor_false]
++    have e : parity xs (f a)=parity xs (fun i => f i a) := by
++      apply parity_congr
++      intro i _
++      exact hs a i
++    rw [e,bxor_self]
++
++/-- Over the binary field, symmetry and zero diagonal imply alternation. -/
++theorem alternating {n : Nat} (M : Matrix n n) (hs : ∀ i j, M i j=M j i)
++    (hd : ∀ i, M i i=false) (v : Cube n) : dot v (act M v)=false := by
++  let f := fun i j => (M i j && v j) && v i
++  change parity (finList n) (fun i => v i && parity (finList n) (fun j => M i j && v j))=false
++  calc
++    _ = parity (finList n) (fun i => parity (finList n) (f i)) := by
++      apply parity_congr
++      intro i _
++      rw [Bool.and_comm]
++      exact (parity_and _ _ _).symm
++    _ = false := by
++      apply symmetric_sum
++      · intro i j
++        simp only [f,hs i j]
++        cases M j i <;> cases v i <;> cases v j <;> rfl
++      · intro i; simp [f,hd]
++
++/-- A concrete symmetric, loop-cancelled matrix with invertible compression
++has exactly one nonzero left-null vector, up to the choice of its pivot. -/
++theorem one_null (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (hs : ∀ i j, M i j=M j i) (hd : ∀ i, M i i=false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v) :
++    ∃ (w : Cube 33) (pivot : Fin 33), w pivot=true ∧
++      (act (transpose M) w=fun _ => false) ∧
++      ∀ z, (act (transpose M) z=fun _ => false) → z pivot=true → z=w := by
++  obtain ⟨w,pivot,hw,hz⟩ := exists_null M X inv (funext (fun i => funext (fun j => hs j i)))
++    (alternating M hs hd) right
++  refine ⟨w,pivot,hw,hz,?_⟩
++  intro z hn hp
++  funext i
++  simpa only [hp,Bool.and_true] using null_unique M X inv w pivot hw hz right z hn i
++
++end Matmul4x4.Proofs.NullConfinement
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/PhysicalBranchTotals.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/PhysicalBranchTotals.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/PhysicalBranchTotals.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/PhysicalBranchTotals.lean	2026-11-28 02:22:17.816743043 +0100
+@@ -0,0 +1,201 @@
++import Matmul4x4.Proofs.GlobalEndpointBudget
++
++namespace Matmul4x4.Proofs.GlobalEndpointBudget
++open Matmul4x4.Spec Pigeonhole Algebra CharacterRows CharacterIntersection TaggedAdjacency EndpointStarBudget
++open PhysicalCharacterBudget
++
++private theorem sum_map {V K : Type} (xs : List V) (g : V → K) (w : K → Nat) :
++    sumList w (xs.map g) = sumList (fun x => w (g x)) xs := by
++  induction xs <;> simp [sumList, *]
++
++private theorem sum_congr {V : Type} (xs : List V) (w y : V → Nat) (e : ∀ x∈xs,w x=y x) :
++    sumList w xs = sumList y xs := Nat.le_antisymm
++  (sumList_le w y xs (fun x h => Nat.le_of_eq (e x h))) (sumList_le y w xs (fun x h => Nat.le_of_eq (e x h).symm))
++
++private theorem sum_get {V : Type} (xs : List V) (w : V → Nat) :
++    sumList (fun i => w (xs.get i)) (finList xs.length)=sumList w xs := by
++  induction xs with
++  | nil => rfl
++  | cons v vs ih =>
++    simp only [List.length_cons,finList,sumList_cons,sum_map]
++    exact congrArg (w v + ·) ih
++
++private theorem star_filtered {V : Type} [DecidableEq V] (x : V) (xs : List (V × F)) (f : F) :
++    ((star x xs).filter (charBit f)).length =
++      sumList (fun o => if charBit f o.2 then b2n (o.1==x) else 0) xs := by
++  induction xs with
++  | nil => rfl
++  | cons o xs ih =>
++    cases h : (o.1==x) <;> cases t : charBit f o.2 <;> simp [star,h,t,sumList,b2n,Nat.add_comm] at ih ⊢ <;> omega
++
++variable [DecidableEq LinVec]
++
++theorem selected_star (ks : List LinVec) (rs : List Row) (f : F) (x : LinVec) (hx : x∈ks) :
++    selectedDegree ks f rs (index ks x hx) = ((tags rs x).filter (charBit f)).length := by
++  simp only [tags,star_filtered,occurrences,sumList_append,sum_map,←sumList_add,selectedDegree]
++  apply sum_congr
++  intro r _
++  simp only [position_index,Bool.beq_eq_decide_eq]
++  cases charBit f r.tag <;> simp
++
++private theorem filter_sum (ks : List LinVec) (rs : List Row) (f : F) :
++    sumList (fun k => ((tags rs k).filter (charBit f)).length-2)
++      (ks.filter (fun k => (tags rs k).any (charBit f))) =
++    sumList (fun k => ((tags rs k).filter (charBit f)).length-2) ks := by
++  induction ks with
++  | nil => rfl
++  | cons k ks ih =>
++    by_cases h : (tags rs k).any (charBit f)=true
++    · simp [h,sumList,ih]
++    · have no : ((tags rs k).filter (charBit f))=[] := List.filter_eq_nil_iff.mpr
++          (List.any_eq_false.mp (Bool.eq_false_iff.mpr h))
++      simp [h,no,sumList,ih]
++
++theorem selected_total (ks : List LinVec) (rs : List Row) (nd : ks.Nodup) (f : F) :
++    let as := active rs f ks
++    sumList (fun i => selectedDegree as f rs i-2) (finList as.length) =
++      sumList (fun k => ((tags rs k).filter (charBit f)).length-2) ks := by
++  let as := active rs f ks
++  have he : as=ks.filter (fun k => (tags rs k).any (charBit f)) := active_filter ks _ nd f
++  have hnd : as.Nodup := he ▸ List.filter_sublist.nodup nd
++  have eq (i : Fin as.length) : selectedDegree as f rs i = ((tags rs (as.get i)).filter (charBit f)).length := by
++    have hmem : as.get i∈as := List.get_mem _ _
++    have hn : index as (as.get i) hmem = i := Fin.ext (hnd.idxOf_getElem i i.isLt)
++    have hs := selected_star as rs f (as.get i) hmem
++    rw [hn] at hs
++    exact hs
++  change sumList (fun i => selectedDegree as f rs i-2) (finList as.length) = _
++  simp only [eq]
++  rw [sum_get as (fun k => ((tags rs k).filter (charBit f)).length-2),he]
++  exact filter_sum ks rs f
++
++/-- Summed raw branching across all characters having exactly 33 active endpoints,
++with the tighter fourth-degree capacity whenever the physical incidence has zero spare. -/
++theorem physical_branches (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (tight : Bool) (ht : let n := fun f => (active rs f ks).length
++      tight=true → sumList (fun k => cap (tags rs k).length) ks ≤ 480+2*(major n).length+(near n).length) :
++    let n := fun f => (active rs f ks).length
++    sumList (fun f => let as := active rs f ks
++      sumList (fun i => selectedDegree as f rs i-2) (finList as.length)) (near n) ≤
++      sumList (fun k => branchCap tight (near n).length (tags rs k).length) ks := by
++  dsimp only
++  simp only [selected_total ks rs nd]
++  apply branches ks (tags rs) _ (List.filter_sublist.nodup (by decide)) tight
++  intro h
++  have eq := local_saturation ks rs nd he cover (ht h)
++  exact sumList_le _ _ _ (fun k hk => Nat.le_of_eq (eq k hk).symm)
++
++/-- Sum the physical near-character graph theorem over exactly the U near characters. -/
++theorem failed_leaf_budget (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks)
++    (tight : Bool) (ht : let n := fun f => (active rs f ks).length
++      tight=true → sumList (fun k => cap (tags rs k).length) ks ≤ 480+2*(major n).length+(near n).length)
++    (failed : (f : F) → List (Fin (active rs f ks).length))
++    (ndf : ∀ f, (failed f).Nodup) (miss : ∀ f, ∀ i∈failed f, MissedLeaf (active rs f ks) f rs i) :
++    let n := fun f => (active rs f ks).length
++    sumList (fun f => (failed f).length) (near n) ≤
++      2*(near n).length + sumList (fun k => branchCap tight (near n).length (tags rs k).length) ks := by
++  let n := fun f => (active rs f ks).length
++  let U := near n
++  let b := fun f => let as := active rs f ks
++    sumList (fun i => selectedDegree as f rs i-2) (finList as.length)
++  have physical := sumList_le (fun f => (failed f).length) (fun f => 2+b f) U (by
++    intro f hf
++    have len : n f=33 := of_decide_eq_true (List.mem_filter.mp hf).2
++    have pos : 0<f.val := by
++      by_cases z : f=0
++      · subst f
++        have clear : active rs 0 ks = [] := by
++          rw [active,active_filter ks _ nd]
++          apply List.filter_eq_nil_iff.mpr
++          intro k _
++          have off : ∀ t : F, charBit 0 t = false := by decide
++          simp [off]
++        change (active rs 0 ks).length=33 at len
++        rw [clear] at len; contradiction
++      · exact Nat.pos_of_ne_zero (fun h => z (Fin.ext h))
++    exact physical_budget _ len f pos rs (he f) (active_cover rs f ks cover) _ (ndf f) (miss f))
++  rw [sumList_add,sumList_const] at physical
++  exact Nat.le_trans physical (Nat.add_le_add_left (physical_branches ks rs nd he cover tight ht) _)
++
++def penalty (d : Nat) := 4+4*d-cap d
++
++omit [DecidableEq LinVec] in
++private theorem cap_penalty (d : Nat) : cap d + penalty d=4+4*d := by
++  unfold penalty
++  cases d with
++  | zero => decide
++  | succ d =>
++    cases d with
++    | zero => decide
++    | succ d =>
++      cases d with
++      | zero => decide
++      | succ d =>
++        cases d with
++        | zero => decide
++        | succ d => simp only [cap]; omega
++
++omit [DecidableEq LinVec] in
++private theorem sum_scale {V : Type} (xs : List V) (k : Nat) (w : V → Nat) :
++    sumList (fun x => k*w x) xs = k*sumList w xs := by
++  induction xs <;> simp [sumList,Nat.mul_add, *]
++
++def zeroLeaves (ks : List LinVec) (rs : List Row) := ks.filter (fun k => tags rs k == [0])
++
++/-- Every zero-tag leaf consumes eight units of visibility slack. Every physical degree
++profile pays the exact shortfall of its local ceiling relative to 4+4d. -/
++theorem profile_floor (ks : List LinVec) (rs : List Row) (nd : ks.Nodup)
++    (he : ∀ f, selected f rs = omegaMat4 (f16Mat f)) (cover : ∀ r∈rs, r.u∈ks ∧ r.v∈ks) :
++    let n := fun f => (active rs f ks).length
++    480+2*(major n).length+(near n).length + 8*(zeroLeaves ks rs).length +
++      sumList (fun k => penalty (tags rs k).length) ks ≤ 4*ks.length+8*rs.length := by
++  let n := fun f => (active rs f ks).length
++  have full (f : F) (hf : 0<f.val) : 32 ≤ n f := by
++    obtain ⟨_,hab,hba⟩ := f16Mat_invertible f hf
++    apply invertible_mat4_imDim_32 hab hba
++    intro i; rw [←he]; exact InverseLeaf.selected_iota _ _ _ (active_cover rs f ks cover) i
++  have floor := active_floor n full
++  have ct := incidence_total ks rs nd
++  have deg := degree_total ks rs nd cover
++  let wt := fun k => weight (tags rs k)
++  let zero := fun k => b2n (tags rs k == [0])
++  let pay := fun k => penalty (tags rs k).length
++  let degree := fun k => (tags rs k).length
++  have bound := sumList_le (fun k => wt k + 8*zero k + pay k)
++    (fun k => 4+4*degree k) ks (by
++      intro k _
++      have ce := cap_penalty (degree k)
++      have ub := weight_le (tags rs k)
++      dsimp only [wt,zero,pay,degree] at *
++      by_cases h : tags rs k=[0]
++      · rw [h] at *
++        decide
++      · simp only [beq_eq_false_iff_ne.mpr h, b2n, Bool.false_eq_true, ↓reduceIte, Nat.mul_zero, Nat.add_zero]
++        omega)
++  simp only [sumList_add,sumList_const,sum_scale] at bound
++  have z : sumList zero ks=(zeroLeaves ks rs).length := count_indicator ks _
++  change sumList n (finList 16) = sumList wt ks at ct
++  change sumList degree ks = 2*rs.length at deg
++  change 480+2*(major n).length+(near n).length+8*(zeroLeaves ks rs).length+sumList pay ks ≤ _
++  omega
++
++/-- The same physical tagged rows furnish the endpoint identity and both branch
++budgets for every distinct covering direction list of a valid program. -/
++theorem program_totals (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
++      FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
++      ∀ (ks : List LinVec), ks.Nodup → (∀ r∈rs,r.u∈ks ∧ r.v∈ks) →
++      sumList (fun k => (tags rs k).length) ks = 2*rs.length ∧
++      ∀ tight : Bool, (let n := fun f => (active rs f ks).length
++        tight=true → sumList (fun k => cap (tags rs k).length) ks ≤ 480+2*(major n).length+(near n).length) →
++        let n := fun f => (active rs f ks).length
++        sumList (fun f => let as := active rs f ks
++          sumList (fun i => selectedDegree as f rs i-2) (finList as.length)) (near n) ≤
++          sumList (fun k => branchCap tight (near n).length (tags rs k).length) ks := by
++  obtain ⟨_,_,_,m,c,hr,hc⟩ := TierDecomp.unpack_valid p hv
++  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p hr hc)
++  exact ⟨rs,hp,fun ks nd cover => ⟨degree_total ks rs nd cover,physical_branches ks rs nd he cover⟩⟩
++
++end Matmul4x4.Proofs.GlobalEndpointBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/PhysicalCharacterBudget.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/PhysicalCharacterBudget.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/PhysicalCharacterBudget.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/PhysicalCharacterBudget.lean	2026-11-28 02:17:29.361967961 +0100
+@@ -0,0 +1,115 @@
++import Matmul4x4.Proofs.TaggedAdjacency
++import Matmul4x4.Proofs.MatrixLeafBudget
++
++namespace Matmul4x4.Proofs.PhysicalCharacterBudget
++open Matmul4x4.Spec Pigeonhole Algebra CharacterRows CharacterIntersection InverseLeaf SharedImageLeaf
++open TaggedAdjacency ConnectedLeafBudget
++
++private theorem budget_at_length {n : Nat} (len : n=33) (f : Fin 16) (hf : 0<f.val)
++    (M : Matrix n n) (X : Matrix 32 n) (hs : ∀ i j, M i j=M j i) (diag : ∀ i, M i i=false)
++    (factorization : mul X (mul M (transpose X))=omegaMat4 (f16Mat f)) (es : List (Fin n × Fin n))
++    (hedge : ∀ i j, M i j=true → (i,j) ∈ es ∨ (j,i) ∈ es) (failed : List (Fin n))
++    (nd : failed.Nodup) (leaf : ∀ i ∈ failed, degree es i=1 ∧ ∃ j, (∀ k, M i k=(j==k)) ∧
++      pairing (fun k => X k j) (applyForm (invForm f) (fun k => X k i))=false)
++    (d : Fin n → Nat) (hd : ∀ v, degree es v ≤ d v) :
++    failed.length ≤ 2 + sumList (fun v => d v-2) (finList n) := by
++  subst n
++  exact MatrixLeafBudget.character_budget f hf M X hs diag factorization es hedge failed nd leaf d hd
++
++variable [DecidableEq LinVec]
++
++/-- Count both endpoint occurrences of each selected raw product, before parity cancellation. -/
++def selectedDegree (ks : List LinVec) (f : Fin 16) (rs : List Row) (i : Fin ks.length) :=
++  sumList (fun r => if charBit f r.tag then
++    b2n (position ks r.u i) + b2n (position ks r.v i) else 0) rs
++
++theorem raw_degree_exact (ks : List LinVec) (f : Fin 16) (rs : List Row) (i : Fin ks.length)
++    (cover : ∀ r∈rs, charBit f r.tag=true → r.u∈ks ∧ r.v∈ks) :
++    degree (rawEdges ks f rs) i = selectedDegree ks f rs i := by
++  induction rs with
++  | nil => rfl
++  | cons r rs ih =>
++    have tail := ih (fun s hs => cover s (List.Mem.tail _ hs))
++    cases h : charBit f r.tag with
++    | false => simpa [rawEdges,rawEdge,selectedDegree,sumList,h] using tail
++    | true =>
++      obtain ⟨hu,hv⟩ := cover r (List.Mem.head _) h
++      simp only [rawEdges, List.filterMap_cons, rawEdge, h, hu, hv, and_self,
++        dite_true, degree, sumList, selectedDegree, ite_true] at tail ⊢
++      change ((if i=index ks r.u hu then 1 else 0) + (if i=index ks r.v hv then 1 else 0)) + _ =
++        (b2n (index ks r.u hu==i) + b2n (index ks r.v hv==i)) + _
++      rw [tail]
++      have eq_charge (a : Fin ks.length) : (if i=a then 1 else 0) = b2n (a==i) := by
++        by_cases h : i=a
++        · subst a
++          simp [b2n]
++        · simp [b2n,h,Ne.symm h]
++      simp only [eq_charge]
++
++theorem leaf_degree_one (ks : List LinVec) (f : Fin 16) (pre : List Row) (r : Row)
++    (post : List Row) (x y : LinVec) (hx : x∈ks) (hne : x≠y) (lit : charBit f r.tag=true)
++    (orientation : (r.u=x ∧ r.v=y) ∨ (r.u=y ∧ r.v=x))
++    (alone : ∀ s∈pre++post, charBit f s.tag=true → s.u≠x ∧ s.v≠x) :
++    selectedDegree ks f (pre++r::post) (index ks x hx) = 1 := by
++  let wt := fun s : Row => if charBit f s.tag then
++    b2n (position ks s.u (index ks x hx)) + b2n (position ks s.v (index ks x hx)) else 0
++  have off (s) (hs : s∈pre++post) : wt s=0 := by
++    cases h : charBit f s.tag with
++    | false => simp [wt,h]
++    | true =>
++      obtain ⟨hu,hv⟩ := alone s hs h
++      simp [wt,h,position_index,hu,hv,b2n]
++  have clear (xs : List Row) (sub : xs ⊆ pre++post) : sumList wt xs=0 := by
++    have b := sumList_le wt (fun _ => 0) xs (fun s hs => by simp [off s (sub hs)])
++    simpa [sumList_const] using b
++  have hit : wt r=1 := by
++    rcases orientation with ⟨hu,hv⟩ | ⟨hu,hv⟩ <;>
++      simp [wt,lit,hu,hv,position_index,Ne.symm hne,b2n]
++  change sumList wt (pre++r::post) = 1
++  simp [sumList_append, sumList, clear pre (fun _ hm => List.mem_append_left _ hm),
++    clear post (fun _ hm => List.mem_append_right _ hm),hit]
++
++/-- Exactly one selected product occurs at this physical endpoint and its actual inverse
++pairing with its partner evaluates to zero. -/
++def MissedLeaf (ks : List LinVec) (f : Fin 16) (rs : List Row) (i : Fin ks.length) : Prop :=
++  ∃ (pre : List Row) (r : Row) (post : List Row) (x y : LinVec) (hx : x∈ks),
++    rs=pre++r::post ∧ i=index ks x hx ∧ x≠y ∧ charBit f r.tag=true ∧
++      ((r.u=x ∧ r.v=y) ∨ (r.u=y ∧ r.v=x)) ∧
++      (∀ s∈pre++post, charBit f s.tag=true → s.u≠x ∧ s.v≠x) ∧
++      pairing y (applyForm (invForm f) x)=false
++
++/-- For 33 active operands, failed physical leaves can consume at most the two ends
++of one component plus the total branch excess of the selected raw product occurrences. -/
++theorem physical_budget (ks : List LinVec) (len : ks.length=33) (f : Fin 16) (hf : 0<f.val)
++    (rs : List Row) (he : selected f rs = omegaMat4 (f16Mat f))
++    (cover : ∀ r∈rs, charBit f r.tag=true → r.u∈ks ∧ r.v∈ks)
++    (failed : List (Fin ks.length)) (nd : failed.Nodup) (miss : ∀ i∈failed, MissedLeaf ks f rs i) :
++    failed.length ≤ 2 + sumList (fun i => selectedDegree ks f rs i-2) (finList ks.length) := by
++  apply budget_at_length len f hf (adjacency ks f rs) (directions ks) (symmetric ks f rs)
++    (diagonal_zero ks f rs) ((factorization rs f ks cover).trans he) (rawEdges ks f rs)
++    (raw_edge_support ks f rs cover) failed nd _ _ (fun i => Nat.le_of_eq (raw_degree_exact ks f rs i cover))
++  intro i hi
++  obtain ⟨pre,r,post,x,y,hx,rfl,rfl,hne,lit,ori,alone,hm⟩ := miss i hi
++  have hmem : r∈pre++r::post := List.mem_append_right _ (List.Mem.head _)
++  obtain ⟨hu,hv⟩ := cover r hmem lit
++  have hy : y∈ks := by rcases ori with ⟨_,e⟩ | ⟨e,_⟩; exact e ▸ hv; exact e ▸ hu
++  refine ⟨(raw_degree_exact _ _ _ _ cover).trans (leaf_degree_one _ _ _ _ _ _ _ hx hne lit ori alone),
++    index ks y hy,physical_leaf_row _ _ _ _ _ _ _ hx hy hne lit ori alone,?_⟩
++  rw [direction_index,direction_index,hm]
++
++/-- The near-character budget at the actual locked program entry point. The product tagging
++is independent of the character; the graph, null vector, and directions are derived internally. -/
++theorem program_near_budget (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
++        FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
++      ∀ (ks : List LinVec), (∀ r∈rs, r.u∈ks ∧ r.v∈ks) → ∀ f : Fin 16, 0<f.val →
++        let as := active rs f ks
++        as.length=33 → ∀ failed : List (Fin as.length), failed.Nodup →
++        (∀ i∈failed, MissedLeaf as f rs i) →
++        failed.length ≤ 2 + sumList (fun i => selectedDegree as f rs i-2) (finList as.length) := by
++  obtain ⟨_,_,_,m,c,hr,hc⟩ := TierDecomp.unpack_valid p hv
++  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p hr hc)
++  exact ⟨rs,hp,fun ks hk f hf len fs nd hfs =>
++    physical_budget _ len f hf rs (he f) (active_cover rs f ks hk) fs nd hfs⟩
++
++end Matmul4x4.Proofs.PhysicalCharacterBudget
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/SharedImageLeaf.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/SharedImageLeaf.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/SharedImageLeaf.lean	2026-11-28 02:17:29.359887572 +0100
+@@ -0,0 +1,314 @@
++import Matmul4x4.Proofs.InverseLeaf
++import Matmul4x4.Proofs.LeafCharacterInverses
++
++namespace Matmul4x4.Proofs.SharedImageLeaf
++open Pigeonhole Algebra CharacterIntersection InverseLeaf
++
++abbrev Cube (n : Nat) := Fin n → Bool
++abbrev Matrix (rows cols : Nat) := Fin rows → Fin cols → Bool
++
++private def cubes : (n : Nat) → List (Cube n)
++  | 0 => [fun i => Fin.elim0 i]
++  | n+1 => (cubes n).flatMap (fun v => [Fin.cases false v, Fin.cases true v])
++
++private theorem cubes_complete (n : Nat) (v : Cube n) : v ∈ cubes n := by
++  induction n with
++  | zero => exact List.mem_singleton.mpr (funext (fun i => Fin.elim0 i))
++  | succ n ih =>
++    let tail := fun i : Fin n => v i.succ
++    have split : Fin.cases (v 0) tail = v := by
++      funext i
++      exact Fin.cases rfl (fun j => rfl) i
++    apply List.mem_flatMap.mpr
++    refine ⟨tail,ih tail,?_⟩
++    rw [← split]
++    cases v 0 <;> simp
++
++private def uniq {α : Type} [DecidableEq α] : List α → List α
++ | [] => []
++ | x::xs => if x∈xs then uniq xs else x::uniq xs
++
++private theorem uniq_mem {α : Type} [DecidableEq α] (xs : List α) (x : α) : x ∈ uniq xs ↔ x∈xs := by
++  induction xs with
++  | nil => rfl
++  | cons a xs ih =>
++    by_cases ha : a∈xs
++    · rw [uniq,if_pos ha,ih,List.mem_cons]
++      constructor
++      · exact Or.inr
++      · rintro (rfl|h)
++        · exact ha
++        · exact h
++    · simp only [uniq,if_neg ha,List.mem_cons,ih]
++
++private theorem uniq_nodup {α : Type} [DecidableEq α] (xs : List α) : (uniq xs).Nodup := by
++  induction xs with
++  | nil => exact List.nodup_nil
++  | cons x xs ih =>
++    by_cases hx : x∈xs
++    · simpa only [uniq,if_pos hx] using ih
++    · simpa only [uniq,if_neg hx,List.nodup_cons,uniq_mem] using And.intro hx ih
++
++private theorem cube_onto (n : Nat) (g : Cube n → Cube n) (hg : ∀ x y, g x=g y → x=y)
++    (w : Cube n) : ∃ v, g v=w := by
++  classical
++  let all := uniq (cubes n)
++  have complete (v : Cube n) : v∈all := (uniq_mem _ _).mpr (cubes_complete n v)
++  have nd : all.Nodup := uniq_nodup _
++  apply Classical.byContradiction
++  intro h
++  have hn : w ∉ all.map g := by
++    intro hm
++    obtain ⟨v,_,hv⟩ := List.mem_map.mp hm
++    exact h ⟨v,hv⟩
++  have nm : (all.map g).Nodup := List.pairwise_map.mpr (nd.imp (fun hxy he => hxy (hg _ _ he)))
++  have more := (List.nodup_cons.mpr ⟨hn,nm⟩).length_le_of_subset
++    (show w::all.map g ⊆ all from fun x _ => complete x)
++  simp only [List.length_cons,List.length_map] at more
++  omega
++
++/-- A right inverse of X inside the image of A exhausts that image whenever
++it can be encoded injectively by n bits. No linearity assumption is needed
++for this finite-cardinality step. -/
++theorem image_identity {n : Nat} {V : Type} (A : V → V) (X : V → Cube n)
++    (Xt : Cube n → V) (inv : Cube n → Cube n) (code : V → Cube n)
++    (hc : ∀ u v, code (A u)=code (A v) → A u=A v)
++    (hr : ∀ w, X (A (Xt (inv w))) = w) (v : V) :
++    A (Xt (inv (X (A v)))) = A v := by
++  let g := fun w => code (A (Xt (inv w)))
++  have inject (w z : Cube n) (h : g w=g z) : w=z := by
++    have eq := congrArg X (hc _ _ h)
++    simpa only [hr] using eq
++  obtain ⟨w, hw⟩ := cube_onto n g inject (code (A v))
++  have eq := hc _ _ hw
++  have hX := congrArg X eq
++  rw [hr] at hX
++  rwa [← hX]
++
++def act {n m : Nat} (M : Matrix n m) (x : Cube m) : Cube n :=
++  fun i => parity (finList m) (fun j => M i j && x j)
++def transpose {n m : Nat} (M : Matrix n m) : Matrix m n := fun j i => M i j
++def dot {n : Nat} (u v : Cube n) : Bool := parity (finList n) (fun j => u j && v j)
++def unit {n : Nat} (i : Fin n) : Cube n := fun j => i==j
++
++def mul {l n m : Nat} (A : Matrix l n) (B : Matrix n m) : Matrix l m :=
++  fun i j => parity (finList n) (fun k => A i k && B k j)
++
++theorem act_mul {l n m : Nat} (A : Matrix l n) (B : Matrix n m) (v : Cube m) :
++    act A (act B v) = act (mul A B) v := by
++  funext i
++  unfold act mul
++  calc
++    _ = parity (finList n) (fun k => parity (finList m)
++      (fun j => (A i k && B k j) && v j)) := by
++      apply parity_congr
++      intro k _
++      rw [Bool.and_comm (A i k), ← parity_and]
++      apply parity_congr
++      intro j _
++      cases A i k <;> cases B k j <;> cases v j <;> rfl
++    _ = _ := by rw [parity_swap]; simp only [parity_and]
++
++/-- Move a matrix across the binary pairing, including rectangular matrices. -/
++theorem dot_act {n m : Nat} (M : Matrix n m) (w : Cube n) (v : Cube m) :
++    dot w (act M v) = dot (act (transpose M) w) v := by
++  unfold dot act transpose
++  calc
++    _ = parity (finList n) (fun i => parity (finList m) (fun j => (M i j && w i) && v j)) := by
++      apply parity_congr
++      intro i _
++      rw [Bool.and_comm (w i), ← parity_and]
++      apply parity_congr
++      intro j _
++      cases M i j <;> cases w i <;> cases v j <;> rfl
++    _ = _ := by rw [parity_swap]; simp only [parity_and]
++
++private theorem one {α : Type} [DecidableEq α] (xs : List α) (hn : xs.Nodup)
++    (i : α) (x : α → Bool) :
++    parity xs (fun j => decide (i=j) && x j) = (decide (i∈xs) && x i) := by
++  induction xs with
++  | nil => rfl
++  | cons j xs ih =>
++    rw [parity_cons, ih (List.nodup_cons.mp hn).2]
++    by_cases h : i=j
++    · subst j
++      simp [(List.nodup_cons.mp hn).1,bxor_false]
++    · simp [h,false_bxor]
++
++private def dropIndex (p : Fin 33) (i : Fin 32) : Fin 33 :=
++  if i.val<p.val then ⟨i.val,by omega⟩ else ⟨i.val+1,by omega⟩
++
++private theorem drop_complete (p j : Fin 33) (hne : j≠p) : ∃ i, dropIndex p i=j := by
++  by_cases h : j.val<p.val
++  · exact ⟨⟨j.val,by omega⟩,by simp [dropIndex,h]⟩
++  · have hv : j.val ≠ p.val := fun he => hne (Fin.ext he)
++    have hj : p.val<j.val := by omega
++    refine ⟨⟨j.val-1,by omega⟩,?_⟩
++    apply Fin.ext
++    simp only [dropIndex, show ¬ j.val-1<p.val by omega, if_false]
++    omega
++
++private theorem hyperplane_code (w : Cube 33) (p : Fin 33) (hw : w p=true)
++    (x y : Cube 33) (hx : dot w x=false) (hy : dot w y=false)
++    (h : (fun i : Fin 32 => x (dropIndex p i)) = (fun i : Fin 32 => y (dropIndex p i))) :
++    x=y := by
++  have away (j : Fin 33) (hj : j≠p) : x j=y j := by
++    obtain ⟨i,rfl⟩ := drop_complete p j hj
++    exact congrFun h i
++  have hd : parity (finList 33) (fun j => bxor (w j && x j) (w j && y j))=false := by
++    rw [parity_xor]
++    change bxor (dot w x) (dot w y)=false
++    rw [hx,hy]
++    rfl
++  have key := one (finList 33) (by decide) p (fun _ => bxor (x p) (y p))
++  have hh : bxor (x p) (y p)=false := by
++    calc
++      _ = parity (finList 33) (fun j => decide (p=j) && bxor (x p) (y p)) := by simpa [mem_finList] using key.symm
++      _ = _ := by
++        rw [← hd]
++        apply parity_congr
++        intro j _
++        by_cases e : j=p
++        · subst j; simp [hw]
++        · rw [away j e]
++          simp [Ne.symm e,bxor_self]
++  funext j
++  by_cases e : j=p
++  · subst j
++    cases han : x p <;> cases hbn : y p <;> simp_all [bxor]
++  · exact away j e
++
++private theorem null_dot (M : Matrix 33 33) (w : Cube 33)
++    (hz : act (transpose M) w = fun _ => false) (v : Cube 33) :
++    dot w (act M v) = false := by
++  rw [dot_act,hz]
++  simp [dot]
++
++/-- A nonzero left-null vector makes one coordinate of each adjacency image
++recoverable from the other 32 coordinates. -/
++theorem image_code (M : Matrix 33 33) (w : Cube 33) (p : Fin 33)
++    (hw : w p=true) (hz : act (transpose M) w = fun _ => false) :
++    ∀ x y : Cube 33, (fun i : Fin 32 => act M x (dropIndex p i)) =
++      (fun i : Fin 32 => act M y (dropIndex p i)) → act M x=act M y :=
++  fun x y => hyperplane_code w p hw _ _ (null_dot M w hz x) (null_dot M w hz y)
++
++/-- A rank-32 compressed target exhausts the whole 32-dimensional
++hyperplane orthogonal to the left-null witness. -/
++theorem image_of_zero_dot (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w : Cube 33) (pivot : Fin 33) (hw : w pivot=true)
++    (hz : act (transpose M) w = fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (target : Cube 33) (ht : dot w target=false) : ∃ v, act M v=target := by
++  let code := fun a : Cube 33 => fun k : Fin 32 => a (dropIndex pivot k)
++  let z := fun y : LinVec => act (transpose X) (applyForm inv y)
++  let g := fun y : LinVec => code (act M (z y))
++  have inj (u v : LinVec) (h : g u=g v) : u=v := by
++    have eq := image_code M w pivot hw hz _ _ h
++    have same := congrArg (act X) eq
++    exact (right u).symm.trans (same.trans (right v))
++  obtain ⟨u,he⟩ := cube_onto 32 g inj (code target)
++  exact ⟨z u, hyperplane_code w pivot hw _ _ (null_dot M w hz _) ht he⟩
++
++/-- When one of 33 active vertices is a leaf with neighbour j, its pairing
++in the shared 32-dimensional output can fail only if its coordinate vector
++lies outside the adjacency image. A nonzero left-null vector suffices, and
++the right-inverse witness supplies the other rank inequality. -/
++theorem leaf_on_image (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w : Cube 33) (pivot i j : Fin 33) (hw : w pivot=true)
++    (hz : act (transpose M) w = fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (leaf : ∀ k, M i k = (j==k)) (lift : ∃ v, act M v=unit i) :
++    pairing (fun k => X k j) (applyForm inv (fun k => X k i)) = true := by
++  obtain ⟨v,hv⟩ := lift
++  let code := fun a : Cube 33 => fun k : Fin 32 => a (dropIndex pivot k)
++  have hi := image_identity (act M) (act X) (act (transpose X)) (applyForm inv) code
++    (image_code M w pivot hw hz) right v
++  rw [hv] at hi
++  have col : act X (unit i) = fun k => X k i := by
++    funext k
++    change parity (finList 33) (fun z => X k z && (i==z)) = X k i
++    have h := one (finList 33) (by decide) i (X k)
++    calc
++      _ = parity (finList 33) (fun j => decide (i=j) && X k j) := by
++        apply parity_congr
++        intro j _
++        rw [Bool.beq_eq_decide_eq, Bool.and_comm]
++      _ = _ := by simpa [mem_finList] using h
++  rw [col] at hi
++  let z := act (transpose X) (applyForm inv (fun k => X k i))
++  have row : (act M z) i = z j := by
++    change parity (finList 33) (fun x => M i x && z x) = z j
++    have h := one (finList 33) (by decide) j z
++    calc
++      _ = parity (finList 33) (fun x => decide (j=x) && z x) := by
++        apply parity_congr
++        intro k _
++        rw [leaf,Bool.beq_eq_decide_eq]
++      _ = _ := by simpa [mem_finList] using h
++  have hh := congrFun hi i
++  change (act M z) i = _ at hh
++  rw [row] at hh
++  simpa [z,act,transpose,pairing,unit] using hh
++
++/-- A failed active-leaf pairing is possible only where the unique
++left-null direction is nonzero. The null-vector bit is the only per-leaf
++certificate needed beyond the common compressed target and the leaf row. -/
++theorem leaf_of_zero_kernel_bit (M : Matrix 33 33) (X : Matrix 32 33) (inv : QuadForm)
++    (w : Cube 33) (pivot i j : Fin 33) (hw : w pivot=true)
++    (hz : act (transpose M) w = fun _ => false)
++    (right : ∀ v, act X (act M (act (transpose X) (applyForm inv v)))=v)
++    (leaf : ∀ k, M i k = (j==k)) (bit : w i=false) :
++    pairing (fun k => X k j) (applyForm inv (fun k => X k i)) = true := by
++  apply leaf_on_image M X inv w pivot i j hw hz right leaf
++  apply image_of_zero_dot M X inv w pivot hw hz right
++  change parity (finList 33) (fun k => w k && (i==k)) = false
++  calc
++    _ = parity (finList 33) (fun k => decide (i=k) && w k) := by
++      apply parity_congr
++      intro k _
++      rw [Bool.beq_eq_decide_eq, Bool.and_comm]
++    _ = _ := by simpa [mem_finList,bit] using one (finList 33) (by decide) i w
++
++/-- Specialization to the trace's invertible matrix-multiplication
++character. An entrywise adjacency factorization X M Xᵀ = Ω_f supplies
++the common right inverse, with no additional contraction hypotheses. -/
++theorem leaf_of_character (f : Fin 16) (hf : 0<f.val) (M : Matrix 33 33)
++    (X : Matrix 32 33) (w : Cube 33) (pivot i j : Fin 33)
++    (hw : w pivot=true) (hz : act (transpose M) w = fun _ => false)
++    (factorization : mul X (mul M (transpose X)) = omegaMat4 (f16Mat f))
++    (leaf : ∀ k, M i k = (j==k)) (bit : w i=false) :
++    pairing (fun k => X k j) (applyForm (invForm f) (fun k => X k i)) = true := by
++  apply leaf_of_zero_kernel_bit M X (invForm f) w pivot i j hw hz _ leaf bit
++  intro v
++  rw [act_mul M (transpose X), act_mul X, factorization]
++  change applyForm (omegaMat4 (f16Mat f)) (applyForm (invForm f) v) = v
++  rw [← form_eq]
++  exact apply_inverse f hf v
++
++
++/-- Any encoding of all 33-bit vectors by 32 bits has a collision. -/
++theorem compression_collision (g : Cube 33 → Cube 32) : ∃ a b, a≠b ∧ g a=g b := by
++  apply Classical.byContradiction
++  intro no
++  have inj (a b) (h : g a=g b) : a=b := Classical.byContradiction (fun n => no ⟨a,b,n,h⟩)
++  let left (u : Cube 32) : Cube 33 := Fin.cases false u
++  let outside : Cube 33 := Fin.cases true (fun _ => false)
++  obtain ⟨a,ha⟩ := cube_onto 32 (fun u => g (left u)) (fun u v h => by
++    have q := inj _ _ h
++    exact funext (fun i => congrFun q i.succ)) (g outside)
++  have h : false=true := congrFun (inj _ _ ha) 0
++  contradiction
++
++/-- A section covering all 32-bit targets and orthogonal to w fills its hyperplane. -/
++theorem section_covers (w : Cube 33) (pivot : Fin 33) (hw : w pivot=true)
++    (S : Cube 32 → Cube 33) (read : Cube 33 → Cube 32)
++    (right : ∀ v, read (S v)=v) (orth : ∀ v, dot w (S v)=false)
++    (v : Cube 33) (hv : dot w v=false) : ∃ y, S y=v := by
++  let code := fun z : Cube 33 => fun k : Fin 32 => z (dropIndex pivot k)
++  have inj (a b : Cube 32) (h : code (S a)=code (S b)) : a=b := by
++    have he := hyperplane_code w pivot hw _ _ (orth a) (orth b) h
++    exact (right a).symm.trans ((congrArg read he).trans (right b))
++  obtain ⟨y,hy⟩ := cube_onto 32 (fun j => code (S j)) inj (code v)
++  exact ⟨y,hyperplane_code w pivot hw _ _ (orth y) hv hy⟩
++
++end Matmul4x4.Proofs.SharedImageLeaf
+diff -ruN ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/TaggedAdjacency.lean ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/TaggedAdjacency.lean
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/Proofs/TaggedAdjacency.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/Proofs/TaggedAdjacency.lean	2026-11-28 02:17:29.361948761 +0100
+@@ -0,0 +1,370 @@
++import Matmul4x4.Proofs.SharedImageLeaf
++import Matmul4x4.Proofs.ExactProducts
++
++namespace Matmul4x4.Proofs.TaggedAdjacency
++open Matmul4x4.Spec Pigeonhole Algebra CharacterRows CharacterIntersection SharedImageLeaf
++
++/-- Each column is a particular physical operand direction, in the supplied ordering. -/
++def directions (ks : List LinVec) : Matrix 32 ks.length := fun i j => ks.get j i
++
++private def outer {n : Nat} (u v : Cube n) : Matrix n n := fun i j => u i && v j
++
++private def plus {n m : Nat} (A B : Matrix n m) : Matrix n m :=
++  fun i j => bxor (A i j) (B i j)
++
++private def compress {n : Nat} (X : Matrix 32 n) (A : Matrix n n) :=
++  mul X (mul A (transpose X))
++
++private theorem compress_outer {n : Nat} (X : Matrix 32 n) (u v : Cube n) :
++    compress X (outer u v) = outer (act X u) (act X v) := by
++  funext i j
++  have row (k : Fin n) : mul (outer u v) (transpose X) k j = (act X v j && u k) := by
++    unfold mul outer transpose act
++    rw [← parity_and]
++    apply parity_congr
++    intro l _
++    cases u k <;> cases v l <;> cases X j l <;> rfl
++  unfold compress mul outer
++  change parity _ (fun k => X i k && mul (outer u v) (transpose X) k j) = _
++  simp only [row]
++  rw [show (act X u i && act X v j) = parity (finList n) (fun k => (X i k && u k) && act X v j)
++    from (parity_and _ _ _).symm]
++  apply parity_congr
++  intro k _
++  cases X i k <;> cases u k <;> cases act X v j <;> rfl
++
++private theorem compress_plus {n : Nat} (X : Matrix 32 n) (A B : Matrix n n) :
++    compress X (plus A B) = plus (compress X A) (compress X B) := by
++  funext i j
++  simp only [compress, mul, plus, bxor_and_distrib_right, parity_xor, and_bxor_distrib_left]
++
++private theorem compress_zero {n : Nat} (X : Matrix 32 n) :
++    compress X (fun _ _ => false) = qZero := by
++  funext i j
++  simp [compress, mul, qZero]
++
++private theorem fin_nodup (n : Nat) : (finList n).Nodup := by
++  induction n with
++  | zero => exact List.nodup_nil
++  | succ n ih =>
++    rw [finList, List.nodup_cons]
++    constructor
++    · intro h
++      obtain ⟨j, _, hj⟩ := List.mem_map.mp h
++      exact Fin.succ_ne_zero j hj
++    · exact List.pairwise_map.mpr (ih.imp (fun hxy he => hxy (Fin.succ_inj.mp he)))
++
++private theorem single_sum {α : Type} [DecidableEq α] (xs : List α) (hn : xs.Nodup)
++    (a : α) (x : α → Bool) :
++    parity xs (fun t => decide (a=t) && x t) = (decide (a∈xs) && x a) := by
++  induction xs with
++  | nil => rfl
++  | cons t xs ih =>
++    rw [parity_cons, ih (List.nodup_cons.mp hn).2]
++    by_cases h : a=t
++    · subst t
++      simp [(List.nodup_cons.mp hn).1,bxor_false]
++    · simp [h,false_bxor]
++
++variable [DecidableEq LinVec]
++
++/-- First occurrence gives one slot for each direction even if the cover repeats it. -/
++def position (ks : List LinVec) (u : LinVec) : Cube ks.length :=
++  fun t => ks.idxOf u == t.val
++
++theorem recover_direction (ks : List LinVec) (u : LinVec) (h : u ∈ ks) :
++    act (directions ks) (position ks u) = u := by
++  let a : Fin ks.length := ⟨ks.idxOf u, List.idxOf_lt_length_iff.mpr h⟩
++  funext i
++  unfold act
++  calc
++    _ = parity (finList ks.length) (fun t => decide (a=t) && directions ks i t) := by
++      apply parity_congr
++      intro t _
++      rw [Bool.and_comm]
++      change ((a.val==t.val) && _) = _
++      rw [Bool.beq_eq_decide_eq]
++      have e : (a.val=t.val) = (a=t) := propext ⟨Fin.ext, congrArg Fin.val⟩
++      simp only [e]
++    _ = directions ks i a := by
++      simpa [mem_finList] using single_sum (finList ks.length) (fin_nodup _) a (directions ks i)
++    _ = u i := congrFun (List.getElem_idxOf a.isLt) i
++
++/-- The alternating adjacency contribution of one undirected physical product. -/
++def edge (ks : List LinVec) (u v : LinVec) : Matrix ks.length ks.length :=
++  plus (outer (position ks u) (position ks v)) (outer (position ks v) (position ks u))
++
++theorem edge_factorization (ks : List LinVec) (u v : LinVec) (hu : u ∈ ks) (hv : v ∈ ks) :
++    mul (directions ks) (mul (edge ks u v) (transpose (directions ks))) = wedge u v := by
++  change compress _ (plus _ _) = _
++  rw [compress_plus, compress_outer, compress_outer, recover_direction ks u hu,
++    recover_direction ks v hv]
++  funext i j
++  simp only [plus,outer,wedge, Bool.and_comm (v i) (u j)]
++
++/-- Parallel edges add modulo two; a loop contributes the zero matrix. -/
++def adjacency (ks : List LinVec) (f : Fin 16) : List Row → Matrix ks.length ks.length
++  | [] => fun _ _ => false
++  | r :: rs => if charBit f r.tag then plus (edge ks r.u r.v) (adjacency ks f rs)
++               else adjacency ks f rs
++
++/-- The same direction matrix works for all characters whose selected operands lie in the cover. -/
++theorem factorization (rs : List Row) (f : Fin 16) (ks : List LinVec)
++    (cover : ∀ r ∈ rs, charBit f r.tag = true → r.u ∈ ks ∧ r.v ∈ ks) :
++    mul (directions ks) (mul (adjacency ks f rs) (transpose (directions ks))) = selected f rs := by
++  change compress _ _ = _
++  induction rs with
++  | nil => exact compress_zero _
++  | cons r rs ih =>
++    have tail := ih (fun s hs => cover s (List.Mem.tail _ hs))
++    cases h : charBit f r.tag with
++    | false => simpa [selected,adjacency,h] using tail
++    | true =>
++      obtain ⟨hu,hv⟩ := cover r (List.Mem.head _) h
++      simp only [selected,adjacency,h,ite_true]
++      rw [compress_plus,tail]
++      change plus (mul _ (mul (edge _ _ _) _)) _ = _
++      rw [edge_factorization ks r.u r.v hu hv]
++      rfl
++
++/-- A valid program supplies one tagging of its exact physical products, independent of the
++character and the chosen endpoint enumeration. -/
++theorem program_factorization (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
++        FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
++      ∀ (f : Fin 16) (ks : List LinVec),
++        (∀ r ∈ rs, charBit f r.tag = true → r.u ∈ ks ∧ r.v ∈ ks) →
++        mul (directions ks) (mul (adjacency ks f rs) (transpose (directions ks))) =
++          omegaMat4 (f16Mat f) := by
++  obtain ⟨_, _, _, m, c, hr, hc⟩ := TierDecomp.unpack_valid p hv
++  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p hr hc)
++  exact ⟨rs,hp,fun f ks hk => (factorization rs f ks hk).trans (he f)⟩
++
++
++
++/-- The physical operand occurrences used by the incidence counter. -/
++def occurrences (rs : List Row) :=
++  rs.map (fun r => (r.u,r.tag)) ++ rs.map (fun r => (r.v,r.tag))
++
++/-- Restriction of a shared operand list to the directions active for one character. -/
++def active (rs : List Row) (f : Fin 16) (ks : List LinVec) :=
++  CharacterCount.activeKeys charBit f ks (occurrences rs)
++
++theorem active_cover (rs : List Row) (f : Fin 16) (ks : List LinVec)
++    (hk : ∀ r ∈ rs, r.u ∈ ks ∧ r.v ∈ ks) :
++    ∀ r ∈ rs, charBit f r.tag = true → r.u ∈ active rs f ks ∧ r.v ∈ active rs f ks := by
++  intro r hr hbit
++  obtain ⟨hu,hv⟩ := hk r hr
++  exact ⟨CharacterCount.mem_activeKeys charBit f ks (occurrences rs) r.u r.tag hu
++    (List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)) hbit,
++    CharacterCount.mem_activeKeys charBit f ks (occurrences rs) r.v r.tag hv
++    (List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)) hbit⟩
++
++theorem program_active_factorization (p : Program) (hv : ValidMatmul4x4 p) :
++    ∃ rs : List Row, rs.map (fun r => (r.u,r.v)) =
++        FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
++      ∀ (ks : List LinVec), (∀ r ∈ rs, r.u ∈ ks ∧ r.v ∈ ks) → ∀ f : Fin 16,
++        let as := active rs f ks
++        mul (directions as) (mul (adjacency as f rs) (transpose (directions as))) =
++          omegaMat4 (f16Mat f) := by
++  obtain ⟨rs,hp,hf⟩ := program_factorization p hv
++  exact ⟨rs,hp,fun ks hk f => hf f _ (active_cover rs f ks hk)⟩
++
++/-- The adjacency bit is the parity of the selected, oriented endpoint incidences. -/
++theorem adjacency_entry (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (i j : Fin ks.length) : adjacency ks f rs i j =
++      parity rs (fun r => charBit f r.tag && edge ks r.u r.v i j) := by
++  induction rs with
++  | nil => rfl
++  | cons r rs ih =>
++    cases h : charBit f r.tag <;> simp [adjacency, h, plus, ih, false_bxor]
++
++theorem symmetric (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (i j : Fin ks.length) : adjacency ks f rs i j = adjacency ks f rs j i := by
++  rw [adjacency_entry, adjacency_entry]
++  apply parity_congr
++  intro r _
++  unfold edge plus outer
++  rw [Bool.and_comm (position ks r.u i) (position ks r.v j),
++    Bool.and_comm (position ks r.v i) (position ks r.u j), bxor_comm]
++
++theorem diagonal_zero (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (i : Fin ks.length) : adjacency ks f rs i i = false := by
++  rw [adjacency_entry]
++  calc
++    _ = parity rs (fun _ => false) := by
++      apply parity_congr
++      intro r _
++      simp only [edge,plus,outer,Bool.and_comm (position ks r.v i) (position ks r.u i),
++        bxor_self, Bool.and_false]
++    _ = false := parity_false _
++
++/-- The column used to represent a covered physical direction. -/
++def index (ks : List LinVec) (u : LinVec) (hu : u ∈ ks) : Fin ks.length :=
++  ⟨ks.idxOf u, List.idxOf_lt_length_iff.mpr hu⟩
++
++theorem direction_index (ks : List LinVec) (u : LinVec) (hu : u ∈ ks) :
++    (fun i => directions ks i (index ks u hu)) = u :=
++  List.getElem_idxOf (index ks u hu).isLt
++
++theorem position_index (ks : List LinVec) (u x : LinVec) (hx : x ∈ ks) :
++    position ks u (index ks x hx) = decide (u=x) := by
++  by_cases h : u=x
++  · subst u
++    simp [position,index]
++  · have hn : ks.idxOf u ≠ ks.idxOf x := by
++      intro eq
++      have hu : ks.idxOf u < ks.length := eq ▸ (List.idxOf_lt_length_iff.mpr hx)
++      exact h ((List.getElem_idxOf hu).symm.trans (by simpa only [eq] using
++        (List.getElem_idxOf (List.idxOf_lt_length_iff.mpr hx))))
++    simp [position,index,hn,h]
++
++omit [DecidableEq LinVec] in
++private theorem parity_append {α : Type} (pre post : List α) (fn : α → Bool) :
++    parity (pre++post) fn = bxor (parity pre fn) (parity post fn) := by
++  induction pre with
++  | nil => simp [false_bxor]
++  | cons r pre ih => simp [ih, bxor_assoc]
++
++/-- A selected product alone at a given endpoint makes that graph row the unit row at
++its other endpoint. Other unselected products can use the endpoint freely. -/
++theorem physical_leaf_row (ks : List LinVec) (f : Fin 16) (pre : List Row)
++    (r : Row) (post : List Row) (x y : LinVec) (hx : x ∈ ks) (hy : y ∈ ks)
++    (hne : x ≠ y) (lit : charBit f r.tag = true)
++    (orientation : (r.u=x ∧ r.v=y) ∨ (r.u=y ∧ r.v=x))
++    (alone : ∀ s ∈ pre++post, charBit f s.tag=true → s.u≠x ∧ s.v≠x) :
++    ∀ j, adjacency ks f (pre ++ r::post) (index ks x hx) j = (index ks y hy == j) := by
++  intro j
++  let bit := fun s : Row => charBit f s.tag && edge ks s.u s.v (index ks x hx) j
++  have off (s) (hs : s∈pre++post) : bit s=false := by
++    cases h : charBit f s.tag with
++    | false => simp [bit,h]
++    | true =>
++      obtain ⟨hu,hv⟩ := alone s hs h
++      simp [bit,edge,plus,outer,h,position_index,hu,hv,false_bxor]
++  have clear (xs : List Row) (sub : xs ⊆ pre++post) : parity xs bit=false :=
++    (parity_congr xs (fun s hs => off s (sub hs))).trans (parity_false xs)
++  have e : position ks y j = (index ks y hy == j) := rfl
++  have hit : bit r = (index ks y hy == j) := by
++    rcases orientation with ⟨hu,hv⟩|⟨hu,hv⟩ <;>
++      simp [bit,lit,edge,plus,outer,hu,hv,position_index,Ne.symm hne,e,false_bxor,bxor_false]
++  rw [adjacency_entry]
++  change parity (pre ++ r::post) bit=_
++  rw [parity_append, parity_cons, clear pre (fun _ hm => List.mem_append_left _ hm),
++    clear post (fun _ hm => List.mem_append_right _ hm), hit, bxor_false, false_bxor]
++
++
++
++/-- This entry formula identifies the graph in physical coordinates for any two covered
++vectors, even when the list representing the cover has repetitions. -/
++theorem physical_entry (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (x y : LinVec) (hx : x∈ks) (hy : y∈ks) :
++    adjacency ks f rs (index ks x hx) (index ks y hy) = parity rs (fun r =>
++      charBit f r.tag && bxor (decide (r.u=x) && decide (r.v=y))
++        (decide (r.v=x) && decide (r.u=y))) := by
++  simp only [adjacency_entry, edge, plus, outer, position_index]
++
++omit [DecidableEq LinVec] in
++private theorem leaf33 {n : Nat} (len : n=33) (f : Fin 16) (hf : 0<f.val)
++    (M : Matrix n n) (X : Matrix 32 n) (w : Cube n) (pivot i j : Fin n)
++    (hw : w pivot=true) (hz : act (transpose M) w = fun _ => false)
++    (hm : mul X (mul M (transpose X)) = omegaMat4 (f16Mat f))
++    (hleaf : ∀ k, M i k = (j==k)) (hbit : w i=false) :
++    InverseLeaf.pairing (fun k => X k j)
++      (applyForm (invForm f) (fun k => X k i)) = true := by
++  subst n
++  exact leaf_of_character f hf M X w pivot i j hw hz hm hleaf hbit
++
++/-- At 33 covered active directions, a missed inverse pairing at a selected degree-one
++physical endpoint forces that endpoint into the support of every nonzero left-null vector. -/
++theorem failed_leaf_in_kernel_support (ks : List LinVec) (len : ks.length=33)
++    (f : Fin 16) (hf : 0<f.val) (pre : List Row) (r : Row) (post : List Row)
++    (x y : LinVec) (hx : x∈ks) (hy : y∈ks) (hne : x≠y)
++    (lit : charBit f r.tag=true)
++    (orientation : (r.u=x ∧ r.v=y) ∨ (r.u=y ∧ r.v=x))
++    (alone : ∀ s∈pre++post, charBit f s.tag=true → s.u≠x ∧ s.v≠x)
++    (he : selected f (pre++r::post) = omegaMat4 (f16Mat f))
++    (hk : ∀ s∈pre++r::post, charBit f s.tag=true → s.u∈ks ∧ s.v∈ks)
++    (w : Cube ks.length) (pivot : Fin ks.length) (hw : w pivot=true)
++    (hz : act (transpose (adjacency ks f (pre++r::post))) w = fun _ => false)
++    (miss : InverseLeaf.pairing y (applyForm (invForm f) x) = false) :
++    w (index ks x hx) = true := by
++  cases bit : w (index ks x hx) with
++  | true => rfl
++  | false =>
++    have h := leaf33 len f hf _ (directions ks) w pivot (index ks x hx) (index ks y hy) hw hz
++      ((factorization _ f ks hk).trans he)
++      (physical_leaf_row ks f pre r post x y hx hy hne lit orientation alone) bit
++    rw [direction_index, direction_index, miss] at h
++    contradiction
++
++
++
++/-- The raw selected edge list retains each product occurrence before cancellation. -/
++def rawEdge (ks : List LinVec) (f : Fin 16) (r : Row) : Option (Fin ks.length × Fin ks.length) :=
++  if h : charBit f r.tag = true ∧ r.u∈ks ∧ r.v∈ks then
++    some (index ks r.u h.2.1, index ks r.v h.2.2)
++  else none
++
++def rawEdges (ks : List LinVec) (f : Fin 16) (rs : List Row) :=
++  rs.filterMap (rawEdge ks f)
++
++omit [DecidableEq LinVec] in
++private theorem parity_hit {α : Type} (xs : List α) (b : α → Bool)
++    (h : parity xs b=true) : ∃ x ∈ xs, b x=true := by
++  induction xs with
++  | nil => contradiction
++  | cons x xs ih =>
++    cases hx : b x with
++    | true => exact ⟨x,List.Mem.head _,hx⟩
++    | false =>
++      obtain ⟨y,hy,hb⟩ := ih (by simpa [hx,false_bxor] using h)
++      exact ⟨y,List.Mem.tail _ hy,hb⟩
++
++private theorem edge_support (ks : List LinVec) (u v : LinVec) (hu : u∈ks) (hv : v∈ks)
++    (i j : Fin ks.length) (hij : edge ks u v i j=true) :
++    (index ks u hu = i ∧ index ks v hv = j) ∨ (index ks v hv = i ∧ index ks u hu = j) := by
++  change bxor ((index ks u hu==i) && (index ks v hv==j))
++    ((index ks v hv==i) && (index ks u hu==j)) = true at hij
++  cases hab : ((index ks u hu==i) && (index ks v hv==j)) with
++  | true => exact Or.inl (by simpa using hab)
++  | false =>
++    refine Or.inr ?_
++    simpa only [hab,false_bxor,Bool.and_eq_true,beq_iff_eq] using hij
++
++/-- Every surviving adjacency bit is backed by an actual selected physical product, in
++one of the two orientations. Repeated products remain present in the returned edge list. -/
++theorem raw_edge_support (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (cover : ∀ r∈rs, charBit f r.tag=true → r.u∈ks ∧ r.v∈ks)
++    (i j : Fin ks.length) (h : adjacency ks f rs i j=true) :
++    (i,j)∈rawEdges ks f rs ∨ (j,i)∈rawEdges ks f rs := by
++  rw [adjacency_entry] at h
++  obtain ⟨r,hr,hh⟩ := parity_hit _ _ h
++  simp only [Bool.and_eq_true] at hh
++  obtain ⟨lit,edge_hits⟩ := hh
++  obtain ⟨hu,hv⟩ := cover r hr lit
++  have e : (index ks r.u hu,index ks r.v hv)∈rawEdges ks f rs := by
++    apply List.mem_filterMap.mpr
++    exact ⟨r,hr,by simp [rawEdge,lit,hu,hv]⟩
++  rcases edge_support ks r.u r.v hu hv i j edge_hits with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
++  · exact Or.inl e
++  · exact Or.inr e
++
++/-- In physical coordinates the recovered witness includes its tag and its operand vectors. -/
++theorem selected_product_witness (ks : List LinVec) (f : Fin 16) (rs : List Row)
++    (i j : Fin ks.length) (cover : ∀ r∈rs, charBit f r.tag=true → r.u∈ks ∧ r.v∈ks)
++    (h : adjacency ks f rs i j=true) : ∃ r∈rs, charBit f r.tag=true ∧
++      ((r.u=ks.get i ∧ r.v=ks.get j) ∨ (r.u=ks.get j ∧ r.v=ks.get i)) := by
++  rw [adjacency_entry] at h
++  obtain ⟨r,hr,hh⟩ := parity_hit _ _ h
++  simp only [Bool.and_eq_true] at hh
++  obtain ⟨lit,edge_hits⟩ := hh
++  obtain ⟨hu,hv⟩ := cover r hr lit
++  have eu : ks.get (index ks r.u hu) = r.u := List.getElem_idxOf _
++  have ev : ks.get (index ks r.v hv) = r.v := List.getElem_idxOf _
++  refine ⟨r,hr,lit,?_⟩
++  rcases edge_support ks r.u r.v hu hv i j edge_hits with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
++  · exact Or.inl ⟨eu.symm,ev.symm⟩
++  · exact Or.inr ⟨eu.symm,ev.symm⟩
++
++end Matmul4x4.Proofs.TaggedAdjacency

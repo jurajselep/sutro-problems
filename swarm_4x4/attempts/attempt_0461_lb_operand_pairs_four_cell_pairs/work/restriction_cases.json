@@ -1,0 +1,2937 @@
+[
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 37,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        0,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        0,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        0,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        0,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        1,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        1,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 14,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        1,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 32,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        2,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        2,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        2,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        2,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        3,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 28,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        4,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        4,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        4,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        4,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        5,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        5,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        5,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        5,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 23,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        6,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        6,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        6,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        6,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [],
+    "ceiling": 0,
+    "consumers": [
+      [
+        "anchor-168 retimed",
+        7,
+        "both"
+      ],
+      [
+        "anchor-168 retimed",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        7,
+        "both"
+      ],
+      [
+        "anchor-168 retimed quotient-search labels",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        7,
+        "both"
+      ],
+      [
+        "anchor-168 retimed relabeled",
+        7,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-168 retimed quotient-search labels",
+        1,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-168 retimed quotient-search labels",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-168",
+    "omitted": [
+      [
+        0,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-168 retimed relabeled",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 37,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        0,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        0,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        0,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        0,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        1,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        1,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        1,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 7,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        1,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 35,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        2,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        2,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        2,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        2,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        3,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 34,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        4,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        4,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        4,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        4,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        5,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 32,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        6,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        6,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        6,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        6,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        7,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 35,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        8,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        8,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        8,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        8,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        8,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        8,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        9,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        9,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        9,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        9,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 33,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        10,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        10,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        10,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        10,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        10,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        10,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        11,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 3,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        11,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        11,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        11,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        11,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        11,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 32,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        12,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        12,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        12,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        12,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        12,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        12,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        13,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        13,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        13,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        13,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        13,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 30,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        14,
+        "both"
+      ],
+      [
+        "anchor-171 retimed",
+        14,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        14,
+        "both"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        14,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        14,
+        "both"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        14,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        15,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [],
+    "ceiling": 0,
+    "consumers": [
+      [
+        "anchor-171 retimed",
+        15,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed quotient-search labels",
+        15,
+        "budget"
+      ],
+      [
+        "anchor-171 retimed relabeled",
+        15,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 9,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 7,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        9,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [],
+    "ceiling": 1,
+    "consumers": [
+      [
+        "anchor-171 retimed quotient-search labels",
+        15,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        9,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        13,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-171",
+    "omitted": [],
+    "ceiling": 3,
+    "consumers": [
+      [
+        "anchor-171 retimed relabeled",
+        15,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 38,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        0,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        0,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        0,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        0,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        1,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        1,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        1,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 7,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        1,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 35,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        2,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        2,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        2,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        2,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        3,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 36,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        4,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        4,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        4,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        4,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        5,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        5,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 33,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        6,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        6,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        6,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        6,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        7,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 36,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        8,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        8,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        8,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        8,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        8,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        8,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        9,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        9,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        9,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        9,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        9,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 33,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        10,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        10,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        10,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        10,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        10,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        10,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        11,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        11,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        11,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        11,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        11,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        11,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 34,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        12,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        12,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        12,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        12,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        12,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        12,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        13,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 3,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        13,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        13,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        13,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        13,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 31,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        14,
+        "both"
+      ],
+      [
+        "anchor-175 retimed",
+        14,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        14,
+        "both"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        14,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        14,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        14,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [],
+    "ceiling": 4,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        15,
+        "both"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        15,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [],
+    "ceiling": 0,
+    "consumers": [
+      [
+        "anchor-175 retimed",
+        15,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed quotient-search labels",
+        15,
+        "budget"
+      ],
+      [
+        "anchor-175 retimed relabeled",
+        15,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 6,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        9,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [],
+    "ceiling": 1,
+    "consumers": [
+      [
+        "anchor-175 retimed quotient-search labels",
+        15,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        2,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-175",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 6,
+    "consumers": [
+      [
+        "anchor-175 retimed relabeled",
+        13,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 39,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        0,
+        "both"
+      ],
+      [
+        "anchor-176 retimed",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        0,
+        "both"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        0,
+        "both"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        0,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        0,
+        "both"
+      ],
+      [
+        "anchor-176 retimed cover",
+        0,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        1,
+        "both"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        1,
+        "both"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        1,
+        "both"
+      ],
+      [
+        "anchor-176 retimed cover",
+        1,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 5,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        1,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        1,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 37,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        2,
+        "both"
+      ],
+      [
+        "anchor-176 retimed",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        2,
+        "both"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        2,
+        "both"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        2,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        2,
+        "both"
+      ],
+      [
+        "anchor-176 retimed cover",
+        2,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 3,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        3,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        3,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 36,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        4,
+        "both"
+      ],
+      [
+        "anchor-176 retimed",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        4,
+        "both"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        4,
+        "both"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        4,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        4,
+        "both"
+      ],
+      [
+        "anchor-176 retimed cover",
+        4,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 2,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        5,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        5,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        0
+      ]
+    ],
+    "ceiling": 34,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        6,
+        "both"
+      ],
+      [
+        "anchor-176 retimed",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        6,
+        "both"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        6,
+        "both"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        6,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        6,
+        "both"
+      ],
+      [
+        "anchor-176 retimed cover",
+        6,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [],
+    "ceiling": 12,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [],
+    "ceiling": 0,
+    "consumers": [
+      [
+        "anchor-176 retimed",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed quotient-search labels",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed relabeled",
+        7,
+        "budget"
+      ],
+      [
+        "anchor-176 retimed cover",
+        7,
+        "budget"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-176 retimed quotient-search labels",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 11,
+    "consumers": [
+      [
+        "anchor-176 retimed quotient-search labels",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [],
+    "ceiling": 10,
+    "consumers": [
+      [
+        "anchor-176 retimed quotient-search labels",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [],
+    "ceiling": 15,
+    "consumers": [
+      [
+        "anchor-176 retimed relabeled",
+        7,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed cover",
+        3,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [
+      [
+        0,
+        1
+      ]
+    ],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed cover",
+        5,
+        "both"
+      ]
+    ]
+  },
+  {
+    "anchor": "anchor-176",
+    "omitted": [],
+    "ceiling": 16,
+    "consumers": [
+      [
+        "anchor-176 retimed cover",
+        7,
+        "both"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+
+open DependencyPaths FourUse RankLossPivots RankLossGates
+
+private theorem prefix_ports (project : Poly → Port)
+    (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+    (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+    (ops : List Inst) {m f : Mem} {c cf : Nat}
+    (hr : runOps m c ops = some (f,cf)) (initial : List Port)
+    (hstart : ∀ a v, memGet m a = some v → InSpan portSpace initial (project v)) :
+    ∃ gs : List Port, gs.length ≤ initial.length + (ops.filter isMulInst).length ∧
+      ∀ a v, memGet f a = some v → InSpan portSpace gs (project v) := by
+  induction ops generalizing m c initial with
+  | nil =>
+    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
+    obtain ⟨rfl, _⟩ := hr
+    exact ⟨initial, by simp, hstart⟩
+  | cons i rest ih =>
+    cases hs : stepInst m c i with
+    | none => simp [runOps, hs] at hr
+    | some state =>
+      obtain ⟨next,cn⟩ := state
+      simp only [runOps, hs] at hr
+      let seeds := if isMulInst i then [project ((memGet next (instDst i)).getD [])] else []
+      let available := initial ++ seeds
+      have hgate : MulPorts project seeds i m next := by
+        intro hm v hv
+        apply inSpan_mem portSpace _
+        simp [seeds, hm, hv]
+      have hcover : ∀ a v, memGet next a = some v → InSpan portSpace available (project v) := by
+        have old : ∀ a v, memGet m a = some v → InSpan portSpace available (project v) :=
+          fun a v h => inSpan_mono portSpace initial
+            (fun _ hm => inSpan_mem portSpace _ (List.mem_append_left _ hm)) (hstart a v h)
+        intro a v hv
+        by_cases eq : a = instDst i
+        · subst a
+          exact gate_with_sources project hadd hsub
+            (fun _ h => List.mem_append_right _ h) hs hgate (fun a v _ => old a v) v hv
+        · exact old a v ((stepInst_other_eq hs eq) ▸ hv)
+      obtain ⟨gs, hl, hw⟩ := ih hr available hcover
+      refine ⟨gs, ?_, hw⟩
+      simp only [available, List.length_append] at hl
+      cases hm : isMulInst i <;> simp [seeds, hm] at hl ⊢ <;> omega
+
+/-- At the same cut as the tagged expansion, at least four products have
+    already been executed when the critical instruction finishes. -/
+theorem four_products_at_cut {p : Program} (hv : ValidMatmul4x4 p)
+    {pre : List Inst} {head : Inst} {tail : List Inst} {m next : Mem} {c c' : Nat}
+    (hops : p.ops = pre ++ head :: tail)
+    (hpre : runOps (p.inputs.zip (symbolicInputs 4)) 0 pre = some (m,c))
+    (hstep : stepInst m c head = some (next,c'))
+    (hfull : ∀ u, InSpan linXorMod (pureReads m (head :: tail)) (unitVec u))
+    (hloss : ∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) :
+    4 ≤ ((pre ++ [head]).filter isMulInst).length := by
+  obtain ⟨hin, _, _, f, cf, hr, hcollect⟩ := unpack_valid p hv
+  obtain ⟨u, hu⟩ := hloss
+  obtain ⟨dual, hz, hadd, hkill, hunit⟩ := SuffixSeparator.separate_unit _ u hu
+  obtain ⟨row,col,coord,hcols⟩ := four_contracted_outputs dual hz ⟨u,hunit⟩
+  let project := rankLossProjection dual coord
+  let initial := p.inputs.map (fun a =>
+    project ((memGet (p.inputs.zip (symbolicInputs 4)) a).getD []))
+  rw [hops] at hr
+  obtain ⟨m',c₁,hpre',hpost⟩ := runOps_append pre (head :: tail) hr
+  rw [hpre] at hpre'
+  simp only [Option.some.injEq, Prod.mk.injEq] at hpre'
+  obtain ⟨rfl,rfl⟩ := hpre'
+  have hrhead : runOps (p.inputs.zip (symbolicInputs 4)) 0 (pre ++ [head]) = some (next,c') := by
+    rw [runOps_append_eq, hpre]
+    simp [runOps, hstep]
+  obtain ⟨gs, hlen, hstart⟩ := prefix_ports project
+    (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
+    _ hrhead initial (fun a v hv' => inSpan_mem portSpace _ (List.mem_map.mpr
+      ⟨a, memGet_zip_some_imp_mem_keys hv', by simp [initial,hv']⟩))
+  have hdeg := runOps_preserves_validDeg (pre ++ [head]) hrhead
+    (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1)
+  have htail : runOps next c' tail = some (f,cf) := by simpa only [runOps,hstep] using hpost
+  have hg : ∀ pref i rest m₁ m₂ c₁ c₂, tail = pref ++ i :: rest →
+      runOps next c' pref = some (m₁,c₁) → stepInst m₁ c₁ i = some (m₂,c₂) →
+      MulPorts project [] i m₁ m₂ := by
+    intro pref i rest m₁ m₂ c₁ c₂ ht hp hs hm v hv'
+    cases i with
+    | mul d s t =>
+      have hzero := product_projects_zero dual coord hz hadd
+        (runOps_preserves_validDeg pref hp hdeg) hs
+        (fun a w ha hw hq => hkill _ (ht ▸ SuffixTrace.read_mem pref rest hp hs ha hw hq)) hv'
+      change InSpan portSpace [] (rankLossProjection dual coord v)
+      rw [hzero]
+      exact inSpan_zero portSpace _
+    | add | sub | copy => contradiction
+  obtain ⟨hfinal,hread⟩ := replay_ports project (rankLossProjection_add dual coord hadd)
+    (rankLossProjection_sub dual coord hadd) [] gs (by simp) tail p.outputs htail hg
+    (fun a _ v hv' => hstart a v hv')
+  -- The full pure-read cut also charges the initial 32 linear coordinates.
+  -- Pure reads after the head are in gs by replay, and the head reads
+  -- are handled by replaying the prefix with the same set of seeds.
+  have hupper := contracted_witnesses_span p hcollect dual coord row col hcols gs hfinal
+  simp [initial,hin] at hlen
+  omega

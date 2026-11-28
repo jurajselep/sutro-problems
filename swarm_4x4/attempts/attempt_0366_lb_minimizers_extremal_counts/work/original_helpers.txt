@@ -1,0 +1,57 @@
+private theorem no_original_hit (a : Nat) (ops : List Inst) (m : Mem) (written : List Nat)
+    (h : a ∈ written ∨ a ∉ readBeforeWrite ops) :
+    traceUnwNonMulHits a m written ops = 0 ∧ traceUnwMulHits a m written ops = 0 := by
+  induction ops generalizing m written with
+  | nil => simp [traceUnwNonMulHits, traceUnwMulHits]
+  | cons i tail ih =>
+    have hhead : ∀ s ∈ instSrcs i, ¬ (s = a ∧ a ∉ written) := by
+      intro s hs he
+      subst s
+      exact h.elim he.2 (fun hn => hn (List.mem_append_left _ hs))
+    have hz : unwAddrHits a written (instSrcs i) = 0 := by
+      unfold unwAddrHits
+      generalize instSrcs i = xs at hhead ⊢
+      induction xs with
+      | nil => rfl
+      | cons s rest ihs =>
+        simpa only [sumList_cons, b2n_decide_neg (hhead s (List.mem_cons_self ..)),
+          Nat.zero_add] using ihs (fun x hx => hhead x (List.mem_cons_of_mem _ hx))
+    have htail : a ∈ instDst i :: written ∨ a ∉ readBeforeWrite tail := by
+      by_cases he : a = instDst i
+      · exact Or.inl (List.mem_cons.mpr (Or.inl he))
+      · rcases h with hw | hw
+        · exact Or.inl (List.mem_cons_of_mem _ hw)
+        · exact Or.inr (fun ha => hw (List.mem_append_right _ (List.mem_filter.mpr
+            ⟨ha, decide_eq_true he⟩)))
+    cases hs : stepInst m 0 i with
+    | none => simp [traceUnwNonMulHits, traceUnwMulHits, hz, hs]
+    | some state =>
+      obtain ⟨next, cn⟩ := state
+      obtain ⟨hn, hm⟩ := ih next (instDst i :: written) htail
+      simp [traceUnwNonMulHits, traceUnwMulHits, hz, hs, hn, hm]
+
+private theorem original_before_write (p : Program) (hv : ValidMatmul4x4 p)
+    (a : Nat) (ha : a ∈ p.inputs) : a ∈ readBeforeWrite p.ops := by
+  obtain ⟨hlen, _, _, f, cf, hr, hc⟩ := unpack_valid p hv
+  obtain ⟨k, hk, he⟩ := exists_nthDef_of_mem 0 p.inputs ha
+  let u : Fin 32 := ⟨k, by omega⟩
+  by_contra hn
+  obtain ⟨hz, h'z⟩ := no_original_hit a p.ops (List.zip p.inputs (symbolicInputs 4)) [] (Or.inr hn)
+  have h := unw_input_4read p hlen hr hc u
+  dsimp [u] at h
+  rw [he, hz, h'z] at h
+  omega
+
+private theorem unread_prefix_excludes_write (a : Nat) (pre post : List Inst)
+    (noneRead : a ∉ allSrcs pre) (read : a ∈ readBeforeWrite (pre ++ post)) :
+    a ∉ pre.map instDst ∧ a ∈ readBeforeWrite post := by
+  induction pre with
+  | nil => exact ⟨by simp, read⟩
+  | cons i tail ih =>
+    have hs : a ∉ instSrcs i := fun h => noneRead (List.mem_append_left _ h)
+    have ht : a ∉ allSrcs tail := fun h => noneRead (List.mem_append_right _ h)
+    simp only [List.cons_append, readBeforeWrite, List.mem_append] at read
+    obtain ⟨later, hne⟩ := List.mem_filter.mp (read.resolve_left hs)
+    obtain ⟨nw, read⟩ := ih ht later
+    exact ⟨by simpa [of_decide_eq_true hne, nw], read⟩
+

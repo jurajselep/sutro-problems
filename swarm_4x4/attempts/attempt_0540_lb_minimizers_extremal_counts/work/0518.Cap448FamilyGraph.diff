@@ -1,0 +1,40 @@
+--- candidate/lean/Matmul4x4/Proofs/Cap448FamilyGraph.lean	2026-11-28 16:20:15.470281115 +0100
++++ ../../attempts/attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/Cap448FamilyGraph.lean	2026-11-28 15:25:13.194127942 +0100
+@@ -37,8 +37,9 @@
+       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+       (∀ k∈ks, 0<ContractedEndpointBudget.degree rs k) ∧
+       c≤ContractedEndpointBudget.C rs ks ∧ Cap448FamilyCounts.Family rs.length c ks.length ∧
+-      ¬ Cap448FamilyProgram.Removed rs.length c ks.length := by
+-  obtain ⟨freq,nd,degree,family⟩ := Cap448FamilyProgram.program_families p hv cost
++      ¬ Cap448FamilyProgram.Removed rs.length c ks.length ∧
++      (c = 0 → Cap448FamilyProgram.ResidualSupply p rs.length ks.length) := by
++  obtain ⟨freq,nd,degree,family,kept,supply⟩ := Cap448FamilyProgram.program_families_with_supply p hv cost
+   obtain ⟨ks,unique,len,cover,used⟩ := SaturatedLeafRows.exact_cover rs Row.u Row.v
+   refine ⟨ks,freq.length,unique,cover,fun k hk => rows_positive rs k (used k hk),?_,?_⟩
+   · apply nd.length_le_of_subset
+@@ -55,8 +56,8 @@
+     rcases of_decide_eq_true yes with left|right
+     · exact left ▸ (cover r hr).1
+     · exact right ▸ (cover r hr).2
+-  · rw [←hp,SaturatedLeafRows.distinct_map_pairs,List.length_map,←len] at family
+-    exact family
++  · rw [←hp,SaturatedLeafRows.distinct_map_pairs,List.length_map,←len] at family kept supply
++    exact ⟨family, kept, supply⟩
+ 
+ /-- All valid programs at cost at most 448 have an exact endpoint cover in an admitted family. -/
+ theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤448) :
+@@ -66,10 +67,11 @@
+       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+       (∀ k∈ks, 0<ContractedEndpointBudget.degree rs k) ∧
+       c≤ContractedEndpointBudget.C rs ks ∧ Cap448FamilyCounts.Family rs.length c ks.length ∧
+-      ¬ Cap448FamilyProgram.Removed rs.length c ks.length := by
++      ¬ Cap448FamilyProgram.Removed rs.length c ks.length ∧
++      (c = 0 → Cap448FamilyProgram.ResidualSupply p rs.length ks.length) := by
+   obtain ⟨_,_,_,m,n,run,col⟩ := TierDecomp.unpack_valid p hv
+   obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p run col)
+-  obtain ⟨ks,c,nd,cover,used,hc,family⟩ := graph_on_rows p hv cost rs hp
+-  exact ⟨rs,ks,c,hp,nd,he,cover,used,hc,family⟩
++  obtain ⟨ks,c,nd,cover,used,hc,family,kept,supply⟩ := graph_on_rows p hv cost rs hp
++  exact ⟨rs,ks,c,hp,nd,he,cover,used,hc,family,kept,supply⟩
+ 
+ end Matmul4x4.Proofs.Cap448FamilyGraph

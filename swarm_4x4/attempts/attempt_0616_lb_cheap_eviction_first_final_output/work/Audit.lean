@@ -1,0 +1,4 @@
+import Matmul4x4.Proofs.SlicedFinalCuts
+
+#print axioms Matmul4x4.Proofs.SlicedFinalCuts.interval_rowCertificate_le
+#print axioms Matmul4x4.Proofs.SlicedFinalCuts.permanent_pair_rowCertificate

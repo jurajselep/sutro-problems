@@ -1,0 +1,11 @@
+Run from the attempt directory.
+The frozen input is work/control.ir, copied from candidate/best_4x4.ir.
+Each work/batch*.sh contains the full arguments for its independent branches.
+The final solver retains all CLI flags. work/window_v*.py capture earlier model revisions.
+The corresponding work/logs/<branch>.log contains the CP-SAT result and bound.
+Feasible solutions are scored by matmul.score_4x4 inside the callback before they are written.
+The initial exact-coloring positive control can be replayed with:
+  PYTHONPATH=../../.. PYTHONDONTWRITEBYTECODE=1 ../../.venv/bin/python work/window.py --left 79 --right 98 --band 0 --cap 665 --seconds 8
+The independent evaluator and cached-Spec Lean check can be replayed with:
+  bash work/verify.sh work/control.ir work/VerifiedUpperBound.lean
+  bash work/verify.sh work/composite-tie.ir work/VerifiedTie.lean

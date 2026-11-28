@@ -1,0 +1,6 @@
+{"paired": 0, "rank": 0, "syms": 0, "checksum": 0, "status": "OPTIMAL", "ms": 8}
+{"paired": 1, "rank": 0, "syms": 0, "checksum": 0, "status": "UNKNOWN", "ms": 12001}
+{"paired": 1, "rank": 1, "syms": 0, "checksum": 0, "status": "UNKNOWN", "ms": 12001}
+{"paired": 1, "rank": 0, "syms": 1, "checksum": 0, "status": "UNKNOWN", "ms": 12001}
+{"paired": 1, "rank": 0, "syms": 0, "checksum": 1, "status": "UNKNOWN", "ms": 12001}
+{"paired": 1, "rank": 1, "syms": 1, "checksum": 1, "status": "UNKNOWN", "ms": 12001}

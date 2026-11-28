@@ -1,0 +1,15 @@
+{
+  "attempt_id": 656,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Connect a cost-449 physical trace to the 163 sufficient H1738 rows identified in attempt 649. Prove the degree-one/two shape, the selector spectrum and the allowed physical singleton/pair labels on the graph used by 645. Reuse its inventory and stub identities. The 163-row contradiction uses zero selector-rank rows and zero tag-checksum rows. Track the other seven low-product profiles separately and measure complete cap-449 coverage.",
+  "approach_id": "degree_spectrum_invariant",
+  "approach_title": "Character spectrum invariant",
+  "pivot_reason": "Attempt 619 used field_specialization and ended REJECT_NO_GAIN. Switch to degree_spectrum_invariant, tried 0 times at lb_score 450 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Character incidence"
+}

@@ -1,0 +1,20 @@
+From the attempt directory. work/control.ir is the frozen 665 program.
+All enumeration is deterministic. rectangle.py imports the established exact_alloc.py from attempt 0097.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+py=../../.venv/bin/python
+"$py" work/rectangle.py
+"$py" work/rectangle.py --extended
+"$py" work/compare.py
+"$py" work/compare.py --matched mixed-2-3
+"$py" work/refine.py extended-best
+"$py" work/refine.py extended-best --split
+"$py" work/refine.py cheap-best
+"$py" work/refine.py cheap-best --split
+"$py" work/refine.py mixed-2-3
+"$py" work/refine.py mixed-2-3 --split
+"$py" work/refine.py mixed-3-2
+"$py" work/refine.py mixed-3-2 --split
+cmp candidate/best_4x4.ir work/mixed-2-3.ir
+bash work/verify.sh candidate/best_4x4.ir
+"$py" work/audit.py work/control.ir candidate/best_4x4.ir

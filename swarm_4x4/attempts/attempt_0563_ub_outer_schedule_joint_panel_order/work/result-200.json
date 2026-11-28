@@ -1,0 +1,1 @@
+{"programs": 200, "seams": 9649, "cuts": 27600, "nested_pairs": 88533, "stale_pairs": 88533, "semantic_lookups_passing_bound": 1436, "tier_matches_after_pruning": 1408, "best": 671, "best_stale": 671}

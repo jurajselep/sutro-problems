@@ -1,0 +1,11 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.MajorLeafFailureWeights.leaf_failure_charge
+#print axioms Matmul4x4.Proofs.PhysicalMajorCuts.ten_cut_failure_budget
+#print axioms Matmul4x4.Proofs.PhysicalMajorCuts.weighted_near_budget
+#print axioms Matmul4x4.Proofs.PhysicalFrontierCuts.four_major_groups
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound
+#print axioms Matmul4x4.Proofs.PhysicalFrontierCuts.four_major_groups_impossible
+#print axioms Matmul4x4.Proofs.PhysicalFrontierCuts.three_major_groups_impossible
+#print axioms Matmul4x4.Proofs.PhysicalFrontierCuts.major_groups_at_least_five
+#print axioms Matmul4x4.Proofs.MajorLeafFailureWeights.three_singleton_cut
+#eval Matmul4x4.LowerBound.bestLBScore

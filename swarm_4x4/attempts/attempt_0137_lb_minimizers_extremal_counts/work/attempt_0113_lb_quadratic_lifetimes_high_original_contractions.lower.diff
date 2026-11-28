@@ -1,0 +1,11 @@
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:32:30.826660950 +0100
++++ ../../attempts/attempt_0113_lb_quadratic_lifetimes_high_original_contractions/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 00:52:15.445389776 +0100
+@@ -11,6 +11,8 @@
+ import Matmul4x4.Proofs.CutwidthM1
+ import Matmul4x4.Proofs.CheapForms
+ 
++import Matmul4x4.Proofs.HighOriginalContractions
++
+ namespace Matmul4x4.LowerBound
+ 
+ open Matmul4x4.Spec

@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.SaturationPathTags
+import Matmul4x4.Proofs.SaturationPathRank
+#print axioms Matmul4x4.Proofs.SaturationPathTags.classify_path
+#print axioms Matmul4x4.Proofs.SaturationPathTags.even_vertex_count
+#print axioms Matmul4x4.Proofs.SaturationPathRank.interior_agreement
+#print axioms Matmul4x4.Proofs.SaturationPathRank.even_path_kernel
+#print axioms Matmul4x4.Proofs.SaturationPathRank.even_path_injective
+#print axioms Matmul4x4.Proofs.SaturationPathRank.cycle_principal_injective
+#print axioms Matmul4x4.Proofs.SaturationPathRank.four_cycle_singular_image
+#print axioms Matmul4x4.Proofs.SaturationPathRank.four_cycle_nonsingular
+#print axioms Matmul4x4.Proofs.SaturationPathRank.odd_binary_path_singular
+#print axioms Matmul4x4.Proofs.SaturationPathRank.sum_bound_with_bad_cycles
+#print axioms Matmul4x4.Proofs.SaturationPathRank.four_cycle_inactive_cover

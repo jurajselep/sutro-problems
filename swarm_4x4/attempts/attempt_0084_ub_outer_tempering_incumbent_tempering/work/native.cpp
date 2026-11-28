@@ -1,0 +1,224 @@
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <chrono>
+#include <cmath>
+#include <fstream>
+#include <iostream>
+#include <random>
+#include <string>
+#include <vector>
+
+constexpr int capacity = 200;
+constexpr int tiers = 7;
+struct Node { int code, left, right; };
+struct State {
+    std::array<int,capacity> order, tier, left, right;
+    int score;
+};
+int count, operations;
+std::array<int,16> outputs;
+std::array<int,capacity> semantic;
+std::array<Node,capacity> nodes;
+std::mt19937 rng;
+int pick(int limit) { return rng() % limit; }
+double uniform() { return std::generate_canonical<double, 32>(rng); }
+
+struct Trace {
+    std::array<int,capacity> birth, end, reads;
+    bool analyze(const State& st) {
+        birth.fill(0);
+        end.fill(0);
+        reads.fill(0);
+        for (int i=0;i<operations;++i) {
+            int v=st.order[i];
+            birth[v]=i+1;
+        }
+        for (int i=0;i<operations;++i) {
+            int v=st.order[i];
+            for (int s : {st.left[v],st.right[v]}) {
+                if (s < 0) continue;
+                if (birth[s]>=i+1) return false;
+                end[s]=i+1;
+                ++reads[s];
+            }
+        }
+        for (int v : outputs) {
+            end[v]=operations+1;
+            ++reads[v];
+        }
+        for (int v=0;v<32;++v) end[v]=std::max(end[v],1);
+        return true;
+    }
+    int assign_cost(const State& st, int* issue_time=nullptr, int* issue_tier=nullptr) {
+        int occupancy[capacity+1][tiers+1]{};
+        int cost=0;
+        for (int v=0;v<count;++v) {
+            int t=st.tier[v];
+            cost+=t*reads[v];
+            if (end[v]>birth[v]) {
+                ++occupancy[birth[v]][t];
+                --occupancy[end[v]][t];
+            } else if(v>=32) {
+                // Keep every instruction live during the native run.
+                return -1;
+            }
+        }
+        int live[tiers+1]{};
+        for (int i=0;i<=operations;++i)
+            for (int t=1;t<=tiers;++t) {
+                live[t]+=occupancy[i][t];
+                if (live[t]>2*t-1) {
+                    if(issue_time) *issue_time=i;
+                    if(issue_tier) *issue_tier=t;
+                    return -1;
+                }
+            }
+        return cost;
+    }
+    int repair(State& st) {
+        for (int attempt=0;attempt<6;++attempt) {
+            int pos=-1,t=-1;
+            int price=assign_cost(st,&pos,&t);
+            if (price>=0 || t<1 || t==tiers) return price;
+            int cheapest=-1, threshold=9999999;
+            for (int v=0;v<count;++v)
+                if (st.tier[v]==t && birth[v]<=pos && end[v]>pos) {
+                    int priority=4*reads[v]+pick(9);
+                    if (priority<threshold) { cheapest=v; threshold=priority; }
+                }
+            if (cheapest<0) return -1;
+            ++st.tier[cheapest];
+        }
+        return -1;
+    }
+};
+
+void write_ir(const State& st, const Trace& trace, const std::string& file) {
+    std::array<int,capacity> addresses{};
+    std::array<int,tiers*tiers+1> occupied{};
+    std::ofstream out(file);
+    auto place=[&](int v,int i) {
+        int t=st.tier[v];
+        for (int a=(t-1)*(t-1)+1;a<=t*t;++a)
+            if (occupied[a]<=i) {
+                addresses[v]=a;
+                occupied[a]=trace.end[v];
+                return;
+            }
+        std::abort();
+    };
+    for (int v=0;v<32;++v) {
+        place(v,0);
+        out<<(v?",":"")<<addresses[v];
+    }
+    out<<"\n";
+    const char* names[]={"copy","add","sub","mul"};
+    for(int i=0;i<operations;++i) {
+        int v=st.order[i];
+        place(v,i+1);
+        out<<names[nodes[v].code]<<" "<<addresses[v]<<","<<addresses[st.left[v]];
+        if (st.right[v]>=0) out<<","<<addresses[st.right[v]];
+        out<<"\n";
+    }
+    for (int i=0;i<16;++i) out<<(i?",":"")<<addresses[outputs[i]];
+    out<<"\n";
+}
+
+bool move(State& st,const Trace& trace) {
+    int mode=pick(100);
+    int i=pick(operations), v=st.order[i];
+    if (mode<49) {
+        int min_pos=std::max(trace.birth[st.left[v]],st.right[v]<0?0:trace.birth[st.right[v]]);
+        int max_pos=operations-1;
+        for(int j=i+1;j<operations;++j) {
+            int w=st.order[j];
+            if(st.left[w]==v || st.right[w]==v) { max_pos=j-1; break; }
+        }
+        int radius=1<<pick(6);
+        const int lo=std::max(min_pos,i-radius), hi=std::min(max_pos,i+radius);
+        int goal=lo+pick(hi-lo+1);
+        if (goal==i) return false;
+        if (goal<i) std::rotate(st.order.begin()+goal,st.order.begin()+i,st.order.begin()+i+1);
+        else std::rotate(st.order.begin()+i,st.order.begin()+i+1,st.order.begin()+goal+1);
+    } else if(mode<70) {
+        v=pick(count);
+        int new_tier=std::clamp(st.tier[v]+pick(5)-2,1,tiers);
+        if(new_tier==st.tier[v]) return false;
+        st.tier[v]=new_tier;
+    } else if(mode<92) {
+        v=pick(count);
+        const int w=pick(count);
+        if(st.tier[v]==st.tier[w]) return false;
+        std::swap(st.tier[v], st.tier[w]);
+    } else {
+        int& src=st.right[v]>=0 && pick(2) ? st.right[v] : st.left[v];
+        if (trace.reads[src]<=1 && src>=32) return false;
+        std::vector<int> choices;
+        for(int s=0;s<count;++s)
+            if(s!=src && semantic[s]==semantic[src] && trace.birth[s]<i+1)
+                choices.push_back(s);
+        if(choices.empty()) return false;
+        src=choices[pick(choices.size())];
+    }
+    return true;
+}
+
+int main(int argc,char** argv) {
+    if (argc!=5) return 2;
+    rng.seed(std::stoul(argv[1]));
+    double seconds=std::stod(argv[2]);
+    State seed{};
+    std::ifstream in(argv[3]);
+    in>>operations;
+    count=32+operations;
+    if(count>=capacity) return 3;
+    for(int v=0;v<32;++v) {
+        in>>seed.tier[v];
+        semantic[v]=v;
+    }
+    for(int v=32;v<count;++v) {
+        auto& op=nodes[v];
+        in>>op.code>>op.left>>op.right>>seed.tier[v];
+        seed.order[v-32]=v;
+        seed.left[v]=op.left;
+        seed.right[v]=op.right;
+        semantic[v]=op.code==0 ? semantic[op.left] : v;
+    }
+    for(int& o : outputs) in>>o;
+    Trace tr{};
+    if(!tr.analyze(seed) || (seed.score=tr.assign_cost(seed))<0) return 4;
+    std::cout<<"seed "<<seed.score<<std::endl;
+    State best=seed, current=seed;
+    auto started=std::chrono::steady_clock::now();
+    long long trials=0, valid=0, accepted=0;
+    auto elapsed=[&] {return std::chrono::duration<double>(std::chrono::steady_clock::now()-started).count();};
+    write_ir(best,tr,argv[4]);
+    while (elapsed()<seconds) {
+        current=best;
+        tr.analyze(current);
+        for (int i=0;i<75000;++i) {
+            if ((i%1000==0) && elapsed()>=seconds) break;
+            double temperature=2.7*std::pow(.085,i/75000.0);
+            auto next=current;
+            if(!move(next,tr)) continue;
+            ++trials;
+            Trace next_trace{};
+            if(!next_trace.analyze(next)) continue;
+            next.score=next_trace.repair(next);
+            if(next.score<0) continue;
+            ++valid;
+            if(next.score<best.score) {
+                best=next;
+                write_ir(best,next_trace,argv[4]);
+                std::cout<<"best "<<best.score<<" elapsed "<<elapsed()<<std::endl;
+            }
+            if(next.score<=current.score || uniform()<std::exp((current.score-next.score)/temperature)) {
+                current=next;
+                tr=next_trace;
+                ++accepted;
+            }
+        }
+    }
+    std::cout<<"done "<<best.score<<" trials "<<trials<<" valid "<<valid<<" accepted "<<accepted<<std::endl;
+}

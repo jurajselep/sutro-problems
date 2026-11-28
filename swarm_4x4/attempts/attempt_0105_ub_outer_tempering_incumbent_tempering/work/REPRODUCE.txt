@@ -1,0 +1,15 @@
+The paths below are relative to the attempt directory. Operation indexing is zero based.
+All scripts score emitted witnesses using matmul.score_4x4 and only replace candidate/best_4x4.ir at a strict gain.
+
+export PYTHONPATH=../../..
+P=../../.venv/bin/python
+"$P" -B work/window.py --delta 0 --seconds 5
+"$P" -B work/window.py --left 98 --width 38 --seconds 20
+"$P" -B work/window_routes.py --left 98 --width 38 --seconds 22 --threads 1
+"$P" -B work/window_trees.py --left 88 --width 49 --seconds 35 --threads 1 --band 10 --route-radius 15
+
+"$P" -B ../../.locked_eval/evaluator.py --mode ub --ir work/window.ir
+python3 -B ../../scripts/ir_to_lean.py work/window.ir work/lean/UpperBound.lean
+printf '\n#print axioms Matmul4x4.UpperBound.matmul_4x4_upper_bound\n' >>work/lean/UpperBound.lean
+root="$PWD"
+(cd ../../lean_proj && LEAN_PATH="$PWD/.lake/build/lib/lean" lean "$root/work/lean/UpperBound.lean")

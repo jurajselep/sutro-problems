@@ -1,0 +1,4 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.Proofs.SharedImageComponents.component_leaf_charge
+#print axioms Matmul4x4.Proofs.SharedImageComponents.exclude_rank32_profiles
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

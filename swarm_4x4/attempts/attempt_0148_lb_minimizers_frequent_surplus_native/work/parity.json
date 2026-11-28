@@ -1,0 +1,372 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 438.595944,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "279e6499da7973ed566db7726ebf85f90dad6497bb39f72ee92b18aedc16dd94",
+  "reference_sha256": "7f6b55a6cfc9370dd2862580fd617a0e50aa8686397b8e03b3f5fd50e5f7a757",
+  "caps": {
+    "445": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 12.259252,
+      "binary_median_ms": 1.239864,
+      "launcher_median_ms": 16.241204,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strict_rows": 38,
+      "excluded": 38,
+      "frequent_directions": {},
+      "cancellations": {},
+      "exit_reads_above_four": {},
+      "operand_groups": [],
+      "native_scans_per_second": 806.5,
+      "launcher_scans_per_second": 61.6,
+      "reference_scans_per_second": 81.6
+    },
+    "446": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 19.486221,
+      "binary_median_ms": 1.358532,
+      "launcher_median_ms": 16.595803,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strict_rows": 803,
+      "excluded": 803,
+      "frequent_directions": {},
+      "cancellations": {},
+      "exit_reads_above_four": {},
+      "operand_groups": [],
+      "native_scans_per_second": 736.1,
+      "launcher_scans_per_second": 60.3,
+      "reference_scans_per_second": 51.3
+    },
+    "447": {
+      "rows": 32,
+      "rows_sha256": "69c21a5dd580be64a5678f8d96f8940b085f7b6e12aec5f97d1140e4bc605769",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        11,
+        2,
+        192,
+        38,
+        35,
+        12,
+        37,
+        20,
+        10,
+        0
+      ],
+      "products": {
+        "36": 20,
+        "37": 1,
+        "38": 10,
+        "40": 1
+      },
+      "r25": {
+        "10": 32
+      },
+      "r16_plus_r25": {
+        "30": 32
+      },
+      "reference_median_ms": 75.587626,
+      "binary_median_ms": 1.619603,
+      "launcher_median_ms": 16.783503,
+      "native_rows_sha256": "69c21a5dd580be64a5678f8d96f8940b085f7b6e12aec5f97d1140e4bc605769",
+      "strict_rows": 7856,
+      "excluded": 7824,
+      "frequent_directions": {
+        "0": 19,
+        "1": 10,
+        "2": 3
+      },
+      "cancellations": {
+        "0": 7,
+        "1": 4,
+        "2": 8,
+        "3": 9,
+        "4": 3,
+        "5": 1
+      },
+      "exit_reads_above_four": {
+        "12": 32
+      },
+      "operand_groups": [
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 10
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 45,
+          "distinct_max": 45,
+          "rows": 8
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 45,
+          "distinct_max": 46,
+          "rows": 1
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 10
+        },
+        {
+          "frequent": 2,
+          "products": 37,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 1
+        },
+        {
+          "frequent": 2,
+          "products": 38,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 1
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 1
+        }
+      ],
+      "native_scans_per_second": 617.4,
+      "launcher_scans_per_second": 59.6,
+      "reference_scans_per_second": 13.2
+    },
+    "448": {
+      "rows": 622,
+      "rows_sha256": "4c91bd0b82a02f7c5f7f620cc1de937781d85ab52c692e9c1f69a3ae53fcf0c7",
+      "first_row": [
+        0,
+        45,
+        31,
+        28,
+        11,
+        2,
+        192,
+        38,
+        36,
+        12,
+        37,
+        20,
+        10,
+        1
+      ],
+      "products": {
+        "35": 5,
+        "36": 340,
+        "37": 73,
+        "38": 184,
+        "39": 4,
+        "40": 16
+      },
+      "r25": {
+        "10": 590,
+        "11": 32
+      },
+      "r16_plus_r25": {
+        "30": 558,
+        "31": 64
+      },
+      "reference_median_ms": 551.802118,
+      "binary_median_ms": 2.730455,
+      "launcher_median_ms": 20.477647,
+      "native_rows_sha256": "4c91bd0b82a02f7c5f7f620cc1de937781d85ab52c692e9c1f69a3ae53fcf0c7",
+      "strict_rows": 50459,
+      "excluded": 49837,
+      "frequent_directions": {
+        "0": 297,
+        "1": 177,
+        "2": 113,
+        "3": 35
+      },
+      "cancellations": {
+        "0": 105,
+        "1": 91,
+        "2": 144,
+        "3": 164,
+        "4": 81,
+        "5": 33,
+        "6": 4
+      },
+      "exit_reads_above_four": {
+        "12": 568,
+        "13": 54
+      },
+      "operand_groups": [
+        {
+          "frequent": 0,
+          "products": 35,
+          "distinct_min": 52,
+          "distinct_max": 52,
+          "rows": 5
+        },
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 159
+        },
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 51,
+          "rows": 2
+        },
+        {
+          "frequent": 0,
+          "products": 37,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 9
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 45,
+          "distinct_max": 45,
+          "rows": 94
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 45,
+          "distinct_max": 46,
+          "rows": 26
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 45,
+          "distinct_max": 47,
+          "rows": 1
+        },
+        {
+          "frequent": 0,
+          "products": 39,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 1
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 159
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 52,
+          "rows": 2
+        },
+        {
+          "frequent": 1,
+          "products": 37,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 10
+        },
+        {
+          "frequent": 1,
+          "products": 38,
+          "distinct_min": 47,
+          "distinct_max": 47,
+          "rows": 3
+        },
+        {
+          "frequent": 1,
+          "products": 39,
+          "distinct_min": 44,
+          "distinct_max": 44,
+          "rows": 3
+        },
+        {
+          "frequent": 2,
+          "products": 36,
+          "distinct_min": 52,
+          "distinct_max": 52,
+          "rows": 18
+        },
+        {
+          "frequent": 2,
+          "products": 37,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 38
+        },
+        {
+          "frequent": 2,
+          "products": 38,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 41
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 13
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 44,
+          "rows": 3
+        },
+        {
+          "frequent": 3,
+          "products": 37,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 16
+        },
+        {
+          "frequent": 3,
+          "products": 38,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 19
+        }
+      ],
+      "native_scans_per_second": 366.2,
+      "launcher_scans_per_second": 48.8,
+      "reference_scans_per_second": 1.8
+    }
+  },
+  "mode": "frequent-surplus",
+  "reference_method": "Independent CP-SAT reifies the strict visibility threshold and rounds the physical inequality 485+5c <= 4(D+2P) before applying all ten cover constraints.",
+  "floor": "NearTierCovers.incidence(c,P) in attempts 146 and 147",
+  "command": "swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py --frequent-surplus"
+}

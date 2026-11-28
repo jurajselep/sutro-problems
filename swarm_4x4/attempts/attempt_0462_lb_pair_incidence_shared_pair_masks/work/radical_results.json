@@ -1,0 +1,1970 @@
+[
+  {
+    "name": "classical",
+    "directions": 32,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 2,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 3,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 4,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 5,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 6,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 7,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 8,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 9,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 10,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 11,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 12,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 13,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 14,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 15,
+        "rank": 32,
+        "projection_ranks": [
+          32,
+          32,
+          32
+        ],
+        "degree_ranks": [
+          32,
+          32,
+          32
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      }
+    ]
+  },
+  {
+    "name": "attempt_0149_lb_operand_pairs_seven_orthogonal_characters/work/matched_barrier.json",
+    "directions": 50,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 134,
+        "projection_ranks": [
+          8,
+          12,
+          10
+        ],
+        "degree_ranks": [
+          50,
+          48,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 2,
+        "rank": 128,
+        "projection_ranks": [
+          13,
+          12,
+          14
+        ],
+        "degree_ranks": [
+          48,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 3,
+        "rank": 136,
+        "projection_ranks": [
+          6,
+          11,
+          8
+        ],
+        "degree_ranks": [
+          48,
+          48,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -4
+      },
+      {
+        "scale": 4,
+        "rank": 124,
+        "projection_ranks": [
+          12,
+          16,
+          17
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 5,
+        "rank": 126,
+        "projection_ranks": [
+          11,
+          18,
+          19
+        ],
+        "degree_ranks": [
+          50,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 6,
+        "rank": 126,
+        "projection_ranks": [
+          15,
+          15,
+          16
+        ],
+        "degree_ranks": [
+          48,
+          50,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 7,
+        "rank": 132,
+        "projection_ranks": [
+          17,
+          9,
+          11
+        ],
+        "degree_ranks": [
+          46,
+          50,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 8,
+        "rank": 126,
+        "projection_ranks": [
+          18,
+          16,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          48,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 9,
+        "rank": 124,
+        "projection_ranks": [
+          20,
+          20,
+          21
+        ],
+        "degree_ranks": [
+          50,
+          50,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 10,
+        "rank": 128,
+        "projection_ranks": [
+          15,
+          14,
+          9
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 11,
+        "rank": 132,
+        "projection_ranks": [
+          13,
+          8,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          50,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 12,
+        "rank": 132,
+        "projection_ranks": [
+          10,
+          16,
+          9
+        ],
+        "degree_ranks": [
+          50,
+          46,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 13,
+        "rank": 136,
+        "projection_ranks": [
+          9,
+          11,
+          7
+        ],
+        "degree_ranks": [
+          47,
+          50,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -4
+      },
+      {
+        "scale": 14,
+        "rank": 136,
+        "projection_ranks": [
+          8,
+          9,
+          13
+        ],
+        "degree_ranks": [
+          50,
+          50,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -4
+      },
+      {
+        "scale": 15,
+        "rank": 134,
+        "projection_ranks": [
+          9,
+          13,
+          10
+        ],
+        "degree_ranks": [
+          50,
+          47,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      }
+    ]
+  },
+  {
+    "name": "attempt_0153_lb_pair_incidence_matched_character_graph/work/matched.json",
+    "directions": 50,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 132,
+        "projection_ranks": [
+          10,
+          15,
+          12
+        ],
+        "degree_ranks": [
+          50,
+          48,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 2,
+        "rank": 130,
+        "projection_ranks": [
+          11,
+          10,
+          12
+        ],
+        "degree_ranks": [
+          48,
+          47,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -10
+      },
+      {
+        "scale": 3,
+        "rank": 134,
+        "projection_ranks": [
+          8,
+          12,
+          10
+        ],
+        "degree_ranks": [
+          48,
+          48,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 4,
+        "rank": 124,
+        "projection_ranks": [
+          12,
+          17,
+          17
+        ],
+        "degree_ranks": [
+          47,
+          46,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 5,
+        "rank": 124,
+        "projection_ranks": [
+          12,
+          20,
+          20
+        ],
+        "degree_ranks": [
+          50,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 6,
+        "rank": 128,
+        "projection_ranks": [
+          12,
+          12,
+          14
+        ],
+        "degree_ranks": [
+          48,
+          50,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 7,
+        "rank": 132,
+        "projection_ranks": [
+          16,
+          8,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          50,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 8,
+        "rank": 128,
+        "projection_ranks": [
+          16,
+          15,
+          8
+        ],
+        "degree_ranks": [
+          46,
+          48,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 9,
+        "rank": 124,
+        "projection_ranks": [
+          20,
+          20,
+          20
+        ],
+        "degree_ranks": [
+          50,
+          50,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 10,
+        "rank": 126,
+        "projection_ranks": [
+          16,
+          17,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 11,
+        "rank": 134,
+        "projection_ranks": [
+          10,
+          7,
+          9
+        ],
+        "degree_ranks": [
+          46,
+          50,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 12,
+        "rank": 134,
+        "projection_ranks": [
+          9,
+          15,
+          6
+        ],
+        "degree_ranks": [
+          50,
+          46,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 13,
+        "rank": 134,
+        "projection_ranks": [
+          10,
+          12,
+          8
+        ],
+        "degree_ranks": [
+          46,
+          50,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 14,
+        "rank": 136,
+        "projection_ranks": [
+          6,
+          8,
+          12
+        ],
+        "degree_ranks": [
+          50,
+          50,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -4
+      },
+      {
+        "scale": 15,
+        "rank": 132,
+        "projection_ranks": [
+          10,
+          14,
+          10
+        ],
+        "degree_ranks": [
+          50,
+          46,
+          50
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      }
+    ]
+  },
+  {
+    "name": "attempt_0262_lb_pair_incidence_shared_pair_masks/work/fresh_rank_only_counterexample.json",
+    "directions": 46,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 120,
+        "projection_ranks": [
+          12,
+          14,
+          14
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          44
+        ],
+        "radical_loss_floor": 0,
+        "gap": 4
+      },
+      {
+        "scale": 2,
+        "rank": 118,
+        "projection_ranks": [
+          18,
+          20,
+          14
+        ],
+        "degree_ranks": [
+          46,
+          44,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      },
+      {
+        "scale": 3,
+        "rank": 106,
+        "projection_ranks": [
+          20,
+          20,
+          22
+        ],
+        "degree_ranks": [
+          42,
+          42,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -10
+      },
+      {
+        "scale": 4,
+        "rank": 118,
+        "projection_ranks": [
+          16,
+          14,
+          18
+        ],
+        "degree_ranks": [
+          44,
+          46,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      },
+      {
+        "scale": 5,
+        "rank": 122,
+        "projection_ranks": [
+          16,
+          14,
+          10
+        ],
+        "degree_ranks": [
+          44,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 6
+      },
+      {
+        "scale": 6,
+        "rank": 120,
+        "projection_ranks": [
+          18,
+          14,
+          6
+        ],
+        "degree_ranks": [
+          42,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 4
+      },
+      {
+        "scale": 7,
+        "rank": 124,
+        "projection_ranks": [
+          10,
+          10,
+          14
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 8
+      },
+      {
+        "scale": 8,
+        "rank": 118,
+        "projection_ranks": [
+          10,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          46,
+          42,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      },
+      {
+        "scale": 9,
+        "rank": 128,
+        "projection_ranks": [
+          6,
+          10,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 12
+      },
+      {
+        "scale": 10,
+        "rank": 126,
+        "projection_ranks": [
+          12,
+          10,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 10
+      },
+      {
+        "scale": 11,
+        "rank": 120,
+        "projection_ranks": [
+          12,
+          18,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          44,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 4
+      },
+      {
+        "scale": 12,
+        "rank": 126,
+        "projection_ranks": [
+          6,
+          10,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          44
+        ],
+        "radical_loss_floor": 0,
+        "gap": 10
+      },
+      {
+        "scale": 13,
+        "rank": 128,
+        "projection_ranks": [
+          10,
+          10,
+          8
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 12
+      },
+      {
+        "scale": 14,
+        "rank": 116,
+        "projection_ranks": [
+          14,
+          18,
+          18
+        ],
+        "degree_ranks": [
+          46,
+          42,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 15,
+        "rank": 118,
+        "projection_ranks": [
+          18,
+          12,
+          12
+        ],
+        "degree_ranks": [
+          42,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      }
+    ]
+  },
+  {
+    "name": "new split of attempt 153",
+    "directions": 51,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 132,
+        "projection_ranks": [
+          11,
+          16,
+          13
+        ],
+        "degree_ranks": [
+          51,
+          48,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 2,
+        "rank": 130,
+        "projection_ranks": [
+          12,
+          12,
+          13
+        ],
+        "degree_ranks": [
+          48,
+          47,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -16
+      },
+      {
+        "scale": 3,
+        "rank": 134,
+        "projection_ranks": [
+          9,
+          14,
+          11
+        ],
+        "degree_ranks": [
+          48,
+          48,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 4,
+        "rank": 124,
+        "projection_ranks": [
+          13,
+          18,
+          18
+        ],
+        "degree_ranks": [
+          47,
+          47,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -22
+      },
+      {
+        "scale": 5,
+        "rank": 126,
+        "projection_ranks": [
+          12,
+          20,
+          20
+        ],
+        "degree_ranks": [
+          51,
+          47,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -20
+      },
+      {
+        "scale": 6,
+        "rank": 128,
+        "projection_ranks": [
+          14,
+          14,
+          15
+        ],
+        "degree_ranks": [
+          48,
+          51,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -18
+      },
+      {
+        "scale": 7,
+        "rank": 132,
+        "projection_ranks": [
+          18,
+          10,
+          11
+        ],
+        "degree_ranks": [
+          47,
+          51,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -14
+      },
+      {
+        "scale": 8,
+        "rank": 128,
+        "projection_ranks": [
+          17,
+          16,
+          9
+        ],
+        "degree_ranks": [
+          47,
+          48,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -18
+      },
+      {
+        "scale": 9,
+        "rank": 124,
+        "projection_ranks": [
+          21,
+          22,
+          22
+        ],
+        "degree_ranks": [
+          51,
+          51,
+          48
+        ],
+        "radical_loss_floor": 0,
+        "gap": -22
+      },
+      {
+        "scale": 10,
+        "rank": 126,
+        "projection_ranks": [
+          17,
+          18,
+          12
+        ],
+        "degree_ranks": [
+          47,
+          47,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -20
+      },
+      {
+        "scale": 11,
+        "rank": 134,
+        "projection_ranks": [
+          12,
+          8,
+          10
+        ],
+        "degree_ranks": [
+          47,
+          51,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 12,
+        "rank": 134,
+        "projection_ranks": [
+          10,
+          16,
+          8
+        ],
+        "degree_ranks": [
+          51,
+          47,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 13,
+        "rank": 134,
+        "projection_ranks": [
+          12,
+          14,
+          10
+        ],
+        "degree_ranks": [
+          47,
+          51,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      },
+      {
+        "scale": 14,
+        "rank": 138,
+        "projection_ranks": [
+          7,
+          8,
+          12
+        ],
+        "degree_ranks": [
+          51,
+          51,
+          47
+        ],
+        "radical_loss_floor": 0,
+        "gap": -8
+      },
+      {
+        "scale": 15,
+        "rank": 134,
+        "projection_ranks": [
+          10,
+          14,
+          11
+        ],
+        "degree_ranks": [
+          51,
+          47,
+          51
+        ],
+        "radical_loss_floor": 0,
+        "gap": -12
+      }
+    ]
+  },
+  {
+    "name": "0390 rewired",
+    "directions": 46,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 120,
+        "projection_ranks": [
+          12,
+          14,
+          14
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          44
+        ],
+        "radical_loss_floor": 0,
+        "gap": 4
+      },
+      {
+        "scale": 2,
+        "rank": 122,
+        "projection_ranks": [
+          14,
+          16,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          44,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 6
+      },
+      {
+        "scale": 3,
+        "rank": 110,
+        "projection_ranks": [
+          20,
+          16,
+          18
+        ],
+        "degree_ranks": [
+          42,
+          42,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": -6
+      },
+      {
+        "scale": 4,
+        "rank": 118,
+        "projection_ranks": [
+          16,
+          14,
+          18
+        ],
+        "degree_ranks": [
+          44,
+          46,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      },
+      {
+        "scale": 5,
+        "rank": 122,
+        "projection_ranks": [
+          16,
+          14,
+          10
+        ],
+        "degree_ranks": [
+          44,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 6
+      },
+      {
+        "scale": 6,
+        "rank": 124,
+        "projection_ranks": [
+          14,
+          10,
+          6
+        ],
+        "degree_ranks": [
+          42,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 8
+      },
+      {
+        "scale": 7,
+        "rank": 124,
+        "projection_ranks": [
+          10,
+          10,
+          14
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 8
+      },
+      {
+        "scale": 8,
+        "rank": 118,
+        "projection_ranks": [
+          10,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          46,
+          42,
+          42
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      },
+      {
+        "scale": 9,
+        "rank": 128,
+        "projection_ranks": [
+          6,
+          10,
+          10
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 12
+      },
+      {
+        "scale": 10,
+        "rank": 126,
+        "projection_ranks": [
+          12,
+          10,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 10
+      },
+      {
+        "scale": 11,
+        "rank": 120,
+        "projection_ranks": [
+          12,
+          18,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          44,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 4
+      },
+      {
+        "scale": 12,
+        "rank": 126,
+        "projection_ranks": [
+          6,
+          10,
+          12
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          44
+        ],
+        "radical_loss_floor": 0,
+        "gap": 10
+      },
+      {
+        "scale": 13,
+        "rank": 128,
+        "projection_ranks": [
+          10,
+          10,
+          8
+        ],
+        "degree_ranks": [
+          46,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 12
+      },
+      {
+        "scale": 14,
+        "rank": 116,
+        "projection_ranks": [
+          14,
+          18,
+          18
+        ],
+        "degree_ranks": [
+          46,
+          42,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 0
+      },
+      {
+        "scale": 15,
+        "rank": 118,
+        "projection_ranks": [
+          18,
+          12,
+          12
+        ],
+        "degree_ranks": [
+          42,
+          46,
+          46
+        ],
+        "radical_loss_floor": 0,
+        "gap": 2
+      }
+    ]
+  },
+  {
+    "name": "attempt 275 leaf-free cycle spread",
+    "directions": 40,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 2,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 3,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      },
+      {
+        "scale": 4,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      },
+      {
+        "scale": 5,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          16,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 6,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 7,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 8,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          16,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 9,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      },
+      {
+        "scale": 10,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      },
+      {
+        "scale": 11,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      },
+      {
+        "scale": 12,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 13,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          16,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 14,
+        "rank": 96,
+        "projection_ranks": [
+          24,
+          24,
+          24
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 16
+      },
+      {
+        "scale": 15,
+        "rank": 104,
+        "projection_ranks": [
+          16,
+          16,
+          16
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 0,
+        "gap": 24
+      }
+    ]
+  },
+  {
+    "name": "target-aligned cycle spread",
+    "directions": 40,
+    "results": [
+      {
+        "scale": 1,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 2,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 3,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 4,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 5,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 6,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 7,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 8,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 9,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 10,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 11,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 12,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 13,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 14,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      },
+      {
+        "scale": 15,
+        "rank": 80,
+        "projection_ranks": [
+          40,
+          40,
+          40
+        ],
+        "degree_ranks": [
+          40,
+          40,
+          40
+        ],
+        "radical_loss_floor": 8,
+        "gap": 16
+      }
+    ]
+  }
+]

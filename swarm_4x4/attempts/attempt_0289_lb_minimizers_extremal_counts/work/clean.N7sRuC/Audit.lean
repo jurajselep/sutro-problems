@@ -1,0 +1,3 @@
+import Matmul4x4.Proofs.ExactQuotientJoin
+#print axioms Matmul4x4.Proofs.ExactQuotientJoin.shared_expansion
+#print axioms Matmul4x4.Proofs.ExactQuotientJoin.outside_distinguishes

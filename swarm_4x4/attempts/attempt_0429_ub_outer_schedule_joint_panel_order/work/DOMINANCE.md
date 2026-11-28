@@ -1,0 +1,11 @@
+# Pure projection for one restored operand
+
+Suppose a preparation stores y+z and all mixed products that read it replace a product with pure operand z. Keep the same physical destinations and replace the preparation by a copy of z from its original read address. Each mixed product now computes its original monomial. Replace each correction of the form u-p by a copy of u at the same destination, where u denotes the mixed product, a partial with that mixed product in its addition tree, or the other child of the join in the pre-correction variant. The intact donor computes its original product and supplies its own output unchanged. Induction over the addition trees yields exactly the original outputs. All physical writes are preserved, so the storage schedule is legal. Cost drops by the read of y at preparation and by each donor read at correction. Optional elimination of dead copies can only decrease cost further.
+
+Opposite target directions invalidate this particular projection. The same prepared address supplies one product that needs z after projection and another that needs y. Replacing the preparation by two pure copies at the same cut introduces two values whose live ranges can overlap. The matched experiment explicitly colors both private copies and retains the correction cuts as copies.
+
+## Exact fixed-trace allocation
+
+For each SSA value, its life runs from its write to its last read, with same-instruction destination reuse allowed after all operand reads. A tier t can hold exactly 2t−1 simultaneously live values. Interval coloring within each tier realizes every feasible per-tier assignment. If peak liveness is W, a tier T with 2T−1 ≥ W can absorb all assignments at tiers above T and hence bounds the exact solve without changing its optimum.
+
+The pricing screen collapses tiers 8 and higher to an unlimited tier 8, weakening the problem. For a nonnegative integer price vector q on the remaining per-clique tier capacities c, in units of 10⁻⁶, its lower bound is ceil((Σ_v min_t(10⁶·reads(v)·t + Σ_{g containing v} q[g,t]) − Σ_{g,t} c[g,t]q[g,t])/10⁶). Every feasible assignment incurs nonnegative priced slack, so the result is valid for any q. Numerical LP dual prices only suggest q. The cutoff calculation uses integer arithmetic.

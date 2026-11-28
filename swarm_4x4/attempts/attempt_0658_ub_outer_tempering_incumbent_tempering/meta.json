@@ -1,0 +1,15 @@
+{
+  "attempt_id": 658,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Run compound schedule search on distinct construction families close to the incumbent. Compare best canonical score and throughput per family. Use matched fixed durations and log the seed, sector, attempted moves and repeated states separately.",
+  "approach_id": "dual_seed_tempering",
+  "approach_title": "Native search across distinct global seeds",
+  "pivot_reason": "Attempt 621 used open_ub_outer_tempering_0621 and ended REJECT_UNCHANGED. Switch to dual_seed_tempering, tried 0 times at ub_score 664 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search"
+}

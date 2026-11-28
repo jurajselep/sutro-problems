@@ -1,0 +1,1302 @@
+diff -ruN /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/LowerBound.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 07:31:12.912760439 +0100
+@@ -2,6 +2,7 @@
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.PhysicalFrontierCuts
++import Matmul4x4.Proofs.ProductWindowSpill
+ 
+ namespace Matmul4x4.LowerBound
+ open Classical Matmul4x4.Spec Matmul4x4.Proofs
+diff -ruN /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/CheapScan.lean ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CheapScan.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/CheapScan.lean	2026-11-28 00:08:23.275754779 +0100
++++ ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CheapScan.lean	2026-11-28 07:26:24.916988347 +0100
+@@ -561,23 +561,114 @@
+ 
+ open Matmul4x4.Proofs.CopyCharge
+ 
++/-- A nonzero direction with zero quadratic projection resident at tier `S`. -/
++def OperandAvailable (S : Nat) (m : Mem) (x : LinVec) : Prop :=
++  ∃ a v, (0 < a ∧ a ≤ S) ∧ memGet m a = some v ∧ isQZero v ∧
++    lOfPoly v ≠ vZero ∧ lOfPoly v = x
++
++private def PastAvailable (S : Nat) (past : List Mem) (x : LinVec) : Prop :=
++  ∃ m ∈ past, OperandAvailable S m x
++
++/-- Charge one episode when a previously available operand direction enters
++the cheap tier after an absence. A single write can return at most one direction. -/
++noncomputable def returnAt (S : Nat) (past : List Mem) (m next : Mem) : Nat :=
++  if ∃ x, PastAvailable S past x ∧ ¬ OperandAvailable S m x ∧ OperandAvailable S next x
++  then 1 else 0
++
++noncomputable def operandReturns (S : Nat) (past : List Mem) (m : Mem) : List Inst → Nat
++  | [] => 0
++  | i :: is => match stepInst m 0 i with
++    | none => 0
++    | some (next, _) => returnAt S past m next + operandReturns S (m :: past) next is
++
++private def CoversPast (S : Nat) (past : List Mem) (cheap : List LinVec) : Prop :=
++  ∀ x, PastAvailable S past x → x ∈ cheap
++
++private theorem advancePast {S past cheap next} {m : Mem}
++    (hp : CoversPast S past cheap) (hk : Known (fun a => 0 < a ∧ a ≤ S) cheap m)
++    (hsub : cheap ⊆ next) : CoversPast S (m :: past) next := by
++  intro x hx
++  obtain ⟨n, hn, ha⟩ := hx
++  rcases List.mem_cons.mp hn with rfl | hn
++  · obtain ⟨a,v,ha,hm,hz,hl,rfl⟩ := ha
++    exact hsub (hk a v ha hm hz hl)
++  · exact hsub (hp _ ⟨n,hn,ha⟩)
++
++private theorem arrives_of_write {S m d v x} (h₁ : ¬ OperandAvailable S m x)
++    (h₂ : OperandAvailable S (memSet m d v) x) :
++    (0 < d ∧ d ≤ S) ∧ isQZero v ∧ lOfPoly v ≠ vZero ∧ lOfPoly v = x := by
++  obtain ⟨a,w,ha,hm,hz,hl,he⟩ := h₂
++  by_cases hd : a = d
++  · subst a
++    rw [memGet_memSet_eq] at hm
++    cases Option.some.inj hm
++    exact ⟨ha,hz,hl,he⟩
++  · rw [memGet_memSet_ne _ _ hd] at hm
++    exact False.elim (h₁ ⟨a,w,ha,hm,hz,hl,he⟩)
++
++private theorem noReturn {S past m d v}
++    (h : (0 < d ∧ d ≤ S) → isQZero v → lOfPoly v ≠ vZero →
++      OperandAvailable S m (lOfPoly v)) :
++    returnAt S past m (memSet m d v) = 0 := by
++  unfold returnAt
++  split
++  · rename_i he
++    obtain ⟨x,_,h₁,h₂⟩ := he
++    obtain ⟨ha,hq,hl,rfl⟩ := arrives_of_write h₁ h₂
++    exact False.elim (h₁ (h ha hq hl))
++  · rfl
++
++private noncomputable def recordFresh (S d : Nat) (v : Poly) (cheap : List LinVec) :=
++  if 0 < d ∧ d ≤ S ∧ lOfPoly v ∉ cheap then lOfPoly v :: cheap else cheap
++
++private theorem recordFresh_subset (S d : Nat) (v : Poly) (cheap : List LinVec) :
++    cheap ⊆ recordFresh S d v cheap := by
++  intro x hx
++  unfold recordFresh
++  split
++  · exact List.Mem.tail _ hx
++  · exact hx
++
++private theorem writeFresh {S d : Nat} {m : Mem} {v : Poly} {cheap : List LinVec}
++    (hk : Known (fun a => 0 < a ∧ a ≤ S) cheap m) :
++    Known (fun a => 0 < a ∧ a ≤ S) (recordFresh S d v cheap) (memSet m d v) := by
++  intro a w ha hm hz hl
++  by_cases he : a = d
++  · subst a
++    rw [memGet_memSet_eq] at hm
++    cases Option.some.inj hm
++    by_cases h : lOfPoly v ∈ cheap <;> simp [recordFresh, ha.1, ha.2, h]
++  · rw [memGet_memSet_ne _ _ he] at hm
++    exact recordFresh_subset S d v cheap (hk a w ha hm hz hl)
++
++private theorem recordFresh_payment {S past m d v cheap} (hp : CoversPast S past cheap) :
++    (recordFresh S d v cheap).length + returnAt S past m (memSet m d v) ≤ cheap.length + 1 := by
++  unfold returnAt
++  split
++  · rename_i hr
++    obtain ⟨x,hseen,h₁,h₂⟩ := hr
++    obtain ⟨_,_,_,rfl⟩ := arrives_of_write h₁ h₂
++    simp [recordFresh, hp _ hseen]
++  · unfold recordFresh
++    split <;> simp
++
+ private theorem hallScan (S : Nat) (ops : List Inst) :
+-    ∀ {m f : Mem} {c cf : Nat} (out : List Nat) (cheap : List LinVec),
++    ∀ {m f : Mem} {c cf : Nat} (out : List Nat) (cheap : List LinVec) (past : List Mem),
+       runOps m c ops = some (f,cf) →
+       (∀ a v, memGet m a = some v → ValidDeg v) →
+-      Known (fun a => 0 < a ∧ a ≤ S) cheap m →
++      Known (fun a => 0 < a ∧ a ≤ S) cheap m → CoversPast S past cheap →
+       ∃ cc : List LinVec, cheap ⊆ cc ∧
+         (∀ w ∈ collectEssMulWedgesExact m ops out, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+-        2 * cc.length + traceAddSubQZero m ops ≤
++        2 * (cc.length + operandReturns S past m ops) + traceAddSubQZero m ops ≤
+           2 * (cheap.length + traceMulQZero S m ops +
+             traceNonMulQZero 0 m ops + cancellationReads m ops) := by
+   induction ops with
+   | nil =>
+-    intro m f c cf out cheap _ _ _
++    intro m f c cf out cheap past _ _ _ _
+     exact ⟨cheap, fun _ h => h, by simp [collectEssMulWedgesExact],
+-      by simp [traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero]⟩
++      by simp [traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, operandReturns]⟩
+   | cons inst rest ih =>
+-    intro m f c cf out cheap hr hvd hc
++    intro m f c cf out cheap past hr hvd hc hPast
+     unfold runOps at hr
+     cases hs : stepInst m c inst with
+     | none => rw [hs] at hr; cases hr
+@@ -591,28 +682,34 @@
+       | copy d s =>
+         have hpos : 0 < s := (hsrc s (by simp [instSrcs])).1
+         obtain ⟨v, hm, rfl⟩ := stepInst_copy_inv hs
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
++        simp only [operandReturns, collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
+           isMulInst, hs0, Bool.false_eq_true, ite_false, Nat.zero_add]
+         by_cases hz : S < s ∧ isQZero v ∧ lOfPoly v ≠ vZero
+-        · obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := v) hc)
+-          have hlen := recordCheap_length S d v cheap
++        · obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ (m :: past) hr hvd' (writeFresh (d := d) (v := v) hc)
++            (advancePast hPast hc (recordFresh_subset S d v cheap))
++          have hlen := recordFresh_payment (m := m) (d := d) (v := v) hPast
+           have hread : readPredCount isQZero 0 m (instSrcs (.copy d s)) = 1 := by
+             simp [instSrcs, readPredCount, sumList, hm, hz.2.1, hpos, b2n]
+-          exact ⟨cc, (recordCheap_subset S d v cheap).trans hsub, hmem, by omega⟩
++          exact ⟨cc, (recordFresh_subset S d v cheap).trans hsub, hmem, by omega⟩
+         · have hc' := write hc (ks' := cheap) (d := d) (v := v) (fun _ h => h) (by
+             intro hq hl
+             exact hc s v ⟨hpos, by exact Classical.byContradiction (fun h => hz ⟨by omega,hq,hl⟩)⟩ hm hq hl)
+-          obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+-          exact ⟨cc, hsub, hmem, by omega⟩
++          obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ (m :: past) hr hvd' hc' (advancePast hPast hc (fun _ h => h))
++          have hzero := noReturn (S := S) (past := past) (d := d) (v := v) (m := m)
++            (fun _ hq hl => ⟨s,v,⟨hpos, Nat.le_of_not_gt (fun h => hz ⟨h,hq,hl⟩)⟩,hm,hq,hl,rfl⟩)
++          exact ⟨cc, hsub, hmem, by rw [hzero]; omega⟩
+       | mul d s t =>
+         have hspos := (hsrc s (by simp [instSrcs])).1
+         have htpos := (hsrc t (by simp [instSrcs])).1
+         obtain ⟨v1, v2, p, hm1, hm2, hp, rfl⟩ := stepInst_mul_inv hs
+         obtain ⟨_, hl, hq, hq0⟩ := polyMulChecked_props (hvd s v1 hm1) (hvd t v2 hm2) hp
+         have hc' := write hc (ks' := cheap) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
+-        obtain ⟨cc, hcsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
++        obtain ⟨cc, hcsub, hmem, hcost⟩ := ih out _ (m :: past) hr hvd' hc' (advancePast hPast hc (fun _ h => h))
++        simp only [operandReturns, collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
+           isMulInst, Bool.false_eq_true, ite_false, hs0, hm1, hm2, memGet_memSet_eq, ite_true, Nat.zero_add]
++        have hzero := noReturn (S := S) (past := past) (d := d) (v := p) (m := m)
++          (fun _ _ hn => False.elim (hn hl))
++        rw [hzero]
+         split
+         · rename_i he
+           have hn := (of_decide_eq_true he).2
+@@ -654,40 +751,55 @@
+         have hl : lOfPoly z = vAdd (lOfPoly u) (lOfPoly v) := by
+           first | exact lOfPoly_polyAdd u v | exact lOfPoly_polySub u v
+         change ∀ a p, memGet (memSet m d z) a = some p → ValidDeg p at hvd'
+-        simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
++        simp only [operandReturns, collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads,
+           traceAddSubQZero, isAddSub, isMulInst, hs0, instSrcs, memGet_memSet_eq,
+           Option.map_some, Option.getD_some, Bool.false_eq_true, ite_false, ite_true,
+           Nat.zero_add, decide_eq_true_eq]
+         by_cases hz : isQZero z ∧ lOfPoly z ≠ vZero
+-        · have hlen := recordCheap_length S d z cheap
++        · have hlen := recordFresh_payment (m := m) (d := d) (v := z) hPast
+           have hpay := pairPayment hp ht hu hv hq hl hz.1 hz.2
+-          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := z) hc)
++          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ (m :: past) hr hvd' (writeFresh (d := d) (v := z) hc)
++            (advancePast hPast hc (recordFresh_subset S d z cheap))
+           have hzq := hz.1
+           dsimp only [z] at hzq hcost hlen
+           rw [ite_eq_left hzq]
+-          exact ⟨cc,(recordCheap_subset S d z cheap).trans hsub,hmem,by omega⟩
++          exact ⟨cc,(recordFresh_subset S d z cheap).trans hsub,hmem,by omega⟩
+         · have hc' := write hc (d := d) (v := z) (fun _ h => h) (fun hq hl => False.elim (hz ⟨hq,hl⟩))
+-          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ hr hvd' hc'
+-          exact ⟨cc,hsub,hmem,by dsimp only [z] at hcost; omega⟩
++          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ (m :: past) hr hvd' hc' (advancePast hPast hc (fun _ h => h))
++          have hzero := noReturn (S := S) (past := past) (d := d) (v := z) (m := m)
++            (fun _ hq hl => False.elim (hz ⟨hq,hl⟩))
++          exact ⟨cc,hsub,hmem,by dsimp only [z] at hcost hzero; rw [hzero]; omega⟩
+ 
+ /-- Match first cheap operand directions to arrivals while reserving one token
+     for every quadratic-zero ADD/SUB source occurrence. -/
+-theorem hall_cover (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++theorem hall_cover_returns (S : Nat) (p : Program) {f : Mem} {cf : Nat}
+     (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
+     let m := List.zip p.inputs (symbolicInputs 4)
+     let ws := collectEssMulWedgesExact m p.ops p.outputs
+     ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+-      2 * cc.length + traceAddSubQZero m p.ops ≤
++      2 * (cc.length + operandReturns S [] m p.ops) + traceAddSubQZero m p.ops ≤
+         2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) := by
+   let m := List.zip p.inputs (symbolicInputs 4)
+   let cheap := (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
+   have hc : Known (fun a => 0 < a ∧ a ≤ S) cheap m := by
+     intro a v ha hm _ _
+     exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by rw [show a-1+1 = a by omega, hm]; rfl⟩
+-  obtain ⟨cc, _, hmem, hcost⟩ := hallScan S p.ops p.outputs cheap hr
+-    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc
++  obtain ⟨cc, _, hmem, hcost⟩ := hallScan S p.ops p.outputs cheap [] hr
++    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc (by simp [CoversPast, PastAvailable])
+   exact ⟨cc, hmem, by simpa only [show cheap.length = S by simp [cheap]] using hcost⟩
+ 
++/-- Match first cheap operand directions to arrivals while reserving one token
++    for every quadratic-zero ADD/SUB source occurrence. -/
++theorem hall_cover (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++    (hr : runOps (List.zip p.inputs (symbolicInputs 4)) 0 p.ops = some (f,cf)) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
++      2 * cc.length + traceAddSubQZero m p.ops ≤
++        2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) := by
++  obtain ⟨cc, hmem, hcost⟩ := hall_cover_returns S p hr
++  exact ⟨cc, hmem, by omega⟩
++
+ /-- The clean initial basis directions compete for the same source tokens as
+     cheap exact-product arrivals. -/
+ theorem hall_bound (p : Program) {f : Mem} {cf : Nat} (hin : p.inputs.length = 32)
+@@ -702,4 +814,248 @@
+   dsimp only at hcost htouch hfreq ⊢
+   omega
+ 
++/-- Include both the initial and final boundaries of a successful trace. -/
++def operandBoundaries (m : Mem) : List Inst → List Mem
++  | [] => [m]
++  | i :: is => m :: match stepInst m 0 i with
++    | none => []
++    | some (next, _) => operandBoundaries next is
++
++/-- The boundaries strictly before the end of a successful segment. -/
++def operandHistory (past : List Mem) (m : Mem) : List Inst → List Mem
++  | [] => past
++  | i :: is => match stepInst m 0 i with
++    | none => past
++    | some (next, _) => operandHistory (m :: past) next is
++
++theorem operandReturns_append (S : Nat) (past : List Mem) (pre tail : List Inst)
++    {m cut : Mem} {c cc : Nat} (hr : runOps m c pre = some (cut,cc)) :
++    operandReturns S past m (pre ++ tail) =
++      operandReturns S past m pre + operandReturns S (operandHistory past m pre) cut tail := by
++  induction pre generalizing m cut c cc past with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
++    have he := hr.1
++    subst cut
++    simp [operandReturns, operandHistory]
++  | cons i is ih =>
++    unfold runOps at hr
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hr
++    | some mc =>
++      rcases mc with ⟨next, cn⟩
++      rw [hs] at hr
++      obtain ⟨_,hs0⟩ := stepInst_zero_of_some hs
++      simp only [List.cons_append, operandReturns, operandHistory, hs0]
++      rw [ih (m :: past) hr, Nat.add_assoc]
++
++theorem operandHistory_contains (past : List Mem) (pre : List Inst)
++    {m cut : Mem} {c cc : Nat} (hr : runOps m c pre = some (cut,cc)) :
++    past ⊆ operandHistory past m pre ∧
++      ∀ b ∈ operandBoundaries m pre, b = cut ∨ b ∈ operandHistory past m pre := by
++  induction pre generalizing m cut c cc past with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
++    have he := hr.1
++    subst cut
++    simp [operandHistory, operandBoundaries]
++  | cons i is ih =>
++    unfold runOps at hr
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hr
++    | some mc =>
++      rcases mc with ⟨next, cn⟩
++      rw [hs] at hr
++      obtain ⟨_,hs0⟩ := stepInst_zero_of_some hs
++      simp only [operandHistory, operandBoundaries, hs0]
++      obtain ⟨hp, hb⟩ := ih (m :: past) hr
++      exact ⟨fun _ h => hp (List.mem_cons_of_mem _ h), fun b h =>
++        (List.mem_cons.mp h).elim (fun e => Or.inr (hp (e ▸ List.mem_cons_self)))
++          (hb b)⟩
++
++private theorem step_writes_one {m next : Mem} {c : Nat} {i : Inst}
++    (hs : stepInst m 0 i = some (next,c)) : ∃ d v, next = memSet m d v := by
++  cases i with
++  | copy d s => obtain ⟨v,_,h⟩ := stepInst_copy_inv hs; exact ⟨d,v,h⟩
++  | add d s t => obtain ⟨u,v,_,_,h⟩ := stepInst_add_inv hs; exact ⟨d,polyAdd u v,h⟩
++  | sub d s t => obtain ⟨u,v,_,_,h⟩ := stepInst_sub_inv hs; exact ⟨d,polySub u v,h⟩
++  | mul d s t => obtain ⟨_,_,v,_,_,_,h⟩ := stepInst_mul_inv hs; exact ⟨d,v,h⟩
++
++private theorem missing_le_returns (S : Nat) (tail : List Inst) :
++    ∀ (past : List Mem) (m : Mem) (xs : List LinVec),
++      xs.Nodup →
++      (∀ x ∈ xs, PastAvailable S past x ∧ ¬ OperandAvailable S m x ∧
++        ∃ b ∈ operandBoundaries m tail, OperandAvailable S b x) →
++      xs.length ≤ operandReturns S past m tail := by
++  induction tail with
++  | nil =>
++    intro past m xs _ h
++    cases xs with
++    | nil => simp
++    | cons x xs =>
++      obtain ⟨_,hn,b,hb,he⟩ := h x (by simp)
++      simp [operandBoundaries] at hb
++      exact False.elim (hn (hb ▸ he))
++  | cons i tail ih =>
++    intro past m xs hnd h
++    cases hs : stepInst m 0 i with
++    | none =>
++      cases xs with
++      | nil => simp
++      | cons x xs =>
++        obtain ⟨_,hn,b,hb,he⟩ := h x (by simp)
++        simp [operandBoundaries, hs] at hb
++        exact False.elim (hn (hb ▸ he))
++    | some mc =>
++      rcases mc with ⟨next,c⟩
++      let missing := xs.filter (fun x => decide (¬ OperandAvailable S next x))
++      have hm : ∀ x, x ∈ missing ↔ x ∈ xs ∧ ¬ OperandAvailable S next x := by
++        intro x
++        simp [missing]
++      have hrest := ih (m :: past) next missing (hnd.filter _) (by
++        intro x hx
++        obtain ⟨hx,hnext⟩ := (hm x).mp hx
++        obtain ⟨⟨old, ho, hav⟩,habs,b,hb,hba⟩ := h x hx
++        refine ⟨⟨old,List.mem_cons_of_mem _ ho,hav⟩,hnext,b,?_,hba⟩
++        simp only [operandBoundaries, hs, List.mem_cons] at hb
++        exact hb.elim (fun e => False.elim (habs (e ▸ hba))) id)
++      simp only [operandReturns, hs]
++      by_cases he : ∃ x ∈ xs, OperandAvailable S next x
++      · obtain ⟨x,hx,ha⟩ := he
++        have hret : returnAt S past m next = 1 := by
++          obtain ⟨hp,hn,_⟩ := h x hx
++          unfold returnAt
++          rw [if_pos ⟨x,hp,hn,ha⟩]
++        obtain ⟨d,v,rfl⟩ := step_writes_one hs
++        have hvx := (arrives_of_write (h x hx).2.1 ha).2.2.2
++        have hsub : xs ⊆ x :: missing := by
++          intro y hy
++          by_cases hva : OperandAvailable S (memSet m d v) y
++          · have hvy := (arrives_of_write (h y hy).2.1 hva).2.2.2
++            exact List.mem_cons.mpr (Or.inl (hvy.symm.trans hvx))
++          · exact List.mem_cons_of_mem _ ((hm y).2 ⟨hy,hva⟩)
++        have hlen := hnd.length_le_of_subset hsub
++        simp only [List.length_cons] at hlen
++        omega
++      · have hsub : xs ⊆ missing := fun x hx => (hm x).2 ⟨hx, fun hv => he ⟨x,hx,hv⟩⟩
++        have hlen := hnd.length_le_of_subset hsub
++        omega
++
++/-- Occupied cells cannot hold an operand at the cut. Every crossing direction
++    missing there must enter again, whether loaded or recomputed. -/
++theorem overlap_with_occupied_le_returns (S : Nat) (past : List Mem) (cut : Mem)
++    (tail : List Inst) (xs : List LinVec) (hnd : xs.Nodup)
++    (occupied : List Nat) (hocc : occupied.Nodup)
++    (haddr : ∀ a ∈ occupied, 0 < a ∧ a ≤ S)
++    (hblocked : ∀ a ∈ occupied, ∀ v, memGet cut a = some v →
++      isQZero v → lOfPoly v = vZero)
++    (hx : ∀ x ∈ xs,
++      (∃ b ∈ cut :: past, OperandAvailable S b x) ∧
++      (∃ b ∈ operandBoundaries cut tail, OperandAvailable S b x)) :
++    xs.length + occupied.length ≤ S + operandReturns S past cut tail := by
++  let missing := xs.filter (fun x => decide (¬ OperandAvailable S cut x))
++  have hm := missing_le_returns S tail past cut missing (hnd.filter _) (by
++    intro x hxm
++    have ⟨hmem,habs⟩ : x ∈ xs ∧ ¬ OperandAvailable S cut x := by simpa [missing] using hxm
++    obtain ⟨⟨b,hb,hba⟩,hf⟩ := hx x hmem
++    refine ⟨⟨b,?_,hba⟩,habs,hf⟩
++    exact (List.mem_cons.mp hb).elim (fun e => False.elim (habs (e ▸ hba))) id)
++  let slots := (List.range S).map (· + 1)
++  have hslot (a : Nat) (ha : 0 < a ∧ a ≤ S) : a ∈ slots :=
++    List.mem_map.mpr ⟨a-1,List.mem_range.mpr (by omega),by omega⟩
++  let free := slots.filter (fun a => decide (a ∉ occupied))
++  let cells := free.map (fun a => lOfPoly ((memGet cut a).getD []))
++  have hsub : xs ⊆ cells ++ missing := by
++    intro x hmem
++    by_cases ha : OperandAvailable S cut x
++    · obtain ⟨a,v,ha,hget,hq,hn,hval⟩ := ha
++      have ho : a ∉ occupied := fun h => hn (hblocked a h v hget hq)
++      apply List.mem_append_left
++      apply List.mem_map.mpr
++      exact ⟨a, List.mem_filter.mpr ⟨hslot a ha, decide_eq_true ho⟩, by rw [hget]; exact hval⟩
++    · exact List.mem_append_right _ (by simp [missing,hmem,ha])
++  have hlen := hnd.length_le_of_subset hsub
++  have hoccLen : occupied.length ≤ (slots.filter (fun a => decide (a ∈ occupied))).length :=
++    hocc.length_le_of_subset (fun a ha =>
++      List.mem_filter.mpr ⟨hslot a (haddr a ha), decide_eq_true ha⟩)
++  have hsum := filter_partition_length
++    (fun a : Nat => decide (a ∉ occupied)) (fun a => decide (a ∈ occupied)) slots
++    (by intro a _; by_cases haa : a ∈ occupied <;> simp [haa])
++  simp only [List.length_append, cells, List.length_map] at hlen
++  change slots.length = free.length + _ at hsum
++  have hslots : slots.length = S := by simp [slots]
++  omega
++
++/-- A nonzero quadratic in a cheap cell is a fifth obligation when four distinct
++    operand intervals cross the post-write cut. -/
++theorem occupied_product_return (S : Nat) (past : List Mem) (cut : Mem)
++    (tail : List Inst) (xs : List LinVec) (hnd : xs.Nodup) (hfull : S ≤ xs.length)
++    {d : Nat} {v : Poly} (hd : 0 < d ∧ d ≤ S) (hm : memGet cut d = some v)
++    (hq : isQNonZero v)
++    (hx : ∀ x ∈ xs,
++      (∃ b ∈ cut :: past, OperandAvailable S b x) ∧
++      (∃ b ∈ operandBoundaries cut tail, OperandAvailable S b x)) :
++    1 ≤ operandReturns S past cut tail := by
++  have h := overlap_with_occupied_le_returns S past cut tail xs hnd [d] (by simp)
++    (by intro a ha; simpa using (show a = d → 0 < a ∧ a ≤ S from fun e => e ▸ hd) (by simpa using ha))
++    (by
++      intro a ha w hw hz
++      have he : a = d := by simpa using ha
++      subst a
++      rw [hm] at hw
++      cases Option.some.inj hw
++      exact False.elim (hq hz)) hx
++  simp only [List.length_cons, List.length_nil] at h
++  omega
++
++/-- At a cut, all but at most `S` crossing directions must return in the
++following segment. An earlier sighting may be at the cut itself. -/
++theorem overlap_le_returns (S : Nat) (past : List Mem) (cut : Mem) (tail : List Inst)
++    (xs : List LinVec) (hnd : xs.Nodup)
++    (hx : ∀ x ∈ xs,
++      (∃ b ∈ cut :: past, OperandAvailable S b x) ∧
++      (∃ b ∈ operandBoundaries cut tail, OperandAvailable S b x)) :
++    xs.length ≤ S + operandReturns S past cut tail := by
++  simpa using overlap_with_occupied_le_returns S past cut tail xs hnd [] (by simp)
++    (by simp) (by simp) hx
++
++/-- A partition into windows whose cut is crossed by a list of distinct
++operand directions. Each window contributes its excess over (S). -/
++inductive OperandWindows (S : Nat) : List Mem → Mem → Nat → List Inst → Nat → Prop
++  | done (past : List Mem) (m : Mem) (c : Nat) (rest : List Inst) :
++      OperandWindows S past m c rest 0
++  | more {past : List Mem} {m cut exit : Mem} {c cc ec : Nat}
++      {before after rest : List Inst} {xs : List LinVec} {deficit : Nat}
++      (hbefore : runOps m c before = some (cut,cc))
++      (hafter : runOps cut cc after = some (exit,ec))
++      (distinct : xs.Nodup)
++      {occupied : List Nat} (occupiedDistinct : occupied.Nodup)
++      (occupiedAddr : ∀ a ∈ occupied, 0 < a ∧ a ≤ S)
++      (occupiedValue : ∀ a ∈ occupied, ∀ v, memGet cut a = some v →
++        isQZero v → lOfPoly v = vZero)
++      (crossing : ∀ x ∈ xs,
++        (∃ b ∈ operandBoundaries m before, OperandAvailable S b x) ∧
++        (∃ b ∈ operandBoundaries cut after, OperandAvailable S b x))
++      (next : OperandWindows S
++        (operandHistory (operandHistory past m before) cut after) exit ec rest deficit) :
++      OperandWindows S past m c (before ++ (after ++ rest)) ((xs.length + occupied.length - S) + deficit)
++
++/-- The two return charges from disjoint windows cannot use the same
++instruction. The same direction may help witness both charges. -/
++theorem OperandWindows.le_returns {S : Nat} {past : List Mem} {m : Mem} {c : Nat}
++    {ops : List Inst} {deficit : Nat} (h : OperandWindows S past m c ops deficit) :
++    deficit ≤ operandReturns S past m ops := by
++  induction h with
++  | done => exact Nat.zero_le _
++  | @more past m cut exit c cc ec before after rest xs deficit hbefore hafter hnd occupied hocc haddr hblocked hx _ ih =>
++    rw [operandReturns_append S past before _ hbefore,
++      operandReturns_append S (operandHistory past m before) after rest hafter]
++    have hhist := (operandHistory_contains past before hbefore).2
++    have hcut := overlap_with_occupied_le_returns S (operandHistory past m before) cut after xs hnd
++      occupied hocc haddr hblocked (by
++      intro x hmem
++      obtain ⟨⟨b,hb,hba⟩,hf⟩ := hx x hmem
++      refine ⟨⟨b,List.mem_cons.mpr (hhist b hb),hba⟩,hf⟩)
++    omega
++
+ end Matmul4x4.Proofs.CheapScan
+diff -ruN /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/ProductWindowSpill.lean ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/ProductWindowSpill.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/ProductWindowSpill.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/ProductWindowSpill.lean	2026-11-28 07:32:45.677488233 +0100
+@@ -0,0 +1,553 @@
++import Matmul4x4.Proofs.CheapScan
++import Matmul4x4.Proofs.ResidentCut
++
++namespace Matmul4x4.Proofs.ProductWindowSpill
++
++open Classical Matmul4x4.Spec Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime
++open Matmul4x4.Proofs.FourUse Matmul4x4.Proofs.TierDecomp Matmul4x4.Proofs.Pigeonhole
++open Matmul4x4.Proofs.CheapScan Matmul4x4.Proofs.CopyCharge Matmul4x4.Proofs.LoomisWhitney
++
++noncomputable def liveLow (S : Nat) (m : Mem) (live : List Nat) : List Nat :=
++  (dedupNat live).filter (fun a => decide (S < a ∧ isLowCell m a))
++
++private theorem mem_liveLow {S m live a} :
++    a ∈ liveLow S m live ↔ a ∈ live ∧ S < a ∧ isLowCell m a := by
++  simp [liveLow, mem_dedupNat]
++
++private theorem liveLow_nodup (S m live) : (liveLow S m live).Nodup :=
++  (dedup_nodup live).filter _
++where
++  dedup_nodup (xs : List Nat) : (dedupNat xs).Nodup := by
++    have convert (ys : List Nat) : NoDup ys → ys.Nodup := by
++      induction ys with
++      | nil => simp
++      | cons a ys ih => intro h; exact List.nodup_cons.mpr ⟨h.1, ih h.2⟩
++    exact convert _ (noDup_dedupNat xs)
++
++private noncomputable def lowSources (S : Nat) (m : Mem) (ss : List Nat) :=
++  ss.filter (fun a => match memGet m a with
++    | some v => decide (S < a ∧ isLowQ v)
++    | none => false)
++
++private theorem mem_lowSources {S m ss a} :
++    a ∈ lowSources S m ss ↔
++      a ∈ ss ∧ S < a ∧ ∃ v, memGet m a = some v ∧ isLowQ v := by
++  unfold lowSources
++  cases h : memGet m a <;> simp [h]
++
++private theorem lowSources_length (S : Nat) (m : Mem) (ss : List Nat) :
++    (lowSources S m ss).length = readPredCount isLowQ S m ss := by
++  induction ss with
++  | nil => rfl
++  | cons a ss ih =>
++    unfold lowSources at ih ⊢
++    unfold readPredCount at ih ⊢
++    rw [List.filter_cons, sumList_cons, ← ih]
++    cases h : memGet m a with
++    | none => simp
++    | some v =>
++      by_cases ha : S < a ∧ isLowQ v <;>
++        simp [ha, b2n, Nat.add_comm]
++
++private theorem liveOrRead {m next : Mem} {c c' S : Nat} {i : Inst} {live : List Nat}
++    (hs : stepInst m c i = some (next,c')) :
++    liveLow S m (stepQLiveExact m next i live) ⊆
++      liveLow S next live ++ lowSources S m (instSrcs i) := by
++  intro a ha
++  obtain ⟨hl, hS, v, hv, hlow⟩ := mem_liveLow.mp ha
++  have stay (hlive : a ∈ live) (hne : a ≠ instDst i) :
++      a ∈ liveLow S next live ++ lowSources S m (instSrcs i) := by
++    apply List.mem_append_left
++    exact mem_liveLow.mpr ⟨hlive, hS, v, (stepInst_other_eq hs hne).trans hv, hlow⟩
++  have read (hsrc : a ∈ qnzSrcs m (instSrcs i)) :
++      a ∈ liveLow S next live ++ lowSources S m (instSrcs i) := by
++    apply List.mem_append_right
++    exact mem_lowSources.mpr ⟨(List.mem_filter.mp hsrc).1,hS,v,hv,hlow⟩
++  cases i with
++  | mul d s t =>
++    obtain ⟨hin,hne⟩ := List.mem_filter.mp hl
++    exact stay hin (of_decide_eq_true hne)
++  | copy d s | add d s t | sub d s t =>
++    simp only [stepQLiveExact, instDst] at hl
++    split at hl
++    · split at hl
++      · split at hl
++        · obtain ⟨hin,hne⟩ := List.mem_filter.mp hl
++          exact stay hin (of_decide_eq_true hne)
++        · rcases List.mem_append.mp hl with hr | hr
++          · exact read hr
++          · obtain ⟨hin,hne⟩ := List.mem_filter.mp hr
++            exact stay hin (of_decide_eq_true hne)
++      · obtain ⟨hin,hne⟩ := List.mem_filter.mp hl
++        exact stay hin (of_decide_eq_true hne)
++    · rename_i hd
++      exact stay hl (fun h => hd (decide_eq_true ((show a = d from h) ▸ hl)))
++
++/-- Count live nonzero product writes to a slow destination. Liveness follows
++    the same backwards quadratic trace as the exact endpoint graph. -/
++noncomputable def spilledProducts (S : Nat) : Mem → List Inst → List Nat → Nat
++  | _, [], _ => 0
++  | m, i :: rest, out =>
++    match stepInst m 0 i with
++    | none => 0
++    | some (next, _) =>
++      (if S < instDst i then essMulDelta m next (qLiveExactBefore next rest out) i else 0)
++      + spilledProducts S next rest out
++
++private theorem spills_trace (S : Nat) (ops : List Inst) {m f : Mem} {c cf : Nat}
++    (out : List Nat) (hr : runOps m c ops = some (f, cf))
++    (hdeg : ∀ a v, memGet m a = some v → ValidDeg v) :
++    (liveLow S m (qLiveExactBefore m ops out)).length + spilledProducts S m ops out ≤
++      (liveLow S f out).length + traceCount isLowQ S m ops := by
++  induction ops generalizing m c with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
++    obtain ⟨rfl,rfl⟩ := hr
++    simp [qLiveExactBefore, spilledProducts, traceCount]
++  | cons i rest ih =>
++    simp only [runOps] at hr
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hr
++    | some mc =>
++      obtain ⟨next, nc⟩ := mc
++      rw [hs] at hr
++      obtain ⟨_, hs0⟩ := stepInst_zero_of_some hs
++      have htail := ih hr (stepInst_preserves_validDeg hdeg hs)
++      simp only [qLiveExactBefore, spilledProducts, traceCount, hs0]
++      let live := qLiveExactBefore next rest out
++      have hbase := (liveLow_nodup S m (stepQLiveExact m next i live)).length_le_of_subset
++        (liveOrRead (S := S) (live := live) hs)
++      rw [List.length_append, lowSources_length] at hbase
++      change (liveLow S m (stepQLiveExact m next i live)).length +
++        ((if S < instDst i then essMulDelta m next live i else 0) +
++          spilledProducts S next rest out) ≤
++        (liveLow S f out).length +
++          (readPredCount isLowQ S m (instSrcs i) + traceCount isLowQ S next rest)
++      by_cases hcount : S < instDst i ∧ essMulDelta m next live i ≠ 0
++      · cases i with
++        | copy | add | sub => simp [essMulDelta] at hcount
++        | mul d s t =>
++          obtain ⟨u,v,w,hu,hv,hw,hn⟩ := stepInst_mul_inv hs
++          have hd : memGet next d = some w := by rw [hn, memGet_memSet_eq]
++          have he : d ∈ live ∧ qOfPoly w ≠ qZero := by
++            apply Classical.byContradiction
++            intro contra
++            simp [essMulDelta, hu, hv, hd, contra] at hcount
++          have hS : S < d := hcount.1
++          have hq := (polyMulChecked_props (hdeg _ _ hu) (hdeg _ _ hv) hw).2.2.1
++          have hdmem : d ∈ liveLow S next live :=
++            mem_liveLow.mpr ⟨he.1,hS,w,hd,he.2,by rw [hq]; exact imDimLe_wedge _ _⟩
++          have hsub : d :: liveLow S m (stepQLiveExact m next (.mul d s t) live) ⊆
++              liveLow S next live := by
++            intro a ha
++            rcases List.mem_cons.mp ha with rfl | ha
++            · exact hdmem
++            obtain ⟨hbefore,hTier,z,hz,hlo⟩ := mem_liveLow.mp ha
++            obtain ⟨hL,hne⟩ := List.mem_filter.mp hbefore
++            exact mem_liveLow.mpr ⟨hL,hTier,z,(stepInst_other_eq hs (of_decide_eq_true hne)).trans hz,hlo⟩
++          have hnd : (d :: liveLow S m (stepQLiveExact m next (.mul d s t) live)).Nodup := by
++            apply List.nodup_cons.mpr
++            refine ⟨?_,liveLow_nodup _ _ _⟩
++            intro hm
++            have hf := (List.mem_filter.mp (mem_liveLow.mp hm).1).2
++            simp [instDst] at hf
++          have hlen := hnd.length_le_of_subset hsub
++          simp only [List.length_cons] at hlen
++          simp only [instDst, ite_eq_left hS, essMulDelta, hu,hv,hd, decide_eq_true he, ite_true]
++          change (liveLow S next live).length + _ ≤ _ at htail
++          omega
++      · have hz : (if S < instDst i then essMulDelta m next live i else 0) = 0 := by
++          by_cases hS : S < instDst i
++          · rw [ite_eq_left hS]
++            exact Classical.byContradiction (fun hn => hcount ⟨hS,hn⟩)
++          · simp [hS]
++        rw [hz]
++        change (liveLow S next live).length + _ ≤ _ at htail
++        omega
++
++/-- A low-rank value currently live above the tier and each future live
++product write above the tier both need distinct low-rank source reads. -/
++theorem suffix_spills_le_reads (S : Nat) (p : Program)
++    {m f : Mem} {c cf : Nat} {ops : List Inst}
++    (hr : runOps m c ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hdeg : ∀ a v, memGet m a = some v → ValidDeg v) :
++    (liveLow S m (qLiveExactBefore m ops p.outputs)).length +
++      spilledProducts S m ops p.outputs ≤ traceCount isLowQ S m ops := by
++  obtain ⟨hlen, _, hout⟩ := collectOutputs_props p.outputs hc
++  rw [expectedMatmulOutputs4_len] at hlen
++  have hfinal : liveLow S f p.outputs = [] := by
++    apply List.eq_nil_iff_forall_not_mem.mpr
++    intro a ha
++    obtain ⟨ha,_,v,hm,_,hl⟩ := mem_liveLow.mp ha
++    obtain ⟨j,hj,rfl⟩ := exists_nthDef_of_mem 0 p.outputs ha
++    have hv' := hout j hj
++    rw [hm, Option.some.injEq] at hv'
++    subst v
++    have hj16 : j < 16 := hlen ▸ hj
++    have hidx : j = 4 * (j / 4) + j % 4 := by omega
++    have hq : qOfPoly (nthDef [] (expectedMatmulOutputs 4) j) = cOutIdx ⟨j,hj16⟩ := by
++      conv => lhs; rw [hidx]
++      exact qOfPoly_expected ⟨j/4, by omega⟩ ⟨j%4, by omega⟩
++    rw [hq] at hl
++    exact cOutIdx_not_imDimLe_7 _ (imDimLe_mono (by decide : 2 ≤ 7) hl)
++  simpa [hfinal] using spills_trace S ops p.outputs hr hdeg
++
++theorem program_spills_le_reads (S : Nat) (p : Program) (hv : ValidMatmul4x4 p) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    spilledProducts S m p.ops p.outputs ≤ traceCount isLowQ S m p.ops := by
++  intro m
++  obtain ⟨_,_,_,f,cf,hr,hc⟩ := unpack_valid p hv
++  have h := suffix_spills_le_reads S p hr hc
++    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1)
++  dsimp only [m]
++  omega
++
++private theorem spills_suffix (S : Nat) (pre rest : List Inst) (out : List Nat)
++    {m cut : Mem} {c cc : Nat} (hr : runOps m c pre = some (cut,cc)) :
++    spilledProducts S cut rest out ≤ spilledProducts S m (pre ++ rest) out := by
++  induction pre generalizing m c with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
++    rw [hr.1, List.nil_append]
++    exact Nat.le_refl _
++  | cons i pre ih =>
++    simp only [runOps] at hr
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hr
++    | some mc =>
++      obtain ⟨next,nc⟩ := mc
++      rw [hs] at hr
++      obtain ⟨_,hs0⟩ := stepInst_zero_of_some hs
++      exact Nat.le_trans (ih hr) (by
++        simp only [List.cons_append, spilledProducts, hs0]
++        omega)
++
++/-- Each window brackets a live product write and has at least S distinct
++    operand directions used on both sides. Windows have disjoint instructions. -/
++inductive ProductWindows (S : Nat) (out : List Nat) :
++    List Mem → Mem → Nat → List Inst → Nat → Prop
++  | done (past : List Mem) (m : Mem) (c : Nat) (rest : List Inst) :
++      ProductWindows S out past m c rest 0
++  | more {past : List Mem} {m beforeWrite cut exit : Mem} {c bc cc ec : Nat}
++      {before after rest : List Inst} {d s t : Nat} {v : Poly}
++      {xs : List LinVec} {count : Nat}
++      (hbefore : runOps m c before = some (beforeWrite,bc))
++      (hwrite : stepInst beforeWrite bc (.mul d s t) = some (cut,cc))
++      (hvalue : memGet cut d = some v) (hq : isQNonZero v)
++      (hlive : d ∈ qLiveExactBefore cut (after ++ rest) out)
++      (hafter : runOps cut cc after = some (exit,ec))
++      (distinct : xs.Nodup) (full : S ≤ xs.length)
++      (crossing : ∀ x ∈ xs,
++        (∃ b ∈ operandBoundaries m before, OperandAvailable S b x) ∧
++        (∃ b ∈ operandBoundaries cut after, OperandAvailable S b x))
++      (next : ProductWindows S out
++        (operandHistory (beforeWrite :: operandHistory past m before) cut after)
++        exit ec rest count) :
++      ProductWindows S out past m c (before ++ (.mul d s t :: (after ++ rest))) (count+1)
++
++/-- Each product window charges either a slow essential product or an
++    actual return of a missing direction, including cheap recomputation. -/
++theorem ProductWindows.le_spills_add_returns {S : Nat} {out : List Nat}
++    {past : List Mem} {m : Mem} {c : Nat} {ops : List Inst} {count : Nat}
++    (h : ProductWindows S out past m c ops count) :
++    count ≤ spilledProducts S m ops out + operandReturns S past m ops := by
++  induction h with
++  | done => exact Nat.zero_le _
++  | @more past m beforeWrite cut exit c bc cc ec before after rest d s t v xs count
++      hbefore hwrite hvalue hq hlive hafter hnd hfull hcross _ ih =>
++    obtain ⟨_,hwrite0⟩ := stepInst_zero_of_some hwrite
++    have hspill := spills_suffix S before (.mul d s t :: (after ++ rest)) out hbefore
++    have htail := spills_suffix S after rest out hafter
++    simp only [spilledProducts, hwrite0] at hspill
++    rw [operandReturns_append S past before _ hbefore]
++    simp only [operandReturns, hwrite0]
++    rw [operandReturns_append S (beforeWrite :: operandHistory past m before) after rest hafter]
++    by_cases hd : S < d
++    · obtain ⟨u,w,z,hu,hw,_,_⟩ := stepInst_mul_inv hwrite
++      simp only [instDst, ite_eq_left hd, essMulDelta, hu, hw, hvalue,
++        decide_eq_true (show d ∈ qLiveExactBefore cut (after ++ rest) out ∧ qOfPoly v ≠ qZero
++          from ⟨hlive,hq⟩), ite_true] at hspill
++      omega
++    · have hpos := (stepInst_srcs_pos hwrite).1
++      have hhist := (operandHistory_contains past before hbefore).2
++      have hreturn := occupied_product_return S (beforeWrite :: operandHistory past m before)
++        cut after xs hnd hfull ⟨hpos,Nat.le_of_not_gt hd⟩ hvalue hq (by
++          intro x hx
++          obtain ⟨⟨b,hb,hv⟩,hl⟩ := hcross x hx
++          exact ⟨⟨b,List.mem_cons_of_mem _ (List.mem_cons.mpr (hhist b hb)),hv⟩,hl⟩)
++      omega
++
++/-- Charge product windows against the same Hall tokens as distinct exact
++    operands, plus the available quadratic reads above the tier. -/
++theorem valid_program_window_budget (S : Nat) (p : Program) (hv : ValidMatmul4x4 p) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    ∀ (xs : List LinVec) (count : Nat), xs.Nodup →
++      (∀ x ∈ xs, ∃ w ∈ collectEssMulWedgesExact m p.ops p.outputs, x = w.1 ∨ x = w.2) →
++      ProductWindows S p.outputs [] m 0 p.ops count →
++      2 * (xs.length + count) + traceAddSubQZero m p.ops ≤
++        2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops +
++          cancellationReads m p.ops + traceCount isLowQ S m p.ops) := by
++  intro m xs count hnd hxs hw
++  obtain ⟨_,_,_,f,cf,hr,_⟩ := unpack_valid p hv
++  obtain ⟨cc,hmem,hcost⟩ := hall_cover_returns S p hr
++  have hlen := hnd.length_le_of_subset (l₂ := cc) (by
++    intro x hx
++    obtain ⟨w,hw,he⟩ := hxs x hx
++    rcases he with rfl | rfl
++    · exact (hmem w hw).1
++    · exact (hmem w hw).2)
++  have hwindow := hw.le_spills_add_returns
++  have hspills := program_spills_le_reads S p hv
++  dsimp only [m] at *
++  omega
++
++/-- The demand can also be counted at overlapping windows if the Hall budget
++    leaves no returns at all. -/
++def FullCrossing (S : Nat) (past : List Mem) (cut : Mem) (rest : List Inst) : Prop :=
++  ∃ xs : List LinVec, xs.Nodup ∧ S ≤ xs.length ∧
++    ∀ x ∈ xs,
++      (∃ b ∈ cut :: past, OperandAvailable S b x) ∧
++      (∃ b ∈ operandBoundaries cut rest, OperandAvailable S b x)
++
++noncomputable def pressuredProducts (S : Nat) : List Mem → Mem → List Inst → List Nat → Nat
++  | _, _, [], _ => 0
++  | past, m, i :: rest, out =>
++    match stepInst m 0 i with
++    | none => 0
++    | some (cut, _) =>
++      (if FullCrossing S (m :: past) cut rest
++        then essMulDelta m cut (qLiveExactBefore cut rest out) i else 0)
++      + pressuredProducts S (m :: past) cut rest out
++
++theorem pressuredProducts_le_spills (S : Nat) (ops : List Inst) (past : List Mem)
++    (m : Mem) (out : List Nat) (hz : operandReturns S past m ops = 0) :
++    pressuredProducts S past m ops out ≤ spilledProducts S m ops out := by
++  induction ops generalizing m past with
++  | nil => exact Nat.zero_le _
++  | cons i rest ih =>
++    cases hs : stepInst m 0 i with
++    | none => simp [pressuredProducts, spilledProducts, hs]
++    | some mc =>
++      obtain ⟨cut,cc⟩ := mc
++      simp only [operandReturns, hs] at hz
++      have htail : operandReturns S (m :: past) cut rest = 0 := by omega
++      have hle := ih (m :: past) cut htail
++      simp only [pressuredProducts, spilledProducts, hs]
++      by_cases hhi : S < instDst i
++      · rw [ite_eq_left hhi]
++        split <;> omega
++      · have hhead : (if FullCrossing S (m :: past) cut rest then
++            essMulDelta m cut (qLiveExactBefore cut rest out) i else 0) = 0 := by
++          split
++          · rename_i hc
++            cases i with
++            | copy | add | sub => rfl
++            | mul d s t =>
++              obtain ⟨u,v,w,hu,hv,_,hmem⟩ := stepInst_mul_inv hs
++              have hd : memGet cut d = some w := by rw [hmem, memGet_memSet_eq]
++              by_cases hq : isQNonZero w
++              · obtain ⟨xs,hnd,hfull,hx⟩ := hc
++                have hpos : 0 < d := (stepInst_srcs_pos hs).1
++                have hcheap : d ≤ S := Nat.le_of_not_gt hhi
++                have hret := occupied_product_return S (m :: past) cut rest xs hnd hfull
++                  ⟨hpos,hcheap⟩ hd hq hx
++                omega
++              · have hqz : qOfPoly w = qZero := Classical.byContradiction hq
++                simp [essMulDelta, hu,hv,hd,hqz]
++          · rfl
++        rw [hhead, ite_eq_right hhi]
++        simpa using hle
++
++/-- Saturating the operand cover leaves no recomputation or reload credits.
++    Every overlapping fifth obligation then needs a distinct slow quadratic read. -/
++theorem valid_program_saturated_budget (S : Nat) (p : Program) (hv : ValidMatmul4x4 p) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    ∀ (xs : List LinVec), xs.Nodup →
++      (∀ x ∈ xs, ∃ w ∈ collectEssMulWedgesExact m p.ops p.outputs, x = w.1 ∨ x = w.2) →
++      2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops +
++        cancellationReads m p.ops) ≤ 2 * xs.length + traceAddSubQZero m p.ops →
++      pressuredProducts S [] m p.ops p.outputs ≤ traceCount isLowQ S m p.ops := by
++  intro m xs hnd hxs hsat
++  obtain ⟨_,_,_,f,cf,hr,_⟩ := unpack_valid p hv
++  obtain ⟨cc,hmem,hcost⟩ := hall_cover_returns S p hr
++  have hlen := hnd.length_le_of_subset (l₂ := cc) (by
++    intro x hx
++    obtain ⟨w,hw,he⟩ := hxs x hx
++    rcases he with rfl | rfl
++    · exact (hmem w hw).1
++    · exact (hmem w hw).2)
++  have hzero : operandReturns S [] m p.ops = 0 := by dsimp only [m] at *; omega
++  exact Nat.le_trans (pressuredProducts_le_spills S p.ops [] m p.outputs hzero)
++    (program_spills_le_reads S p hv)
++
++private theorem read_rank_split (S : Nat) (m : Mem) (src : List Nat) :
++    readPredCount isLowQ S m src + readPredCount isHighQ S m src ≤
++      readPredCount isQNonZero S m src := by
++  induction src with
++  | nil => exact Nat.zero_le _
++  | cons a src ih =>
++    simp only [readPredCount, sumList_cons]
++    unfold readPredCount at ih
++    cases hv : memGet m a with
++    | none => simpa using ih
++    | some v =>
++      dsimp only []
++      by_cases ha : S < a
++      · by_cases hq : qOfPoly v = qZero
++        · have hdim : ImDimLe (qOfPoly v) 2 := by rw [hq]; exact imDimLe_mono (by decide) imDimLe_zero
++          rw [b2n_decide_neg (show ¬ (S < a ∧ isLowQ v) from fun h => h.2.1 hq),
++            b2n_decide_neg (show ¬ (S < a ∧ isHighQ v) from fun h => h.2 hdim),
++            b2n_decide_neg (show ¬ (S < a ∧ isQNonZero v) from fun h => h.2 hq)]
++          omega
++        · rw [b2n_decide_pos (show S < a ∧ isQNonZero v from ⟨ha,hq⟩)]
++          by_cases hdim : ImDimLe (qOfPoly v) 2
++          · rw [b2n_decide_pos (show S < a ∧ isLowQ v from ⟨ha,hq,hdim⟩),
++              b2n_decide_neg (show ¬ (S < a ∧ isHighQ v) from fun h => h.2 hdim)]
++            omega
++          · rw [b2n_decide_neg (show ¬ (S < a ∧ isLowQ v) from fun h => hdim h.2.2),
++              b2n_decide_pos (show S < a ∧ isHighQ v from ⟨ha,hdim⟩)]
++            omega
++      · simpa [ha,b2n] using ih
++
++private theorem trace_rank_split (S : Nat) (m : Mem) (ops : List Inst) :
++    traceCount isLowQ S m ops + traceCount isHighQ S m ops ≤
++      traceCount isQNonZero S m ops := by
++  induction ops generalizing m with
++  | nil => exact Nat.zero_le _
++  | cons i ops ih =>
++    have h := read_rank_split S m (instSrcs i)
++    simp only [traceCount]
++    cases hs : stepInst m 0 i with
++    | none => simpa using h
++    | some mc =>
++      obtain ⟨next,c⟩ := mc
++      have hnext := ih next
++      dsimp only []
++      omega
++
++/-- A weak cheap cell reserves one suffix import. Live slow low-rank
++values at the cut and future slow product writes use only the remaining
++quadratic reads. -/
++theorem suffix_spills_reserving_import (p : Program) {m f : Mem} {c cf : Nat}
++    {ops : List Inst} (hr : runOps m c ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (he : exitReadsAbove 4 p = 12)
++    (hdeg : ∀ a v, memGet m a = some v → ValidDeg v)
++    {d k : Nat} (hd1 : 1 ≤ d) (hd4 : d ≤ 4)
++    (hsmall : ImDimLe (qOfPoly ((memGet m d).getD [])) k)
++    (hbudget : max 2 k + 2 * traceCount isQNonZero 4 m ops ≤ 7) :
++    (liveLow 4 m (qLiveExactBefore m ops p.outputs)).length +
++        spilledProducts 4 m ops p.outputs + 1 ≤ traceCount isQNonZero 4 m ops := by
++  have hlo := suffix_spills_le_reads 4 p hr hc hdeg
++  have hhi := ResidentCut.suffix_requires_high_import p hr hc he hdeg hd1 hd4 hsmall hbudget
++  have hsum := trace_rank_split 4 m ops
++  omega
++
++/-- At a cheap product write with four crossing operand intervals, a missing
++operand must return and a high-rank import is still required in the suffix.
++The return counts a reload or an actual recomputation in the same way. -/
++theorem cheap_product_cut_charges_return_and_import (p : Program) {m cut f : Mem}
++    {c cc cf d s t : Nat} {tail : List Inst} {past : List Mem} {xs : List LinVec}
++    {v : Poly} (hs : stepInst m c (.mul d s t) = some (cut,cc))
++    (hrest : runOps cut cc tail = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hdeg : ∀ a w, memGet m a = some w → ValidDeg w)
++    (he : exitReadsAbove 4 p = 12)
++    (hd : d ≤ 4) (hv : memGet cut d = some v) (hvq : isQNonZero v)
++    (hq : traceCount isQNonZero 4 cut tail ≤ 2)
++    (hnd : xs.Nodup) (hfull : 4 ≤ xs.length)
++    (hcross : ∀ x ∈ xs,
++      (∃ b ∈ cut :: m :: past, OperandAvailable 4 b x) ∧
++      (∃ b ∈ operandBoundaries cut tail, OperandAvailable 4 b x)) :
++    1 ≤ operandReturns 4 (m :: past) cut tail ∧ 1 ≤ traceCount isHighQ 4 cut tail := by
++  have hdpos : 1 ≤ d := (stepInst_srcs_pos hs).1
++  refine ⟨occupied_product_return 4 (m :: past) cut tail xs hnd hfull
++    ⟨hdpos,hd⟩ hv hvq hcross, ?_⟩
++  apply ResidentCut.suffix_requires_high_import p hrest hc he
++    (stepInst_preserves_validDeg hdeg hs) hdpos hd (k := 2) ?_ (by simp; omega)
++  obtain ⟨u,w,z,hu,hw,hprod,hset⟩ := stepInst_mul_inv hs
++  rw [hset, memGet_memSet_eq, Option.getD_some,
++    (polyMulChecked_props (hdeg _ _ hu) (hdeg _ _ hw) hprod).2.2.1]
++  exact imDimLe_wedge _ _
++
++/-- With four cheap outputs and at most two slow quadratic reads, reserve one
++of those reads for a high-rank import. Disjoint pressured windows use only the
++remaining low-rank reads or Hall credits for actual returns. -/
++theorem valid_program_window_budget_reserving_import (p : Program) (hv : ValidMatmul4x4 p)
++    (he : exitReadsAbove 4 p = 12)
++    (hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops ≤ 2) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    ∀ (xs : List LinVec) (count : Nat), xs.Nodup →
++      (∀ x ∈ xs, ∃ w ∈ collectEssMulWedgesExact m p.ops p.outputs, x = w.1 ∨ x = w.2) →
++      ProductWindows 4 p.outputs [] m 0 p.ops count →
++      2 * (xs.length + count + 1) + traceAddSubQZero m p.ops ≤
++        2 * (4 + traceMulQZero 4 m p.ops + traceNonMulQZero 0 m p.ops +
++          cancellationReads m p.ops + traceCount isQNonZero 4 m p.ops) := by
++  intro m xs count hnd hxs hw
++  have hwindow := valid_program_window_budget 4 p hv xs count hnd hxs hw
++  have hhigh := ResidentCut.two_imports_require_high p hv he hq
++  have hsplit := trace_rank_split 4 m p.ops
++  dsimp only [m] at *
++  omega
++
++/-- When all Hall credits are already used for distinct operands, even
++overlapping pressured product windows must use a separate low-rank read
++per product. One of the two slow quadratic reads is unavailable to them. -/
++theorem valid_program_saturated_budget_reserving_import (p : Program) (hv : ValidMatmul4x4 p)
++    (he : exitReadsAbove 4 p = 12)
++    (hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops ≤ 2) :
++    let m := List.zip p.inputs (symbolicInputs 4)
++    ∀ (xs : List LinVec), xs.Nodup →
++      (∀ x ∈ xs, ∃ w ∈ collectEssMulWedgesExact m p.ops p.outputs, x = w.1 ∨ x = w.2) →
++      2 * (4 + traceMulQZero 4 m p.ops + traceNonMulQZero 0 m p.ops +
++        cancellationReads m p.ops) ≤ 2 * xs.length + traceAddSubQZero m p.ops →
++      pressuredProducts 4 [] m p.ops p.outputs + 1 ≤ traceCount isQNonZero 4 m p.ops := by
++  intro m xs hnd hxs hsat
++  have hwindow := valid_program_saturated_budget 4 p hv xs hnd hxs hsat
++  have hhigh := ResidentCut.two_imports_require_high p hv he hq
++  have hsplit := trace_rank_split 4 m p.ops
++  dsimp only [m] at *
++  omega
++
++private theorem read_high_pos {S : Nat} {m : Mem} {src : List Nat} {a : Nat} {v : Poly}
++    (h : a ∈ src) (ha : S < a) (hv : memGet m a = some v) (hh : isHighQ v) :
++    1 ≤ readPredCount isHighQ S m src := by
++  induction src with
++  | nil => simp at h
++  | cons b src ih =>
++    rcases List.mem_cons.mp h with rfl | h
++    · simp only [readPredCount, sumList_cons, hv, b2n_decide_pos (show S < a ∧ isHighQ v from ⟨ha, hh⟩)]
++      omega
++    · have hp := ih h
++      unfold readPredCount at hp ⊢
++      simp only [sumList_cons]
++      omega
++
++/-- With four cheap outputs, the sole slow quadratic source is high rank,
++    so it cannot be the read back of an essential product. -/
++theorem one_quadratic_read_no_spills (p : Program) (hv : ValidMatmul4x4 p)
++    (he : exitReadsAbove 4 p = 12)
++    (hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops = 1) :
++    traceCount isLowQ 4 (List.zip p.inputs (symbolicInputs 4)) p.ops = 0 := by
++  obtain ⟨_,_,_,f,cf,hr,hc⟩ := unpack_valid p hv
++  obtain ⟨pre,reader,tail,mid,mc,heq,hpre,hpre0,hread⟩ :=
++    ResidentCut.locate_quadratic_read hr hq
++  rw [heq] at hr hq ⊢
++  obtain ⟨mid',mc',hpre',hrest⟩ := runOps_append pre (reader :: tail) hr
++  rw [hpre] at hpre'
++  obtain ⟨rfl,rfl⟩ := Prod.mk.inj (Option.some.inj hpre')
++  have hsum := traceCount_append isQNonZero 4 _ _ hpre hrest
++  have hrest1 : traceCount isQNonZero 4 mid (reader :: tail) = 1 := by omega
++  obtain ⟨_,_,_,_,_,a,v,ha,hgt,hv,hrank⟩ :=
++    ResidentCut.unique_quadratic_reader_fills_cheap p hc he hpre hrest hpre0 hrest1 hread
++  have hh : isHighQ v := fun hh => hrank (imDimLe_mono (by decide : 2 ≤ 5) hh)
++  have hhit := read_high_pos ha hgt hv hh
++  have hhi := traceCount_append isHighQ 4 _ _ hpre hrest
++  have htail : 1 ≤ traceCount isHighQ 4 mid (reader :: tail) := by
++    simp only [traceCount]
++    omega
++  have hsplit := trace_rank_split 4 (List.zip p.inputs (symbolicInputs 4)) (pre ++ reader :: tail)
++  omega
++
++end Matmul4x4.Proofs.ProductWindowSpill
+diff -ruN /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/ResidentCut.lean ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/ResidentCut.lean
+--- /home/mnau/Projects/sutro-problems/swarm_4x4/snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/ResidentCut.lean	2026-11-27 23:59:44.768588492 +0100
++++ ../attempt_0322_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/ResidentCut.lean	2026-11-28 07:31:22.555852743 +0100
+@@ -200,6 +200,149 @@
+         · rw [stepInst_other_eq hs he] at hv
+           exact hm a v ha1 ha4 hv
+ 
++private theorem mixed_mono {qs : List QuadForm} {gs gs' : List LinVec} {q : QuadForm}
++    (h : Mixed qs gs q) (hsub : gs ⊆ gs') : Mixed qs gs' q := by
++  obtain ⟨r, hr, hspan⟩ := h
++  exact ⟨r, hr, imInSpan_mono hsub hspan⟩
++
++private theorem small_read_span (m : Mem) (srcs : List Nat)
++    (h : readPredCount isHighQ 4 m srcs = 0) :
++    ∃ gs : List LinVec, gs.length ≤ 2 * readPredCount isQNonZero 4 m srcs ∧
++      ∀ a v, a ∈ srcs → 4 < a → memGet m a = some v → ImInSpan gs (qOfPoly v) := by
++  induction srcs with
++  | nil => exact ⟨[], by simp, by simp⟩
++  | cons a srcs ih =>
++    simp only [readPredCount, sumList_cons] at h
++    have ht : readPredCount isHighQ 4 m srcs = 0 := by unfold readPredCount; omega
++    obtain ⟨gs, hgs, hspan⟩ := ih ht
++    by_cases ha : 4 < a
++    · cases hv : memGet m a with
++      | none =>
++        refine ⟨gs, ?_, ?_⟩
++        · simpa [readPredCount, hv] using hgs
++        · intro b v hb h4 hw
++          rcases List.mem_cons.mp hb with rfl | hb
++          · simp [hv] at hw
++          · exact hspan b v hb h4 hw
++      | some v =>
++        by_cases hq : qOfPoly v = qZero
++        · refine ⟨gs, ?_, ?_⟩
++          · simpa [readPredCount, hv, isQNonZero, hq, b2n] using hgs
++          · intro b w hb h4 hw
++            rcases List.mem_cons.mp hb with rfl | hb
++            · rw [hv] at hw
++              obtain rfl := Option.some.inj hw
++              rw [hq]
++              intro j
++              exact inSpan_zero linXorMod _
++            · exact hspan b w hb h4 hw
++        · have hsmall : ImDimLe (qOfPoly v) 2 := by
++            apply Classical.byContradiction
++            intro hn
++            simp [hv, ha, show isHighQ v from hn, b2n] at h
++          obtain ⟨extra, hextra, hnew⟩ := hsmall
++          refine ⟨extra ++ gs, ?_, ?_⟩
++          · simp only [List.length_append, readPredCount, sumList_cons, hv,
++              b2n_decide_pos (show 4 < a ∧ isQNonZero v from ⟨ha,hq⟩)]
++            unfold readPredCount at hgs
++            omega
++          · intro b w hb h4 hw
++            rcases List.mem_cons.mp hb with rfl | hb
++            · rw [hv] at hw
++              obtain rfl := Option.some.inj hw
++              exact imInSpan_mono (fun _ h => List.mem_append_left _ h) hnew
++            · exact imInSpan_mono (fun _ h => List.mem_append_right _ h) (hspan b w hb h4 hw)
++    · refine ⟨gs, ?_, ?_⟩
++      · unfold readPredCount at hgs ⊢
++        simp only [sumList_cons]
++        omega
++      · intro b v hb h4 hw
++        rcases List.mem_cons.mp hb with rfl | hb
++        · exact False.elim (ha h4)
++        · exact hspan b v hb h4 hw
++
++private theorem cheap_mixed_low_imports (ops : List Inst) {m f : Mem} {c cf : Nat}
++    (hr : runOps m c ops = some (f,cf))
++    (hd : ∀ a v, memGet m a = some v → ValidDeg v)
++    (hhigh : traceCount isHighQ 4 m ops = 0)
++    {qs : List QuadForm} {gs : List LinVec} {dim : Nat} (hmin : 2 + 2 * traceCount isQNonZero 4 m ops ≤ dim)
++    (hq : qs.length ≤ 3) (hg : gs.length + 2 * traceCount isQNonZero 4 m ops ≤ dim)
++    (hm : ∀ a v, 1 ≤ a → a ≤ 4 → memGet m a = some v → Mixed qs gs (qOfPoly v)) :
++    ∃ qs' gs', qs'.length ≤ 3 ∧ gs'.length ≤ dim ∧
++      ∀ a v, 1 ≤ a → a ≤ 4 → memGet f a = some v → Mixed qs' gs' (qOfPoly v) := by
++  induction ops generalizing m c qs gs with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at hr
++    exact ⟨qs, gs, hq, by simpa [traceCount] using hg, hr.1 ▸ hm⟩
++  | cons i ops ih =>
++    unfold runOps at hr
++    cases hs : stepInst m c i with
++    | none => simp [hs] at hr
++    | some z =>
++      obtain ⟨m', c'⟩ := z
++      rw [hs] at hr
++      obtain ⟨_, hs0⟩ := stepInst_zero_of_some hs
++      have hd' := stepInst_preserves_validDeg hd hs
++      simp only [traceCount, hs0] at hhigh hg hmin
++      have htail : traceCount isHighQ 4 m' ops = 0 := by omega
++      have hhead : readPredCount isHighQ 4 m (instSrcs i) = 0 := by omega
++      by_cases hchange : isMulInst i = true ∧ instDst i ≤ 4
++      · cases i with
++        | copy | add | sub => simp [isMulInst] at hchange
++        | mul d s t =>
++          obtain ⟨u,v,w,hu,hv,hw,rfl⟩ := stepInst_mul_inv hs
++          have hp := (stepInst_srcs_pos hs).1
++          have hd1 : 1 ≤ d := hp
++          have hd4 : d ≤ 4 := hchange.2
++          obtain ⟨_,_,hquad,_⟩ := polyMulChecked_props (hd _ _ hu) (hd _ _ hv) hw
++          apply ih hr hd' htail (by omega) (qs := OtherQuads d m) (gs := [lOfPoly u,lOfPoly v])
++            (by rw [other_len ⟨hd1,hd4⟩]; omega)
++            (by simp only [List.length_cons, List.length_nil]; omega)
++          intro a x ha1 ha4 hx
++          by_cases he : a = d
++          · subst a
++            rw [memGet_memSet_eq] at hx
++            cases Option.some.inj hx
++            refine ⟨qZero, inSpan_zero quadXorMod _, ?_⟩
++            rw [qadd_zero, hquad]
++            intro j
++            rw [iota_wedge]
++            exact inSpan_add linXorMod _ (inSpan_vScale _ _ (inSpan_mem linXorMod _ (by simp)))
++              (inSpan_vScale _ _ (inSpan_mem linXorMod _ (by simp)))
++          · rw [memGet_memSet_ne _ _ he] at hx
++            refine ⟨qOfPoly x, inSpan_mem quadXorMod _ ?_, ?_⟩
++            · apply List.mem_map.mpr
++              refine ⟨a, List.mem_filter.mpr ⟨?_, by simp [he]⟩, by simp [hx]⟩
++              have : a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 := by omega
++              rcases this with rfl | rfl | rfl | rfl <;> simp
++            · have hz : qAdd (qOfPoly x) (qOfPoly x) = qZero := by
++                funext u v
++                exact bxor_self (qOfPoly x u v)
++              rw [hz]
++              intro j
++              exact inSpan_zero linXorMod _
++      · obtain ⟨extra, hextra, hspan⟩ := small_read_span m (instSrcs i) hhead
++        apply ih hr hd' htail (by omega) (gs := gs ++ extra) hq
++          (by rw [List.length_append]; omega)
++        intro a v ha1 ha4 hv
++        by_cases he : a = instDst i
++        · subst a
++          have hn : isMulInst i = false := by
++            cases hh : isMulInst i
++            · rfl
++            · exact False.elim (hchange ⟨hh,ha4⟩)
++          apply mixed_of_step hs _ hn hv
++          intro s w hmem hw
++          by_cases h4 : s ≤ 4
++          · exact mixed_mono (hm s w ((stepInst_srcs_pos hs).2 s hmem).1 h4 hw)
++              (fun _ h => List.mem_append_left _ h)
++          · refine ⟨qZero, inSpan_zero quadXorMod _, ?_⟩
++            rw [qadd_zero]
++            exact imInSpan_mono (fun _ h => List.mem_append_right _ h)
++              (hspan s w hmem (by omega) hw)
++        · rw [stepInst_other_eq hs he] at hv
++          exact mixed_mono (hm a v ha1 ha4 hv) (fun _ h => List.mem_append_left _ h)
++
+ private theorem cheap_mixed_at (S : Nat) (ops : List Inst) {m f : Mem} {c cf : Nat}
+     (hr : runOps m c ops = some (f,cf))
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+@@ -356,18 +499,33 @@
+   have hD : 8 ≤ minDimLW (4 - qs.length) := by rcases hcases with h | h | h | h <;> rw [h] <;> decide
+   omega
+ 
+-/-- In the absence of a further import, all four cheap cells must
+-    already have quadratic image dimension at least eight. -/
+-private theorem cheap_full_after_import (p : Program) {m f : Mem} {c cf : Nat}
+-    {ops : List Inst} (hr : runOps m c ops = some (f,cf))
+-    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++/-- Two rank-at-most-two expensive imports cannot supply all four cheap outputs.
++After the last cheap multiplication, at most three arbitrary forms remain and
++the exceptional support has dimension at most two plus two per import. -/
++theorem two_imports_require_high (p : Program) (hv : ValidMatmul4x4 p)
+     (he : exitReadsAbove 4 p = 12)
+-    (hd : ∀ a v, memGet m a = some v → ValidDeg v)
+-    (hzero : cheapWriteReads m ops = 0) {d : Nat} (hd1 : 1 ≤ d) (hd4 : d ≤ 4)
+-    (hsmall : ImDimLe (qOfPoly ((memGet m d).getD [])) 7) : False := by
+-  obtain ⟨gs, hgs, hspan⟩ := hsmall
+-  apply four_cheap_requires_import p hr hc he hd hzero (qs := OtherQuads d m)
+-    (gs := gs) (by simp [other_len ⟨hd1,hd4⟩]) hgs
++    (hq : traceCount isQNonZero 4 (List.zip p.inputs (symbolicInputs 4)) p.ops ≤ 2) :
++    1 ≤ traceCount isHighQ 4 (List.zip p.inputs (symbolicInputs 4)) p.ops := by
++  obtain ⟨_,_,_,f,cf,hr,hc⟩ := unpack_valid p hv
++  apply Classical.byContradiction
++  intro hn
++  have hz : traceCount isHighQ 4 (List.zip p.inputs (symbolicInputs 4)) p.ops = 0 := by omega
++  obtain ⟨qs,gs,hqs,hgs,hm⟩ := cheap_mixed_low_imports p.ops hr
++    (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1) hz
++    (qs := []) (gs := []) (dim := 6) (by omega) (by simp)
++    (by simp only [List.length_nil]; omega)
++    (fun a v _ _ h => by
++      rw [(initMem_validDeg_and_qZero p.inputs a v h).2]
++      exact mixed_zero _ _)
++  exact four_cheap_requires_import p (ops := []) (by rfl) hc he
++    (runOps_preserves_validDeg p.ops hr
++      (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1))
++    (by rfl) hqs (by omega) hm
++
++private theorem other_quads_mixed (m : Mem) (d : Nat) (gs : List LinVec)
++    (hspan : ImInSpan gs (qOfPoly ((memGet m d).getD []))) :
++    ∀ a v, 1 ≤ a → a ≤ 4 → memGet m a = some v →
++      Mixed (OtherQuads d m) gs (qOfPoly v) := by
+   intro a v ha1 ha4 hv
+   by_cases h : a = d
+   · subst a
+@@ -379,12 +537,52 @@
+       have : a = 1 ∨ a = 2 ∨ a = 3 ∨ a = 4 := by omega
+       rcases this with rfl | rfl | rfl | rfl <;> simp
+     · have hself : qAdd (qOfPoly v) (qOfPoly v) = qZero := by
+-        funext j k
++        funext i j
+         exact bxor_self _
+       rw [hself]
+       intro j
+       exact inSpan_zero linXorMod _
+ 
++/-- In the absence of a further import, all four cheap cells must
++    already have quadratic image dimension at least eight. -/
++private theorem cheap_full_after_import (p : Program) {m f : Mem} {c cf : Nat}
++    {ops : List Inst} (hr : runOps m c ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (he : exitReadsAbove 4 p = 12)
++    (hd : ∀ a v, memGet m a = some v → ValidDeg v)
++    (hzero : cheapWriteReads m ops = 0) {d : Nat} (hd1 : 1 ≤ d) (hd4 : d ≤ 4)
++    (hsmall : ImDimLe (qOfPoly ((memGet m d).getD [])) 7) : False := by
++  obtain ⟨gs, hgs, hspan⟩ := hsmall
++  apply four_cheap_requires_import p hr hc he hd hzero (qs := OtherQuads d m)
++    (gs := gs) (by simp [other_len ⟨hd1,hd4⟩]) hgs
++  exact other_quads_mixed m d gs hspan
++
++/-- A cut with a weak cheap cell must still have a high-rank import ahead
++if the remaining slow reads cannot supply its missing image dimension.
++In particular, the destination of a cheap multiplication has dimension
++at most two, so two slow reads after such a cut cannot both be spills. -/
++theorem suffix_requires_high_import (p : Program) {m f : Mem} {c cf : Nat}
++    {ops : List Inst} (hr : runOps m c ops = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (he : exitReadsAbove 4 p = 12)
++    (hd : ∀ a v, memGet m a = some v → ValidDeg v)
++    {d k : Nat} (hd1 : 1 ≤ d) (hd4 : d ≤ 4)
++    (hsmall : ImDimLe (qOfPoly ((memGet m d).getD [])) k)
++    (hbudget : max 2 k + 2 * traceCount isQNonZero 4 m ops ≤ 7) :
++    1 ≤ traceCount isHighQ 4 m ops := by
++  apply Classical.byContradiction
++  intro hn
++  have hz : traceCount isHighQ 4 m ops = 0 := by omega
++  obtain ⟨gs,hgs,hspan⟩ := hsmall
++  have hdim : gs.length + 2 * traceCount isQNonZero 4 m ops ≤ 7 :=
++    Nat.le_trans (Nat.add_le_add_right (Nat.le_trans hgs (Nat.le_max_right 2 k)) _) hbudget
++  have hbase : 2 + 2 * traceCount isQNonZero 4 m ops ≤ 7 :=
++    Nat.le_trans (Nat.add_le_add_right (Nat.le_max_left 2 k) _) hbudget
++  obtain ⟨qs,gs',hqs,hgs',hm⟩ := cheap_mixed_low_imports ops hr hd hz hbase
++    (by simp [other_len ⟨hd1,hd4⟩]) hdim (other_quads_mixed m d gs hspan)
++  exact four_cheap_requires_import p (ops := []) (by rfl) hc he
++    (runOps_preserves_validDeg ops hr hd) (by rfl) hqs hgs' hm
++
+ /-- With all four cheap cells committed to final outputs, one quadratic
+     operand must have arrived from above the cheap tier. -/
+ theorem exit_or_spill (p : Program) {f : Mem} {cf : Nat}

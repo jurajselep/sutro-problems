@@ -1,0 +1,35 @@
+Run from the attempt directory.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+../../.venv/bin/python work/laderman.py probe
+../../.venv/bin/python work/laderman.py sweep
+../../.venv/bin/python work/laderman.py permute
+../../.venv/bin/python work/laderman.py compact
+../../.venv/bin/python work/laderman.py packed
+../../.venv/bin/python work/replay.py packed best
+../../.venv/bin/python work/replay.py packed scope
+bash work/verify.sh work/packed-best.ir
+../../.venv/bin/python work/bounds.py work/control.ir work/probe-best.ir work/sweep-best.ir work/permute-best.ir work/packed-best.ir
+
+The signed form table defines the 23 products in row-major input coordinates.
+Rational elimination recovers all nine output rows. An exact expansion verifies
+every input-pair coefficient. The set-packing decoder flattens private partial
+sums into their parent and prices each shared subset by the binary operations
+needed to combine its disjoint child subsets and uncovered leaves.
+
+Every binary operation shown reads two distinct DAG values. If their source
+tiers are p and q, its charge is at least 3 + max(p-2,0) + max(q-2,0).
+An original input with w arithmetic uses can be charged at least the smaller
+of w*max(p-2,0) and p. The first branch reads the home directly throughout.
+The second branch reads the home at least once to start a copy tree. Minimize
+the sum over injections of all 32 homes, using address monotonicity to restrict
+to the first 32. Output reads cost at least 50 independently. This proves the
+copy-route-independent floor for the specific copy-erased arithmetic DAG.
+
+For a fixed-copy DAG, two SSA values are forced to overlap when each is born
+strictly before a use of the other in the dependency order. Cliques of these
+pairs are simultaneously live by the interval Helly property. Integer tier
+prices on those cliques give a bound across every topological order. Pricing
+actual liveness intervals instead certifies the recorded fixed-trace optimum.
+All omitted address tiers can be replayed at zero price and have larger read
+cost than the priced tiers.

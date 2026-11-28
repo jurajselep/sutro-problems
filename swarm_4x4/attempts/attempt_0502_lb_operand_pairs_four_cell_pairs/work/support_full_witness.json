@@ -1,0 +1,150 @@
+{
+  "support_excess": 6,
+  "score": 1644,
+  "products": 76,
+  "tags": [
+    2,
+    4,
+    8,
+    1
+  ],
+  "near": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "characters": {
+    "1": {
+      "active": 33,
+      "x_degree": 1,
+      "x_in_kernel_support": true,
+      "component": 7,
+      "component_rank": 6,
+      "failed_leaves": 1
+    },
+    "2": {
+      "active": 33,
+      "x_degree": 1,
+      "x_in_kernel_support": true,
+      "component": 13,
+      "component_rank": 12,
+      "failed_leaves": 1
+    },
+    "3": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "4": {
+      "active": 33,
+      "x_degree": 1,
+      "x_in_kernel_support": true,
+      "component": 19,
+      "component_rank": 18,
+      "failed_leaves": 1
+    },
+    "5": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "6": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "7": {
+      "active": 33,
+      "x_degree": 3,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "8": {
+      "active": 33,
+      "x_degree": 1,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 1
+    },
+    "9": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 13,
+      "component_rank": 12,
+      "failed_leaves": 0
+    },
+    "10": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "11": {
+      "active": 33,
+      "x_degree": 3,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "12": {
+      "active": 33,
+      "x_degree": 2,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "13": {
+      "active": 33,
+      "x_degree": 3,
+      "x_in_kernel_support": true,
+      "component": 19,
+      "component_rank": 18,
+      "failed_leaves": 0
+    },
+    "14": {
+      "active": 33,
+      "x_degree": 3,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    },
+    "15": {
+      "active": 33,
+      "x_degree": 4,
+      "x_in_kernel_support": true,
+      "component": 25,
+      "component_rank": 24,
+      "failed_leaves": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.Pigeonhole
+#check List.mergeSort_perm
+#check List.Perm.mem_iff
+#check List.perm_ext_iff_of_nodup
+#check List.Perm.mergeSort
+#check List.mergeSort_of_perm
+#check List.Sorted.eq_of_perm
+#check List.mergeSort
+#check List.perm_iff_count
+#check List.nodup_iff_count_le_one
+#check Nat.testBit_or
+#check Nat.testBit_shiftLeft
+#check List.foldr_map

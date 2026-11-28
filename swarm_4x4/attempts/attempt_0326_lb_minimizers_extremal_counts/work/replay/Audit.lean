@@ -1,0 +1,6 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound
+#print axioms Matmul4x4.Proofs.RecoveryLifetimeJoin.recovery_cut_budget
+#print axioms Matmul4x4.Proofs.RecoveryLifetimeJoin.retained_origin_and_recovery_budget
+#print axioms Matmul4x4.Proofs.NearBranchLine.program_budget
+#print axioms Matmul4x4.Proofs.ExceptionalParityPath.path_tail_even_except

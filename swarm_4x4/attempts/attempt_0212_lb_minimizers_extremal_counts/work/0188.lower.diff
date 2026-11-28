@@ -1,0 +1,7 @@
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:30:25.388045062 +0100
++++ ../../attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:26:55.633919506 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.LeafEndpointProfile
+ import Matmul4x4.Proofs.SurplusCounts
+ import Matmul4x4.Proofs.NearTierCovers
+ import Matmul4x4.Proofs.RankLossResult

@@ -1,0 +1,1 @@
+{'cost': 665, 'c': 1, 'tree': 5, 'gaps': (69, 69, 115), 'shrink': 4, 'exact': True, 'donor': (146, 115, 120, 1), 'competitor': (151, 120, 121, 1), 'aligned': [121]}

@@ -1,0 +1,2596 @@
+{
+  "anchor-168 retimed": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 14,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 9,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 0,
+      "budget": 28,
+      "coordinate_representatives": [],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 0,
+      "budget": 5,
+      "coordinate_representatives": [],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 0,
+      "budget": 23,
+      "coordinate_representatives": [],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 0,
+      "budget": 0,
+      "coordinate_representatives": [],
+      "dimension_search": "node-limit"
+    }
+  ],
+  "anchor-168 retimed quotient-search labels": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 14,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 11,
+      "budget": 9,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 4,
+      "budget": 28,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 2,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 1,
+      "budget": 23,
+      "coordinate_representatives": [
+        [
+          0,
+          2
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 0,
+      "budget": 0,
+      "coordinate_representatives": [],
+      "dimension_search": "node-limit"
+    }
+  ],
+  "anchor-168 retimed relabeled": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 14,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 9,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 2,
+      "budget": 28,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 1,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 0,
+      "budget": 23,
+      "coordinate_representatives": [],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 0,
+      "budget": 0,
+      "coordinate_representatives": [],
+      "dimension_search": "node-limit"
+    }
+  ],
+  "anchor-171 retimed": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 9,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 4,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 4,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 4,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 4,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 4,
+      "budget": 30,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 4,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-171 retimed quotient-search labels": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 9,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 10,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 9,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 14,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 7,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 10,
+      "budget": 33,
+      "coordinate_representatives": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 1,
+      "budget": 3,
+      "coordinate_representatives": [
+        [
+          0,
+          9
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 12,
+      "budget": 32,
+      "coordinate_representatives": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 2,
+      "budget": 2,
+      "coordinate_representatives": [
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 10,
+      "budget": 30,
+      "coordinate_representatives": [
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          25
+        ],
+        [
+          2,
+          30
+        ],
+        [
+          3,
+          25
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 1,
+      "budget": 0,
+      "coordinate_representatives": [
+        [
+          0,
+          9
+        ]
+      ],
+      "dimension_search": "node-limit"
+    }
+  ],
+  "anchor-171 retimed relabeled": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 10,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 11,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 3,
+      "budget": 3,
+      "coordinate_representatives": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 13,
+      "budget": 32,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 5,
+      "budget": 2,
+      "coordinate_representatives": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 11,
+      "budget": 30,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 3,
+      "budget": 0,
+      "coordinate_representatives": [
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          28
+        ],
+        [
+          2,
+          9
+        ]
+      ],
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-175 retimed": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 38,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 4,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 4,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 4,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 4,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 4,
+      "budget": 31,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 4,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-175 retimed quotient-search labels": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 38,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 11,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 13,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 11,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 13,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 6,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 9,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 1,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 10,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 2,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 9,
+      "budget": 31,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 1,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-175 retimed relabeled": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 38,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 7,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 35,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 4,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          2,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 14,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 10,
+      "budget": 33,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 4,
+      "budget": 2,
+      "coordinate_representatives": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          27
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 10,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 6,
+      "budget": 3,
+      "coordinate_representatives": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          27
+        ],
+        [
+          5,
+          8
+        ]
+      ],
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 10,
+      "budget": 31,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 4,
+      "budget": 0,
+      "coordinate_representatives": [
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          16
+        ],
+        [
+          0,
+          19
+        ],
+        [
+          1,
+          27
+        ]
+      ],
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-176 retimed": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 39,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 12,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 12,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 12,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 12,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-176 retimed quotient-search labels": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 39,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 12,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 10,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 13,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 11,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 12,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 10,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-176 retimed relabeled": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 39,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 15,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 16,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 15,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 16,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 15,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ],
+  "anchor-176 retimed cover": [
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 39,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 5,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 37,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          1,
+          2
+        ]
+      ],
+      "quotient": 16,
+      "budget": 3,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 16,
+      "budget": 36,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          1
+        ]
+      ],
+      "quotient": 16,
+      "budget": 2,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [
+        [
+          0,
+          0
+        ]
+      ],
+      "quotient": 16,
+      "budget": 34,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    },
+    {
+      "omitted": [],
+      "quotient": 16,
+      "budget": 0,
+      "coordinate_representatives": null,
+      "dimension_search": "proved"
+    }
+  ]
+}

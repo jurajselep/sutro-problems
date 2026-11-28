@@ -1,0 +1,1110 @@
+{
+  "row": {
+    "c": 0,
+    "n0": 44,
+    "n1": 31,
+    "n4": 28,
+    "m4": 8,
+    "q4": 3,
+    "t0": 196,
+    "P": 40,
+    "q1": 36,
+    "e4": 12,
+    "r9": 34,
+    "r16": 20,
+    "r25": 10,
+    "d": 0,
+    "D": 40,
+    "B": 0,
+    "Z": 0,
+    "high": 0,
+    "near": 0,
+    "clean": 0,
+    "mix": 0,
+    "m1": 40,
+    "m0": 80,
+    "q0": 72,
+    "n9": 23,
+    "m9": 3,
+    "q9": 0,
+    "e9": 8,
+    "n16": 16,
+    "m16": 0,
+    "q16": 0,
+    "e16": 4,
+    "n25": 7,
+    "m25": 0,
+    "q25": 0,
+    "e25": 3
+  },
+  "bands": [
+    [
+      13,
+      40,
+      36,
+      1
+    ],
+    [
+      3,
+      32,
+      33,
+      3
+    ],
+    [
+      5,
+      5,
+      3,
+      4
+    ],
+    [
+      7,
+      3,
+      0,
+      4
+    ],
+    [
+      9,
+      0,
+      0,
+      1
+    ],
+    [
+      7,
+      0,
+      0,
+      3
+    ]
+  ],
+  "addresses": [
+    {
+      "address": 1,
+      "reads": [
+        13,
+        40,
+        36,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 1,
+      "pivot_dest": 1
+    },
+    {
+      "address": 2,
+      "reads": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 3,
+      "reads": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 4,
+      "reads": [
+        1,
+        30,
+        31,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 5,
+      "reads": [
+        1,
+        4,
+        2,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 6,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 7,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 8,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 9,
+      "reads": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 1,
+      "pivot_dest": 0
+    },
+    {
+      "address": 10,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 11,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 12,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 13,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 14,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 15,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 16,
+      "reads": [
+        1,
+        3,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 17,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 18,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 19,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 20,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 21,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 22,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 23,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 24,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 25,
+      "reads": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 26,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 27,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 28,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 29,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 30,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 31,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 32,
+      "reads": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "original": 1,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 33,
+      "reads": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original": 0,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 34,
+      "reads": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original": 0,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    },
+    {
+      "address": 35,
+      "reads": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "original": 0,
+      "pivot_source": 0,
+      "pivot_dest": 0
+    }
+  ],
+  "instructions": [
+    [
+      "pivot",
+      1,
+      9
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      5
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      5
+    ],
+    [
+      "mul",
+      1,
+      16
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      5
+    ],
+    [
+      "mul",
+      1,
+      16
+    ],
+    [
+      "mul",
+      1,
+      2
+    ],
+    [
+      "mul",
+      1,
+      3
+    ],
+    [
+      "mul",
+      1,
+      4
+    ],
+    [
+      "mul",
+      1,
+      5
+    ],
+    [
+      "mul",
+      1,
+      16
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      4
+    ],
+    [
+      "qadd",
+      1,
+      5
+    ],
+    [
+      "qadd",
+      1,
+      2
+    ],
+    [
+      "qcopy",
+      1
+    ],
+    [
+      "qcopy",
+      1
+    ],
+    [
+      "qcopy",
+      1
+    ],
+    [
+      "qcopy",
+      1
+    ],
+    [
+      "qcopy",
+      3
+    ],
+    [
+      "qcopy",
+      4
+    ],
+    [
+      "qcopy",
+      5
+    ],
+    [
+      "qcopy",
+      9
+    ],
+    [
+      "add",
+      1,
+      2
+    ],
+    [
+      "add",
+      1,
+      3
+    ],
+    [
+      "add",
+      1,
+      4
+    ],
+    [
+      "add",
+      1,
+      5
+    ],
+    [
+      "add",
+      1,
+      6
+    ],
+    [
+      "add",
+      1,
+      7
+    ],
+    [
+      "add",
+      1,
+      8
+    ],
+    [
+      "add",
+      1,
+      9
+    ],
+    [
+      "copy",
+      1
+    ],
+    [
+      "copy",
+      1
+    ],
+    [
+      "copy",
+      1
+    ],
+    [
+      "copy",
+      1
+    ],
+    [
+      "copy",
+      1
+    ],
+    [
+      "copy",
+      10
+    ],
+    [
+      "copy",
+      11
+    ],
+    [
+      "copy",
+      12
+    ],
+    [
+      "copy",
+      13
+    ],
+    [
+      "copy",
+      14
+    ],
+    [
+      "copy",
+      15
+    ],
+    [
+      "copy",
+      16
+    ],
+    [
+      "copy",
+      17
+    ],
+    [
+      "copy",
+      18
+    ],
+    [
+      "copy",
+      19
+    ],
+    [
+      "copy",
+      20
+    ],
+    [
+      "copy",
+      21
+    ],
+    [
+      "copy",
+      22
+    ],
+    [
+      "copy",
+      23
+    ],
+    [
+      "copy",
+      24
+    ],
+    [
+      "copy",
+      25
+    ],
+    [
+      "copy",
+      26
+    ],
+    [
+      "copy",
+      27
+    ],
+    [
+      "copy",
+      28
+    ],
+    [
+      "copy",
+      29
+    ],
+    [
+      "copy",
+      30
+    ],
+    [
+      "copy",
+      31
+    ],
+    [
+      "copy",
+      32
+    ],
+    [
+      "exit",
+      1
+    ],
+    [
+      "exit",
+      2
+    ],
+    [
+      "exit",
+      3
+    ],
+    [
+      "exit",
+      4
+    ],
+    [
+      "exit",
+      5
+    ],
+    [
+      "exit",
+      6
+    ],
+    [
+      "exit",
+      7
+    ],
+    [
+      "exit",
+      8
+    ],
+    [
+      "exit",
+      10
+    ],
+    [
+      "exit",
+      11
+    ],
+    [
+      "exit",
+      12
+    ],
+    [
+      "exit",
+      13
+    ],
+    [
+      "exit",
+      25
+    ],
+    [
+      "exit",
+      33
+    ],
+    [
+      "exit",
+      34
+    ],
+    [
+      "exit",
+      35
+    ]
+  ]
+}

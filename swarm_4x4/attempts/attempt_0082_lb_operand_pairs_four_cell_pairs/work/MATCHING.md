@@ -1,0 +1,16 @@
+# Matching from any valid trace
+
+Let P count the exact live nonzero wedges and D count their distinct operand directions over F₂. Let b count original basis directions that never occur in a quadratic-zero ADD/SUB source read. The accepted CleanBasis argument gives four exact-product uses for each such direction. Applying the frequent operand cover to the distinct operand directions gives 4D + 8P ≥ 480 + 5b.
+
+For each required direction absent from the four initial cells, create two demand vertices. For each of the 32 − b touched initial directions, create one more demand vertex. Supply vertices are pairs of slots for each quadratic-zero nonmultiplication read (N0), each quadratic-zero multiplication read past address four (M4), and each above-one quadratic-nonzero cancellation read (d). The anonymous graph permits arrival vertices to match any supply slot and permits touch vertices to match only N0 slots. For a projected row it suffices to use the lower bound on D and to give four directions free initial coverage.
+
+To embed a valid trace, reserve the first slot of every quadratic-zero ADD/SUB read. Assign the touch vertex of a direction to the reserved slot of its first such read. Each read occurrence has just one direction, so these assignments are injective. Treat the two sources of an instruction as separate occurrences, even when the addresses coincide.
+
+For each demanded arrival direction, choose its earliest supplying event. An event is a write of that direction as a quadratic-zero value to one of the four cells, or a read of that direction above address four by an exact product. An operand consumed from a cheap cell has an initializing write or input there. Exact-product operands are quadratic-zero and nonzero in the linear projection. The pre-write states therefore witness a supplier for every demand. An operation's write can supply at most one direction. Two operand occurrences of one product can instead use two independent read events.
+
+- A COPY into the four cells pays with both slots of its quadratic-zero source. A COPY from within the four cells cannot be the earliest supplying event for its direction.
+- An ADD/SUB with a quadratic-zero result has either two quadratic-zero sources or two quadratic-nonzero sources, because their quadratic projections are equal. In the first case its two unreserved source slots pay for the arrival.
+- In the second case, a nonzero linear result requires distinct source addresses. At least one source lies above address one and supplies two slots from the cancellation count.
+- An exact-product operand read above address four supplies its own two slots. A multiplication write has zero linear projection, so it cannot supply an arrival.
+
+The edge assignments use disjoint occurrences and disjoint slots even when one ADD/SUB serves both roles. Choosing an arrival only once per direction makes this a relaxation of repeated physical uses. The Lean scan proves the local slot inequalities and a cover invariant over every successful trace, keeping the operand reads in their pre-write state. The cardinality cut is 2(D−4) + 32−b ≤ 2(N0+M4+d) when D ≥ 4. Combining it with the frequent cover gives 264 ≤ 2(N0+M4+d) + 4P. The kernel checks the final integer contradiction using all frozen inequalities.

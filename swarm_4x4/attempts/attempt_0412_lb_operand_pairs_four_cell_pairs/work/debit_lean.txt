@@ -1,0 +1,97 @@
+
+/-- A demand is charged to the read itself when the direction still has no
+cheap copy. A demand in the restored state spends the saved write credit. -/
+def Status.slowCharge : Status → Event → Nat
+  | .lost, event => event.demand.toNat
+  | _, _ => 0
+
+def Status.restoreCharge : Status → Event → Nat
+  | .restored, event => event.demand.toNat
+  | _, _ => 0
+
+theorem Status.charge_eq_split (s : Status) (event : Event) :
+    s.charge event = s.slowCharge event + s.restoreCharge event := by
+  cases s <;> simp [Status.charge, Status.slowCharge, Status.restoreCharge]
+
+def slowCharges : Status → List Event → Nat
+  | _, [] => 0
+  | s, event :: rest => s.slowCharge event + slowCharges (s.next event) rest
+
+def restoreCharges : Status → List Event → Nat
+  | _, [] => 0
+  | s, event :: rest => s.restoreCharge event + restoreCharges (s.next event) rest
+
+theorem charges_eq_split (s : Status) (events : List Event) :
+    charges s events = slowCharges s events + restoreCharges s events := by
+  induction events generalizing s with
+  | nil => rfl
+  | cons event rest ih =>
+    simp only [charges, slowCharges, restoreCharges, Status.charge_eq_split, ih]
+    omega
+
+/-- Test residency only at demand cuts. The bit `seen` records whether
+this direction has ever had a cheap copy at or before the current cut. -/
+def absentDemands : Bool → Bool → List Event → Nat
+  | _, _, [] => 0
+  | seen, cheap, event :: rest =>
+    (seen && !cheap && event.demand).toNat +
+      absentDemands (seen || event.cheapAfter) event.cheapAfter rest
+
+private def Status.hasHistory : Status → Bool
+  | .cold => false
+  | _ => true
+
+private theorem slowCharge_at_cut (s : Status) (event : Event) :
+    s.slowCharge event = (s.hasHistory && !s.cheap && event.demand).toNat := by
+  cases s <;> rfl
+
+private theorem history_next_of_no_slow (s : Status) (event : Event)
+    (h : s.slowCharge event = 0) :
+    (s.next event).hasHistory = (s.hasHistory || event.cheapAfter) := by
+  rcases event with ⟨after, demand, token⟩
+  cases s <;> cases after <;> cases demand <;>
+    simp_all [Status.next, Status.slowCharge, Status.hasHistory]
+
+private theorem slow_zero_iff_aux (s : Status) (events : List Event) :
+    slowCharges s events = 0 ↔ absentDemands s.hasHistory s.cheap events = 0 := by
+  induction events generalizing s with
+  | nil => rfl
+  | cons event rest ih =>
+    rw [slowCharges, absentDemands, ← slowCharge_at_cut]
+    simp only [Nat.add_eq_zero_iff]
+    constructor
+    · rintro ⟨h, tail⟩
+      refine ⟨h, ?_⟩
+      rw [← history_next_of_no_slow s event h, ← Status.cheap_next s event]
+      exact (ih _).mp tail
+    · rintro ⟨h, tail⟩
+      refine ⟨h, (ih _).mpr ?_⟩
+      rwa [history_next_of_no_slow s event h, Status.cheap_next s event]
+
+/-- Restorations are allowed anywhere between demands. Zero slow debits is
+equivalent to having a cheap copy at every demand after the first cheap
+appearance. The equivalence is for zero tests, since one loss can be followed
+by several absent demands and only its first demand pays the debit. -/
+theorem slow_zero_iff (initiallyCheap : Bool) (events : List Event) :
+    slowCharges (startStatus initiallyCheap) events = 0 ↔
+      absentDemands initiallyCheap initiallyCheap events = 0 := by
+  cases initiallyCheap <;> exact slow_zero_iff_aux _ _
+
+/-- In the slow branch the instruction really reads this direction from
+above the threshold. An alias elsewhere above threshold does not suffice. -/
+theorem slow_charge_source {S cost : Nat} {m next : Mem} {i : Inst}
+    {rest : List Inst} {out : List Nat} {x : LinVec}
+    (nonzero : x ≠ vZero) (step : stepInst m 0 i = some (next, cost))
+    (absent : ¬resident S m x)
+    (pay : Status.lost.slowCharge (observe S m next i rest out x) = 1) :
+    liveProduct i next rest out ∧ ∃ a ∈ instSrcs i, S < a ∧ valueAt m a x := by
+  have demand : (observe S m next i rest out x).demand = true := by
+    cases h : (observe S m next i rest out x).demand <;>
+      simp_all [Status.slowCharge, Bool.toNat]
+  simp only [observe, decide_eq_true_eq] at demand
+  obtain ⟨mul, a, src, value⟩ := demand
+  have high : S < a := by
+    by_cases low : a ≤ S
+    · exact False.elim (absent ⟨nonzero, a, ((stepInst_srcs_pos step).2 a src).1, low, value⟩)
+    · omega
+  exact ⟨mul, a, src, high, value⟩

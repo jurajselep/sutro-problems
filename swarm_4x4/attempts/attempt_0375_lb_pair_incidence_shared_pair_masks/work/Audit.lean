@@ -1,0 +1,14 @@
+import Matmul4x4.LowerBound
+open Matmul4x4.Proofs
+#print axioms SlotComponentRank.active_component_charge
+#print axioms SlotComponentRank.program_component_charge
+#print axioms SlotComponentRank.action_on_slots
+#print axioms SlotComponentRank.zero_slot
+#print axioms SlotComponentRank.equal_pair_slots
+#print axioms SlotComponentRank.kernel_of_paired_neighbors
+#print axioms SlotComponentRank.missed_slot_leaf_outside_image
+#print axioms SlotComponentRank.failure_charge_on_slots
+#print axioms SlotComponentRank.rank_slack_37_48
+#print axioms SlotComponentRank.odd_path_of_full_width
+#print axioms SlotComponentRank.weighted_path_cycle_37_48
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

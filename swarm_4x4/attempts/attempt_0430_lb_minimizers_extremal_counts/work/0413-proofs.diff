@@ -1,0 +1,893 @@
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 00:31:39.674525371 +0100
++++ ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/DependencyPaths.lean	2026-11-28 11:16:29.729803290 +0100
+@@ -26,7 +26,7 @@
+     isMulInst i = true → ∀ v, memGet next (instDst i) = some v →
+       InSpan portSpace seeds (project v)
+ 
+-private theorem step_project (project : Poly → Nat → Bool)
++theorem step_project (project : Poly → Nat → Bool)
+     (hadd : ∀ x y, project (polyAdd x y) = portSpace.add (project x) (project y))
+     (hsub : ∀ x y, project (polySub x y) = portSpace.add (project x) (project y))
+     (seeds gs : List (Nat → Bool)) (hseed : seeds ⊆ gs)
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/EvictionCharge.lean ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/EvictionCharge.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/EvictionCharge.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/EvictionCharge.lean	2026-11-28 11:18:04.255639829 +0100
+@@ -0,0 +1,481 @@
++import Matmul4x4.Proofs.RankLossBoundary
++import Matmul4x4.Proofs.RankLossGates
++import Matmul4x4.Proofs.RankLossPivots
++import Matmul4x4.Proofs.SuffixSeparator
++
++namespace Matmul4x4.Proofs.EvictionCharge
++
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.FourUse
++open Matmul4x4.Proofs.LoomisWhitney Matmul4x4.Proofs.DependencyPaths
++open Matmul4x4.Proofs.CutwidthM1 Matmul4x4.Proofs.RankLossPivots
++open Matmul4x4.Proofs.RankLossGates Matmul4x4.Proofs.SuffixTrace
++open Classical
++
++private theorem dst_live_before {i : Inst} {tail : List Inst} {outs : List Nat}
++    (h : instDst i ∈ liveAt (i :: tail) outs) : instDst i ∈ instSrcs i := by
++  simpa [liveAt, readBeforeWrite, List.mem_append, List.mem_filter] using h
++
++private theorem countGt_cons_of_gt {S a : Nat} (ha : S < a) (xs : List Nat) :
++    countGt S (a :: xs) = 1 + countGt S xs := by
++  simp [countGt, b2n, ha]
++
++private theorem countGt_permutation (S : Nat) {xs ys : List Nat} (h : xs.Perm ys) :
++    countGt S xs = countGt S ys := by
++  induction h with
++  | nil => rfl
++  | cons x _ ih =>
++    simp only [countGt, sumList_cons] at ih ⊢
++    rw [ih]
++  | swap x y l => simp [countGt]; omega
++  | trans _ _ h₁ h₂ => exact h₁.trans h₂
++
++private theorem charge_with_hole_or_new_read (S : Nat) (p : Program) (i : Inst)
++    (tail : List Inst) {m f : Mem} {c cf : Nat}
++    (hr : runOps m c (i :: tail) = some (f,cf))
++    (hout : ∀ a ∈ p.outputs, a ≥ 1)
++    (hnew : instDst i ∈ liveAt tail p.outputs)
++    (hbad : S < instDst i ∨ instDst i ∉ instSrcs i) :
++    (liveTau (i :: tail) p.outputs).length + 1 ≤
++      S + countGt S (allSrcs (i :: tail)) + exitReadsAbove S p := by
++  let d := instDst i
++  let xs := allSrcs (i :: tail) ++ p.outputs
++  let live := liveTau (i :: tail) p.outputs
++  have hsub : ∀ a ∈ live, a ∈ xs := fun a ha =>
++    liveAt_sub_allSrcs_append_outs _ _ ((mem_dedupNat _).mp ha)
++  have hpos : ∀ a ∈ xs, a ≥ 1 := by
++    intro a ha
++    rcases List.mem_append.mp ha with hi | ho
++    · exact allSrcs_pos_of_runOps _ hr a hi
++    · exact hout a ho
++  have hd : d ∈ allSrcs tail ++ p.outputs := liveAt_sub_allSrcs_append_outs _ _ hnew
++  have hxs : xs = instSrcs i ++ (allSrcs tail ++ p.outputs) := by
++    simp [xs, allSrcs, List.append_assoc]
++  have hdx : d ∈ xs := hxs ▸ List.mem_append_right (instSrcs i) hd
++  have hcharge : live.length + 1 ≤ S + countGt S xs := by
++    rcases hbad with hhigh | hnosrc
++    · let rest := (allSrcs tail ++ p.outputs).erase d
++      let remaining := instSrcs i ++ rest
++      have hperm : xs.Perm (d :: remaining) := by
++        rw [hxs]
++        exact ((List.perm_cons_erase hd).append_left _).trans (List.perm_middle)
++      have hsub' : ∀ a ∈ live, a ∈ remaining := by
++        intro a ha
++        by_cases he : a = d
++        · subst a
++          exact List.mem_append_left _ (dst_live_before ((mem_dedupNat _).mp ha))
++        · have hm := hsub a ha
++          rw [hxs, List.mem_append] at hm
++          exact hm.elim (List.mem_append_left _) (fun h =>
++            List.mem_append_right _ ((List.mem_erase_of_ne he).mpr h))
++      have llen : live.length ≤ (dedupNat remaining).length :=
++        noDup_sublist_le 0 (noDup_dedupNat _) (fun a ha => (mem_dedupNat _).mpr (hsub' a ha))
++      have hbound := countGt_ge_sub S (dedupNat remaining) (by
++        intro a ha
++        exact hpos a (hperm.mem_iff.mpr (List.Mem.tail _ ((mem_dedupNat _).mp ha))))
++        (noDup_dedupNat _)
++      have hcount := countGt_dedupNat_le S remaining
++      have heq := countGt_permutation S hperm
++      rw [countGt_cons_of_gt hhigh] at heq
++      omega
++    · have hnlive : d ∉ live := fun ha => hnosrc (dst_live_before ((mem_dedupNat _).mp ha))
++      have llen : (d :: live).length ≤ (dedupNat xs).length := by
++        apply noDup_sublist_le 0 (xs := d :: live) (ys := dedupNat xs)
++          ⟨hnlive, noDup_dedupNat _⟩
++        intro a ha
++        exact (mem_dedupNat _).mpr ((List.mem_cons.mp ha).elim (fun e => e ▸ hdx) (hsub a))
++      have hbound := countGt_ge_sub S (dedupNat xs)
++        (fun a ha => hpos a ((mem_dedupNat _).mp ha)) (noDup_dedupNat _)
++      have hcount := countGt_dedupNat_le S xs
++      simp only [List.length_cons] at llen
++      omega
++  simpa [live, xs, countGt_append, exitReadsAbove, Nat.add_assoc] using hcharge
++
++noncomputable def quadResident (m : Mem) (a : Nat) : Bool :=
++  @decide _ (Classical.propDecidable (qOfPoly ((memGet m a).getD []) ≠ qZero))
++
++private def upperPart (v : Nat → Bool) (j : Nat) : Bool :=
++  if 32 ≤ j then v j else false
++
++private theorem comb_upper (gs : List (Nat → Bool)) (mask : Nat) :
++    comb portSpace (gs.map upperPart) mask = upperPart (comb portSpace gs mask) := by
++  induction gs generalizing mask with
++  | nil => funext j; simp [comb, upperPart, portSpace]
++  | cons g gs ih =>
++    simp only [List.map_cons, comb, ih]
++    split
++    · funext j
++      by_cases h : 32 ≤ j <;> simp [upperPart, portSpace, h, bxor]
++    · rfl
++
++private theorem qzero_upper (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++    (hz : dual vZero = false) (v : Poly) (hq : qOfPoly v = qZero) :
++    upperPart (rankLossProjection dual coord v) = portSpace.zero := by
++  funext j
++  by_cases h : j < 32
++  · simp [upperPart, portSpace, show ¬ 32 ≤ j by omega]
++  · by_cases hk : j - 32 < 4
++    · have hi (a : Fin 32) : iota qZero a = vZero := by
++        funext b
++        rfl
++      simp [upperPart, rankLossProjection, portSpace, Nat.le_of_not_gt h, h, hk, hq, hi, hz]
++    · simp [upperPart, rankLossProjection, portSpace, h, hk]
++
++private theorem quadratic_slots (gs small : List (Nat → Bool))
++    (gspan : ∀ g ∈ gs, InSpan portSpace small (upperPart g))
++    (wspan : ∀ w ∈ witnesses, InSpan portSpace gs w) : 4 ≤ small.length := by
++  let unit := fun (i : Nat) (j : Nat) => (32 + i) == j
++  let upper := [unit 0, unit 1, unit 2, unit 3]
++  have hup : ∀ i : Nat, i < 4 → unit i ∈ witnesses := by
++    intro i h
++    exact List.mem_map.mpr ⟨⟨32+i, by omega⟩, mem_finList _, rfl⟩
++  have hw : ∀ u ∈ upper, InSpan portSpace small u := by
++    intro u hu
++    simp only [upper, List.mem_cons, List.not_mem_nil, or_false] at hu
++    obtain ⟨i, hi, rfl⟩ : ∃ i : Nat, i < 4 ∧ u = unit i := by
++      rcases hu with h | h | h | h
++      · exact ⟨0, by decide, h⟩
++      · exact ⟨1, by decide, h⟩
++      · exact ⟨2, by decide, h⟩
++      · exact ⟨3, by decide, h⟩
++    have he : upperPart (unit i) = unit i := by
++      funext j
++      by_cases hj : 32 ≤ j
++      · simp [upperPart, hj]
++      · simp [upperPart, unit, hj, show 32 + i ≠ j by omega]
++    obtain ⟨m, hm, hv⟩ := wspan _ (hup i hi)
++    have spans := inSpan_mono portSpace (gs.map upperPart) (by
++      intro g hg
++      obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hg
++      exact gspan _ hv) (v := upperPart (unit i))
++    exact he ▸ spans ⟨m, by simpa using hm, by rw [comb_upper, hv]⟩
++  exact pivots_le_length portSpace small upper (fun j v => v (32+j))
++    (fun _ => rfl) (fun _ _ _ => rfl) (by
++      intro i j hi hj
++      change i < 4 at hi
++      change j < 4 at hj
++      have di : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 := by omega
++      have dj : j = 0 ∨ j = 1 ∨ j = 2 ∨ j = 3 := by omega
++      rcases di with rfl | rfl | rfl | rfl <;>
++        rcases dj with rfl | rfl | rfl | rfl <;> decide) hw
++
++/-- The critical product needs a seed only when the written version survives
++    into the backwards live set. -/
++private theorem critical_width (p : Program) (i : Inst) (tail : List Inst)
++    {m next f : Mem} {c cn cf : Nat}
++    (hs : stepInst m c i = some (next,cn))
++    (ht : runOps next cn tail = some (f,cf))
++    (hcol : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hdeg : ∀ a v, memGet m a = some v → ValidDeg v)
++    (hfull : ∀ u, InSpan linXorMod (pureReads m (i :: tail)) (unitVec u))
++    (hmiss : ∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) :
++    let needsSeed := isMulInst i = true ∧ instDst i ∈ liveAt tail p.outputs
++    36 ≤ (liveTau (i :: tail) p.outputs).length + (if needsSeed then 1 else 0) ∧
++    3 ≤ ((liveTau (i :: tail) p.outputs).filter (quadResident m)).length ∧
++    ((liveTau (i :: tail) p.outputs).length = 35 → quadResident next (instDst i) = true) := by
++  classical
++  obtain ⟨u, hu⟩ := hmiss
++  obtain ⟨dual,hz,hadd,hkill,hunit⟩ := SuffixSeparator.separate_unit _ u hu
++  obtain ⟨row,col,coord,hcols⟩ := four_contracted_outputs dual hz ⟨u,hunit⟩
++  let proj := rankLossProjection dual coord
++  let cut := (liveTau (i :: tail) p.outputs).map (fun a => proj ((memGet m a).getD []))
++  let needsSeed := isMulInst i = true ∧ instDst i ∈ liveAt tail p.outputs
++  let seed := proj ((memGet next (instDst i)).getD [])
++  let seeds := if needsSeed then [seed] else []
++  let gs := cut ++ seeds
++  have hstart : ∀ a ∈ liveAt (i :: tail) p.outputs, ∀ v,
++      memGet m a = some v → InSpan portSpace gs (proj v) := by
++    intro a ha v hv
++    apply inSpan_mem portSpace gs
++    apply List.mem_append_left
++    exact List.mem_map.mpr ⟨a, (mem_dedupNat _).mpr ha, by simp [hv]⟩
++  have hseed : seeds ⊆ gs := fun _ h => List.mem_append_right _ h
++  have hzero : ∀ pre j rest m₁ m₂ c₁ c₂,
++      tail = pre ++ j :: rest → runOps next cn pre = some (m₁,c₁) →
++      stepInst m₁ c₁ j = some (m₂,c₂) → MulPorts proj seeds j m₁ m₂ := by
++    intro pre j rest m₁ m₂ c₁ c₂ he hp hj hm v hv
++    cases j with
++    | mul d s t =>
++      have hprefixDeg := runOps_preserves_validDeg pre hp (stepInst_preserves_validDeg hdeg hs)
++      have heq := RankLossGates.product_projects_zero dual coord hz hadd hprefixDeg hj
++        (fun a w ha hw hq => hkill _ (he ▸ SuffixTrace.read_mem pre rest hp hj ha hw hq)) hv
++      change InSpan portSpace seeds (rankLossProjection dual coord v)
++      rw [heq]
++      exact inSpan_zero portSpace seeds
++    | add | sub | copy => contradiction
++  have hsrc : ∀ a v, a ∈ instSrcs i → memGet m a = some v → InSpan portSpace gs (proj v) :=
++    fun a v ha hv => hstart a (mem_liveAt_of_src tail p.outputs ha) v hv
++  obtain ⟨hfinal, htail⟩ := replay_ports proj
++    (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
++    seeds gs hseed tail p.outputs ht hzero (by
++      intro a ha v hv
++      by_cases he : a = instDst i
++      · subst a
++        apply DependencyPaths.step_project proj
++          (rankLossProjection_add dual coord hadd) (rankLossProjection_sub dual coord hadd)
++          seeds gs hseed hs _ hsrc hv
++        intro hm w hw
++        apply inSpan_mem portSpace seeds
++        have h : needsSeed := ⟨hm,ha⟩
++        rw [show seeds = [seed] by simp [seeds, h]]
++        simp [seed, hw]
++      · exact hstart a (mem_liveAt_of_ne_dst tail p.outputs ha he) v
++          (by rwa [stepInst_other_eq hs he] at hv))
++  have hpure : ∀ x ∈ pureReads m (i :: tail), InSpan portSpace gs (linearPorts x) := by
++    intro x hx
++    rw [pureReads_cons hs] at hx
++    obtain ⟨a,v,hv,hq,hl,hspan⟩ : ∃ a v, (∃ m', memGet m' a = some v) ∧
++        qOfPoly v = qZero ∧ lOfPoly v = x ∧ InSpan portSpace gs (proj v) := by
++      rcases List.mem_append.mp hx with h | h
++      · obtain ⟨a,v,ha,hv,hq,hl⟩ := stepPure_iff.mp h
++        exact ⟨a,v,⟨m,hv⟩,hq,hl,hsrc a v ha hv⟩
++      · obtain ⟨pre,j,rest,m₁,c₁,a,v,he,hp,ha,hv,hq,hl⟩ := reads_source ht h
++        exact ⟨a,v,⟨m₁,hv⟩,hq,hl,htail pre j rest m₁ c₁ a v he hp ha hv⟩
++    have he : proj v = linearPorts x := by
++      funext j
++      by_cases hj : j < 32
++      · simp [proj, rankLossProjection, linearPorts, hj, hl]
++      · simp only [proj, rankLossProjection, linearPorts, dite_eq_right hj, hq]
++        split
++        · exact hz
++        · rfl
++    exact he ▸ hspan
++  have hw := witnesses_span p hcol dual coord row col hcols _ hfull gs hpure hfinal
++  have dim := fun ws => pivots_le_length portSpace ws witnesses (fun j v => v j)
++    (fun _ => rfl) (fun _ _ _ => rfl) (by simpa [witnesses_len] using witnesses_pivot)
++  have hdim := dim gs hw
++  have width : 36 ≤ (liveTau (i :: tail) p.outputs).length + (if needsSeed then 1 else 0) := by
++    simp only [witnesses_len, gs, cut, List.length_append, List.length_map] at hdim
++    by_cases h : needsSeed <;> simpa [needsSeed, seeds, h] using hdim
++  refine ⟨width, ?_, ?_⟩
++  · let live := liveTau (i :: tail) p.outputs
++    let small := ((live.filter (quadResident m)).map
++      (fun a => upperPart (proj ((memGet m a).getD [])))) ++ [upperPart seed]
++    have hsz := quadratic_slots gs small (by
++      intro g hg
++      rcases List.mem_append.mp hg with hc | hs
++      · obtain ⟨a,ha,rfl⟩ := List.mem_map.mp hc
++        by_cases hq : qOfPoly ((memGet m a).getD []) = qZero
++        · rw [qzero_upper dual coord hz _ hq]
++          exact inSpan_zero _ _
++        · exact inSpan_mem _ _ (List.mem_append_left _ (List.mem_map.mpr
++            ⟨a,List.mem_filter.mpr ⟨ha, by simp [quadResident, hq]⟩,rfl⟩))
++      · have he : g = seed := by
++          by_cases h : needsSeed <;> simp [seeds, h] at hs <;> exact hs
++        exact inSpan_mem _ _ (List.mem_append_right _ (by simp [he]))) hw
++    simp only [small, live, List.length_append, List.length_map, List.length_cons,
++      List.length_nil] at hsz
++    omega
++  · intro hlen
++    apply Classical.byContradiction
++    intro hq
++    have hzero : qOfPoly ((memGet next (instDst i)).getD []) = qZero := by
++      simpa [quadResident] using hq
++    have hlin : lOfPoly ((memGet next (instDst i)).getD []) = vZero := by
++      have hm : isMulInst i = true := by
++        apply Classical.byContradiction
++        intro hm
++        have hn : ¬ needsSeed := fun hh => hm hh.1
++        simp [hn, hlen] at width
++      cases i with
++      | add | sub | copy => contradiction
++      | mul d a b =>
++        obtain ⟨v,w,r,hv,hwmem,hr,rfl⟩ := stepInst_mul_inv hs
++        simpa [instDst, memGet_memSet_eq] using (polyMulChecked_props
++          (hdeg _ _ hv) (hdeg _ _ hwmem) hr).2.1
++    have se : seed = portSpace.zero := by
++      funext j
++      by_cases hj : j < 32
++      · simp [seed, proj, rankLossProjection, hj, hlin, portSpace, vZero]
++      · have he := congrFun (qzero_upper dual coord hz _ hzero) j
++        simpa [upperPart, Nat.le_of_not_gt hj] using he
++    have hd := dim cut (fun w hw' => inSpan_mono portSpace gs (by
++      intro g hg
++      rcases List.mem_append.mp hg with hc | hs
++      · exact inSpan_mem _ _ hc
++      · have he : g = seed := by
++          by_cases h : needsSeed <;> simp [seeds, h] at hs <;> exact hs
++        rw [he, se]
++        exact inSpan_zero _ _) (hw w hw'))
++    simp [cut, hlen, witnesses_len] at hd
++
++private theorem countGt_length (S : Nat) (xs : List Nat) :
++    countGt S xs = (xs.filter (fun a => decide (S < a))).length := by
++  induction xs with
++  | nil => rfl
++  | cons a xs ih =>
++    by_cases ha : S < a
++    · rw [countGt_cons_of_gt ha, List.filter_cons]
++      simp [ha, ih, Nat.add_comm]
++    · rw [List.filter_cons]
++      simp [ha, countGt, sumList_cons, b2n] at ih ⊢
++      exact ih
++
++private theorem high_reads_distinct (S : Nat) (xs : List Nat)
++    (hcount : countGt S (dedupNat xs) = countGt S xs) :
++    (xs.filter (fun a => decide (S < a))).Nodup := by
++  induction xs with
++  | nil => simp
++  | cons a xs ih =>
++    by_cases ha : S < a
++    · have hn : a ∉ xs := by
++        intro hm
++        have hle := countGt_dedupNat_le S xs
++        simp only [dedupNat, decide_eq_true hm, ite_true, countGt_cons_of_gt ha] at hcount
++        omega
++      simp only [dedupNat, decide_eq_false hn, Bool.false_eq_true, ite_false,
++        countGt_cons_of_gt ha] at hcount
++      simp [ha, hn, ih (by omega)]
++    · have hstep (ys : List Nat) : countGt S (a :: ys) = countGt S ys := by
++        simp [countGt, sumList_cons, b2n, ha]
++      have hbare : countGt S (dedupNat xs) = countGt S xs := by
++        by_cases hm : a ∈ xs
++        · simpa [dedupNat, hm, hstep] using hcount
++        · simpa [dedupNat, hm, hstep] using hcount
++      simpa [List.filter_cons, ha] using ih hbare
++
++private theorem exact_live_read_set (S : Nat) (p : Program) (post : List Inst)
++    {m f : Mem} {c cf : Nat} (hr : runOps m c post = some (f,cf))
++    (hout : ∀ a ∈ p.outputs, a ≥ 1)
++    (hwidth : (liveTau post p.outputs).length = 35)
++    (hS : S ≤ 35)
++    (hbudget : countGt S (allSrcs post) + exitReadsAbove S p ≤ 35 - S) :
++    (∀ a, 1 ≤ a → a ≤ S → a ∈ liveAt post p.outputs) ∧
++      ((allSrcs post ++ p.outputs).filter (fun a => decide (S < a))).Nodup ∧
++      (∀ a, S < a → a ∈ allSrcs post ++ p.outputs → a ∈ liveAt post p.outputs) := by
++  let live := liveTau post p.outputs
++  let xs := allSrcs post ++ p.outputs
++  let dd := dedupNat xs
++  have hsub : ∀ a ∈ live, a ∈ xs := fun a ha =>
++    liveAt_sub_allSrcs_append_outs _ _ ((mem_dedupNat _).mp ha)
++  have hpos : ∀ a ∈ live, a ≥ 1 := by
++    intro a ha
++    rcases List.mem_append.mp (hsub a ha) with hi | ho
++    · exact allSrcs_pos_of_runOps post hr a hi
++    · exact hout a ho
++  have hwidth' : live.length = 35 := hwidth
++  have hbudget' : countGt S xs ≤ 35 - S := by
++    simpa [xs, countGt_append, exitReadsAbove] using hbudget
++  have hle : countGt S live ≤ countGt S dd := by
++    simp only [countGt_length]
++    apply noDup_sublist_le 0 (noDup_filter _ (noDup_dedupNat _))
++    intro a ha
++    obtain ⟨hl,hhigh⟩ := List.mem_filter.mp ha
++    exact List.mem_filter.mpr ⟨(mem_dedupNat _).mpr (hsub a hl), hhigh⟩
++  have hcount := countGt_dedupNat_le S xs
++  change countGt S dd ≤ countGt S xs at hcount
++  have hlow := countGt_ge_sub S live hpos (noDup_dedupNat _)
++  constructor
++  · intro a ha hcheap
++    apply Classical.byContradiction
++    intro hn
++    have hnlive : a ∉ live := fun h => hn ((mem_dedupNat _).mp h)
++    have hnd : NoDup (a :: live) := ⟨hnlive, noDup_dedupNat _⟩
++    have he := countGt_ge_sub S (a :: live) (by
++      intro b hb
++      rcases List.mem_cons.mp hb with rfl | h
++      · exact ha
++      · exact hpos b h) hnd
++    have hn' : ¬ S < a := by omega
++    simp only [List.length_cons, countGt, sumList_cons, decide_eq_false hn', b2n, Bool.false_eq_true, ite_false, Nat.zero_add] at he
++    change live.length + 1 - S ≤ countGt S live at he
++    omega
++  · refine ⟨high_reads_distinct S xs (by change countGt S dd = countGt S xs; omega), ?_⟩
++    intro a ha hread
++    apply Classical.byContradiction
++    intro hn
++    have hnlive : a ∉ live := fun h => hn ((mem_dedupNat _).mp h)
++    have hnd : NoDup (a :: live) := ⟨hnlive, noDup_dedupNat _⟩
++    have he : countGt S (a :: live) ≤ countGt S dd := by
++      simp only [countGt_length]
++      apply noDup_sublist_le 0 (noDup_filter _ hnd)
++      intro b hb
++      obtain ⟨hb,hhigh⟩ := List.mem_filter.mp hb
++      have hx := (List.mem_cons.mp hb).elim (fun e => e ▸ hread) (hsub b)
++      exact List.mem_filter.mpr ⟨(mem_dedupNat _).mpr hx, hhigh⟩
++    rw [countGt_cons_of_gt ha] at he
++    omega
++
++/-- Saturating the high-read budget forces a live multiplication that overwrites
++    one of its own cheap operands. Its old destination is read at this very
++    instruction, and its new version must reach a later read or the exit. -/
++theorem tight_boundary (p : Program) (hv : ValidMatmul4x4 p)
++    (S : Nat) (hS : S ≤ 35)
++    (htight : opsReadsAbove S p + exitReadsAbove S p ≤ 35 - S) :
++    ∃ pre i tail m c next cn f cf,
++      p.ops = pre ++ i :: tail ∧
++      runOps (List.zip p.inputs (symbolicInputs 4)) 0 pre = some (m,c) ∧
++      stepInst m c i = some (next,cn) ∧ runOps next cn tail = some (f,cf) ∧
++      (∀ u, InSpan linXorMod (pureReads m (i :: tail)) (unitVec u)) ∧
++      (∃ u, ¬ InSpan linXorMod (pureReads next tail) (unitVec u)) ∧
++      (liveTau (i :: tail) p.outputs).length = 35 ∧
++      countGt S (allSrcs pre) = 0 ∧ isMulInst i = true ∧
++      instDst i ∈ instSrcs i ∧ instDst i ≤ S ∧ instDst i ∈ liveAt tail p.outputs ∧
++      (∀ a, 1 ≤ a → a ≤ S → a ∈ liveAt (i :: tail) p.outputs) ∧
++      ((allSrcs (i :: tail) ++ p.outputs).filter (fun a => decide (S < a))).Nodup ∧
++      (∀ a, S < a → a ∈ allSrcs (i :: tail) ++ p.outputs → a ∈ liveAt (i :: tail) p.outputs) ∧
++      3 ≤ ((liveTau (i :: tail) p.outputs).filter (quadResident m)).length ∧
++      quadResident next (instDst i) = true ∧
++      (∀ T, countGt T (allSrcs pre) + (if T < instDst i then 36 else 35) ≤
++        T + (opsReadsAbove T p + exitReadsAbove T p)) := by
++  obtain ⟨pre,i,tail,m,c,next,cn,f,cf,hp,hr,hs,ht,hcol,hfull,hmiss⟩ :=
++    RankLossBoundary.boundary p hv
++  have hdeg := runOps_preserves_validDeg pre hr
++    (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1)
++  have hout := (collectOutputs_props p.outputs hcol).2.1
++  have hrun : runOps m c (i :: tail) = some (f,cf) := by
++    simpa only [runOps,hs] using ht
++  obtain ⟨hwidth, hquad, hseedquad⟩ := critical_width p i tail hs ht hcol hdeg hfull hmiss
++  have hcharge := suffix_exit_reads_ge S p (i :: tail) hrun hout
++  have htotal : opsReadsAbove S p =
++      countGt S (allSrcs pre) + countGt S (allSrcs (i :: tail)) := by
++    unfold opsReadsAbove
++    rw [hp, sumList_append, sumList_ops_eq_countGt_allSrcs, sumList_ops_eq_countGt_allSrcs]
++  have hseed : isMulInst i = true ∧ instDst i ∈ liveAt tail p.outputs := by
++    apply Classical.byContradiction
++    intro hn
++    simp [hn] at hwidth
++    omega
++  simp [hseed] at hwidth
++  have hdst : instDst i ∈ instSrcs i ∧ instDst i ≤ S := by
++    apply Classical.byContradiction
++    intro hn
++    have hbad : S < instDst i ∨ instDst i ∉ instSrcs i := by
++      by_cases hd : instDst i ≤ S
++      · exact Or.inr (fun hs' => hn ⟨hs',hd⟩)
++      · exact Or.inl (Nat.lt_of_not_ge hd)
++    have hmore := charge_with_hole_or_new_read S p i tail hrun hout hseed.2 hbad
++    omega
++  have hlen : (liveTau (i :: tail) p.outputs).length = 35 := by omega
++  have hreads := exact_live_read_set S p (i :: tail) hrun hout hlen hS (by omega)
++  refine ⟨pre,i,tail,m,c,next,cn,f,cf,hp,hr,hs,ht,hfull,hmiss,hlen,by omega,
++    hseed.1,hdst.1,hdst.2,hseed.2,hreads.1,hreads.2.1,hreads.2.2,hquad,hseedquad hlen,?_⟩
++  intro T
++  have htotalT : opsReadsAbove T p =
++      countGt T (allSrcs pre) + countGt T (allSrcs (i :: tail)) := by
++    unfold opsReadsAbove
++    rw [hp, sumList_append, sumList_ops_eq_countGt_allSrcs, sumList_ops_eq_countGt_allSrcs]
++  by_cases hT : T < instDst i
++  · have hmore := charge_with_hole_or_new_read T p i tail hrun hout hseed.2 (Or.inl hT)
++    simp only [hT, ite_true]
++    omega
++  · have hbase := suffix_exit_reads_ge T p (i :: tail) hrun hout
++    simp only [hT, ite_false]
++    omega
++
++/-- The address budget follows even when its equality case is possible. -/
++theorem rank_loss_reads (p : Program) (hv : ValidMatmul4x4 p) (S : Nat) :
++    35 - S ≤ opsReadsAbove S p + exitReadsAbove S p := by
++  by_cases hS : S ≤ 35
++  · by_cases h : 35 - S ≤ opsReadsAbove S p + exitReadsAbove S p
++    · exact h
++    · obtain ⟨_,i,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,hd,_,_,_,_,hbudget⟩ :=
++        tight_boundary p hv S hS (by omega)
++      have hbase := hbudget.2.2.2 S
++      have hn : ¬ S < instDst i := by omega
++      simp only [hn, ite_false] at hbase
++      omega
++  · omega
++
++
++end Matmul4x4.Proofs.EvictionCharge
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/NestedPivotResidency.lean ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/NestedPivotResidency.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/NestedPivotResidency.lean	1970-01-01 01:00:00.000000000 +0100
++++ ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/NestedPivotResidency.lean	2026-11-28 11:20:12.241556240 +0100
+@@ -0,0 +1,380 @@
++import Matmul4x4.Proofs.EvictionCharge
++
++namespace Matmul4x4.Proofs.NestedPivotResidency
++
++open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.CutwidthM1
++open Matmul4x4.Proofs.FourUse Matmul4x4.Proofs.SpaceTime Matmul4x4.Proofs.TierDecomp
++open Matmul4x4.Proofs.DependencyPaths Matmul4x4.Proofs.Algebra Matmul4x4.Proofs.LoomisWhitney
++
++def permanent (post : List Inst) (outs : List Nat) : List Nat :=
++  outs.filter (fun a => decide (a ∉ post.map instDst))
++
++noncomputable def operands (post : List Inst) (outs : List Nat) : List Nat :=
++  (liveTau post outs).filter (fun a => decide (a ∉ permanent post outs))
++
++def count (keep : Nat → Bool) (xs : List Nat) : Nat :=
++  (xs.filter keep).length
++
++def low (a : Nat) : Bool := decide (1 ≤ a ∧ a ≤ 4)
++def middle (a : Nat) : Bool := decide (5 ≤ a ∧ a ≤ 9)
++
++private theorem count_le {xs ys : List Nat} (keep : Nat → Bool)
++    (nd : NoDup xs) (sub : xs ⊆ ys) : count keep xs ≤ count keep ys := by
++  apply Nat.le_trans (m := count keep (dedupNat ys))
++  · apply noDup_sublist_le 0 (noDup_filter _ nd)
++    intro a ha
++    obtain ⟨hx, hk⟩ := List.mem_filter.mp ha
++    exact List.mem_filter.mpr ⟨(mem_dedupNat _).mpr (sub hx), hk⟩
++  · apply noDup_sublist_le 0 (noDup_filter _ (noDup_dedupNat _))
++    intro a ha
++    obtain ⟨hx, hk⟩ := List.mem_filter.mp ha
++    exact List.mem_filter.mpr ⟨(mem_dedupNat _).mp hx, hk⟩
++
++private theorem count_append (keep : Nat → Bool) (xs ys : List Nat) :
++    count keep (xs ++ ys) = count keep xs + count keep ys := by
++  simp [count]
++
++private theorem perm_live {a : Nat} {post : List Inst} {outs : List Nat}
++    (ha : a ∈ permanent post outs) : a ∈ liveTau post outs :=
++  (mem_dedupNat _).mpr (List.mem_append_right _ ha)
++
++private theorem operand_read {a : Nat} {post : List Inst} {outs : List Nat}
++    (ha : a ∈ operands post outs) : a ∈ readBeforeWrite post := by
++  obtain ⟨hl, hn⟩ := List.mem_filter.mp ha
++  exact (List.mem_append.mp ((mem_dedupNat _).mp hl)).elim id
++    (fun hp => False.elim (of_decide_eq_true hn hp))
++
++theorem live_partition (keep : Nat → Bool) (post : List Inst) (outs : List Nat)
++    (nd : NoDup outs) :
++    count keep (liveTau post outs) = count keep (permanent post outs) +
++      count keep (operands post outs) := by
++  let live := liveTau post outs
++  let final := permanent post outs
++  let test := fun a => decide (a ∈ final)
++  have part := filter_partition_length test (fun a => decide (a ∉ final))
++    (live.filter keep) (by intro a _; by_cases h : a ∈ final <;> simp [test, h])
++  have eqFinal : ((live.filter keep).filter test).length = count keep final := by
++    apply Nat.le_antisymm
++    · apply noDup_sublist_le 0 (noDup_filter _ (noDup_filter _ (noDup_dedupNat _)))
++      intro a ha
++      obtain ⟨hk, hf⟩ := List.mem_filter.mp ha
++      exact List.mem_filter.mpr ⟨of_decide_eq_true hf, (List.mem_filter.mp hk).2⟩
++    · apply noDup_sublist_le 0 (noDup_filter _ (noDup_filter _ nd))
++      intro a ha
++      obtain ⟨hf, hk⟩ := List.mem_filter.mp ha
++      exact List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨perm_live hf, hk⟩, decide_eq_true hf⟩
++  change count keep live = _
++  unfold count
++  rw [eqFinal] at part
++  simpa only [count, operands, List.filter_filter, Bool.and_comm] using part
++
++private theorem cap (lo hi : Nat) (xs : List Nat) (nd : NoDup xs) :
++    count (fun a => decide (lo ≤ a ∧ a < hi)) xs ≤ hi - lo := by
++  let band := xs.filter (fun a => decide (lo ≤ a ∧ a < hi))
++  change band.length ≤ hi - lo
++  have inBand (i : Nat) (h : i < band.length) : lo ≤ nthDef 0 band i ∧ nthDef 0 band i < hi :=
++    of_decide_eq_true (List.mem_filter.mp (nthDef_mem 0 band i h)).2
++  apply inj_le (hi - lo) band.length (fun i => nthDef 0 band i - lo)
++  · intro i hi'
++    have h := inBand i hi'
++    omega
++  · intro i j hi' hj' eq
++    have h₁ := inBand i hi'
++    have h₂ := inBand j hj'
++    exact nthDef_inj_of_noDup 0 band (noDup_filter _ nd) i j hi' hj' (by omega)
++
++private theorem pivot_is_read (p : Program) {i : Inst} {tail : List Inst}
++    {m next f : Mem} {c cn cf : Nat}
++    (hd : ∀ a v, memGet m a = some v → ValidDeg v)
++    (hs : stepInst m c i = some (next,cn))
++    (ht : runOps next cn tail = some (f,cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    (hm : isMulInst i = true) (hl : instDst i ∈ liveAt tail p.outputs) :
++    instDst i ∈ readBeforeWrite tail := by
++  rcases List.mem_append.mp hl with hread | hfinal
++  · exact hread
++  obtain ⟨ho, hn⟩ := List.mem_filter.mp hfinal
++  obtain ⟨j,hj,haddr⟩ := exists_nthDef_of_mem 0 p.outputs ho
++  obtain ⟨hlen,_,hget⟩ := collectOutputs_props p.outputs hc
++  rw [expectedMatmulOutputs4_len] at hlen
++  let idx : Fin 16 := ⟨j, by omega⟩
++  have hv := hget j hj
++  rw [haddr, runOps_not_dst_eq tail ht (of_decide_eq_true hn)] at hv
++  have heq : qOfPoly (nthDef [] (expectedMatmulOutputs 4) j) = cOutIdx idx := by
++    let row : Fin 4 := ⟨j / 4, by omega⟩
++    let col : Fin 4 := ⟨j % 4, by omega⟩
++    have he : 4 * row.val + col.val = j := by dsimp [row, col]; omega
++    simp only [cOutIdx, idx]
++    change _ = cOut row col
++    simpa only [he] using qOfPoly_expected row col
++  cases i with
++  | copy | add | sub => contradiction
++  | mul d s t =>
++    obtain ⟨u,w,v,hu,hw,hprod,rfl⟩ := stepInst_mul_inv hs
++    simp only [instDst, memGet_memSet_eq, Option.some.injEq] at hv
++    have hq := (polyMulChecked_props (hd _ _ hu) (hd _ _ hw) hprod).2.2.1
++    rw [hv, heq] at hq
++    exact False.elim (cOutIdx_not_imDimLe_7 idx (hq ▸ imDimLe_mono (by decide) (imDimLe_wedge _ _)))
++
++private theorem noDup_of_nodup {xs : List Nat} (h : xs.Nodup) : NoDup xs := by
++  induction xs with
++  | nil => exact trivial
++  | cons a xs ih =>
++    obtain ⟨ha, ht⟩ := List.nodup_cons.mp h
++    exact ⟨ha, ih ht⟩
++
++private theorem filled (lo width : Nat) (xs : List Nat) (nd : NoDup xs)
++    (hfill : ∀ a, lo ≤ a → a < lo + width → a ∈ xs) :
++    count (fun a => decide (lo ≤ a ∧ a < lo + width)) xs = width := by
++  let keep := fun a => decide (lo ≤ a ∧ a < lo + width)
++  let band := List.range' lo width
++  have hmem (a : Nat) (h : a ∈ band) : lo ≤ a ∧ a < lo + width := by
++    obtain ⟨i, hi, he⟩ := List.mem_range'.mp h
++    omega
++  have hsub : band ⊆ xs := fun a h => hfill a (hmem a h).1 (hmem a h).2
++  have lower := count_le keep (noDup_of_nodup List.nodup_range') hsub
++  have hfilter : band.filter keep = band :=
++    List.filter_eq_self.mpr (fun a h => decide_eq_true (hmem a h))
++  change (band.filter keep).length ≤ _ at lower
++  rw [hfilter, List.length_range'] at lower
++  have upper := cap lo (lo + width) xs nd
++  have hupper : count keep xs ≤ width := by simpa [keep] using upper
++  exact Nat.le_antisymm hupper lower
++
++open Matmul4x4.Proofs.EvictionCharge
++
++private theorem quadResident_iff (m : Mem) (a : Nat) :
++    quadResident m a = true ↔ qOfPoly ((memGet m a).getD []) ≠ qZero := by
++  simp [quadResident]
++
++/-- These counts use actual read ports, including repeated reads of one address. -/
++noncomputable def quadReads (m : Mem) : List Inst → List Nat
++  | [] => []
++  | i :: tail => match stepInst m 0 i with
++    | none => []
++    | some (next, _) => (instSrcs i).filter (quadResident m) ++ quadReads next tail
++
++private theorem quadReads_cons {m next : Mem} {i : Inst} {c cn : Nat}
++    (step : stepInst m c i = some (next,cn)) (tail : List Inst) :
++    quadReads m (i :: tail) =
++      (instSrcs i).filter (quadResident m) ++ quadReads next tail := by
++  obtain ⟨_, h⟩ := stepInst_zero_of_some step
++  simp [quadReads,h]
++
++private theorem quadReads_append {m n : Mem} {c cn : Nat} {a : List Inst}
++    (run : runOps m c a = some (n,cn)) (b : List Inst) :
++    quadReads m (a ++ b) = quadReads m a ++ quadReads n b := by
++  induction a generalizing m c with
++  | nil =>
++    simp only [runOps, Option.some.injEq, Prod.mk.injEq] at run
++    obtain ⟨rfl,rfl⟩ := run
++    rfl
++  | cons i a ih =>
++    simp only [runOps] at run
++    cases hs : stepInst m c i with
++    | none => simp [hs] at run
++    | some st =>
++      obtain ⟨next, cost⟩ := st
++      rw [hs] at run
++      rw [List.cons_append, quadReads_cons hs, quadReads_cons hs, ih run, List.append_assoc]
++
++private theorem before_overwrite_quad {m f : Mem} {c cf : Nat} {ops : List Inst}
++    (run : runOps m c ops = some (f,cf)) {a : Nat}
++    (ha : a ∈ readBeforeWrite ops) (hq : quadResident m a = true) :
++    a ∈ quadReads m ops := by
++  induction ops generalizing m c with
++  | nil => simp [readBeforeWrite] at ha
++  | cons i tail ih =>
++    simp only [runOps] at run
++    cases hs : stepInst m c i with
++    | none => simp [hs] at run
++    | some st =>
++      obtain ⟨next, cn⟩ := st
++      rw [hs] at run
++      rw [quadReads_cons hs]
++      rcases List.mem_append.mp ha with hsrc | htail
++      · exact List.mem_append_left _ (List.mem_filter.mpr ⟨hsrc,hq⟩)
++      · obtain ⟨hr, hne⟩ := List.mem_filter.mp htail
++        have he : memGet next a = memGet m a := stepInst_other_eq hs (of_decide_eq_true hne)
++        exact List.mem_append_right _ (ih run hr (by simpa only [quadResident_iff, he] using hq))
++
++private theorem pivot_linear_sources {m n : Mem} {c cn : Nat} {i : Inst}
++    (step : stepInst m c i = some (n,cn)) (mul : isMulInst i = true)
++    (deg : ∀ a v, memGet m a = some v → ValidDeg v)
++    (quad : quadResident n (instDst i) = true) :
++    (instSrcs i).length = 2 ∧ NoDup (instSrcs i) ∧
++      ∀ a ∈ instSrcs i, quadResident m a = false := by
++  cases i with
++  | copy | add | sub => contradiction
++  | mul d a b =>
++    obtain ⟨v,w,r,hv,hw,hr,rfl⟩ := stepInst_mul_inv step
++    have q : qOfPoly r ≠ qZero := by
++      simpa only [quadResident_iff, instDst, memGet_memSet_eq, Option.getD_some] using quad
++    obtain ⟨_,_,wed,hpure⟩ := polyMulChecked_props (deg _ _ hv) (deg _ _ hw) hr
++    have ne : a ≠ b := by
++      intro e
++      subst b
++      rw [hv,Option.some.injEq] at hw
++      subst w
++      exact q (by rw [wed,wedge_self])
++    obtain ⟨qv,qw⟩ := hpure q
++    refine ⟨rfl, ⟨by simpa using ne, by simp [NoDup]⟩, ?_⟩
++    intro x hx
++    simp only [instSrcs,List.mem_cons,List.not_mem_nil,or_false] at hx
++    rcases hx with rfl | rfl
++    · simp [quadResident,hv,qv]
++    · simp [quadResident,hw,qw]
++
++private theorem permanent_quad (p : Program) {m f : Mem} {c cf : Nat} {post : List Inst}
++    (run : runOps m c post = some (f,cf))
++    (col : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
++    {a : Nat} (ha : a ∈ permanent post p.outputs) :
++    quadResident m a = true := by
++  obtain ⟨hout, hn⟩ := List.mem_filter.mp ha
++  obtain ⟨j,hj,had⟩ := exists_nthDef_of_mem 0 p.outputs hout
++  obtain ⟨hlen,_,hget⟩ := collectOutputs_props p.outputs col
++  rw [expectedMatmulOutputs4_len] at hlen
++  let idx : Fin 16 := ⟨j, by omega⟩
++  let row : Fin 4 := ⟨j / 4, by omega⟩
++  let ccol : Fin 4 := ⟨j % 4, by omega⟩
++  have hindex : 4 * row.val + ccol.val = j := by dsimp [row,ccol]; omega
++  have hv := hget j hj
++  rw [had, runOps_not_dst_eq post run (of_decide_eq_true hn)] at hv
++  have eq : qOfPoly (nthDef [] (expectedMatmulOutputs 4) j) = cOutIdx idx := by
++    change _ = cOut row ccol
++    simpa only [hindex] using qOfPoly_expected row ccol
++  have neq : cOutIdx idx ≠ qZero := by
++    intro he
++    exact cOutIdx_not_imDimLe_7 idx (he ▸ imDimLe_mono (by decide) imDimLe_zero)
++  simp [quadResident,hv,eq,neq]
++
++private theorem noDup_join {xs ys : List Nat} (a : NoDup xs) (b : NoDup ys)
++    (disjoint : ∀ t ∈ xs, t ∉ ys) : NoDup (xs ++ ys) := by
++  induction xs with
++  | nil => exact b
++  | cons x xs ih =>
++    refine ⟨?_, ih a.2 (fun t ht => disjoint t (List.Mem.tail _ ht))⟩
++    intro h
++    exact (List.mem_append.mp h).elim a.1 (disjoint x (List.Mem.head _))
++
++/-- One cut supplies both bands' permanent-output, quadratic-operand and
++pivot-source counts. The new quadratic version pays its own read. -/
++theorem tight_typed_nested_cut (p : Program) (valid : ValidMatmul4x4 p)
++    (budget : opsReadsAbove 25 p + exitReadsAbove 25 p ≤ 10) :
++    ∃ pre i tail m, p.ops = pre ++ i :: tail ∧
++      let final := permanent (i :: tail) p.outputs
++      let need := operands (i :: tail) p.outputs
++      let z := need.filter (quadResident m)
++      (instSrcs i).length = 2 ∧
++      3 ≤ final.length + z.length ∧
++      count low final + count low need = 4 ∧
++      count middle final + count middle need = 5 ∧
++      count low final + count low z + count low (instSrcs i) ≤ 4 ∧
++      count middle final + count middle z + count middle (instSrcs i) ≤ 5 ∧
++      count low final + count low z + count low (instSrcs i) +
++        count middle final + count middle z + count middle (instSrcs i) ≤ 9 ∧
++      ∀ keep : Nat → Bool,
++        count keep (quadReads (List.zip p.inputs (symbolicInputs 4)) pre) +
++        count keep z + (if keep (instDst i) then 1 else 0) ≤
++          count keep (quadReads (List.zip p.inputs (symbolicInputs 4)) p.ops) := by
++  classical
++  obtain ⟨pre,i,tail,m,c,next,cn,f,cf,splitOps,hr,hs,ht,_,_,_,_,hm,old,_,live,fill,_,_,
++    hz,hseed,_⟩ := tight_boundary p valid 25 (by decide) (by omega)
++  obtain ⟨_,_,_,f',cf',hr',col'⟩ := unpack_valid p valid
++  rw [splitOps] at hr'
++  obtain ⟨m',c',hp',ht'⟩ := runOps_append pre (i :: tail) hr'
++  rw [hr] at hp'
++  cases hp'
++  simp only [runOps, hs, ht, Option.some.injEq, Prod.mk.injEq] at ht'
++  obtain ⟨rfl,rfl⟩ := ht'
++  obtain ⟨_,_,nd⟩ := noDup_outputs_of_valid col'
++  have deg := runOps_preserves_validDeg pre hr
++    (fun a v h => (initMem_validDeg_and_qZero p.inputs a v h).1)
++  have hpost : runOps m c (i :: tail) = some (f,cf) := by
++    simpa only [runOps, hs] using ht
++  obtain ⟨two, ndsrc, hsrc⟩ := pivot_linear_sources hs hm deg hseed
++  let final := permanent (i :: tail) p.outputs
++  let need := operands (i :: tail) p.outputs
++  let z := need.filter (quadResident m)
++  have srcNeed : instSrcs i ⊆ need := by
++    intro a ha
++    have notFinal : a ∉ final := by
++      intro hp
++      have h := permanent_quad p hpost col' hp
++      rw [hsrc a ha] at h
++      contradiction
++    exact List.mem_filter.mpr
++      ⟨(mem_dedupNat _).mpr (mem_liveAt_of_src _ _ ha),decide_eq_true notFinal⟩
++  have subset : instSrcs i ++ z ⊆ need := by
++    intro a ha
++    exact (List.mem_append.mp ha).elim (fun h => srcNeed h) (fun h => (List.mem_filter.mp h).1)
++  have ndneed : NoDup need := noDup_filter _ (noDup_dedupNat _)
++  have ndjoin : NoDup (instSrcs i ++ z) := noDup_join ndsrc (noDup_filter _ ndneed)
++    (by intro a ha hz'; have hq := (List.mem_filter.mp hz').2; rw [hsrc a ha] at hq; contradiction)
++  have zcap (keep : Nat → Bool) :
++      count keep z + count keep (instSrcs i) ≤ count keep need := by
++    have h := count_le keep ndjoin subset
++    rw [count_append] at h
++    omega
++  have zrank : 3 ≤ final.length + z.length := by
++    have part := live_partition (quadResident m) (i :: tail) p.outputs nd
++    have hle := List.length_filter_le (p := quadResident m) final
++    change count (quadResident m) (liveTau (i :: tail) p.outputs) =
++      count (quadResident m) final + z.length at part
++    change count (quadResident m) final ≤ final.length at hle
++    change 3 ≤ count (quadResident m) (liveTau (i :: tail) p.outputs) at hz
++    omega
++  have hfill (a : Nat) (h₁ : 1 ≤ a) (h₂ : a ≤ 25) : a ∈ liveTau (i :: tail) p.outputs :=
++    (mem_dedupNat _).mpr (fill a h₁ h₂)
++  have hlow : count low final + count low need = 4 := by
++    rw [← live_partition low _ _ nd]
++    unfold low
++    have h := filled 1 4 (liveTau (i :: tail) p.outputs) (noDup_dedupNat _)
++      (fun a ha hb => hfill a ha (by omega))
++    simpa only [low, show ∀ a : Nat, (1 ≤ a ∧ a < 1 + 4) ↔ (1 ≤ a ∧ a ≤ 4) by omega] using h
++  have hmid : count middle final + count middle need = 5 := by
++    rw [← live_partition middle _ _ nd]
++    unfold middle
++    have h := filled 5 5 (liveTau (i :: tail) p.outputs) (noDup_dedupNat _)
++      (fun a ha hb => hfill a (by omega) (by omega))
++    simpa only [middle, show ∀ a : Nat, (5 ≤ a ∧ a < 5 + 5) ↔ (5 ≤ a ∧ a ≤ 9) by omega] using h
++  have xlow := zcap low
++  have xmid := zcap middle
++  have lc : count low final + count low z + count low (instSrcs i) ≤ 4 := by omega
++  have mc : count middle final + count middle z + count middle (instSrcs i) ≤ 5 := by omega
++  have sumc : count low final + count low z + count low (instSrcs i) +
++      count middle final + count middle z + count middle (instSrcs i) ≤ 9 := by omega
++  refine ⟨pre,i,tail,m,splitOps,two,zrank,hlow,hmid,lc,mc,sumc,?_⟩
++  intro keep
++  change count keep (quadReads (List.zip p.inputs (symbolicInputs 4)) pre) +
++      count keep z + (if keep (instDst i) then 1 else 0) ≤
++      count keep (quadReads (List.zip p.inputs (symbolicInputs 4)) p.ops)
++  have dstRead := pivot_is_read p deg hs ht col' hm live
++  have dstPort := before_overwrite_quad ht dstRead hseed
++  have dstNo : instDst i ∉ z := by
++    intro h
++    have hq := (List.mem_filter.mp h).2
++    rw [hsrc _ old] at hq
++    contradiction
++  have zs : z ⊆ quadReads next tail := by
++    intro a ha
++    obtain ⟨hn,hq⟩ := List.mem_filter.mp ha
++    have ne : a ≠ instDst i := fun h => dstNo (h ▸ ha)
++    have hin := operand_read hn
++    rcases List.mem_append.mp hin with h | h
++    · rw [hsrc _ h] at hq
++      contradiction
++    · have he := stepInst_other_eq hs ne
++      exact before_overwrite_quad ht (List.mem_filter.mp h).1
++        (by simpa only [quadResident_iff, he] using hq)
++  have hd := count_le keep (xs := instDst i :: z) (ys := quadReads next tail)
++    ⟨dstNo,noDup_filter _ ndneed⟩ (by
++      intro a ha
++      exact (List.mem_cons.mp ha).elim (fun h => h.symm ▸ dstPort) (fun h => zs h))
++  have hd' : count keep z + (if keep (instDst i) then 1 else 0) ≤
++      count keep (quadReads next tail) := by
++    cases he : keep (instDst i) <;> simp [count, he] at hd ⊢ <;> omega
++  rw [splitOps, quadReads_append hr, quadReads_cons hs, count_append, count_append]
++  omega
++
++end Matmul4x4.Proofs.NestedPivotResidency
+diff -ruN ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 00:30:27.242190615 +0100
++++ ../attempt_0413_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/Proofs/RankLossGates.lean	2026-11-28 11:16:29.730768068 +0100
+@@ -14,7 +14,7 @@
+   · have he : vScale true x = x := by funext i; simp [vScale]
+     exact he ▸ hx
+ 
+-private theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
++theorem product_projects_zero (dual : LinVec → Bool) (coord : Fin 4 → Fin 32)
+     (hz : dual vZero = false) (ha : ∀ x y, dual (vAdd x y) = bxor (dual x) (dual y))
+     {m next : Mem} {c nextCost d s t : Nat}
+     (hd : ∀ a v, memGet m a = some v → ValidDeg v)

@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.ExactProducts
+#check List.eraseDups
+#check List.mem_eraseDups
+#check List.nodup_eraseDups
+#check List.eraseDups_sublist
+#check List.eraseDups_eq_self
+#check List.Sublist.eq_of_length
+#check List.Sublist.length_le
+#check List.Perm.subset
+#check List.Perm.length_eq
+#check List.Perm.nodup_iff
+#check List.dedup
+#check List.eraseDups_eq_self_iff_nodup

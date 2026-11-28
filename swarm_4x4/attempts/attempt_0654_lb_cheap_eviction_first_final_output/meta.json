@@ -1,0 +1,15 @@
+{
+  "attempt_id": 654,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Use a single dual weighting of address-layer capacity constraints valid for every trace. Search distinct weight vectors and prove a compact all-tier inequality, measuring the complete proof and clean replay.",
+  "approach_id": "address_layer_dual",
+  "approach_title": "Dual certificate across memory tiers",
+  "pivot_reason": "Attempt 616 used two_disjoint_cuts and ended REJECT_NO_GAIN. Switch to address_layer_dual, tried 0 times at lb_score 450 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0617_69f8b429_15edbb36",
+  "created_at": "2026-11-28T19:06:11Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T190611.243847Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction"
+}

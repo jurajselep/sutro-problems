@@ -1,0 +1,8 @@
+{
+  "attempt_id": 215,
+  "lane": "lb_operand_pairs",
+  "slug": "physical_star_dual",
+  "task": "Prove at least one actual Cap448Physical profile impossible by a local vertex-star certificate checked in Lean, using true operand stars and a finite dual.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:51:56Z"
+}

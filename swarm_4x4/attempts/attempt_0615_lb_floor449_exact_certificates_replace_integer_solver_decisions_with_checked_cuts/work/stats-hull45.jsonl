@@ -1,0 +1,8 @@
+{"case": [40, 43, 1, 0, 2414, 0, 8, 34, [4]], "proved": true, "nodes": 44, "seconds": 15.296}
+{"case": [40, 43, 1, 0, 1010, 0, 8, 34, [4]], "proved": true, "nodes": 41, "seconds": 11.281}
+{"case": [40, 43, 1, 0, 2804, 0, 8, 34, [4]], "proved": true, "nodes": 3, "seconds": 0.707}
+{"case": [40, 43, 1, 2, 2500, 0, 8, 34, [4]], "proved": true, "nodes": 1, "seconds": 0.197}
+{"case": [40, 43, 1, 2, 1732, 0, 8, 34, [4]], "proved": false, "nodes": 46, "seconds": 10.85}
+{"case": [40, 43, 1, 2, 1480, 0, 8, 34, [4]], "proved": true, "nodes": 38, "seconds": 10.274}
+{"case": [40, 43, 1, 2, 13576, 0, 8, 34, [4]], "proved": true, "nodes": 33, "seconds": 5.942}
+{"case": [40, 43, 1, 12, 8480, 0, 8, 34, [4]], "proved": true, "nodes": 19, "seconds": 2.908}

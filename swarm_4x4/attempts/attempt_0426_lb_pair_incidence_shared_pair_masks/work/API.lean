@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.TightNearPair
+#check List.Sublist.eq_of_length
+#check List.sublist_filter
+#check List.filter_sublist_filter
+#check List.Sublist.length_le
+#check List.Nodup.perm_of_count
+#check List.Perm.of_subset
+#check List.perm_ext
+#check Nat.testBit_xor
+#check Nat.testBit_and
+#check Nat.testBit_or
+#check List.length_le_of_subset
+#check Matmul4x4.Proofs.MajorLeafCatalogue.pop_spec

@@ -1,0 +1,6 @@
+RESULT The minimum with one boundary ADD was 665. The full reconstructed physical witness passed the canonical symbolic scorer.
+CHANGE Joined arbitrary shortest archive prefixes and suffixes by adding two resident partial sums for the same output with disjoint inner-index masks. Enumerated both operands' retention choices and all eight destination tiers. The placement permits overwriting a consumed source after its read.
+CHECKS The complete fixed-label graph contained 1,089,028 seam states from 24,580 programs. The search considered 9,009,383 eligible operand pairs and matched 228,588 transitions after pruning with the minimum sink distance for each semantic multiset. The 200-program pilot attained 665 as well. work/addition-24740.ir and work/result-24740.json record the full result.
+DID NOT WORK One extra partial-sum addition did not beat 665 anywhere in this graph.
+RISKS The two operands must already be resident at the same observed prefix cut. The single new instruction and the tested tensor labels restrict this minimum.
+NEXT LEVER Test a joint MUL and ADD reordering that allows an intermediate state outside the archived layouts. Charge every read and reconstruct the winning trace.

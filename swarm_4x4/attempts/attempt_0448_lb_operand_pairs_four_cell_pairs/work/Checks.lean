@@ -1,0 +1,21 @@
+import Matmul4x4.Proofs.OperandWindows
+open Matmul4x4.Spec Matmul4x4.Proofs.Pigeonhole Matmul4x4.Proofs.Algebra
+#check nthDef_mem
+#check nthDef_finList_map
+#check lOfPoly_symbolicInputs4
+#check List.getElem_mem
+#check List.getElem?_eq_getElem
+#check List.mem_map
+#check Fin.getElem_fin
+#check Fin.val_lt_val
+#check List.getElem_map
+#check List.getElem?_eq_some_getElem
+#check List.getElem?_getD
+#check List.getD_eq_getElem?_getD
+#check List.length_map
+#check List.length_finRange
+#check List.getElem_finRange
+#check Fin.isLt
+#check Fin.ofNat
+#check List.mem_iff_getElem
+#check Option.getD_some

@@ -1,0 +1,5 @@
+import Matmul4x4.LowerBound
+
+#print axioms Matmul4x4.Proofs.DerivativeResidency.weighted_reads_of_short_high_generators
+#print axioms Matmul4x4.Proofs.DerivativeResidency.physical_weighted_reads
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound

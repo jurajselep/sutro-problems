@@ -1,0 +1,27 @@
+/-- At a cheap product write with four crossing operand intervals, a missing
+operand must return and a high-rank import is still required in the suffix.
+The return counts a reload or an actual recomputation in the same way. -/
+theorem cheap_product_cut_charges_return_and_import (p : Program) {m cut f : Mem}
+    {c cc cf d s t : Nat} {tail : List Inst} {past : List Mem} {xs : List LinVec}
+    {v : Poly} (hs : stepInst m c (.mul d s t) = some (cut,cc))
+    (hrest : runOps cut cc tail = some (f,cf))
+    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4,p.cost))
+    (hdeg : ∀ a w, memGet m a = some w → ValidDeg w)
+    (he : exitReadsAbove 4 p = 12)
+    (hd : d ≤ 4) (hv : memGet cut d = some v) (hvq : isQNonZero v)
+    (hq : traceCount isQNonZero 4 cut tail ≤ 2)
+    (hnd : xs.Nodup) (hfull : 4 ≤ xs.length)
+    (hcross : ∀ x ∈ xs,
+      (∃ b ∈ cut :: m :: past, OperandAvailable 4 b x) ∧
+      (∃ b ∈ operandBoundaries cut tail, OperandAvailable 4 b x)) :
+    1 ≤ operandReturns 4 (m :: past) cut tail ∧ 1 ≤ traceCount isHighQ 4 cut tail := by
+  have hdpos : 1 ≤ d := (stepInst_srcs_pos hs).1
+  refine ⟨occupied_product_return 4 (m :: past) cut tail xs hnd hfull
+    ⟨hdpos,hd⟩ hv hvq hcross, ?_⟩
+  apply ResidentCut.suffix_requires_high_import p hrest hc he
+    (stepInst_preserves_validDeg hdeg hs) hdpos hd (k := 2) ?_ (by simp; omega)
+  obtain ⟨u,w,z,hu,hw,hprod,hset⟩ := stepInst_mul_inv hs
+  rw [hset, memGet_memSet_eq, Option.getD_some,
+    (polyMulChecked_props (hdeg _ _ hu) (hdeg _ _ hw) hprod).2.2.1]
+  exact imDimLe_wedge _ _
+

@@ -1,0 +1,8 @@
+import Matmul4x4.Proofs.RankedWindowBudget
+
+#print axioms Matmul4x4.Proofs.ResidentCut.full_tier_has_high_read
+#print axioms Matmul4x4.Proofs.RankedWindowBudget.full_tier_window_budget
+#print axioms Matmul4x4.Proofs.RankedWindowBudget.full_tier_saturated_budget
+#print axioms Matmul4x4.Proofs.RankedWindowBudget.tight_graph_window_budget
+#print axioms Matmul4x4.Proofs.RankedWindowBudget.tight_graph_tier_budget
+#print axioms Matmul4x4.Proofs.RankedWindowBudget.tight_graph_nested_spills

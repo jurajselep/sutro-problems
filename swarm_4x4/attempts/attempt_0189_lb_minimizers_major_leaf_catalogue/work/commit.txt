@@ -1,0 +1,24 @@
+[swarm/matmul-4x4-lean-bounds 1a37fac] Certify annihilator and weighted rank cuts across all small major sets
+ 22 files changed, 1448 insertions(+)
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/REPORT.md
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/InversePairingCharacter.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafCatalogue.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafCensus.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafCensusDefinition.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafCuts.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage0.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage10.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage12.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage14.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage2.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage4.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage6.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafPage8.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafTables.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/candidate/lean/Matmul4x4/Proofs/MajorLeafWeights.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/meta.json
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/work/Axioms.lean
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/work/catalogue_audit.json
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/work/catalogue_audit.py
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/work/clean_axioms.log
+ create mode 100644 swarm_4x4/attempts/attempt_0189_lb_minimizers_major_leaf_catalogue/work/gen.py

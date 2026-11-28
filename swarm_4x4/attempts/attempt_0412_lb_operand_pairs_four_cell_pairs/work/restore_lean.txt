@@ -1,0 +1,39 @@
+/-- A write reserves credit only after a real absence and before the next
+demand. If the restored copy is lost again first, its credit expires. -/
+def Status.restoreWrite : Status → Event → Nat
+  | .lost, event => (!event.demand && event.cheapAfter).toNat
+  | _, _ => 0
+
+def restoreWrites : Status → List Event → Nat
+  | _, [] => 0
+  | s, event :: rest => s.restoreWrite event + restoreWrites (s.next event) rest
+
+private theorem restore_step (s : Status) (event : Event) :
+    s.restoreCharge event + (s.next event).credit ≤ s.credit + s.restoreWrite event := by
+  rcases event with ⟨after, demand, token⟩
+  cases s <;> cases after <;> cases demand <;> decide
+
+/-- Every restoration debit injects into a credit-generating write,
+with at most one credit inherited from the left boundary. -/
+theorem restore_budget (s : Status) (events : List Event) :
+    restoreCharges s events + (endStatus s events).credit ≤ s.credit + restoreWrites s events := by
+  induction events generalizing s with
+  | nil => simp [restoreCharges, restoreWrites, endStatus]
+  | cons event rest ih =>
+    have localBudget := restore_step s event
+    have tailBudget := ih (s.next event)
+    simp only [restoreCharges, restoreWrites, endStatus]
+    omega
+
+theorem restore_write_is_entry {S cost : Nat} {m next : Mem} {i : Inst}
+    {rest : List Inst} {out : List Nat} {x : LinVec}
+    (valid : ∀ a v, memGet m a = some v → ValidDeg v)
+    (step : stepInst m 0 i = some (next, cost))
+    (absent : ¬resident S m x)
+    (write : Status.lost.restoreWrite (observe S m next i rest out x) = 1) :
+    suppliesEntry S m next i x := by
+  have present : (observe S m next i rest out x).cheapAfter = true := by
+    cases after : (observe S m next i rest out x).cheapAfter <;>
+      simp_all [Status.restoreWrite, Bool.toNat]
+  simp only [observe, decide_eq_true_eq] at present
+  exact entry_supplied valid step absent present

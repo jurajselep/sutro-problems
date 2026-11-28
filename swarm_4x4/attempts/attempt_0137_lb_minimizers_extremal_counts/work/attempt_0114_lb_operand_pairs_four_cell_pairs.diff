@@ -1,0 +1,276 @@
+diff -ru ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CheapScan.lean ../../attempts/attempt_0114_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CheapScan.lean
+--- ../../snapshots/snap_0100_adeae94f_cd402534/lean/Matmul4x4/Proofs/CheapScan.lean	2026-11-28 00:08:23.275754779 +0100
++++ ../../attempts/attempt_0114_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/Proofs/CheapScan.lean	2026-11-28 01:01:01.206899155 +0100
+@@ -561,6 +561,76 @@
+ 
+ open Matmul4x4.Proofs.CopyCharge
+ 
++/-- The Hall contributions before identifying equal directions. The accumulator
++    records initial cheap directions and cheap writes. Exact product reads
++    above the threshold contribute one entry per source slot. -/
++private noncomputable def hallTokens (S : Nat) (out : List Nat) :
++    Mem → List Inst → List LinVec → List LinVec
++  | _, [], cheap => cheap
++  | m, i :: rest, cheap =>
++    match stepInst m 0 i with
++    | none => cheap
++    | some (m', _) =>
++      match i with
++      | .copy d a =>
++        match memGet m a with
++        | none => hallTokens S out m' rest cheap
++        | some v =>
++          if S < a ∧ isQZero v ∧ lOfPoly v ≠ vZero then
++            hallTokens S out m' rest (recordCheap S d v cheap)
++          else hallTokens S out m' rest cheap
++      | .mul d a b =>
++        match memGet m a, memGet m b, memGet m' d with
++        | some v, some w, some z =>
++          if decide (d ∈ qLiveExactBefore m' rest out ∧ qOfPoly z ≠ qZero) then
++            (outside S a v ++ outside S b w) ++ hallTokens S out m' rest cheap
++          else hallTokens S out m' rest cheap
++        | _, _, _ => hallTokens S out m' rest cheap
++      | .add d .. | .sub d .. =>
++        match memGet m' d with
++        | none => hallTokens S out m' rest cheap
++        | some z =>
++          if isQZero z ∧ lOfPoly z ≠ vZero then
++            hallTokens S out m' rest (recordCheap S d z cheap)
++          else hallTokens S out m' rest cheap
++
++private def initialHallTokens (S : Nat) (m : Mem) : List LinVec :=
++  (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
++
++def initialMemory (p : Program) : Mem := List.zip p.inputs (symbolicInputs 4)
++
++/-- A single program-level ledger shared by the two Hall covers. -/
++noncomputable def hallTokenLedger (S : Nat) (p : Program) : List LinVec :=
++  hallTokens S p.outputs (initialMemory p) p.ops (initialHallTokens S (initialMemory p))
++
++private noncomputable def uniqueDirections : List LinVec → List LinVec
++  | [] => []
++  | x :: xs => if x ∈ xs then uniqueDirections xs else x :: uniqueDirections xs
++
++private theorem mem_uniqueDirections (x : LinVec) (xs : List LinVec) :
++    x ∈ uniqueDirections xs ↔ x ∈ xs := by
++  induction xs with
++  | nil => simp [uniqueDirections]
++  | cons y ys ih =>
++    by_cases h : y ∈ ys
++    · rw [uniqueDirections, if_pos h, ih, List.mem_cons]
++      exact ⟨Or.inr, fun h' => h'.elim (fun e => e.symm ▸ h) id⟩
++    · simp [uniqueDirections, h, ih]
++
++private theorem uniqueDirections_sublist (xs : List LinVec) : (uniqueDirections xs).Sublist xs := by
++  induction xs with
++  | nil => exact .slnil
++  | cons x xs ih =>
++    by_cases h : x ∈ xs
++    · simpa [uniqueDirections, h] using ih.cons x
++    · simpa [uniqueDirections, h] using ih.cons_cons x
++
++/-- Redundant Hall tokens. This includes an expensive exact source after a
++    previous cheap residency and a charged write that restores residency. It
++    can also count repeats that cause no gap in residency. -/
++noncomputable def hallTokenReuses (S : Nat) (p : Program) : Nat :=
++  (hallTokenLedger S p).length - (uniqueDirections (hallTokenLedger S p)).length
++
+ private theorem hallScan (S : Nat) (ops : List Inst) :
+     ∀ {m f : Mem} {c cf : Nat} (out : List Nat) (cheap : List LinVec),
+       runOps m c ops = some (f,cf) →
+@@ -570,12 +640,13 @@
+         (∀ w ∈ collectEssMulWedgesExact m ops out, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+         2 * cc.length + traceAddSubQZero m ops ≤
+           2 * (cheap.length + traceMulQZero S m ops +
+-            traceNonMulQZero 0 m ops + cancellationReads m ops) := by
++            traceNonMulQZero 0 m ops + cancellationReads m ops) ∧
++        cc = hallTokens S out m ops cheap := by
+   induction ops with
+   | nil =>
+     intro m f c cf out cheap _ _ _
+     exact ⟨cheap, fun _ h => h, by simp [collectEssMulWedgesExact],
+-      by simp [traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero]⟩
++      by simp [traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero], rfl⟩
+   | cons inst rest ih =>
+     intro m f c cf out cheap hr hvd hc
+     unfold runOps at hr
+@@ -594,23 +665,25 @@
+         simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
+           isMulInst, hs0, Bool.false_eq_true, ite_false, Nat.zero_add]
+         by_cases hz : S < s ∧ isQZero v ∧ lOfPoly v ≠ vZero
+-        · obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := v) hc)
++        · obtain ⟨cc, hsub, hmem, hcost, hledger⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := v) hc)
+           have hlen := recordCheap_length S d v cheap
+           have hread : readPredCount isQZero 0 m (instSrcs (.copy d s)) = 1 := by
+             simp [instSrcs, readPredCount, sumList, hm, hz.2.1, hpos, b2n]
+-          exact ⟨cc, (recordCheap_subset S d v cheap).trans hsub, hmem, by omega⟩
++          exact ⟨cc, (recordCheap_subset S d v cheap).trans hsub, hmem, by omega,
++            by simpa [hallTokens, hs0, hm, hz] using hledger⟩
+         · have hc' := write hc (ks' := cheap) (d := d) (v := v) (fun _ h => h) (by
+             intro hq hl
+             exact hc s v ⟨hpos, by exact Classical.byContradiction (fun h => hz ⟨by omega,hq,hl⟩)⟩ hm hq hl)
+-          obtain ⟨cc, hsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
+-          exact ⟨cc, hsub, hmem, by omega⟩
++          obtain ⟨cc, hsub, hmem, hcost, hledger⟩ := ih out _ hr hvd' hc'
++          exact ⟨cc, hsub, hmem, by omega,
++            by simpa [hallTokens, hs0, hm, hz] using hledger⟩
+       | mul d s t =>
+         have hspos := (hsrc s (by simp [instSrcs])).1
+         have htpos := (hsrc t (by simp [instSrcs])).1
+         obtain ⟨v1, v2, p, hm1, hm2, hp, rfl⟩ := stepInst_mul_inv hs
+         obtain ⟨_, hl, hq, hq0⟩ := polyMulChecked_props (hvd s v1 hm1) (hvd t v2 hm2) hp
+         have hc' := write hc (ks' := cheap) (d := d) (v := p) (fun _ h => h) (fun _ hn => False.elim (hn hl))
+-        obtain ⟨cc, hcsub, hmem, hcost⟩ := ih out _ hr hvd' hc'
++        obtain ⟨cc, hcsub, hmem, hcost, hledger⟩ := ih out _ hr hvd' hc'
+         simp only [collectEssMulWedgesExact, traceMulQZero, traceNonMulQZero, cancellationReads, traceAddSubQZero, isAddSub,
+           isMulInst, Bool.false_eq_true, ite_false, hs0, hm1, hm2, memGet_memSet_eq, ite_true, Nat.zero_add]
+         split
+@@ -632,14 +705,17 @@
+             rcases operand_mem hc htpos hm2 hq2 hl2 with h | h
+             · exact List.mem_append_left _ (List.mem_append_right _ h)
+             · exact hold (hcsub h)
+-          refine ⟨extra ++ cc, hcsub.trans hold, ?_, ?_⟩
++          refine ⟨extra ++ cc, hcsub.trans hold, ?_, ?_, ?_⟩
+           · intro w hm
+             rcases List.mem_cons.mp hm with rfl | h
+             · exact ⟨h1,h2⟩
+             · exact ⟨hold (hmem _ h).1, hold (hmem _ h).2⟩
+           · simp only [List.length_append]
+             omega
+-        · exact ⟨cc, hcsub, hmem, by omega⟩
++          · simp [hallTokens, hs0, hm1, hm2, memGet_memSet_eq, he, extra, hledger]
++        · rename_i he
++          exact ⟨cc, hcsub, hmem, by omega,
++            by simpa [hallTokens, hs0, hm1, hm2, memGet_memSet_eq, he] using hledger⟩
+       | add d s t | sub d s t =>
+         have hp := (hsrc s (by simp [instSrcs])).1
+         have ht := (hsrc t (by simp [instSrcs])).1
+@@ -661,14 +737,39 @@
+         by_cases hz : isQZero z ∧ lOfPoly z ≠ vZero
+         · have hlen := recordCheap_length S d z cheap
+           have hpay := pairPayment hp ht hu hv hq hl hz.1 hz.2
+-          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := z) hc)
++          obtain ⟨cc,hsub,hmem,hcost,hledger⟩ := ih out _ hr hvd' (write_cheap (d := d) (v := z) hc)
+           have hzq := hz.1
+           dsimp only [z] at hzq hcost hlen
+           rw [ite_eq_left hzq]
+-          exact ⟨cc,(recordCheap_subset S d z cheap).trans hsub,hmem,by omega⟩
++          exact ⟨cc,(recordCheap_subset S d z cheap).trans hsub,hmem,by omega,
++            by simpa [hallTokens, hs0, memGet_memSet_eq,  z, hz] using hledger⟩
+         · have hc' := write hc (d := d) (v := z) (fun _ h => h) (fun hq hl => False.elim (hz ⟨hq,hl⟩))
+-          obtain ⟨cc,hsub,hmem,hcost⟩ := ih out _ hr hvd' hc'
+-          exact ⟨cc,hsub,hmem,by dsimp only [z] at hcost; omega⟩
++          obtain ⟨cc,hsub,hmem,hcost,hledger⟩ := ih out _ hr hvd' hc'
++          exact ⟨cc,hsub,hmem,by dsimp only [z] at hcost; omega,
++            by simpa [hallTokens, hs0, memGet_memSet_eq,  z, hz] using hledger⟩
++
++/-- Deduct all repeated contributions from the arrival budget. -/
++theorem hall_cover_reuses (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++    (hr : runOps (initialMemory p) 0 p.ops = some (f,cf)) :
++    let m := initialMemory p
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
++      2 * cc.length + traceAddSubQZero m p.ops + 2 * hallTokenReuses S p ≤
++        2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) := by
++  let m := initialMemory p
++  let cheap := initialHallTokens S m
++  have hc : Known (fun a => 0 < a ∧ a ≤ S) cheap m := by
++    intro a v ha hm _ _
++    exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by rw [show a-1+1 = a by omega, hm]; rfl⟩
++  obtain ⟨cc, _, hmem, hcost, hcc⟩ := hallScan S p.ops p.outputs cheap hr
++    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc
++  have hcLen : cheap.length = S := by simp [cheap, initialHallTokens]
++  have hraw : cc = hallTokenLedger S p := hcc
++  have hle := (uniqueDirections_sublist cc).length_le
++  refine ⟨uniqueDirections cc, fun w hw => ⟨(mem_uniqueDirections _ _).mpr (hmem w hw).1,
++    (mem_uniqueDirections _ _).mpr (hmem w hw).2⟩, ?_⟩
++  rw [hallTokenReuses, ← hraw]
++  omega
+ 
+ /-- Match first cheap operand directions to arrivals while reserving one token
+     for every quadratic-zero ADD/SUB source occurrence. -/
+@@ -679,14 +780,76 @@
+     ∃ cc : List LinVec, (∀ w ∈ ws, w.1 ∈ cc ∧ w.2 ∈ cc) ∧
+       2 * cc.length + traceAddSubQZero m p.ops ≤
+         2 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) := by
+-  let m := List.zip p.inputs (symbolicInputs 4)
+-  let cheap := (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
+-  have hc : Known (fun a => 0 < a ∧ a ≤ S) cheap m := by
+-    intro a v ha hm _ _
+-    exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by rw [show a-1+1 = a by omega, hm]; rfl⟩
+-  obtain ⟨cc, _, hmem, hcost⟩ := hallScan S p.ops p.outputs cheap hr
+-    (fun a v hm => (initMem_validDeg_and_qZero p.inputs a v hm).1) hc
+-  exact ⟨cc, hmem, by simpa only [show cheap.length = S by simp [cheap]] using hcost⟩
++  obtain ⟨cc,hmem,hcost⟩ := hall_cover_reuses S p hr
++  dsimp only [initialMemory] at hcost
++  exact ⟨cc, hmem, by omega⟩
++
++/-- The represented direction has at least one quadratic-free cheap copy. -/
++def cheapPresent (S : Nat) (m : Mem) (x : LinVec) : Prop :=
++  ∃ a v, 0 < a ∧ a ≤ S ∧ memGet m a = some v ∧ isQZero v ∧ lOfPoly v = x
++
++/-- The operand was available at a previous boundary and is absent just
++    before the charged instruction. -/
++def openLoss (S : Nat) (previous current : Mem) (x : LinVec) : Prop :=
++  cheapPresent S previous x ∧ ¬ cheapPresent S current x
++
++/-- A source occurrence reached while the loss is open is expensive. -/
++theorem openLoss_expensive_source {S a : Nat} {previous current : Mem} {v : Poly}
++    (h : openLoss S previous current (lOfPoly v)) (ha : 0 < a)
++    (hm : memGet current a = some v) (hz : isQZero v) :
++    S < a := by
++  exact Nat.lt_of_not_ge (fun hcheap => h.2 ⟨a, v, ha, hcheap, hm, hz, rfl⟩)
++
++/-- An exact product reading the lost direction contributes its expensive
++    source token before any destination write takes effect. -/
++private theorem openLoss_exact_source_token {S a b d : Nat} {previous current next : Mem}
++    {v w z : Poly} {cost : Nat} {rest : List Inst} {out : List Nat}
++    (past : List LinVec)
++    (h : openLoss S previous current (lOfPoly v))
++    (ha : 0 < a) (hm : memGet current a = some v) (hw : memGet current b = some w)
++    (hz : isQZero v) (hd : memGet next d = some z)
++    (hs : stepInst current 0 (.mul d a b) = some (next, cost))
++    (hexact : d ∈ qLiveExactBefore next rest out ∧ qOfPoly z ≠ qZero) :
++    hallTokens S out current (.mul d a b :: rest) past =
++      ([lOfPoly v] ++ outside S b w) ++ hallTokens S out next rest past := by
++  have he := openLoss_expensive_source h ha hm hz
++  simp [hallTokens, hs, hm, hw, hd, hexact, outside, he]
++
++/-- A COPY that restores a lost direction must source it outside the tier.
++    Its cheap destination records the restored direction. -/
++private theorem openLoss_copy_token {S a d : Nat} {previous current next : Mem}
++    {v : Poly} {cost : Nat} {rest : List Inst} {out : List Nat}
++    (past : List LinVec)
++    (h : openLoss S previous current (lOfPoly v))
++    (ha : 0 < a) (hm : memGet current a = some v)
++    (hz : isQZero v) (hv : lOfPoly v ≠ vZero) (hd : 0 < d ∧ d ≤ S)
++    (hs : stepInst current 0 (.copy d a) = some (next, cost)) :
++    hallTokens S out current (.copy d a :: rest) past =
++      hallTokens S out next rest (lOfPoly v :: past) := by
++  have he := openLoss_expensive_source h ha hm hz
++  simp [hallTokens, recordCheap, hs, hm, he, hz, hv, hd]
++
++/-- One deduplicated cover serves both incidence bounds, including the
++    reserve for clean inputs and the frequencies of untouched inputs. -/
++theorem hall_reuse_bound (S : Nat) (p : Program) {f : Mem} {cf : Nat}
++    (hin : p.inputs.length = 32)
++    (hr : runOps (initialMemory p) 0 p.ops = some (f, cf))
++    (hc : collectOutputs f cf p.outputs = some (expectedMatmulOutputs 4, p.cost))
++    (frequent : List LinVec) (hnd : frequent.Nodup)
++    (hfreq : ∀ e ∈ frequent, 4 ≤
++      ((collectEssMulWedgesExact (initialMemory p) p.ops p.outputs).filter
++        (fun w => decide (w.1 = e ∨ w.2 = e))).length) :
++    let m := initialMemory p
++    let ws := collectEssMulWedgesExact m p.ops p.outputs
++    544 + 3 * frequent.length + 4 * hallTokenReuses S p ≤
++      4 * (S + traceMulQZero S m p.ops + traceNonMulQZero 0 m p.ops + cancellationReads m p.ops) +
++        8 * ws.length := by
++  obtain ⟨cc, hmem, hcost⟩ := hall_cover_reuses S p hr
++  obtain ⟨_, hclean, hinc⟩ := CleanBasis.cover p hin hr hc cc hmem
++  have hfrequent := FreshForms.frequent_operand_cover _ cc frequent
++    (ExactProducts.spans_outputs p hr hc) hmem hnd hfreq
++  dsimp only [initialMemory] at *
++  omega
+ 
+ /-- The clean initial basis directions compete for the same source tokens as
+     cheap exact-product arrivals. -/

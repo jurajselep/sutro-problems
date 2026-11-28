@@ -2,7 +2,44 @@
 
 The latest verified interval and full worker decisions are in [the snapshot ledger](SNAPSHOTS.jsonl) and [the attempt ledger](ATTEMPTS.log). The active research branch is `swarm/matmul-4x4-lean-bounds`.
 
-Open [the tailnet dashboard](http://100.98.172.40:8765/) for the team board or [the progress API](http://100.98.172.40:8765/api/progress) for a compact JSON response. Both read the harness records on each request. The frontend polls every three seconds.
+## Relaunch on this workstation
+
+Stopped on November 28, 2026. The strongest completed check was **452 ≤ optimum ≤ 664** (gap 212). The dashboard ledger was at **450–664** when the services stopped. Attempt 666's separate clean evaluation finished in 89.14 seconds and its promotion was still queued. [Clean evaluator result](attempts/attempt_0666_lb_component_452_close_two_surviving_families_with_physical_leaf_counts/work/clean-check.json)
+
+### Start the dashboard only
+
+Run as `mnau` on this workstation. This starts the two dashboard listeners and restores their automatic startup at login or boot.
+
+```bash
+cd ~/Projects/sutro-problems
+tail_ip=$(tailscale ip -4)
+systemctl --user enable --now sutro-4x4-dashboard@127.0.0.1.service "sutro-4x4-dashboard@${tail_ip}.service"
+printf 'Dashboard: http://%s:8765/\n' "$tail_ip"
+curl -fsS "http://${tail_ip}:8765/api/progress"
+```
+
+The saved Tailscale IP is **100.98.172.40**. Use the printed address from a device on the tailnet, or open the dashboard locally. [Tailnet dashboard](http://100.98.172.40:8765/) · [Local dashboard](http://127.0.0.1:8765/)
+
+### Resume the research campaign
+
+To restore the previous eight-worker campaign and its rolling 24-hour windows, run the following from the same checkout. The supervisor recovers the interrupted team wave from disk. The renewal timer opens the next window if the bounds still differ.
+
+```bash
+cd ~/Projects/sutro-problems
+systemctl --user enable "$PWD/swarm_4x4/sutro-4x4-campaign.service" "$PWD/swarm_4x4/sutro-4x4-renew.timer"
+systemctl --user start sutro-4x4-renew.timer sutro-4x4-renew.service
+systemctl --user status --no-pager sutro-4x4-campaign.service sutro-4x4-renew.timer
+```
+
+Seven separately launched evaluations were also interrupted. To replay the saved candidates after relaunch, run this from the repo root. It checks attempt 666 first and skips any decision already in the ledger.
+
+```bash
+for id in 0666 0663 0664 0665 0667 0668 0669; do
+  if ! grep -Fq " | attempt=$id |" swarm_4x4/ATTEMPTS.log; then
+    python3 swarm_4x4/harness.py evaluate swarm_4x4/attempts/attempt_"${id}"_* || break
+  fi
+done
+```
 
 ## Continuous run, November 27–28
 

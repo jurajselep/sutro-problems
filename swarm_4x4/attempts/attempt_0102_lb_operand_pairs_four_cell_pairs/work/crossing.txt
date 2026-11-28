@@ -1,0 +1,46 @@
+
+/-- An operand obligation covers the cut when the same direction is needed
+on each side, allowing either endpoint to be the cut itself. -/
+def Crosses (S : Nat) (before : List Mem) (m : Mem) (after : List Mem) (x : LinVec) : Prop :=
+  (∃ a ∈ before ++ [m], Available S x a) ∧ (∃ b ∈ m :: after, Available S x b)
+
+private theorem available_of_crosses {S before m after x}
+    (hg : GapFree S (before ++ m :: after)) (hx : Crosses S before m after x) :
+    Available S x m := by
+  induction before with
+  | nil =>
+    obtain ⟨a,ha,hav⟩ := hx.1
+    simpa only [List.nil_append, List.mem_singleton.mp (by simpa using ha : a ∈ [m])] using hav
+  | cons a before ih =>
+    obtain ⟨hhead,htail⟩ := hg
+    obtain ⟨b,hb,hav⟩ := hx.1
+    rcases List.mem_cons.mp hb with rfl | hb
+    · have hs := ((List.pairwise_append.mp (hhead a hav)).2.1)
+      by_cases hm : Available S x m
+      · exact hm
+      · obtain ⟨z,hz,haz⟩ := hx.2
+        rcases List.mem_cons.mp hz with rfl | hz
+        · exact False.elim (hm haz)
+        · exact False.elim ((List.pairwise_cons.mp hs).1 z hz hm haz)
+    · exact ih htail ⟨⟨b,hb,hav⟩,hx.2⟩
+
+private theorem available_capacity {S m} {xs : List LinVec} (hnd : xs.Nodup)
+    (h : ∀ x ∈ xs, Available S x m) : xs.length ≤ S := by
+  let cells := (List.range S).map (fun i => lOfPoly ((memGet m (i+1)).getD []))
+  have hsub : xs ⊆ cells := by
+    intro x hx
+    obtain ⟨_,a,v,ha,hm,_,he⟩ := h x hx
+    exact List.mem_map.mpr ⟨a-1, List.mem_range.mpr (by omega), by
+      rw [show a-1+1 = a by omega, hm]
+      exact he⟩
+  have hlen := hnd.length_le_of_subset hsub
+  simpa [cells] using hlen
+
+/-- Distinct overlapping obligations in excess of the cheap capacity force a
+reappearance of at least one direction, even with recomputation allowed. -/
+theorem gap_of_overlap {S before m after} {xs : List LinVec} (hnd : xs.Nodup)
+    (hn : S < xs.length) (h : ∀ x ∈ xs, Crosses S before m after x) :
+    ¬ GapFree S (before ++ m :: after) := by
+  intro hg
+  have hc := available_capacity hnd (fun x hx => available_of_crosses hg (h x hx))
+  omega

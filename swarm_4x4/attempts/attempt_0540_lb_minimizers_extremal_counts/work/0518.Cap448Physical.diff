@@ -1,0 +1,16 @@
+--- candidate/lean/Matmul4x4/Proofs/Cap448Physical.lean	2026-11-28 16:20:15.476484103 +0100
++++ ../../attempts/attempt_0518_lb_minimizers_extremal_counts/candidate/lean/Matmul4x4/Proofs/Cap448Physical.lean	2026-11-28 15:25:13.194188679 +0100
+@@ -29,9 +29,10 @@
+       (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧ (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+       (∀ k∈ks,0<ContractedEndpointBudget.degree rs k) ∧ c≤ContractedEndpointBudget.C rs ks ∧
+       (rs.length,c,ks.length,ContractedEndpointBudget.B rs ks,ContractedEndpointBudget.Z rs ks,
+-        (AllLeafFailures.high rs ks).length,(AllLeafFailures.near rs ks).length) ∈ joinedProfiles := by
+-  obtain ⟨rs,ks,c,hp,nd,he,cover,used,hc,family,kept⟩ := Cap448FamilyGraph.program_graph p hv cost
+-  refine ⟨rs,ks,c,hp,nd,he,cover,used,hc,?_⟩
++        (AllLeafFailures.high rs ks).length,(AllLeafFailures.near rs ks).length) ∈ joinedProfiles ∧
++      (c = 0 → Cap448FamilyProgram.ResidualSupply p rs.length ks.length) := by
++  obtain ⟨rs,ks,c,hp,nd,he,cover,used,hc,family,kept,supply⟩ := Cap448FamilyGraph.program_graph p hv cost
++  refine ⟨rs,ks,c,hp,nd,he,cover,used,hc,?_,supply⟩
+   obtain ⟨total,frequent,visibility,failures,tight,leaves⟩ :=
+     ContractedEndpointBudget.leaf_profile rs ks nd he cover used c hc
+   have masks := PhysicalFrontierCuts.physical_cuts rs ks nd he cover used

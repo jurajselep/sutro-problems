@@ -1,0 +1,14 @@
+from pathlib import Path
+import json
+w=Path(__file__).resolve().parent
+r=json.loads((w/'verified.json').read_text());num=r['certified']
+ok=sum("impossible' depends on axioms: [propext, Quot.sound]" in x.read_text() and 'Some required targets logged failures' not in x.read_text() for x in w.glob('kernel-*.log'))
+remaining='All 58 archived models now have an exact certificate.' if num==58 else 'The remaining certificate cases are listed in work/verified.json.'
+s=f"""RESULT Exact signed integer inequalities and exhaustive integer splits now rule out {num} of the 58 residual branched cost-449 models without trusting a solver verdict. The standard-library verifier checked {r['leaf_certificates']} separating inequalities and {r['integer_splits']} splits. {remaining} The campaign score remains 449–665.
+CHANGE Added failed selected degree-two leaves to the near-edge bound from the physical 33-vertex theorem. When rank four is mandatory, the branch variables are convex combinations of actual independent tag bases, with compatibility checks for each inverse label and actual near branching excess. Each retained LP separator is reconstructed with integer weights and rejected unless its weighted lower bound strictly exceeds the maximum on its entire variable box. Integer splits cover each parent interval.
+CHECKS The saved coefficient matrices and all certificate branches replay using integer arithmetic in work/verify.py without SciPy, SCIP or CP-SAT. The Lean checker EndpointLinearReplay.exclude and the integer-branch soundness theorem IntegerCertificateTree.impossible pass the kernel. Two independent encodings of the smallest model passed, one a direct natural-number inequality sum and one the sparse coefficient checker. The integrated locked project passed 290 jobs with allowed axioms. Of the 35 generated unsplit kernel models, {ok} have passed the batch run at this checkpoint.
+DID NOT WORK The first continuous relaxation produced only 35 direct certificates. Integer splits, stronger branch-variable selection and the convex hull of the actual tag bases account for the rest. Ordinary CP-SAT status and a floating-point infeasibility claim cannot substitute for an integer certificate.
+RISKS The exact replay proves infeasibility of the archived model rows. The full connection between physical cost-449 traces and these finite rows is still incomplete in Lean. The eight earlier low-product cases require their own replay. No total lower bound above 449 is claimed.
+NEXT LEVER Connect the model inequalities and the selector census to physical tagged rows using the 30 arithmetic triples in attempt 613. Compile and integrate the compact kernel checks by case. Convert the eight low-product models with the same certificate representation. See work/verified.json for exact current coverage.
+"""
+(w/'REPORT.md').write_text(s);(w.parent/'REPORT.md').write_text(s)

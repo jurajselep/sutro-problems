@@ -1,0 +1,11 @@
+import Matmul4x4.LowerBound
+import Matmul4x4.Proofs.ComponentLifetime
+#print axioms Matmul4x4.Proofs.ComponentLifetime.retained_or_produced
+#print axioms Matmul4x4.Proofs.ComponentLifetime.disjoint_charge
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound
+#reduce Matmul4x4.LowerBound.bestLBScore
+#print axioms Matmul4x4.LowerBound.lower_bound_of_extra_rank_cut_read
+#print axioms Matmul4x4.Proofs.ComponentLifetime.remove_unread_write
+#print axioms Matmul4x4.LowerBound.lower_bound_of_unread_product
+#print axioms Matmul4x4.Proofs.ComponentLifetime.observed_version
+#print axioms Matmul4x4.Proofs.ComponentLifetime.two_quadratic_source_reads

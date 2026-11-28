@@ -1,0 +1,7 @@
+--- ../../snapshots/snap_0196_adeae94f_479ce782/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:29:54.446191443 +0100
++++ ../attempt_0403_lb_cheap_eviction_first_final_output/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 10:56:23.004457662 +0100
+@@ -1,3 +1,4 @@
++import Matmul4x4.Proofs.ProductTagSpectrum
+ import Matmul4x4.Proofs.FiveFamilyGraph
+ import Matmul4x4.Proofs.FiveFamilyCuts
+ import Matmul4x4.Proofs.LeafEndpointProfile

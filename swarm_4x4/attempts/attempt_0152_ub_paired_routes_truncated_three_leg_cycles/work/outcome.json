@@ -1,0 +1,66 @@
+{
+  "seconds": 89.471,
+  "cpu_seconds": 89.447,
+  "control": 665,
+  "best": 674,
+  "move": {
+    "pairs": [
+      [
+        44,
+        50
+      ],
+      [
+        50,
+        52
+      ],
+      [
+        52,
+        44
+      ]
+    ],
+    "routing": "pull",
+    "reduction": "old",
+    "new_capture": [
+      18,
+      0,
+      2,
+      9
+    ]
+  },
+  "attempted_unique": 2528,
+  "stats": {
+    "cycle": 2065,
+    "verified": 22,
+    "exact_fixed_layout": 22,
+    "screened_or_unsolved": 2506,
+    "stage": 463
+  },
+  "physical_scores": {
+    "677": 2,
+    "680": 2,
+    "686": 1,
+    "698": 1,
+    "692": 1,
+    "699": 1,
+    "685": 1,
+    "682": 2,
+    "691": 1,
+    "687": 1,
+    "684": 1,
+    "683": 1,
+    "678": 1,
+    "679": 4,
+    "681": 1,
+    "674": 1
+  },
+  "generated_unique_orbits": 5184,
+  "best_pre_restage": [
+    677,
+    677,
+    678,
+    679,
+    679,
+    679,
+    679
+  ]
+}

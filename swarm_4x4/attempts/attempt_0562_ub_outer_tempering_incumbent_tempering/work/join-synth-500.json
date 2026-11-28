@@ -1,0 +1,257 @@
+{
+  "programs": 504,
+  "seams": 22400,
+  "observed_commutations": 5206,
+  "templates": 659,
+  "semantic_pairs": 3397,
+  "novel_templates": 344,
+  "counts": {
+    "starts": 37201,
+    "lookups": 1007403,
+    "matched": 23420,
+    "private_matched": 17140,
+    "private-dependent": 16892,
+    "private_mul-add": 17044,
+    "private-commuting": 248,
+    "private_add-mul": 96,
+    "novel_matched": 193
+  },
+  "optimum": {
+    "any": 665,
+    "private": 665,
+    "mul-add": 665,
+    "add-mul": 665,
+    "novel": 665,
+    "private-dependent": 665,
+    "private-commuting": 665
+  },
+  "provenance": {
+    "any": {
+      "prefix_cost": 66,
+      "bridge_cost": 8,
+      "suffix_cost": 591,
+      "bridge_before_line": 22,
+      "prefix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        19
+      ],
+      "suffix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        22
+      ]
+    },
+    "mul-add": {
+      "prefix_cost": 66,
+      "bridge_cost": 8,
+      "suffix_cost": 591,
+      "bridge_before_line": 22,
+      "prefix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        19
+      ],
+      "suffix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        22
+      ]
+    },
+    "private": {
+      "prefix_cost": 566,
+      "bridge_cost": 11,
+      "suffix_cost": 88,
+      "bridge_before_line": 131,
+      "prefix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        128
+      ],
+      "suffix_edge": [
+        "attempt_0065_ub_outer_tempering_incumbent_tempering/work/seed6502_10.ir",
+        131
+      ]
+    },
+    "private-dependent": {
+      "prefix_cost": 555,
+      "bridge_cost": 12,
+      "suffix_cost": 98,
+      "bridge_before_line": 129,
+      "prefix_edge": [
+        "attempt_0062_ub_outer_tempering_incumbent_tempering/work/cooler_392.ir",
+        126
+      ],
+      "suffix_edge": [
+        "attempt_0062_ub_outer_tempering_incumbent_tempering/work/cooler_407.ir",
+        129
+      ]
+    },
+    "add-mul": {
+      "prefix_cost": 163,
+      "bridge_cost": 9,
+      "suffix_cost": 493,
+      "bridge_before_line": 47,
+      "prefix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        44
+      ],
+      "suffix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        47
+      ]
+    },
+    "private-commuting": {
+      "prefix_cost": 566,
+      "bridge_cost": 11,
+      "suffix_cost": 88,
+      "bridge_before_line": 131,
+      "prefix_edge": [
+        "/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0562_ub_outer_tempering_incumbent_tempering/candidate/best_4x4.ir",
+        128
+      ],
+      "suffix_edge": [
+        "attempt_0065_ub_outer_tempering_incumbent_tempering/work/seed6502_10.ir",
+        131
+      ]
+    },
+    "novel": {
+      "prefix_cost": 567,
+      "bridge_cost": 13,
+      "suffix_cost": 85,
+      "bridge_before_line": 132,
+      "prefix_edge": [
+        "attempt_0062_ub_outer_tempering_incumbent_tempering/work/cooler_385.ir",
+        129
+      ],
+      "suffix_edge": [
+        "attempt_0062_ub_outer_tempering_incumbent_tempering/work/cooler_476.ir",
+        132
+      ]
+    }
+  },
+  "moves": {
+    "any": [
+      [
+        "mul",
+        18,
+        192,
+        false,
+        false,
+        657
+      ],
+      [
+        "add",
+        649,
+        657,
+        1,
+        1,
+        667
+      ]
+    ],
+    "mul-add": [
+      [
+        "mul",
+        18,
+        192,
+        false,
+        false,
+        657
+      ],
+      [
+        "add",
+        649,
+        657,
+        1,
+        1,
+        667
+      ]
+    ],
+    "private": [
+      [
+        "add",
+        1340,
+        1345,
+        true,
+        true,
+        1401
+      ],
+      [
+        "mul",
+        66,
+        232,
+        1,
+        0,
+        834
+      ]
+    ],
+    "private-dependent": [
+      [
+        "mul",
+        130,
+        232,
+        true,
+        false,
+        1858
+      ],
+      [
+        "add",
+        1852,
+        1858,
+        1,
+        1,
+        1914
+      ]
+    ],
+    "add-mul": [
+      [
+        "add",
+        779,
+        785,
+        true,
+        true,
+        793
+      ],
+      [
+        "mul",
+        81,
+        168,
+        1,
+        0,
+        1299
+      ]
+    ],
+    "private-commuting": [
+      [
+        "add",
+        1340,
+        1345,
+        true,
+        true,
+        1401
+      ],
+      [
+        "mul",
+        66,
+        232,
+        1,
+        0,
+        834
+      ]
+    ],
+    "novel": [
+      [
+        "add",
+        782,
+        881,
+        true,
+        true,
+        889
+      ],
+      [
+        "mul",
+        130,
+        232,
+        1,
+        0,
+        1858
+      ]
+    ]
+  },
+  "archive_floor": 665
+}

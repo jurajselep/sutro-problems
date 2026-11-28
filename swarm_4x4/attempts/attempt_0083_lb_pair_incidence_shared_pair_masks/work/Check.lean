@@ -1,0 +1,11 @@
+import Matmul4x4.Proofs.DistinctOperandList
+#check List.dedup
+#check List.eraseDups
+#check List.nodup_eraseDups
+#check List.mem_eraseDups
+#check List.Nodup.length_le_of_subset
+#check List.Nodup.sublist
+#check List.Subset
+#check Matmul4x4.Proofs.Pigeonhole.NoDup
+#check Matmul4x4.Proofs.Pigeonhole.nodup_length_le
+#check Matmul4x4.Proofs.FreshForms.frequent_operand_cover

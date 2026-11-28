@@ -1,0 +1,4 @@
+{"seed_sha256": "adeae94f80fefe06569ae4fab6f187283e6be8f0e4a3e3c9e145a0d144dac979", "source_sha256": "16aa0050aae31d5b094f20ead9cd1d8d666a8bc42a568b2ffe2baafb0d93b0e9"}
+{"cycle": 0, "summary": "moves=1921 duals=1 pairs=1624752 survivors=1487825 cutoff=665 best_surviving_dual=644 seconds=0.016662 pairs_per_second=97512388", "total_rust_seconds": 0.022113897000963334, "returned": 1200, "unvisited": 1200}
+{"cycle": 1, "summary": "moves=1921 duals=4 pairs=1624752 survivors=1465285 cutoff=665 best_surviving_dual=648.5 seconds=0.049758 pairs_per_second=32653186", "total_rust_seconds": 0.05657199400593527, "returned": 1200, "unvisited": 1200}
+{"cycle": 2, "summary": "moves=1921 duals=7 pairs=1624752 survivors=1419968 cutoff=665 best_surviving_dual=650 seconds=0.082571 pairs_per_second=19677031", "total_rust_seconds": 0.09178414400230395, "returned": 1200, "unvisited": 1199}

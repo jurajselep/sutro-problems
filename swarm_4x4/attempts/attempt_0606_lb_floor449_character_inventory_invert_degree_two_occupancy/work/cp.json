@@ -1,0 +1,9 @@
+{
+ "status": "INFEASIBLE",
+ "seconds": 1.95,
+ "workers": 2,
+ "checksum": true,
+ "branches": 3788,
+ "conflicts": 1006,
+ "stats": "CpSolverResponse summary:\nstatus: INFEASIBLE\nobjective: NA\nbest_bound: NA\nintegers: 384\nbooleans: 84\nconflicts: 1006\nbranches: 3788\npropagations: 24099\ninteger_propagations: 377261\nrestarts: 7\nlp_iterations: 34011\nwalltime: 1.94727\nusertime: 1.94727\ndeterministic_time: 4.59099\ngap_integral: 0\n"
+}

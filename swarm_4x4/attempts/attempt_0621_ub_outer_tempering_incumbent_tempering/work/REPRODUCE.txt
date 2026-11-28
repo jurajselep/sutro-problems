@@ -1,0 +1,15 @@
+Run from the assigned attempt directory.
+
+export PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1
+../../.venv/bin/python work/closed_fibers.py 500 --recolor 100
+../../.venv/bin/python work/closed_fibers.py 24740 --recolor 1000
+../../.venv/bin/python work/closed_fibers.py 500 --paid --recolor 100
+../../.venv/bin/python work/closed_fibers.py 24740 --paid
+../../.venv/bin/python work/closed_fibers.py 500 --new-merge
+../../.venv/bin/python work/closed_fibers.py 5000 --new-merge
+../../.venv/bin/python work/closed_fibers.py 24740 --new-merge
+bash work/check.sh work/active-500.ir
+bash work/check.sh work/active_reducing-24740.ir
+bash work/check.sh work/novel_merge-500-paid-new-merge.ir
+bash work/check.sh work/novel_merge-5000-paid-new-merge.ir
+bash work/check.sh work/active_reducing-24740-paid.ir

@@ -1,0 +1,13 @@
+import Matmul4x4.Proofs.SuffixQuotient
+#check List.mem_eraseDups
+#check List.nodup_eraseDups
+#check List.Nodup.length_le_of_subset
+#check List.length_append
+#check List.mem_filter
+#check List.length_range'
+#check List.mem_range'
+#check List.nodup_range'
+#check List.length_filter_le
+#check List.mem_map.mpr
+#check Matmul4x4.Proofs.Pigeonhole.length_finList
+#check Matmul4x4.Proofs.Pigeonhole.noDup_finList

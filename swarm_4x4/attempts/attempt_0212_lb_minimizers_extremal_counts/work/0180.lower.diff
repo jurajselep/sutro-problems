@@ -1,0 +1,24 @@
+--- ../../snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean	2026-11-28 01:30:25.388045062 +0100
++++ ../../attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/candidate/lean/Matmul4x4/LowerBound.lean	2026-11-28 02:23:03.319159517 +0100
+@@ -1,5 +1,6 @@
+ import Matmul4x4.Proofs.SurplusCounts
+ import Matmul4x4.Proofs.NearTierCovers
++import Matmul4x4.Proofs.FourCellHall
+ import Matmul4x4.Proofs.RankLossResult
+ import Matmul4x4.Proofs.TwoFinalCuts
+ import Matmul4x4.Proofs.QuadraticReserve
+@@ -139,10 +140,12 @@
+       rw [if_pos hx]
+       exact Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
+     · exact Or.inl (by omega)
+-  obtain ⟨hcombined4, hpaired4, hhall4⟩ :=
++  obtain ⟨hcombined4, _, hhall4⟩ :=
+     NearTierCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq
+-  obtain ⟨hcombined9, hpairS9, hhallS9⟩ :=
++  obtain ⟨hcombined9, _, hhallS9⟩ :=
+     NearTierCovers.at_tier 9 (by decide) p hlen_in hrun hcol frequent hnd hfreq
++  have hpaired4 := FourCellHall.pair_incidence 4 (by decide) p hlen_in hpos_in hnd_in hrun hcol frequent hnd hfreq
++  have hpairS9 := FourCellHall.pair_incidence 9 (by decide) p hlen_in hpos_in hnd_in hrun hcol frequent hnd hfreq
+   have hcreate4 := (NearTierCovers.creation_reserve 4 p hlen_in hrun hcol frequent hnd hfreq).2.2
+   have hcreate9 := (NearTierCovers.creation_reserve 9 p hlen_in hrun hcol frequent hnd hfreq).2.2
+   apply False.elim

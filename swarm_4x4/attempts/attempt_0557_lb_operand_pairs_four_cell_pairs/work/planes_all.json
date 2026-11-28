@@ -1,0 +1,82 @@
+{
+  "anchor-168 retimed": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-168 retimed quotient-search labels": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-168 retimed relabeled": [
+    {
+      "cuts": 5
+    },
+    []
+  ],
+  "anchor-171 retimed": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-171 retimed quotient-search labels": [
+    {
+      "cuts": 10,
+      "restrictions": 7
+    },
+    []
+  ],
+  "anchor-171 retimed relabeled": [
+    {
+      "cuts": 9
+    },
+    []
+  ],
+  "anchor-175 retimed": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-175 retimed quotient-search labels": [
+    {
+      "cuts": 10,
+      "restrictions": 12
+    },
+    []
+  ],
+  "anchor-175 retimed relabeled": [
+    {
+      "cuts": 8
+    },
+    []
+  ],
+  "anchor-176 retimed": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed quotient-search labels": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed relabeled": [
+    {
+      "cuts": 4
+    },
+    []
+  ],
+  "anchor-176 retimed cover": [
+    {
+      "cuts": 4
+    },
+    []
+  ]
+}

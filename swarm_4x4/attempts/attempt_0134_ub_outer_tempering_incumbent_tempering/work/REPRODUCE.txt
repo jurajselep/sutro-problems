@@ -1,0 +1,26 @@
+Run from the attempt directory. Preserve candidate/best_4x4.ir as the 665 input to these probes.
+
+export PYTHONDONTWRITEBYTECODE=1
+py=../../.venv/bin/python
+"$py" work/shear.py full > work/full.log
+"$py" work/shear.py rectangles > work/rectangles.log
+"$py" work/shear.py early > work/early.log
+"$py" work/shear.py retime > work/retime-final.log
+"$py" work/sparse.py > work/sparse.log
+"$py" work/prune.py > work/prune.log
+"$py" work/slide.py work/best-rectangles.ir work/best-slide.ir > work/slide.log
+"$py" work/replay_bounds.py witnesses > work/prices.log
+"$py" work/replay_bounds.py sparse >> work/prices.log
+"$py" work/replay_bounds.py prune >> work/prices.log
+"$py" work/replay_bounds.py slides > work/replay-slides.log
+"$py" work/replay_bounds.py latest > work/replay-latest.log
+"$py" work/replay_bounds.py earlier > work/replay-earlier.log
+bash ../attempt_0075_ub_outer_tempering_incumbent_tempering/work/check_witness.sh work/best-slide.ir > work/slide-check.log
+cmp candidate/best_4x4.ir ../../snapshots/snap_0100_adeae94f_cd402534/best_4x4.ir
+
+The replay uses exact integer arithmetic to bound each candidate from below.
+For each tier clique constraint, multiply its capacity by a nonnegative integer
+price. Add the price to each value's weighted tier cost in that clique. Sum the
+per-value minimum modified cost, then subtract the sum of priced capacities.
+Any feasible allocation must cost at least this amount. The smallest reduced
+cost among tiers 9 and higher is the unpriced tier-9 cost.

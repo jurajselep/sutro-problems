@@ -1,0 +1,8714 @@
+{
+  "665 control": {
+    "events": 64,
+    "flexible": false,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 1,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 2,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 3,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 9,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 10,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 11,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 12,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 13,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 14,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 15,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 16,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 17,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 18,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 19,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 20,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 21,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 22,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 23,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 24,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 26,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 27,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 28,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 29,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 4
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      },
+      {
+        "k": 1,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      },
+      {
+        "k": 2,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      },
+      {
+        "k": 3,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      }
+    ]
+  },
+  "anchor-168 fixed": {
+    "events": 37,
+    "flexible": false,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 1,
+        "deficit": 4,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 2,
+        "deficit": 3,
+        "cut": [
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 3,
+        "deficit": 4,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 4,
+        "deficit": 3,
+        "cut": [
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 5,
+        "deficit": 4,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 6,
+        "deficit": 4,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 7,
+        "deficit": 4,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            7,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 8,
+        "deficit": 3,
+        "cut": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 9,
+        "deficit": 4,
+        "cut": [
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 5
+      },
+      {
+        "input": 10,
+        "deficit": 4,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 11,
+        "deficit": 3,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 12,
+        "deficit": 4,
+        "cut": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 13,
+        "deficit": 2,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 15,
+        "deficit": 2,
+        "cut": [
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 16,
+        "deficit": 3,
+        "cut": [
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            16,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 5
+      },
+      {
+        "input": 17,
+        "deficit": 4,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 18,
+        "deficit": 3,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 19,
+        "deficit": 4,
+        "cut": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 20,
+        "deficit": 4,
+        "cut": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            9
+          ],
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 1
+      },
+      {
+        "input": 21,
+        "deficit": 3,
+        "cut": [
+          [
+            21,
+            1
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            21,
+            9
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 22,
+        "deficit": 3,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            22,
+            9
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 23,
+        "deficit": 3,
+        "cut": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            9
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 24,
+        "deficit": 3,
+        "cut": [
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 25,
+        "deficit": 3,
+        "cut": [
+          [
+            25,
+            2
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            25,
+            10
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 26,
+        "deficit": 4,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 27,
+        "deficit": 4,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            6
+          ],
+          [
+            27,
+            10
+          ],
+          [
+            27,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 28,
+        "deficit": 3,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            28,
+            11
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 29,
+        "deficit": 4,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 30,
+        "deficit": 3,
+        "cut": [
+          [
+            30,
+            3
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            30,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 31,
+        "deficit": 3,
+        "cut": [
+          [
+            31,
+            3
+          ],
+          [
+            31,
+            7
+          ],
+          [
+            31,
+            11
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 14,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 1,
+        "deficit": 14,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 2,
+        "deficit": 14,
+        "cut": [
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 3,
+        "deficit": 13,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            7,
+            31
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ]
+        ],
+        "rank": 3
+      }
+    ]
+  },
+  "anchor-168 same-tier": {
+    "events": 37,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 2,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 26
+      },
+      {
+        "input": 1,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 2,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 3,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 4,
+        "deficit": 1,
+        "cut": [
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 5,
+        "deficit": 3,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 10
+      },
+      {
+        "input": 6,
+        "deficit": 4,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 7,
+        "deficit": 3,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 9,
+        "deficit": 1,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 19
+      },
+      {
+        "input": 10,
+        "deficit": 2,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 22
+      },
+      {
+        "input": 11,
+        "deficit": 1,
+        "cut": [
+          [
+            11,
+            28
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 19
+      },
+      {
+        "input": 12,
+        "deficit": 1,
+        "cut": [
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 22
+      },
+      {
+        "input": 13,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 14,
+        "deficit": 1,
+        "cut": [
+          [
+            14,
+            24
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 20
+      },
+      {
+        "input": 15,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 16,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 17,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 18,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            12
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 20
+      },
+      {
+        "input": 20,
+        "deficit": 1,
+        "cut": [
+          [
+            20,
+            5
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 21,
+        "deficit": 1,
+        "cut": [
+          [
+            21,
+            5
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 22,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 23,
+        "deficit": 1,
+        "cut": [
+          [
+            23,
+            5
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 24,
+        "deficit": 3,
+        "cut": [
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 18
+      },
+      {
+        "input": 25,
+        "deficit": 2,
+        "cut": [
+          [
+            25,
+            6
+          ],
+          [
+            25,
+            10
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 20
+      },
+      {
+        "input": 26,
+        "deficit": 2,
+        "cut": [
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 27,
+        "deficit": 2,
+        "cut": [
+          [
+            27,
+            6
+          ],
+          [
+            27,
+            10
+          ],
+          [
+            27,
+            14
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 28,
+        "deficit": 2,
+        "cut": [
+          [
+            28,
+            7
+          ],
+          [
+            28,
+            11
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 19
+      },
+      {
+        "input": 29,
+        "deficit": 1,
+        "cut": [
+          [
+            29,
+            7
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 31,
+        "deficit": 1,
+        "cut": [
+          [
+            31,
+            7
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 5,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 15
+      },
+      {
+        "k": 1,
+        "deficit": 7,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 13
+      },
+      {
+        "k": 2,
+        "deficit": 9,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 9
+      },
+      {
+        "k": 3,
+        "deficit": 5,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            31
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ]
+        ],
+        "rank": 12
+      }
+    ]
+  },
+  "anchor-168 retimed": {
+    "events": 37,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 1,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 2,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 3,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 9,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 10,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 11,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 12,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 13,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 14,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 15,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 16,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 17,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 18,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 19,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 20,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 21,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 22,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 23,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 24,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 26,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 27,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 28,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 29,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      },
+      {
+        "k": 1,
+        "deficit": 2,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 16
+      },
+      {
+        "k": 2,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      },
+      {
+        "k": 3,
+        "deficit": 0,
+        "cut": [],
+        "rank": 16
+      }
+    ]
+  },
+  "anchor-171 fixed": {
+    "events": 37,
+    "flexible": false,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 1,
+        "deficit": 4,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 2,
+        "deficit": 3,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 3,
+        "deficit": 2,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 5
+      },
+      {
+        "input": 4,
+        "deficit": 4,
+        "cut": [
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 5,
+        "deficit": 4,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 6,
+        "deficit": 4,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 7,
+        "deficit": 3,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 8,
+        "deficit": 2,
+        "cut": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            18
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 9,
+        "deficit": 4,
+        "cut": [
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 10,
+        "deficit": 3,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 1
+      },
+      {
+        "input": 11,
+        "deficit": 4,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 12,
+        "deficit": 4,
+        "cut": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 13,
+        "deficit": 4,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 15,
+        "deficit": 4,
+        "cut": [
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 16,
+        "deficit": 4,
+        "cut": [
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            16,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 17,
+        "deficit": 3,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 18,
+        "deficit": 4,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 19,
+        "deficit": 3,
+        "cut": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 20,
+        "deficit": 4,
+        "cut": [
+          [
+            20,
+            1
+          ],
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            9
+          ],
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 21,
+        "deficit": 4,
+        "cut": [
+          [
+            21,
+            1
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 1
+      },
+      {
+        "input": 22,
+        "deficit": 4,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            22,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 23,
+        "deficit": 4,
+        "cut": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 24,
+        "deficit": 3,
+        "cut": [
+          [
+            24,
+            2
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            10
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 25,
+        "deficit": 3,
+        "cut": [
+          [
+            25,
+            6
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 26,
+        "deficit": 3,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 27,
+        "deficit": 4,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            6
+          ],
+          [
+            27,
+            10
+          ],
+          [
+            27,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 28,
+        "deficit": 4,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            28,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 29,
+        "deficit": 4,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 30,
+        "deficit": 3,
+        "cut": [
+          [
+            30,
+            7
+          ],
+          [
+            30,
+            11
+          ],
+          [
+            30,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 31,
+        "deficit": 2,
+        "cut": [
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            15
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 3
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 14,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 1,
+        "deficit": 16,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 0
+      },
+      {
+        "k": 2,
+        "deficit": 13,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 3
+      },
+      {
+        "k": 3,
+        "deficit": 13,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 3
+      }
+    ]
+  },
+  "anchor-171 same-tier": {
+    "events": 37,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 1,
+        "deficit": 4,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 10
+      },
+      {
+        "input": 2,
+        "deficit": 3,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 6
+      },
+      {
+        "input": 3,
+        "deficit": 2,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 16
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 26
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 25
+      },
+      {
+        "input": 9,
+        "deficit": 2,
+        "cut": [
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 10,
+        "deficit": 1,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 11,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 12,
+        "deficit": 2,
+        "cut": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 13,
+        "deficit": 2,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 14,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 15,
+        "deficit": 1,
+        "cut": [
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 17,
+        "deficit": 1,
+        "cut": [
+          [
+            17,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 18,
+        "deficit": 1,
+        "cut": [
+          [
+            18,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 20,
+        "deficit": 1,
+        "cut": [
+          [
+            20,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 21,
+        "deficit": 1,
+        "cut": [
+          [
+            21,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 22,
+        "deficit": 1,
+        "cut": [
+          [
+            22,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 23,
+        "deficit": 1,
+        "cut": [
+          [
+            23,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 24,
+        "deficit": 1,
+        "cut": [
+          [
+            24,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 26,
+        "deficit": 1,
+        "cut": [
+          [
+            26,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 27,
+        "deficit": 1,
+        "cut": [
+          [
+            27,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 28,
+        "deficit": 1,
+        "cut": [
+          [
+            28,
+            3
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 29,
+        "deficit": 1,
+        "cut": [
+          [
+            29,
+            3
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 6,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 1,
+        "deficit": 10,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 2,
+        "deficit": 5,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            25
+          ]
+        ],
+        "rank": 13
+      },
+      {
+        "k": 3,
+        "deficit": 5,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 14
+      }
+    ]
+  },
+  "anchor-171 retimed": {
+    "events": 37,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 1,
+        "deficit": 4,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 14
+      },
+      {
+        "input": 2,
+        "deficit": 3,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 3,
+        "deficit": 2,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 19
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 9,
+        "deficit": 2,
+        "cut": [
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 10,
+        "deficit": 1,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 11,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 12,
+        "deficit": 2,
+        "cut": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 13,
+        "deficit": 2,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 14,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 15,
+        "deficit": 1,
+        "cut": [
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 17,
+        "deficit": 1,
+        "cut": [
+          [
+            17,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 18,
+        "deficit": 1,
+        "cut": [
+          [
+            18,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 20,
+        "deficit": 1,
+        "cut": [
+          [
+            20,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 21,
+        "deficit": 1,
+        "cut": [
+          [
+            21,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 22,
+        "deficit": 1,
+        "cut": [
+          [
+            22,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 23,
+        "deficit": 1,
+        "cut": [
+          [
+            23,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 24,
+        "deficit": 1,
+        "cut": [
+          [
+            24,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 26,
+        "deficit": 1,
+        "cut": [
+          [
+            26,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 28
+      },
+      {
+        "input": 27,
+        "deficit": 1,
+        "cut": [
+          [
+            27,
+            2
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 28,
+        "deficit": 1,
+        "cut": [
+          [
+            28,
+            3
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 29,
+        "deficit": 1,
+        "cut": [
+          [
+            29,
+            3
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 6,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 1,
+        "deficit": 10,
+        "cut": [
+          [
+            1,
+            20
+          ],
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 2,
+        "deficit": 5,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            25
+          ]
+        ],
+        "rank": 13
+      },
+      {
+        "k": 3,
+        "deficit": 5,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 14
+      }
+    ]
+  },
+  "anchor-175 fixed": {
+    "events": 38,
+    "flexible": false,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 1,
+        "deficit": 3,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 5
+      },
+      {
+        "input": 2,
+        "deficit": 4,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 3,
+        "deficit": 4,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 4,
+        "deficit": 3,
+        "cut": [
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 5,
+        "deficit": 4,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 6,
+        "deficit": 3,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 7,
+        "deficit": 3,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 8,
+        "deficit": 4,
+        "cut": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 9,
+        "deficit": 4,
+        "cut": [
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 10,
+        "deficit": 4,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 11,
+        "deficit": 4,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 12,
+        "deficit": 3,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 13,
+        "deficit": 4,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 1
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 15,
+        "deficit": 4,
+        "cut": [
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 16,
+        "deficit": 3,
+        "cut": [
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            4
+          ],
+          [
+            16,
+            8
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 17,
+        "deficit": 3,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 18,
+        "deficit": 4,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            4
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 19,
+        "deficit": 4,
+        "cut": [
+          [
+            19,
+            0
+          ],
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            8
+          ],
+          [
+            19,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 20,
+        "deficit": 3,
+        "cut": [
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            9
+          ],
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 21,
+        "deficit": 4,
+        "cut": [
+          [
+            21,
+            1
+          ],
+          [
+            21,
+            5
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 22,
+        "deficit": 4,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            22,
+            9
+          ],
+          [
+            22,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 23,
+        "deficit": 4,
+        "cut": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 24,
+        "deficit": 4,
+        "cut": [
+          [
+            24,
+            2
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 25,
+        "deficit": 2,
+        "cut": [
+          [
+            25,
+            2
+          ],
+          [
+            25,
+            10
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 26,
+        "deficit": 4,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            6
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 27,
+        "deficit": 4,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            6
+          ],
+          [
+            27,
+            10
+          ],
+          [
+            27,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 28,
+        "deficit": 4,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            28,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 29,
+        "deficit": 4,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 30,
+        "deficit": 4,
+        "cut": [
+          [
+            30,
+            3
+          ],
+          [
+            30,
+            7
+          ],
+          [
+            30,
+            11
+          ],
+          [
+            30,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 31,
+        "deficit": 3,
+        "cut": [
+          [
+            31,
+            3
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 14,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 1,
+        "deficit": 15,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            20
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 1
+      },
+      {
+        "k": 2,
+        "deficit": 14,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 3,
+        "deficit": 15,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            30
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            30
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 1
+      }
+    ]
+  },
+  "anchor-175 same-tier": {
+    "events": 38,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 1,
+        "deficit": 3,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 2,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 3,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 4,
+        "deficit": 1,
+        "cut": [
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 5,
+        "deficit": 1,
+        "cut": [
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 6,
+        "deficit": 1,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 7,
+        "deficit": 1,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 8,
+        "deficit": 2,
+        "cut": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 9,
+        "deficit": 1,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 10,
+        "deficit": 2,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 11,
+        "deficit": 2,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 12,
+        "deficit": 1,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 13,
+        "deficit": 2,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 14,
+        "deficit": 1,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 15,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 17,
+        "deficit": 1,
+        "cut": [
+          [
+            17,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 18,
+        "deficit": 1,
+        "cut": [
+          [
+            18,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 20,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 21,
+        "deficit": 1,
+        "cut": [
+          [
+            21,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 22,
+        "deficit": 1,
+        "cut": [
+          [
+            22,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 23,
+        "deficit": 1,
+        "cut": [
+          [
+            23,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 24,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 26,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 27,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 28,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 29,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 10,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 1,
+        "deficit": 9,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 13
+      },
+      {
+        "k": 2,
+        "deficit": 6,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            26
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 16
+      },
+      {
+        "k": 3,
+        "deficit": 4,
+        "cut": [
+          [
+            3,
+            29
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            29
+          ]
+        ],
+        "rank": 16
+      }
+    ]
+  },
+  "anchor-175 retimed": {
+    "events": 38,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 1,
+        "deficit": 2,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 2,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 3,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 9,
+        "deficit": 1,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 10,
+        "deficit": 2,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 11,
+        "deficit": 2,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 12,
+        "deficit": 1,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 13,
+        "deficit": 1,
+        "cut": [
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 14,
+        "deficit": 1,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 15,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 17,
+        "deficit": 1,
+        "cut": [
+          [
+            17,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 18,
+        "deficit": 1,
+        "cut": [
+          [
+            18,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 20,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 21,
+        "deficit": 1,
+        "cut": [
+          [
+            21,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 22,
+        "deficit": 1,
+        "cut": [
+          [
+            22,
+            1
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 23,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 30
+      },
+      {
+        "input": 24,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 25,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 26,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 27,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 28,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 29,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      },
+      {
+        "input": 31,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 29
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 7,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            16
+          ],
+          [
+            4,
+            18
+          ],
+          [
+            4,
+            19
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            8,
+            19
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ],
+          [
+            12,
+            19
+          ]
+        ],
+        "rank": 12
+      },
+      {
+        "k": 1,
+        "deficit": 6,
+        "cut": [
+          [
+            1,
+            21
+          ],
+          [
+            1,
+            22
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            22
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 14
+      },
+      {
+        "k": 2,
+        "deficit": 5,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            26
+          ],
+          [
+            14,
+            27
+          ]
+        ],
+        "rank": 16
+      },
+      {
+        "k": 3,
+        "deficit": 2,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "rank": 16
+      }
+    ]
+  },
+  "anchor-176 fixed": {
+    "events": 39,
+    "flexible": false,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 1,
+        "deficit": 2,
+        "cut": [
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 2,
+        "deficit": 4,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 3,
+        "deficit": 3,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 4,
+        "deficit": 1,
+        "cut": [
+          [
+            4,
+            17
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 5,
+        "deficit": 4,
+        "cut": [
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 6,
+        "deficit": 3,
+        "cut": [
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            27
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 7,
+        "deficit": 4,
+        "cut": [
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            7,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 8,
+        "deficit": 3,
+        "cut": [
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 9,
+        "deficit": 3,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 10,
+        "deficit": 4,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 11,
+        "deficit": 4,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 12,
+        "deficit": 2,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 13,
+        "deficit": 3,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 15,
+        "deficit": 3,
+        "cut": [
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 16,
+        "deficit": 2,
+        "cut": [
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            8
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 5
+      },
+      {
+        "input": 17,
+        "deficit": 4,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            4
+          ],
+          [
+            17,
+            8
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 18,
+        "deficit": 3,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            8
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 20,
+        "deficit": 2,
+        "cut": [
+          [
+            20,
+            5
+          ],
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 21,
+        "deficit": 3,
+        "cut": [
+          [
+            21,
+            5
+          ],
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 22,
+        "deficit": 3,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            5
+          ],
+          [
+            22,
+            9
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 23,
+        "deficit": 4,
+        "cut": [
+          [
+            23,
+            1
+          ],
+          [
+            23,
+            5
+          ],
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            13
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 2
+      },
+      {
+        "input": 24,
+        "deficit": 4,
+        "cut": [
+          [
+            24,
+            2
+          ],
+          [
+            24,
+            6
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 25,
+        "deficit": 4,
+        "cut": [
+          [
+            25,
+            2
+          ],
+          [
+            25,
+            6
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 4
+      },
+      {
+        "input": 26,
+        "deficit": 3,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 27,
+        "deficit": 3,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            6
+          ],
+          [
+            27,
+            10
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 28,
+        "deficit": 4,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            7
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            28,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 29,
+        "deficit": 4,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            7
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 30,
+        "deficit": 2,
+        "cut": [
+          [
+            30,
+            7
+          ],
+          [
+            30,
+            11
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 31,
+        "deficit": 4,
+        "cut": [
+          [
+            31,
+            3
+          ],
+          [
+            31,
+            7
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            15
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 5
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 10,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            4,
+            17
+          ],
+          [
+            8,
+            16
+          ],
+          [
+            8,
+            17
+          ],
+          [
+            8,
+            18
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "rank": 6
+      },
+      {
+        "k": 1,
+        "deficit": 12,
+        "cut": [
+          [
+            1,
+            22
+          ],
+          [
+            1,
+            23
+          ],
+          [
+            5,
+            20
+          ],
+          [
+            5,
+            21
+          ],
+          [
+            5,
+            22
+          ],
+          [
+            5,
+            23
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 4
+      },
+      {
+        "k": 2,
+        "deficit": 14,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            6,
+            24
+          ],
+          [
+            6,
+            25
+          ],
+          [
+            6,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "rank": 2
+      },
+      {
+        "k": 3,
+        "deficit": 14,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            7,
+            28
+          ],
+          [
+            7,
+            29
+          ],
+          [
+            7,
+            30
+          ],
+          [
+            7,
+            31
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            30
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 2
+      }
+    ]
+  },
+  "anchor-176 same-tier": {
+    "events": 39,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 3
+      },
+      {
+        "input": 1,
+        "deficit": 1,
+        "cut": [
+          [
+            1,
+            22
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 10
+      },
+      {
+        "input": 2,
+        "deficit": 4,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 3,
+        "deficit": 3,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 6
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 26
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 27
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 26
+      },
+      {
+        "input": 9,
+        "deficit": 3,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 10,
+        "deficit": 4,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 11,
+        "deficit": 3,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 14
+      },
+      {
+        "input": 12,
+        "deficit": 2,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 13,
+        "deficit": 3,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 15,
+        "deficit": 3,
+        "cut": [
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 17,
+        "deficit": 2,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 18,
+        "deficit": 2,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 20,
+        "deficit": 1,
+        "cut": [
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 21,
+        "deficit": 2,
+        "cut": [
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 22,
+        "deficit": 2,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            9
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 23,
+        "deficit": 2,
+        "cut": [
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            13
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 24,
+        "deficit": 3,
+        "cut": [
+          [
+            24,
+            2
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 25,
+        "deficit": 3,
+        "cut": [
+          [
+            25,
+            2
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 26,
+        "deficit": 3,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 27,
+        "deficit": 2,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            10
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 28,
+        "deficit": 3,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            28,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 29,
+        "deficit": 3,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 31,
+        "deficit": 3,
+        "cut": [
+          [
+            31,
+            3
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 14
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 6,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "rank": 10
+      },
+      {
+        "k": 1,
+        "deficit": 7,
+        "cut": [
+          [
+            1,
+            22
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 9
+      },
+      {
+        "k": 2,
+        "deficit": 11,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "rank": 5
+      },
+      {
+        "k": 3,
+        "deficit": 9,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 7
+      }
+    ]
+  },
+  "anchor-176 retimed": {
+    "events": 39,
+    "flexible": true,
+    "slices": [
+      {
+        "input": 0,
+        "deficit": 4,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 1,
+        "deficit": 1,
+        "cut": [
+          [
+            1,
+            22
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 15
+      },
+      {
+        "input": 2,
+        "deficit": 4,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 3,
+        "deficit": 3,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 4,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 5,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 6,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 7,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 8,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 31
+      },
+      {
+        "input": 9,
+        "deficit": 3,
+        "cut": [
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 10,
+        "deficit": 4,
+        "cut": [
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ]
+        ],
+        "slice_rank": 0,
+        "all_coordinate_rank": 10
+      },
+      {
+        "input": 11,
+        "deficit": 3,
+        "cut": [
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 15
+      },
+      {
+        "input": 12,
+        "deficit": 2,
+        "cut": [
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 13,
+        "deficit": 3,
+        "cut": [
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 14,
+        "deficit": 3,
+        "cut": [
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 15,
+        "deficit": 3,
+        "cut": [
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 16,
+        "deficit": 1,
+        "cut": [
+          [
+            16,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 17,
+        "deficit": 2,
+        "cut": [
+          [
+            17,
+            0
+          ],
+          [
+            17,
+            12
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 14
+      },
+      {
+        "input": 18,
+        "deficit": 2,
+        "cut": [
+          [
+            18,
+            0
+          ],
+          [
+            18,
+            12
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 10
+      },
+      {
+        "input": 19,
+        "deficit": 1,
+        "cut": [
+          [
+            19,
+            0
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 15
+      },
+      {
+        "input": 20,
+        "deficit": 1,
+        "cut": [
+          [
+            20,
+            13
+          ]
+        ],
+        "slice_rank": 3,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 21,
+        "deficit": 2,
+        "cut": [
+          [
+            21,
+            9
+          ],
+          [
+            21,
+            13
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 22,
+        "deficit": 2,
+        "cut": [
+          [
+            22,
+            1
+          ],
+          [
+            22,
+            9
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 23,
+        "deficit": 2,
+        "cut": [
+          [
+            23,
+            9
+          ],
+          [
+            23,
+            13
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 24,
+        "deficit": 3,
+        "cut": [
+          [
+            24,
+            2
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            24,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 25,
+        "deficit": 3,
+        "cut": [
+          [
+            25,
+            2
+          ],
+          [
+            25,
+            10
+          ],
+          [
+            25,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 13
+      },
+      {
+        "input": 26,
+        "deficit": 3,
+        "cut": [
+          [
+            26,
+            2
+          ],
+          [
+            26,
+            10
+          ],
+          [
+            26,
+            14
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 11
+      },
+      {
+        "input": 27,
+        "deficit": 2,
+        "cut": [
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            10
+          ]
+        ],
+        "slice_rank": 2,
+        "all_coordinate_rank": 8
+      },
+      {
+        "input": 28,
+        "deficit": 3,
+        "cut": [
+          [
+            28,
+            3
+          ],
+          [
+            28,
+            11
+          ],
+          [
+            28,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 9
+      },
+      {
+        "input": 29,
+        "deficit": 3,
+        "cut": [
+          [
+            29,
+            3
+          ],
+          [
+            29,
+            11
+          ],
+          [
+            29,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 12
+      },
+      {
+        "input": 30,
+        "deficit": 0,
+        "cut": [],
+        "slice_rank": 4,
+        "all_coordinate_rank": 14
+      },
+      {
+        "input": 31,
+        "deficit": 3,
+        "cut": [
+          [
+            31,
+            3
+          ],
+          [
+            31,
+            11
+          ],
+          [
+            31,
+            15
+          ]
+        ],
+        "slice_rank": 1,
+        "all_coordinate_rank": 14
+      }
+    ],
+    "blocks": [
+      {
+        "k": 0,
+        "deficit": 6,
+        "cut": [
+          [
+            0,
+            16
+          ],
+          [
+            0,
+            17
+          ],
+          [
+            0,
+            18
+          ],
+          [
+            0,
+            19
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            12,
+            18
+          ]
+        ],
+        "rank": 10
+      },
+      {
+        "k": 1,
+        "deficit": 7,
+        "cut": [
+          [
+            1,
+            22
+          ],
+          [
+            9,
+            21
+          ],
+          [
+            9,
+            22
+          ],
+          [
+            9,
+            23
+          ],
+          [
+            13,
+            20
+          ],
+          [
+            13,
+            21
+          ],
+          [
+            13,
+            23
+          ]
+        ],
+        "rank": 9
+      },
+      {
+        "k": 2,
+        "deficit": 11,
+        "cut": [
+          [
+            2,
+            24
+          ],
+          [
+            2,
+            25
+          ],
+          [
+            2,
+            26
+          ],
+          [
+            2,
+            27
+          ],
+          [
+            10,
+            24
+          ],
+          [
+            10,
+            25
+          ],
+          [
+            10,
+            26
+          ],
+          [
+            10,
+            27
+          ],
+          [
+            14,
+            24
+          ],
+          [
+            14,
+            25
+          ],
+          [
+            14,
+            26
+          ]
+        ],
+        "rank": 5
+      },
+      {
+        "k": 3,
+        "deficit": 9,
+        "cut": [
+          [
+            3,
+            28
+          ],
+          [
+            3,
+            29
+          ],
+          [
+            3,
+            31
+          ],
+          [
+            11,
+            28
+          ],
+          [
+            11,
+            29
+          ],
+          [
+            11,
+            31
+          ],
+          [
+            15,
+            28
+          ],
+          [
+            15,
+            29
+          ],
+          [
+            15,
+            31
+          ]
+        ],
+        "rank": 7
+      }
+    ]
+  }
+}

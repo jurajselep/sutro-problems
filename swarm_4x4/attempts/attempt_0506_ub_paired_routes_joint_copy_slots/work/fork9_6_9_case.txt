@@ -1,0 +1,1 @@
+(Namespace(kind='partial-first', cap=665, seconds=25, radius=19, iterations=30, slots=2, seeds='0,442,467,489', fork=6, donor='product', atier=2, width=2, limit=1600, label='fork9_6', only=9, solve_seconds=5.0, first_slot=0, trim=False, highs=True), 0, [('A', 3, 3), ('B', 3, 0), ('C', 13, 8), ('C', 12, 8), ('C', 13, 15)])

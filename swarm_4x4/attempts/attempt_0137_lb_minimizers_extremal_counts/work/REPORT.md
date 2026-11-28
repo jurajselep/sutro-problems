@@ -1,0 +1,6 @@
+RESULT       The integer conjunction excludes all 23 cap-443 rows. Lean checks the strict-incidence lemma for fewer than 40 exact products. The full 444 candidate is in replay.
+CHANGE       Joined attempt 122's rounded simultaneous covers with attempt 116's inverse-character argument, using the kernel inverse tables from attempt 129 and character saturation from attempt 130. StrictIncidence.lean proves that equality forces an operand appearing only once to pair to one against each of three inverse forms whose sum is zero.
+CHECKS       Compared full Proofs trees and LowerBound diffs against snap_0100_adeae94f_cd402534. The joined bounds share the exact wedge list, initial memory, cover budgets and cancellation count from the same valid trace. work/join_probe.py reproduces the aggregate exclusions.
+DID NOT WORK   Strict incidence alone leaves two rows, with (c,P)=(1,36) and (4,40). Rounded covers alone leave 18. Early cached compilation needed a complete private module overlay.
+RISKS       The local lower-bound claim is pending the complete private gate replay and independent harness timing.
+NEXT LEVER   Measure which incidence and rounded cover constraints remain tight on the cap-444 frontier.

@@ -1,0 +1,14 @@
+import Matmul4x4.Proofs.PhysicalBranchTotals
+#check List.Subperm
+#check List.subperm_of_subset
+#check List.Subperm.perm_sublist
+#check List.Perm.sum_eq
+#check List.Sublist.sum_le_sum
+#check List.Nodup.subperm
+#check List.Sublist.map
+#check List.Perm.map
+#check List.Perm.foldl_eq
+#check List.mem_map
+#check List.all_eq_true
+#check List.nodup_map_on
+#check List.pairwise_map

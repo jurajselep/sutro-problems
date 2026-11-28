@@ -1,0 +1,1 @@
+clauses=124205 original_actions=435235 trimmed_actions=76291 check=true trim_and_write_ms=51 check_ms=87

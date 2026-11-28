@@ -1,0 +1,82 @@
+[
+  {
+    "file": "best_4x4.ir",
+    "cost": 665,
+    "pivot": 4,
+    "opened_before": 4,
+    "opened_through": 5,
+    "directions": [
+      {
+        "direction": "0x10000",
+        "own": 1,
+        "opposite": 4,
+        "need": 5,
+        "newly_met": 1
+      }
+    ]
+  },
+  {
+    "file": "square_control.ir",
+    "cost": 686,
+    "pivot": 6,
+    "opened_before": 5,
+    "opened_through": 5,
+    "directions": [
+      {
+        "direction": "0x10000",
+        "own": 1,
+        "opposite": 4,
+        "need": 5,
+        "newly_met": 0
+      }
+    ]
+  },
+  {
+    "file": "reordered_positive.ir",
+    "cost": 1018,
+    "pivot": 27,
+    "opened_before": 22,
+    "opened_through": 22,
+    "directions": [
+      {
+        "direction": "0x1",
+        "own": 1,
+        "opposite": 4,
+        "need": 5,
+        "newly_met": 0
+      }
+    ]
+  },
+  {
+    "file": "dense_baseline.ir",
+    "cost": 723,
+    "pivot": 8,
+    "opened_before": 11,
+    "opened_through": 12,
+    "directions": [
+      {
+        "direction": "0x30000",
+        "own": 2,
+        "opposite": 4,
+        "need": 6,
+        "newly_met": 1
+      }
+    ]
+  },
+  {
+    "file": "dense_square.ir",
+    "cost": 744,
+    "pivot": 10,
+    "opened_before": 12,
+    "opened_through": 12,
+    "directions": [
+      {
+        "direction": "0x30000",
+        "own": 2,
+        "opposite": 4,
+        "need": 6,
+        "newly_met": 0
+      }
+    ]
+  }
+]

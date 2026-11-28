@@ -1,0 +1,6 @@
+RESULT One common binary operand matrix satisfies all 15 determinant evaluations for every one of the seven archived rank-feasible graphs. This refutes the proposed exclusion for all three 36-product graphs that passed attempt 338's symbolic span. The universal bound remains 448.
+CHANGE work/extend.cpp samples 31 rows and completes the last row by solving the simultaneous affine Pfaffian equations using the radical of each 31-row restriction. Each witness realizes all maximal minors by one binary matrix with distinct nonzero columns.
+CHECKS Independent direct matrix multiplication and GF(2) elimination in work/verify.py confirm 15/15 rank-32 compressions on all seven graphs and the classical control. The three 36-product graphs succeed at trials 197, 14,441 and 2,945. work/certificates.json preserves the ordered graphs and matrices.
+DID NOT WORK The initial normalized-chart random sampling reached 13 of 15 in 250,000 trials on the first 36-product graph. Exact last-row completion found a witness on that graph at trial 197.
+RISKS The binary evaluations constrain nondegeneracy only. The matrices can fail the prescribed symbolic identity or other relations of the target pencil.
+NEXT LEVER Impose the vanishing first derivatives of the target Pfaffian on the same last-row equations.

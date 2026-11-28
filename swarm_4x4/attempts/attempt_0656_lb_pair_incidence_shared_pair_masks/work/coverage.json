@@ -1,0 +1,143 @@
+{
+  "low_product_profiles": [
+    {
+      "case": [
+        35,
+        53,
+        0,
+        1738,
+        0,
+        0,
+        36,
+        17,
+        []
+      ],
+      "method": "exact integer tree",
+      "separators": 104,
+      "splits": 103
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        486,
+        0,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "exact integer tree",
+      "separators": 8,
+      "splits": 7
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        754,
+        0,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "exact integer tree",
+      "separators": 49,
+      "splits": 48
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        1378,
+        4224,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "odd spectrum",
+      "fractional_inventory": "15/2"
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        1378,
+        8320,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "odd spectrum",
+      "fractional_inventory": "15/2"
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        1378,
+        12288,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "odd spectrum",
+      "fractional_inventory": "15/2"
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        1738,
+        0,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "163-row LRAT",
+      "replay": "work/replay.log"
+    },
+    {
+      "case": [
+        36,
+        51,
+        0,
+        2476,
+        0,
+        0,
+        30,
+        21,
+        []
+      ],
+      "method": "exact integer tree",
+      "separators": 1,
+      "splits": 0
+    }
+  ],
+  "archived_degree_mask_cases": 11744,
+  "archived_degree_mask_partition": {
+    "local": 10926,
+    "inventory": 633,
+    "near": 118,
+    "closed": 1,
+    "low": 8,
+    "branched": 58
+  },
+  "archive_intersection_with_613": 85,
+  "attempt_613_aggregate_profile_count": 85,
+  "aggregate_profiles_without_a_601_degree_mask_case": [],
+  "low_and_branch_independently_rechecked_models": 65,
+  "low_and_branch_replay_seconds_including_imports": 1.2072985350096133,
+  "elapsed_seconds": 1.2458457489992725
+}

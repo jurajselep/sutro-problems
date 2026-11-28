@@ -1,0 +1,6 @@
+sparse-mixed bound 701 {'changed': True, 'fixed': 'A', 'ids': [0, 3], 'contracted': [2, 3], 'line': 1, 'omit': [0, 2], 'route': 'advance', 'cost': 796, 'exact': False, 'peak': 45}
+sparse-mixed bound 699 {'changed': True, 'fixed': 'B', 'ids': [0, 1], 'contracted': [3, 1], 'line': 1, 'omit': [0, 3], 'route': 'home', 'cost': 734, 'exact': False, 'peak': 45}
+sparse-mixed bound 691 {'changed': True, 'fixed': 'B', 'ids': [0, 3], 'contracted': [1, 0], 'line': 3, 'omit': [3, 0], 'route': 'home', 'cost': 738, 'exact': False, 'peak': 46}
+sparse-mixed bound 704 {'changed': True, 'fixed': 'B', 'ids': [0, 3], 'contracted': [0, 2], 'line': 1, 'omit': [3, 2], 'route': 'advance', 'cost': 981, 'exact': False, 'peak': 46}
+sparse-mixed {'exact': 956, 'identity': 1, 'timed': 4} changed range 671 727 floor 691 best {'changed': True, 'fixed': 'A', 'ids': [0, 3], 'contracted': [0, 1], 'line': 3, 'omit': [3, 1], 'route': 'advance', 'cost': 671, 'exact': True, 'peak': 44}
+sparse-same {'identity': 1, 'exact': 192} changed range 671 729 floor None best {'fixed': 'A', 'ids': [0, 1], 'contracted': [0, 1], 'line': 3, 'omit': [1, 1], 'route': 'advance', 'cost': 671, 'exact': True, 'peak': 44}

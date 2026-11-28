@@ -1,0 +1,9 @@
+import Matmul4x4.LowerBound
+#print axioms Matmul4x4.LowerBound.matmul_4x4_lower_bound
+#print axioms Matmul4x4.LowerBound.intermediate_reads_at_floor
+#print axioms Matmul4x4.LowerBound.cost_449_of_high_corridor
+#print axioms Matmul4x4.LowerBound.cost_449_of_intermediate_corridor
+#print axioms Matmul4x4.LowerBound.cost_449_of_suffix_high_reads
+#print axioms Matmul4x4.Proofs.Cap448Physical.physical_profiles
+#print axioms Matmul4x4.Proofs.PivotObservation.extra_pivot_suffix_read
+#print axioms Matmul4x4.Proofs.KernelSupportBranch.summed_support_budget

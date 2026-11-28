@@ -1,0 +1,194 @@
+{
+ "native-35-0-53.txt": {
+  "tested": 1721,
+  "remaining": 1,
+  "profiles": [
+   [
+    35,
+    0,
+    53,
+    0,
+    0,
+    6,
+    0
+   ]
+  ]
+ },
+ "native-36-0-51.txt": {
+  "tested": 2448,
+  "remaining": 7,
+  "profiles": [
+   [
+    36,
+    0,
+    51,
+    0,
+    0,
+    6,
+    0
+   ],
+   [
+    36,
+    0,
+    51,
+    0,
+    0,
+    5,
+    2
+   ]
+  ]
+ },
+ "native-36-1-52.txt": {
+  "tested": 1018,
+  "remaining": 0,
+  "profiles": []
+ },
+ "native-36-2-53.txt": {
+  "tested": 1288,
+  "remaining": 0,
+  "profiles": []
+ },
+ "native-37-0-48.txt": {
+  "tested": 1,
+  "remaining": 0,
+  "profiles": []
+ },
+ "native-38-0-46.txt": {
+  "tested": 518,
+  "remaining": 0,
+  "profiles": []
+ },
+ "native-39-1-45.txt": {
+  "tested": 1369,
+  "remaining": 28,
+  "profiles": [
+   [
+    39,
+    1,
+    45,
+    2,
+    0,
+    1,
+    5
+   ]
+  ]
+ },
+ "native-39-2-46.txt": {
+  "tested": 351,
+  "remaining": 0,
+  "profiles": []
+ },
+ "native-40-0-40.txt": {
+  "tested": 1,
+  "remaining": 1,
+  "profiles": [
+   [
+    40,
+    0,
+    40,
+    0,
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "native-40-1-43.txt": {
+  "tested": 2181,
+  "remaining": 714,
+  "profiles": [
+   [
+    40,
+    1,
+    43,
+    3,
+    0,
+    0,
+    5
+   ],
+   [
+    40,
+    1,
+    43,
+    2,
+    0,
+    0,
+    6
+   ],
+   [
+    40,
+    1,
+    43,
+    2,
+    0,
+    0,
+    7
+   ],
+   [
+    40,
+    1,
+    43,
+    2,
+    0,
+    1,
+    4
+   ],
+   [
+    40,
+    1,
+    43,
+    2,
+    0,
+    1,
+    5
+   ],
+   [
+    40,
+    1,
+    43,
+    2,
+    0,
+    2,
+    3
+   ]
+  ]
+ },
+ "native-40-2-44.txt": {
+  "tested": 702,
+  "remaining": 67,
+  "profiles": [
+   [
+    40,
+    2,
+    44,
+    4,
+    0,
+    0,
+    5
+   ],
+   [
+    40,
+    2,
+    44,
+    4,
+    0,
+    0,
+    6
+   ],
+   [
+    40,
+    2,
+    44,
+    4,
+    0,
+    1,
+    4
+   ]
+  ]
+ },
+ "native-40-3-45.txt": {
+  "tested": 146,
+  "remaining": 0,
+  "profiles": []
+ }
+}

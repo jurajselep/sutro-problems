@@ -1,0 +1,134 @@
+{
+  "score": 1639,
+  "products": 76,
+  "tags": [
+    2,
+    4,
+    8,
+    1
+  ],
+  "near": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "characters": {
+    "1": {
+      "active": 33,
+      "x_degree": 1,
+      "component": 4,
+      "component_rank": 4,
+      "failed_leaves": 0
+    },
+    "2": {
+      "active": 33,
+      "x_degree": 1,
+      "component": 8,
+      "component_rank": 8,
+      "failed_leaves": 0
+    },
+    "3": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "4": {
+      "active": 33,
+      "x_degree": 1,
+      "component": 12,
+      "component_rank": 12,
+      "failed_leaves": 0
+    },
+    "5": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "6": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 16,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "7": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "8": {
+      "active": 33,
+      "x_degree": 1,
+      "component": 16,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "9": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 8,
+      "component_rank": 8,
+      "failed_leaves": 0
+    },
+    "10": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "11": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "12": {
+      "active": 33,
+      "x_degree": 2,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "13": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 13,
+      "component_rank": 12,
+      "failed_leaves": 0
+    },
+    "14": {
+      "active": 33,
+      "x_degree": 3,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    },
+    "15": {
+      "active": 33,
+      "x_degree": 4,
+      "component": 17,
+      "component_rank": 16,
+      "failed_leaves": 0
+    }
+  }
+}

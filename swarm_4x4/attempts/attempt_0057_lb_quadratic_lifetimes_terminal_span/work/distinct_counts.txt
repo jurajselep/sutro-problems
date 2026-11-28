@@ -1,0 +1,17 @@
+432 0 0
+distinct carry <= 0: 0
+distinct carry <= 1: 0
+distinct carry <= 2: 0
+distinct carry <= 3: 0
+433 29 37
+distinct carry <= 0: 4
+distinct carry <= 1: 21
+distinct carry <= 2: 29
+distinct carry <= 3: 29
+Minimum distinct carried pairs per row {0: 4, 1: 17, 2: 8}
+Q4=2, both reads supply same pair: 0
+434 211 382
+distinct carry <= 0: 36
+distinct carry <= 1: 108
+distinct carry <= 2: 143
+distinct carry <= 3: 211

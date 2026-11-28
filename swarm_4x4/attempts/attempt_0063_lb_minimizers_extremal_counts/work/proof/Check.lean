@@ -1,0 +1,10 @@
+import Matmul4x4.Proofs.LoomisWhitney
+#check List.length_filter_lt_length_iff
+#check List.length_erase_of_mem
+#check List.mem_erase_of_ne
+#check List.mem_of_mem_erase
+#check List.mem_range
+#check Matmul4x4.Proofs.SpaceTime.collectOutputs_props
+#check Matmul4x4.Proofs.SpaceTime.opsReadsAbove_eq_two_split
+#check Matmul4x4.Proofs.CutwidthM1.allSrcs
+#check List.length_eq_zero_iff

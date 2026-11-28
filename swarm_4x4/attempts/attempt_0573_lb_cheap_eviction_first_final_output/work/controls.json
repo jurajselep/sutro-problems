@@ -1,0 +1,120 @@
+[
+  {
+    "path": "best_4x4.ir",
+    "cost": 665,
+    "pivot": 4,
+    "new": [
+      4
+    ],
+    "suffix_high_reads": 20,
+    "separators": [
+      {
+        "direction": "0x10000",
+        "contraction": "0x10",
+        "in_image": true
+      }
+    ]
+  },
+  {
+    "path": "mixed_pivot.ir",
+    "cost": 690,
+    "pivot": 6,
+    "new": [],
+    "suffix_high_reads": 22,
+    "separators": [
+      {
+        "direction": "0x10000",
+        "contraction": "0x20010",
+        "in_image": false
+      }
+    ]
+  },
+  {
+    "path": "mixed_inplace.ir",
+    "cost": 1054,
+    "pivot": 31,
+    "new": [],
+    "suffix_high_reads": 13,
+    "separators": [
+      {
+        "direction": "0x1",
+        "contraction": "0x80002",
+        "in_image": false
+      }
+    ]
+  },
+  {
+    "path": "square_control.ir",
+    "cost": 686,
+    "pivot": 6,
+    "new": [],
+    "suffix_high_reads": 22,
+    "separators": [
+      {
+        "direction": "0x10000",
+        "contraction": "0x10",
+        "in_image": true
+      }
+    ]
+  },
+  {
+    "path": "dense_baseline.ir",
+    "cost": 723,
+    "pivot": 8,
+    "new": [
+      4
+    ],
+    "suffix_high_reads": 20,
+    "separators": [
+      {
+        "direction": "0x30000",
+        "contraction": "0x10",
+        "in_image": true
+      }
+    ]
+  },
+  {
+    "path": "dense_square.ir",
+    "cost": 744,
+    "pivot": 10,
+    "new": [],
+    "suffix_high_reads": 22,
+    "separators": [
+      {
+        "direction": "0x30000",
+        "contraction": "0x10",
+        "in_image": true
+      }
+    ]
+  },
+  {
+    "path": "reordered_positive.ir",
+    "cost": 1018,
+    "pivot": 27,
+    "new": [],
+    "suffix_high_reads": 69,
+    "separators": [
+      {
+        "direction": "0x1",
+        "contraction": "0x80000",
+        "in_image": true
+      }
+    ]
+  },
+  {
+    "path": "width_two_arrival.ir",
+    "cost": 1772,
+    "pivot": 9,
+    "new": [
+      12
+    ],
+    "suffix_high_reads": 147,
+    "separators": [
+      {
+        "direction": "0x110000",
+        "contraction": "0x1000",
+        "in_image": false
+      }
+    ]
+  }
+]

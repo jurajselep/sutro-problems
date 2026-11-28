@@ -1,0 +1,4 @@
+import Matmul4x4.Proofs.PairedReadChannels
+#print axioms Matmul4x4.Proofs.PairedReadChannels.certified_paired_reads
+#print axioms Matmul4x4.Proofs.PairedReadChannels.rank_loss_paired_reads
+#print axioms Matmul4x4.Proofs.PairedReadChannels.ten_high_reads_pair_free

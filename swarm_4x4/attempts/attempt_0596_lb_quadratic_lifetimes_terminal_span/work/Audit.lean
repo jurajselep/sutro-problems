@@ -1,0 +1,4 @@
+import Matmul4x4.Proofs.OutputTagDeadline
+#print axioms Matmul4x4.Proofs.OutputTagDeadline.unopened_output_span
+#print axioms Matmul4x4.Proofs.OutputTagDeadline.program_output_deadlines
+#print axioms Matmul4x4.Proofs.OutputTagDeadline.output_unit_in_suffix
