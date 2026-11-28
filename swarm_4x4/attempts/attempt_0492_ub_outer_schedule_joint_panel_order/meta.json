@@ -1,0 +1,16 @@
+{
+  "attempt_id": 492,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0492",
+  "approach_title": "Reverse-mode transposition of the one-sided linear circuit",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T13:17:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T131751.320113Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Fix one matrix as coefficients, transpose the linear map from the other matrix to the outputs, and reverse the instruction traversal. Forward linear fan-out becomes adjoint accumulation, while forward addition becomes a free fan-out of the adjoint. After swapping coefficient coordinates as needed, the transposed map is again 4x4 matmul. Hypothesis: adjoint accumulations at the first reverse arrival of subsequent terms, together with mirrored coefficient staging, can score below 665 for at least one orientation."
+}
