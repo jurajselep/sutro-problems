@@ -1,3 +1,4 @@
+import Matmul4x4.Proofs.Component449
 import Matmul4x4.Proofs.FiveOccupancyParity
 import Matmul4x4.Proofs.SaturatedLeafCoverage
 import Matmul4x4.Proofs.CutMatching
@@ -22,7 +23,7 @@ import Matmul4x4.Proofs.PhysicalFrontierCuts
 namespace Matmul4x4.LowerBound
 open Classical Matmul4x4.Spec Matmul4x4.Proofs TierDecomp
 
-def bestLBScore : Nat := 449
+def bestLBScore : Nat := 450
 
 /-- Any read above 25 beyond the ten already reserved by the rank-loss
 bound increases the five-family lower bound by one. -/
@@ -52,9 +53,9 @@ theorem cost_449_of_extra_read (p : Program) (hv : ValidMatmul4x4 p)
   have weighted := cost_with_high_reads p hv
   omega
 
-/-- Every valid program exceeds the four reduced cost-448 profiles. -/
+/-- The component Hall budget excludes all programs of cost at most 449. -/
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) : p.cost ≥ bestLBScore :=
-  FourMaskOutcome.cost_ge_449_of_last FiveOccupancyParity.no_five p hv
+  Component449.cost_ge_450 p hv
 
 /-- The high-read budget is tight on every trace that reaches the certified floor. -/
 theorem high_reads_at_floor (p : Program) (hv : ValidMatmul4x4 p) (cap : p.cost ≤ 448) :
