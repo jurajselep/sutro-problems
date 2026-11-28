@@ -1,0 +1,9 @@
+{
+  "attempt_id": 552,
+  "lane": "ub_archive_replicas",
+  "slug": "drop_or_fork_at_cut",
+  "task": "Search archived physical seams with different live multiplicities. Allow one unused value to be dropped at zero cost or copy a resident value to a spare cell while keeping both copies. Rebuild and canonically score strict improvements.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:41:54Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}

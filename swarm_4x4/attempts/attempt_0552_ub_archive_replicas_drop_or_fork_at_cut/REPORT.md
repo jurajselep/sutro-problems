@@ -1,0 +1,6 @@
+RESULT Both one-value seam operations attain 665 and neither beats it on the tested graph.
+CHANGE Allowed the prefix to discard one obligation for free, or to fork an existing value into a free address while keeping its old copy. Used the shortest free-seam path on either side of the new transition. The fork pays the cheapest eligible source's actual read cost.
+CHECKS Enumerated all 304,272 drop transitions and 8,230 feasible fork transitions on 1,089,028 seam states from 24,580 compatible archive programs. Reconstructed and symbolically scored both minimizing paths at 665. On a separate 500-program subset, the best drop scored 666 and the fork 665. Removing one dead prefix instruction from that 666 drop lowered its score to 665.
+DID NOT WORK Relaxing live-value multiplicity alone did not improve the 665 program. The two raw full-archive minimizing witnesses contained no dead operations.
+RISKS Distances charge instructions that were useful to the original program but may become unnecessary when a seam drops a value. Other bridges, tensor coordinate choices, and unarchived traces remain open.
+NEXT LEVER Reprice every eligible archive prefix after a drop by removing all now-dead producers, including recursively unused operands, before choosing the best splice.
