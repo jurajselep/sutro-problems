@@ -1,0 +1,50 @@
+{
+  "attempt_id": 430,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 413,
+      "source_sha256": "42dde0b738384cd32c39a9f312c323c73f6b1de792406fc029bf0a7459d88a1e",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/DependencyPaths.lean",
+        "Proofs/EvictionCharge.lean",
+        "Proofs/NestedPivotResidency.lean",
+        "Proofs/RankLossGates.lean"
+      ],
+      "report": "attempts/attempt_0413_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 415,
+      "source_sha256": "06ccdd6f1782516b536000a0fc04bfcee5d15ce8624d29d64f52e01e5f88658a",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/SuffixReadSignatures.lean"
+      ],
+      "report": "attempts/attempt_0415_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 412,
+      "source_sha256": "5d76f4341a11d9c19b25f694c8a6312bfd79464ab880a80c1192414eee095d57",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/ReentryEscrow.lean"
+      ],
+      "report": "attempts/attempt_0412_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 448. Compare their constraints against frozen incumbent snap_0196_adeae94f_479ce782.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T10:43:12Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T104312.568026Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
