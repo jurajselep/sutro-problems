@@ -1,0 +1,9 @@
+{
+  "attempt_id": 125,
+  "lane": "lb_cheap_eviction",
+  "slug": "late_partial_recomputation",
+  "task": "Starting with attempt 112's 13-high-read witness, recompute or split its high C00, C02 and C21 partial sums and minimize actual instruction and output reads above 25.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:04:13Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
