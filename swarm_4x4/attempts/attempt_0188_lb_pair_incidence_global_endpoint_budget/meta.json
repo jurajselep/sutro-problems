@@ -1,0 +1,8 @@
+{
+  "attempt_id": 188,
+  "lane": "lb_pair_incidence",
+  "slug": "global_endpoint_budget",
+  "task": "Prove global endpoint-degree and incidence accounting on shared physical tagged rows, including zero-spare forcing of local ranks and sharp branching budgets across all near characters.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:16:00Z"
+}
