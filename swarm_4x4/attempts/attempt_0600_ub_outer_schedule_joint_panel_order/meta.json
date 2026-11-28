@@ -1,0 +1,16 @@
+{
+  "attempt_id": 600,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0600",
+  "approach_title": "Three-channel cyclic basis replacement at the final contraction seam",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:08:29Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T170829.318756Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Replace the three k=1,2,3 terms of a selected output rectangle by a dot product of (a0+a1,a1+a2,a0+a1+a2) with (b1-b2,b1-b0,b0-b1+b2). Assign the three paired transformed channels to the three original product slots in any permutation. Every channel on both sides is mixed, so there is no pure pivot or extra output correction. Test whether retiring pure operands before the final-k seam and reusing preparations in both rectangle dimensions can reach 664."
+}
