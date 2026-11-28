@@ -1,0 +1,139 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 459.773891,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "5c21e48cea17bfc8b7367cd2dd4a33e8fd57cc900f469a7739c28429bfad52fb",
+  "reference_sha256": "f32ca66a8aba89b9ab2e48530c93f554756d6ca93c73934418924933b3edf712",
+  "caps": {
+    "442": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 15.556402,
+      "binary_median_ms": 1.21071,
+      "launcher_median_ms": 18.681971,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "443": {
+      "rows": 18,
+      "rows_sha256": "ce75f412763d00f76712e54ca38f012729bb6f75b5bb45a058e1241b81879144",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        36,
+        12,
+        40,
+        20,
+        10,
+        2
+      ],
+      "products": {
+        "35": 9,
+        "36": 9
+      },
+      "r25": {
+        "10": 18
+      },
+      "r16_plus_r25": {
+        "30": 18
+      },
+      "reference_median_ms": 32.548588,
+      "binary_median_ms": 1.396827,
+      "launcher_median_ms": 20.183115,
+      "native_rows_sha256": "ce75f412763d00f76712e54ca38f012729bb6f75b5bb45a058e1241b81879144"
+    },
+    "444": {
+      "rows": 305,
+      "rows_sha256": "77654f91aa26cd8f0498fe3173f0b1c5c53654074e5fde31c2256638ed060ca3",
+      "first_row": [
+        0,
+        45,
+        31,
+        28,
+        14,
+        1,
+        185,
+        35,
+        37,
+        12,
+        40,
+        20,
+        10,
+        3
+      ],
+      "products": {
+        "34": 14,
+        "35": 145,
+        "36": 145,
+        "37": 1
+      },
+      "r25": {
+        "10": 287,
+        "11": 18
+      },
+      "r16_plus_r25": {
+        "30": 269,
+        "31": 36
+      },
+      "reference_median_ms": 145.930034,
+      "binary_median_ms": 1.784958,
+      "launcher_median_ms": 21.228273,
+      "native_rows_sha256": "77654f91aa26cd8f0498fe3173f0b1c5c53654074e5fde31c2256638ed060ca3"
+    },
+    "445": {
+      "rows": 2635,
+      "rows_sha256": "76fe3cba7622fa45b4cf1fefbb4632368a59c63ff1817b2194b4deb2d581a710",
+      "first_row": [
+        0,
+        44,
+        31,
+        28,
+        14,
+        1,
+        186,
+        36,
+        36,
+        12,
+        40,
+        20,
+        10,
+        2
+      ],
+      "products": {
+        "34": 255,
+        "35": 1165,
+        "36": 1173,
+        "37": 28,
+        "38": 14
+      },
+      "r25": {
+        "10": 2330,
+        "11": 287,
+        "12": 18
+      },
+      "r16_plus_r25": {
+        "30": 2043,
+        "31": 538,
+        "32": 54
+      },
+      "reference_median_ms": 966.842392,
+      "binary_median_ms": 2.615569,
+      "launcher_median_ms": 18.383731,
+      "native_rows_sha256": "76fe3cba7622fa45b4cf1fefbb4632368a59c63ff1817b2194b4deb2d581a710"
+    }
+  },
+  "mode": "rounded-covers",
+  "reference_method": "CP-SAT enumeration with literal rank-loss, rounded operand-cover and creation-reserve constraints at four and nine cells"
+}

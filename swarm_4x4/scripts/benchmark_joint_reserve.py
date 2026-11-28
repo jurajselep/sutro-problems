@@ -28,7 +28,7 @@ def measured(fn):
     return result, (time.perf_counter_ns() - begin) / 1e6
 
 
-def frontier_rows(cap, rank_loss):
+def frontier_rows(cap, rank_loss, rounded_covers=False):
     """Submit the literal Lean count inequalities to CP-SAT without native loop bounds."""
     model = cp_model.CpModel()
     variables = [model.new_int_var(0, cap, name) for name in NAMES]
@@ -52,6 +52,11 @@ def frontier_rows(cap, rank_loss):
         selector = model.new_bool_var("")
         model.add(first).only_enforce_if(selector)
         model.add(second).only_enforce_if(~selector)
+        if rounded_covers:
+            # Pick the first branch whenever it holds. Each counter row then
+            # has a single assignment to all disjunction selectors.
+            expr = cp_model.LinearExpr.weighted_sum(first.vars, first.coeffs) + first.offset
+            model.add_linear_expression_in_domain(expr, first.bounds.complement()).only_enforce_if(~selector)
 
     either(538+5*c <= 2*t0+2*m4+4*p, 408+5*c <= 2*n0+2*m4+8*p)
     either(590+3*c <= 2*t0+2*r9+4*p, 524+3*c <= 2*t0+2*r9+2*p)
@@ -61,6 +66,24 @@ def frontier_rows(cap, rank_loss):
         either(q4 != reads, n4+m4 >= floor)
     if rank_loss:
         model.add(r25 >= 10)
+    if rounded_covers:
+        quarters = model.new_int_var(0, (cap + 3)//4, "ceil_c_over_four")
+        model.add(c <= 4*quarters)
+        model.add(4*quarters <= c+3)
+        h = 120+c+quarters
+        for constraint in (
+            2*h <= n0+m4+36+2*d+4*p,
+            2*h <= n0+r9+c+10+2*d+4*p,
+            h <= 4+m4+n1+d+2*p,
+            h <= r9+c+n1+d-22+2*p,
+            32+2*h <= c+2*(4+m4+n0+d)+4*p,
+            32+2*h <= c+2*(r9+c+n0+d-22)+4*p,
+        ):
+            model.add(constraint)
+        for b in (m4+4, r9+c-22):
+            model.add(96+2*h <= c+t0+n0+2*b+2*p)
+            model.add(64+2*h <= t0+b+32+2*p)
+            either(64+2*h < t0+b+32+2*p, 2*h <= n0+b+32+4*p)
 
     class Rows(cp_model.CpSolverSolutionCallback):
         def __init__(self):
@@ -80,18 +103,23 @@ def frontier_rows(cap, rank_loss):
 
 
 def reference_rows(cap, mode):
-    if mode in ("two-final", "rank-loss"):
-        return frontier_rows(cap, mode == "rank-loss")
+    if mode in ("two-final", "rank-loss", "rounded-covers"):
+        return frontier_rows(cap, mode != "two-final", mode == "rounded-covers")
     rows = enumerate_rows(cap, True)
     if mode == "hall-cover":
         return {row for row in rows if 2 * (row[1] + row[4] + row[13]) + 4 * row[7] >= 264}
     return rows
 
 
+def row_hash(rows):
+    serialized = "".join(" ".join(map(str, row)) + "\n" for row in sorted(rows))
+    return hashlib.sha256(serialized.encode()).hexdigest()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_mutually_exclusive_group()
-    for mode in ("hall-cover", "two-final", "rank-loss"):
+    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers"):
         modes.add_argument("--" + mode, action="store_const", dest="mode", const=mode)
     cli.add_argument("--caps", type=int, nargs="+", help="Override the frontier's default score caps")
     options = cli.parse_args()
@@ -111,13 +139,16 @@ def main():
                   "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), "caps": {}}
         flags = ("--" + options.mode,) if options.mode else ()
         report["mode"] = options.mode or "joint-reserve"
-        if options.mode in ("two-final", "rank-loss"):
+        if options.mode in ("two-final", "rank-loss", "rounded-covers"):
             report["reference_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-        default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444)}
+        default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444),
+                        "rounded-covers": (442, 443, 444, 445)}
         report["reference_method"] = ("CP-SAT enumeration followed by the independent Hall predicate" if flags
                                       else "CP-SAT enumeration")
         if options.mode in ("two-final", "rank-loss"):
             report["reference_method"] = "CP-SAT enumeration with literal joint constraints and finalization floors"
+        if options.mode == "rounded-covers":
+            report["reference_method"] = "CP-SAT enumeration with literal rank-loss, rounded operand-cover and creation-reserve constraints at four and nine cells"
         for cap in options.caps or default_caps.get(options.mode, (437, 438, 439, 440, 441)):
             args = ("joint-reserve", "cases", str(cap), *flags)
             expected = None
@@ -137,13 +168,15 @@ def main():
                     assert len(rows) == len(expected) and set(rows) == expected, (cap, key)
                     timings[key].append(ms)
             assert int(output(binary, "joint-reserve", "count", str(cap), *flags)) == len(expected)
-            serialized = "".join(" ".join(map(str, row)) + "\n" for row in sorted(expected))
-            report["caps"][cap] = dict(rows=len(expected), rows_sha256=hashlib.sha256(serialized.encode()).hexdigest(),
+            report["caps"][cap] = dict(rows=len(expected), rows_sha256=row_hash(expected),
                                        first_row=min(expected, default=None),
                                        products=dict(sorted(Counter(row[7] for row in expected).items())),
                                        r25=dict(sorted(Counter(row[12] for row in expected).items())),
                                        r16_plus_r25=dict(sorted(Counter(row[11] + row[12] for row in expected).items())),
                                        **{k + "_median_ms": statistics.median(v) for k, v in timings.items()})
+            if options.mode == "rounded-covers":
+                report["caps"][cap]["native_rows_sha256"] = row_hash(rows)
+                assert report["caps"][cap]["rows_sha256"] == report["caps"][cap]["native_rows_sha256"]
     print(json.dumps(report, indent=2))
 
 

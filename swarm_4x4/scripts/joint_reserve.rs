@@ -12,6 +12,7 @@ enum Frontier {
     HallCover,
     TwoFinal,
     RankLoss,
+    RoundedCovers,
 }
 
 fn finalization_floor(q4: Num) -> Num {
@@ -37,28 +38,36 @@ fn scan(
     let mut count: u128 = 0;
     // The remaining fixed cost is 31 + E4_min + R9_min + R16_min.
     // The previous cut at 25 charges eight reads. Rank loss raises it to ten.
-    let r25_min = if frontier == Frontier::RankLoss {
+    let r25_min = if frontier >= Frontier::RankLoss {
         10
     } else {
         8
     };
     let free = cap - 97 - r25_min;
     for c in 0..=cap {
+        let incidence = 120 + c + ceil_div(c, 4);
         let n0_min = (32 - c).max(0);
         let n1_min = (31 - c).max(0);
         let n4_min = (28 - c).max(0);
         for p in 0..=free - 196 {
             let q1_base = ceil_div(p + 32, 2);
             let y_budget = free - p - q1_base - n1_min - n4_min;
-            let y_min = 196
+            let mut y_min = 196
                 .max(ceil_div(536 + 5 * c - 4 * p, 2))
                 .max(n0_min + (2 * p + 64).max(3 * p + 32));
+            // The four-cell creation reserve bounds Y = T0 + M4.
+            let creation_y = 28 + 2 * incidence - 2 * p;
+            if frontier == Frontier::RoundedCovers {
+                y_min = y_min.max(creation_y);
+            }
             for y in y_min..=y_budget {
                 let slack = y_budget - y;
                 // D spends one additional Q1 and one unit of the T0 reserve.
                 let d_max = slack.min(y - n0_min - 3 * p - 32);
                 for d in 0..=d_max {
                     let q1_min = q1_base + d;
+                    // Attempt 122: the six covers share this residual incidence.
+                    let cover_need = incidence - 2 * p - d;
                     // The lower cover on Z uses the 538/408 disjunction.
                     let mut z_min = n0_min
                         .max(ceil_div(656 + 3 * c - 2 * y - 4 * p, 2))
@@ -67,6 +76,16 @@ fn scan(
                     // reads: 264 <= 2*(N0 + M4 + D) + 4*P, with Z = N0 + M4.
                     if frontier >= Frontier::HallCover {
                         z_min = z_min.max(132 - d - 2 * p);
+                    }
+                    if frontier == Frontier::RoundedCovers {
+                        // The four-cell combined, Hall and copy-charge bounds on Z.
+                        z_min = z_min
+                            .max(2 * cover_need - 36)
+                            .max(ceil_div(24 + 2 * cover_need - c, 2))
+                            .max(88 + 2 * incidence - c - y - 2 * p);
+                        if y == creation_y {
+                            z_min = z_min.max(2 * incidence - 36 - 4 * p);
+                        }
                     }
                     if 2 * y + 4 * p < 538 + 5 * c {
                         z_min = z_min.max(ceil_div(408 + 5 * c - 8 * p, 2));
@@ -85,7 +104,11 @@ fn scan(
                         let q1_budget = free - y - p - n1 - n4_min - (r9_min - 34);
                         for q1 in q1_min..=q1_budget {
                             let slack4 = free - y - p - n1 - q1 - (r9_min - 34);
-                            let m4_min = 0.max(m4_need - n1 - q1);
+                            let mut m4_min = 0.max(m4_need - n1 - q1);
+                            if frontier == Frontier::RoundedCovers {
+                                // Paired cover at four cells.
+                                m4_min = m4_min.max(cover_need - 4 - n1);
+                            }
                             let m4_max = (z_max - n0_min).min(r9_min + slack4 - n4_min - r9_term);
                             for m4 in m4_min..=m4_max {
                                 let r9_base = r9_min.max(r9_term + m4);
@@ -108,6 +131,24 @@ fn scan(
                                     if frontier >= Frontier::TwoFinal {
                                         // Hall at nine cells uses N0 = Z - M4.
                                         r9_lo = r9_lo.max(158 - c - (z - m4) - d - 2 * p);
+                                    }
+                                    if frontier == Frontier::RoundedCovers {
+                                        // All nine-cell covers bound R9. At the creation
+                                        // floor itself, the disjunction requires the cover.
+                                        let n0 = z - m4;
+                                        let t0 = y - m4;
+                                        let creation_floor = 54 + 2 * incidence - t0 - c - 2 * p;
+                                        let cover_floor = 2 * incidence - n0 - c - 10 - 4 * p;
+                                        r9_lo = r9_lo
+                                            .max(2 * cover_need - n0 - c - 10)
+                                            .max(cover_need - c - n1 + 22)
+                                            .max(ceil_div(76 + 2 * cover_need - 3 * c, 2) - n0)
+                                            .max(ceil_div(
+                                                140 + 2 * incidence - 3 * c - t0 - n0 - 2 * p,
+                                                2,
+                                            ))
+                                            .max(creation_floor)
+                                            .max((creation_floor + 1).min(cover_floor));
                                     }
                                     let n4_budget = allowance - (r9_lo - r9_base);
                                     for n4 in n4_min..=n4_budget {
@@ -177,7 +218,7 @@ fn scan(
 
 fn run() -> Result<(), String> {
     const USAGE: &str =
-        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss]";
+        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers]";
     let args: Vec<_> = env::args().skip(1).collect();
     let (args, frontier) = match args.as_slice() {
         [args @ .., flag] if flag.starts_with("--") => {
@@ -185,6 +226,7 @@ fn run() -> Result<(), String> {
                 "--hall-cover" => Frontier::HallCover,
                 "--two-final" => Frontier::TwoFinal,
                 "--rank-loss" => Frontier::RankLoss,
+                "--rounded-covers" => Frontier::RoundedCovers,
                 _ => return Err(USAGE.to_owned()),
             };
             (args, frontier)
