@@ -560,3 +560,4 @@
 2026-11-28T17:08:29Z | attempt=0578 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=All four cap-448 profiles survive the opposite-panel deadline and exact unopened-input flattening at both sides of one pivot. No strict gain established.
 2026-11-28T17:11:30Z | attempt=0580 | lane=lb_four_exception_replay | slug=ordinary_selector_balance | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
 2026-11-28T17:11:30Z | attempt=0581 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T17:14:39Z | attempt=0582 | lane=lb_five_exception_balance | slug=exact_occupancy_and_parity | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
