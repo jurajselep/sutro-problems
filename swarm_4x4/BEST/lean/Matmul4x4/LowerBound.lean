@@ -1,5 +1,5 @@
-import Matmul4x4.Proofs.RoundedCovers
-import Matmul4x4.Proofs.StrictIncidence
+import Matmul4x4.Proofs.StrictCounts
+import Matmul4x4.Proofs.StrictTierCovers
 import Matmul4x4.Proofs.RankLossResult
 import Matmul4x4.Proofs.TwoFinalCuts
 import Matmul4x4.Proofs.QuadraticReserve
@@ -23,58 +23,8 @@ open Matmul4x4.Proofs.Algebra
 open Matmul4x4.Proofs.SpaceTime
 open Matmul4x4.Proofs.FourUse
 
-set_option maxHeartbeats 8000000 in
-private theorem small_tiers (c n₀ n₁ n₄ m₄ q₄ t₀ prod q₁ e₄ r₉ d : Nat)
-    (hc₀ : 32 ≤ c + n₀) (hc₁ : 31 ≤ c + n₁) (hc₄ : 28 ≤ c + n₄)
-    (ht : n₀ + 2*prod + 64 ≤ t₀)
-    (hproduct : n₀ + 3*prod + 32 ≤ t₀) (hcheap : 536 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod)
-    (hq₁ : prod + 32 ≤ 2 * q₁)
-    (hcharge : 538 + 5*c ≤ 2*t₀ + 2*m₄ + 4*prod ∨ 408 + 5*c ≤ 2*n₀ + 2*m₄ + 8*prod)
-    (hpaired : 528 + 5*c ≤ 4*(n₁ + m₄ + q₁) + 6*prod)
-    (hcut3 : 93 ≤ 3*n₄ + m₄ + 3*q₄)
-    (he : 12 ≤ e₄) (hspill : 13 ≤ e₄+q₄)
-    (hoverlap : q₄ ≤ 2 → 96 ≤ 3*n₄+m₄+q₄+2*(q₄-1))
-    (hmix : 196 ≤ t₀ + m₄) (hr₉ : 34 ≤ r₉)
-    (hcopy₄ : 656+3*c ≤ 2*t₀+2*n₀+4*m₄+4*prod)
-    (hcopy₉ : 760 ≤ 2*t₀+2*n₀+4*r₉+c+4*prod)
-    (hcharge₉ : 590 + 3*c ≤ 2*t₀ + 2*r₉ + 4*prod ∨
-      524 + 3*c ≤ 2*t₀ + 2*r₉ + 2*prod)
-    (hreserve₀ : n₀ + 3*prod + 32 + d ≤ t₀)
-    (hreserve₁ : prod + 32 + 2*d ≤ 2*q₁)
-    (hdual : 960 + 10*c ≤ 4*(n₀+m₄+36) + 16*prod + 8*d)
-    (hpair₉ : 568 + c ≤ 4*(r₉+n₁+d)+8*prod)
-    (hhall : 264 ≤ 2*(m₄+n₀+d)+4*prod)
-    (hhall₉ : 316 ≤ 2*(r₉+c+n₀+d)+4*prod)
-    (htwo : q₄ ≤ 2 → TwoFinalCuts.loss q₄ ≤ n₄+m₄)
-    (hrnd4 : 2 * RoundedCovers.incidence c ≤ n₀ + m₄ + 36 + 2*d + 4*prod)
-    (hrndHall : 32 + 2 * RoundedCovers.incidence c ≤ c + 2*(4+m₄+n₀+d) + 4*prod)
-    (hstrict : prod < 40 → 242 ≤ n₀ + m₄ + 36 + 2*d + 4*prod ∧
-      121 ≤ 4 + m₄ + n₁ + d + 2*prod) :
-
-    383 ≤ t₀ + (n₁ + prod + q₁) + (n₄ + m₄ + q₄ + e₄) + r₉ := by
-  have hread : 1800 + 13*c ≤ 8*(t₀ + prod) + 6*m₄ := by omega
-  unfold RoundedCovers.incidence at hrnd4 hrndHall
-  by_cases hp : prod < 40
-  · obtain ⟨hs₁, hs₂⟩ := hstrict hp
-    by_cases hq : q₄ ≤ 2
-    · have ho := hoverlap hq
-      have hnew := htwo hq
-      have hcases : q₄ = 0 ∨ q₄ = 1 ∨ q₄ = 2 := by omega
-      rcases hcases with rfl | rfl | rfl <;>
-        simp [TwoFinalCuts.loss] at hnew <;>
-        rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
-    · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
-  by_cases hq : q₄ ≤ 2
-  · have ho := hoverlap hq
-    have hnew := htwo hq
-    have hcases : q₄ = 0 ∨ q₄ = 1 ∨ q₄ = 2 := by omega
-    rcases hcases with rfl | rfl | rfl <;>
-      simp [TwoFinalCuts.loss] at hnew <;>
-      rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
-  · rcases hcharge with h | h <;> rcases hcharge₉ with h9 | h9 <;> grind
-
 /-- Essential products, their eventual low-rank reads, the four- and nine-cell operand covers, and the first spill above address 25 jointly bound read cost. -/
-def bestLBScore : Nat := 444
+def bestLBScore : Nat := 445
 
 theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     p.cost ≥ bestLBScore := by
@@ -136,32 +86,8 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
     Matmul4x4.Proofs.CreationCluster.creation_cluster_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs
   obtain ⟨frequent, hnd, htouched, hfreq⟩ :=
     UntouchedRank.missed_directions_exact p hlen_in hpos_in hnd_in hrun hcol
-  obtain ⟨hcheap, hcharge⟩ := CheapForms.cheap_reads_exact 4 p hrun hcol frequent hnd hfreq
   let prod := (collectEssMulWedgesExact initMem p.ops p.outputs).length
   have hsub := (ExactProducts.sublist p.ops initMem p.outputs).length_le
-  have hjoint := joint_quadratic_reads p hrun hcol
-  have hread₀ : traceNonMulQZero 0 initMem p.ops + 2 * prod + 64 ≤ opsReadsAbove 0 p := by
-    unfold opsReadsAbove
-    dsimp only [prod, initMem] at *
-    omega
-  have hlive := traceLowQAbove_0_ge_essential_products p hrun hcol
-  have hh := (creation_hierarchy_bounds (buildCreations initMem [] p.ops) hvlog hcout_in_recs).2
-  have hproduct : traceNonMulQZero 0 initMem p.ops + 3 * prod + 32 ≤ opsReadsAbove 0 p := by
-    unfold opsReadsAbove
-    dsimp only [prod, initMem] at *
-    omega
-  have hcover : 536 + 5 * frequent.length ≤ 2 * opsReadsAbove 0 p +
-      2 * traceMulQZero 4 initMem p.ops + 4 * prod := by
-    dsimp only [prod, initMem] at *
-    omega
-  have hcharged : 538 + 5 * frequent.length ≤ 2 * opsReadsAbove 0 p +
-      2 * traceMulQZero 4 initMem p.ops + 4 * prod ∨
-      408 + 5 * frequent.length ≤ 2 * traceNonMulQZero 0 initMem p.ops +
-        2 * traceMulQZero 4 initMem p.ops + 8 * prod := by
-    dsimp only [prod, initMem] at *
-    rcases hcharge with h | h
-    · exact Or.inl (by omega)
-    · exact Or.inr (by omega)
   obtain ⟨pairCover, hpairCover, hpairCost⟩ := CopyCharge.paired_cover 4 (by decide) p hrun
   have hpairInc := FreshForms.frequent_operand_cover _ pairCover frequent
     (ExactProducts.spans_outputs p hrun hcol) hpairCover hnd hfreq
@@ -171,7 +97,6 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
         traceCount isQNonZero 1 initMem p.ops) + 6 * prod := by
     dsimp only [prod, initMem] at hpairCost hpairInc hreserve ⊢
     omega
-  have hcut3 := LoomisWhitney.lw_tier4_a3_ge_93 p hlen_in hpos_in hnd_in hrun hcol
   have hspill := ResidentCut.exit_or_spill p hrun hcol
   have hoverlap := ResidentCut.overlap_small p hlen_in hpos_in hnd_in hrun hcol
   -- The nine-cell tier has at least 23 − c nonmultiplication reads and
@@ -209,57 +134,68 @@ theorem matmul_4x4_lower_bound (p : Program) (hv : ValidMatmul4x4 p) :
       4 * (r₉ + traceNonMulQZero 1 initMem p.ops + cancels) + 8 * prod := by
     dsimp only [prod, initMem, cancels, r₉] at hcost9 hinc9 hbudget9 ⊢
     omega
-  have hcharged9 : 590 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 4 * prod ∨
-      524 + 3 * frequent.length ≤ 2 * opsReadsAbove 0 p + 2 * r₉ + 2 * prod := by
-    have hcharge9 := (CheapForms.cheap_reads_exact 9 p hrun hcol frequent hnd hfreq).2
-    dsimp only [prod, initMem, r₉] at hcharge9 hbudget9 hproduct hrecs_32 ⊢
-    rcases hcharge9 with h | h
-    · exact Or.inl (by omega)
-    · exact Or.inr (by omega)
-  have hmix0 := OperandMixing.reads 4 p hlen_in hrun hcol
-  change 544 + 8 * (buildCreations initMem [] p.ops).length ≤
-    4 * (opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops + 4) at hmix0
-  have hmix : 196 ≤ opsReadsAbove 0 p + traceMulQZero 4 initMem p.ops := by
-    omega
-  have hc4 := CleanBasis.tier 4 p hlen_in hrun hcol frequent hnd hfreq
-  have hc9 := CleanBasis.tier 9 p hlen_in hrun hcol frequent hnd hfreq
-  have hcopy4 : 656 + 3*frequent.length ≤ 2*opsReadsAbove 0 p +
-        2*traceNonMulQZero 0 initMem p.ops + 4*traceMulQZero 4 initMem p.ops + 4*prod := by
-    dsimp only [prod, initMem] at hc4 hrecs_32 ⊢
-    omega
-  have hcopy9 : 760 ≤ 2*opsReadsAbove 0 p + 2*traceNonMulQZero 0 initMem p.ops
-        + 4*r₉ + frequent.length + 4*prod := by
-    dsimp only [prod, initMem,r₉] at hc9 hbudget9 hrecs_32 ⊢
-    omega
-  have hhall := CheapScan.hall_bound p hlen_in hrun hcol
   have htwo (hq : traceCount isQNonZero 4 initMem p.ops ≤ 2) :
       TwoFinalCuts.loss (traceCount isQNonZero 4 initMem p.ops) ≤
         traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops := by
     have h := TwoFinalCuts.small_quadratic_budget p hlen_in hnd_in hrun hcol hq
     exact hqz_sp4 ▸ h
-  have hhall9 : 316 ≤ 2*(r₉ + frequent.length + traceNonMulQZero 0 initMem p.ops + cancels) + 4*prod := by
-    obtain ⟨cc,hmem,hcost⟩ := CheapScan.hall_cover 9 p hrun
-    obtain ⟨clean,htouch,hfreq'⟩ := CleanBasis.cover p hlen_in hrun hcol cc hmem
-    dsimp only [prod, initMem, cancels, r₉] at hcost htouch hfreq' hbudget9 ⊢
+
+  by_cases reached : 445 ≤ p.cost
+  · exact reached
+  have hcap : opsReadsAbove 0 p +
+      (traceNonMulQZero 1 initMem p.ops + prod + traceCount isQNonZero 1 initMem p.ops) +
+      (traceNonMulQZero 4 initMem p.ops + traceMulQZero 4 initMem p.ops +
+       traceCount isQNonZero 4 initMem p.ops + exitReadsAbove 4 p) + r₉ ≤ 383 := by
+    dsimp only [prod, initMem, r₉] at *
+    unfold opsReadsAbove at hcw9 hcw16 hspill25 htier ⊢
     omega
-  obtain ⟨hround4, _, hroundHall⟩ :=
-    RoundedCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq
-  have hstrict (hp : prod < 40) :
-      242 ≤ traceNonMulQZero 0 initMem p.ops + traceMulQZero 4 initMem p.ops +
-        36 + 2*cancels + 4*prod ∧
-      121 ≤ 4 + traceMulQZero 4 initMem p.ops + traceNonMulQZero 1 initMem p.ops +
-        cancels + 2*prod := by
-    have hf := StrictIncidence.cover _ full hspan hfull hp
-    have hc := StrictIncidence.cover _ cheap hspan hcheapCover hp
-    have hpc := StrictIncidence.cover _ pairCover hspan hpairCover hp
-    dsimp only [prod, initMem, cancels] at hboth hpairCost hf hc hpc ⊢
+  let H := StrictTierCovers.incidence frequent.length prod
+  let G := (frequent.length + 3) / 4
+  have hI : frequent.length + G + 120 ≤ H := by
+    dsimp only [H, G, StrictTierCovers.incidence]
     omega
-  have hsmall := small_tiers _ _ _ _ _ _ _ _ _ _ _ _ (htouched 0) (htouched 1)
-    (htouched 4) hread₀ hproduct hcover hjoint hcharged hapaired hcut3 hexit4 hspill hoverlap
-    hmix hcw9 hcopy4 hcopy9 hcharged9 hqreserve hreserve hdual hpaired9 hhall hhall9 htwo hround4 hroundHall hstrict
-  unfold opsReadsAbove at hsmall htier hcw9 hcw16 hspill25
-  unfold bestLBScore
-  dsimp only [prod, initMem] at *
-  omega
+  have hP : 40 ≤ prod ∨ 121 ≤ H := by
+    by_cases hx : prod < 40
+    · exact Or.inr (by simp only [H, StrictTierCovers.incidence, ite_eq_left hx]; exact Nat.le_max_right _ _)
+    · exact Or.inl (by omega)
+  obtain ⟨hcombined4, hpaired4, hhall4⟩ :=
+    StrictTierCovers.at_tier 4 (by decide) p hlen_in hrun hcol frequent hnd hfreq
+  obtain ⟨hcombined9, hpairS9, hhallS9⟩ :=
+    StrictTierCovers.at_tier 9 (by decide) p hlen_in hrun hcol frequent hnd hfreq
+  have hcreate4 := (StrictTierCovers.creation_reserve 4 p hlen_in hrun hcol frequent hnd hfreq).2.2
+  have hcreate9 := (StrictTierCovers.creation_reserve 9 p hlen_in hrun hcol frequent hnd hfreq).2.2
+  apply False.elim
+  apply StrictCounts.counts frequent.length (traceNonMulQZero 0 initMem p.ops)
+    (traceNonMulQZero 1 initMem p.ops) (traceNonMulQZero 4 initMem p.ops)
+    (traceMulQZero 4 initMem p.ops) (traceCount isQNonZero 4 initMem p.ops) (opsReadsAbove 0 p)
+    prod (traceCount isQNonZero 1 initMem p.ops) (exitReadsAbove 4 p) r₉ cancels H G
+  · exact htouched 1
+  · exact htouched 4
+  · omega
+  · exact hexit4
+  · dsimp only [initMem] at *; omega
+  · omega
+  · dsimp only [prod, cancels, initMem] at hreserve ⊢; omega
+  · omega
+  · omega
+  · omega
+  · dsimp only [G]; omega
+  · exact hI
+  · dsimp only [prod, cancels, initMem, H] at hpaired4 ⊢; omega
+  · dsimp only [prod, cancels, initMem, H, r₉] at hpairS9 hbudget9 ⊢; omega
+  · dsimp only [prod, cancels, initMem, H, r₉] at hcombined9 hbudget9 ⊢; omega
+  · dsimp only [prod, cancels, initMem, H] at hhall4 ⊢; omega
+  · dsimp only [prod, cancels, initMem, H, r₉] at hhallS9 hbudget9 ⊢; omega
+  · exact hoverlap
+  · exact htwo
+  · exact hP
+  · dsimp only [prod, initMem, H] at hcreate4 hrecs_32 ⊢
+    rcases hcreate4 with h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
+  · dsimp only [prod, initMem, H, r₉] at hcreate9 hrecs_32 hbudget9 ⊢
+    rcases hcreate9 with h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (by omega)
 
 end Matmul4x4.LowerBound
