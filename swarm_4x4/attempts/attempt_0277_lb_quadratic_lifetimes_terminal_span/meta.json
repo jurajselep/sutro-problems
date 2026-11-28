@@ -1,0 +1,16 @@
+{
+  "attempt_id": 277,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "terminal_span",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_quadratic_lifetimes_0277",
+  "approach_title": "Odd-prime torsion in the quadratic read quotient",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T04:26:28Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T042628.653264Z",
+  "team_parallelism": 8,
+  "role": "Quadratic lifetimes",
+  "approach_mechanism": "Reduce the exact integer quadratic coefficient vectors modulo 3, and lower-bound expensive suffix reads by the dimension of the output span modulo cheap cut values and suffix product vectors. Hypothesis: a valid cut can have a strictly higher floor modulo 3 than modulo 2, because a cheap carrier can contain an odd multiple of a direction without containing its primitive integral representative. Attempt 225 partitions by actual output tags over F2. This test uses untagged integral generators and changes the coefficient field to detect divisibility. Attempt 240 couples rank-loss boundaries by paths, attempt 250 splits retention and recomputation by parity, and attempt 264 counts roots and merg"
+}
