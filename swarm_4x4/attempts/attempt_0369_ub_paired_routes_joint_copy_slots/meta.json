@@ -1,0 +1,16 @@
+{
+  "attempt_id": 369,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0369",
+  "approach_title": "Alternating cross-matrix shifts with internal cancellation",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T08:07:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T080701.686861Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "For a two-term partial dot product ab+cd, test (a+d)b+(c-b)d and (a-d)b+(c+b)d. The unwanted bd terms cancel in the existing reduction, preserving both multiplication count and the original reduction DAG. The hypothesis is that a mixed linear form can take a cheap slot at a last read of an incumbent input capture, shortening that capture enough to pay for its formation."
+}
