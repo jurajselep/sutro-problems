@@ -1,0 +1,8 @@
+{
+  "attempt_id": 178,
+  "lane": "lb_operand_pairs",
+  "slug": "full_rank_degree_four_capacity",
+  "task": "Prove in Lean that four physical endpoint tags at full local rank contribute at most U+1 branch units across U distinct near-size characters. This is the rare tight refinement used in attempt 165.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:13:24Z"
+}
