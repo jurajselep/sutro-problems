@@ -3,6 +3,12 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 146
+
+At 00:52:57 UTC on November 28, the independent gate certified **447 ≤ optimum ≤ 665**. The first 24-hour window started at 433–666. Its gap has fallen from 233 to 218. The accepted proof counts the extra incidences that frequent multiplication operands force at both address tiers. The 665 upper bound has a scored program witness. [Frozen proof](snapshots/snap_0146_adeae94f_3968f706/lean/Matmul4x4/LowerBound.lean) · [Program witness](snapshots/snap_0146_adeae94f_3968f706/best_4x4.ir)
+
+To certify 448 the team must connect the actual product graph, its low-dimensional null space and the five finite eliminations to a universal program-cost theorem. Lean has locally checked the physical character factorization, the exact inverse functional, the existence and uniqueness of a null vector at support size 33, and the bound on failures in its component. The remaining work is to sum these inequalities on one physical graph and verify the five finite eliminations. The native experiment and independent replay agree on the five zero counts. [Proof dependencies and experiment](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/argument.md) · [Independent audit](attempts/attempt_0166_lb_minimizers_independent_exception_catalogue/work/AUDIT.md)
+
 ## Snapshot 143
 
 At 00:43 UTC the independent verifier accepted **445 ≤ optimum ≤ 665**. The strict physical operand count applies at both the four-cell and nine-cell tiers. Its integer certificate rules out every program of cost 444. [Accepted proof](snapshots/snap_0143_adeae94f_1271ba8f/lean/Matmul4x4/LowerBound.lean)

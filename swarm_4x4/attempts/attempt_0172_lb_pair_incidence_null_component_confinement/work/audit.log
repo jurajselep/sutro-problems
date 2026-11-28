@@ -1,0 +1,7 @@
+'Matmul4x4.Proofs.NullConfinement.null_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.NullConfinement.restrict_null' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.NullConfinement.confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.NullConfinement.exists_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.NullConfinement.alternating' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.NullConfinement.one_null' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.MatrixLeafBudget.character_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

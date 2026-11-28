@@ -1,0 +1,8 @@
+{
+  "attempt_id": 172,
+  "lane": "lb_pair_incidence",
+  "slug": "null_component_confinement",
+  "task": "Prove that every nonzero left-null mask of a size-33 character with invertible compression is supported in a single adjacency component. Use the shared-image lemma and explicit parity on zero dot products.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:52:32Z"
+}

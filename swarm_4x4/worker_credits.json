@@ -352,5 +352,49 @@
       ],
       "source": "attempt 147 NearTierCovers.lean"
     }
+  ],
+  "165": [
+    {
+      "worker": "Character graph analysis",
+      "role": "Character graph analysis",
+      "actions": [
+        "Enumerated degree profiles, exceptional character sets and inverse masks for the cost-447 frontier in Rust."
+      ],
+      "source": "attempt 165 work/frontier.rs and work/caps.json"
+    },
+    {
+      "worker": "Independent numerical replay (#166)",
+      "role": "Independent numerical replay (#166)",
+      "actions": [
+        "Recomputed all five profile counts in Python, including a positive control with 920 surviving configurations."
+      ],
+      "source": "attempt 166 work/replay.json and work/AUDIT.md"
+    }
+  ],
+  "172": [
+    {
+      "worker": "Null-space proof",
+      "role": "Null-space proof",
+      "actions": [
+        "Derived a nonzero null vector of the actual 33-vertex alternating form from the shared physical compression and proved that its nonzero coordinates lie in one graph component."
+      ],
+      "source": "attempt 172 NullConfinement.lean"
+    },
+    {
+      "worker": "Connected component proof (#168)",
+      "role": "Connected component proof (#168)",
+      "actions": [
+        "Bounded the number of failed leaves in a connected multigraph and connected the adjacency null vector to its edges."
+      ],
+      "source": "attempt 168 ConnectedLeafBudget.lean and work/MatrixLeafBudget.lean"
+    },
+    {
+      "worker": "Shared inverse proof (#163)",
+      "role": "Shared inverse proof (#163)",
+      "actions": [
+        "Proved that a physical leaf outside the null support has inverse pairing one."
+      ],
+      "source": "attempt 163 SharedImageLeaf.lean"
+    }
   ]
 }

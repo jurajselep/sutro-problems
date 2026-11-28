@@ -115,7 +115,7 @@ The counts are 0, 0 and 29. The optional saturation flag enumerates every admiss
 
 For an adaptive search, launch `swarm_4x4/scripts/extremal-worker` once per worker. Write one cap and its flags followed by a newline, flush stdin and read one integer line on stdout. Choose the next hypothesis using that result. Closing stdin ends the process. In 640 sequential requests, the measured round trip was 45.6 µs median and 273.6 µs at the 95th percentile on one core. [Adaptive benchmark](scripts/extremal_worker_benchmark.json)
 
-The physical frequent-direction inequalities from attempts 144 and 147 give the current fast experiment. The exact predicate used in attempt 146 leaves zero count tuples through cost 446 and 32 at 447. The extended option adds the proved small-product visibility condition and leaves 23 at 447. The benchmark records the command switches, independent CP-SAT replay, and per-cap timings. [Frequent-direction benchmark](scripts/joint_reserve_frequent_surplus_benchmark.json)
+The physical frequent-direction inequalities from attempts 144 and 147 give the current fast experiment. The exact predicate used in attempt 146 leaves zero count tuples through cost 446 and 32 at 447. The independent reference projection also applies the proved small-product visibility condition and leaves 23 at 447. The benchmark records the command switches, independent CP-SAT replay, and per-cap timings. [Frequent-direction benchmark](scripts/joint_reserve_frequent_surplus_benchmark.json)
 
 ```sh
 joint_scan=$(swarm_4x4/scripts/extremal-scan --print-binary joint-reserve)
