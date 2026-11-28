@@ -339,3 +339,4 @@
 2026-11-28T08:07:01Z | attempt=0360 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T08:10:30Z | attempt=0369 | lane=ub_paired_routes | slug=joint_copy_slots | approach=open_ub_paired_routes_0369 | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T08:12:00Z | attempt=0361 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T08:20:50Z | attempt=0366 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Private Lean replay verifies [448,665] with axioms_ok=true. The shared-cut integer model retains all 21 screened cap-448 rows. No strict gain was established.
