@@ -605,3 +605,4 @@
 2026-11-28T19:06:11Z | attempt=0625 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0602_adeae94f_475e3c7b. Scoring skipped.
 2026-11-28T19:10:59Z | attempt=0624 | lane=lb_floor449_low_products | slug=portable_certificates_for_all_degree_two_cases | ctrl=450 | cand=449 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Seven of eight low-product integer cases have exact exclusion witnesses. The global certified lower bound remains 449.
 2026-11-28T19:11:00Z | attempt=0628 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T19:11:00Z | attempt=0626 | lane=ub_tensor_duals | slug=cyclic_duality_whole_program_batch | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0602_adeae94f_475e3c7b. Scoring skipped.

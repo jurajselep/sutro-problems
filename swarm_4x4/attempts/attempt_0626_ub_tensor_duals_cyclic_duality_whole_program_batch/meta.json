@@ -1,0 +1,9 @@
+{
+  "attempt_id": 626,
+  "lane": "ub_tensor_duals",
+  "slug": "cyclic_duality_whole_program_batch",
+  "task": "Generate whole-program schedules by exchanging an input and the output of the trilinear multiplication tensor. Evaluate unique constructed schedules in a native batch, compare family minima, retain the fastest exact-screening rate and validate winners using the canonical scorer.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T18:06:28Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
