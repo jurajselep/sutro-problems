@@ -1,0 +1,8 @@
+{
+  "attempt_id": 150,
+  "lane": "lb_quadratic_lifetimes",
+  "slug": "final_rank_joint_tiers",
+  "task": "Test joint high-read costs R16+R25 and E4+R25 against the last full-rank cut on checked witnesses and cap-447 rows. Separate confirmed replay and potential unconditional implications.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:32:01Z"
+}
