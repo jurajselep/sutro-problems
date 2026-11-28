@@ -1,0 +1,16 @@
+{
+  "attempt_id": 491,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0491",
+  "approach_title": "Quadratic accumulator exchange through a shared sum",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T13:17:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T131751.320113Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "A pair of already-computed partial output sums X and Y can cross a staging seam as X and S=X+Y. If X is about to be finalized, decode Y=S-X at its next reduction, freeing the original Y interval and allowing the retained X to serve both branches. Hypothesis: retiering the two quadratic streams at this seam saves enough expensive reads to pay for the encode and decode. Sweep both orientations and both signs of the stored combination, with the decoder at the first affected read."
+}
