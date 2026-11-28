@@ -1,0 +1,49 @@
+{
+  "attempt_id": 540,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 527,
+      "source_sha256": "9bb52a5fcd8a83bca50e2b67a3fd5ef60d9bff44fbaafb9db62497e8b8991769",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/UnopenedMatching.lean"
+      ],
+      "report": "attempts/attempt_0527_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 526,
+      "source_sha256": "12e4fbc31960b7558102a6e427ef180db2fce818c0041ac2388a399a765d061e",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/QuadraticEvaluation.lean",
+        "Proofs/RankLossGates.lean",
+        "Proofs/RankLossPivots.lean"
+      ],
+      "report": "attempts/attempt_0526_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 525,
+      "source_sha256": "c4d835b5da6bff5d5bf0ebec82f47c5d6e07b67b20578c96dcf3e0cfb3eac17e",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/OneFiberSpan.lean"
+      ],
+      "report": "attempts/attempt_0525_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 448. Compare their constraints against frozen incumbent snap_0196_adeae94f_479ce782.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:19:32Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T151932.121780Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
