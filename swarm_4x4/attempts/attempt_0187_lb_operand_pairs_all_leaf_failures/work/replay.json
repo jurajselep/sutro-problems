@@ -1,0 +1,25 @@
+{
+  "valid_integer_programs": 130,
+  "nonvacuous_near_tests": 101,
+  "stronger_mask_cases": 34,
+  "one_split": {
+    "score": 1525,
+    "leaves": 1,
+    "high": 0,
+    "near": 7,
+    "lower": 2,
+    "mask_minimum": 2,
+    "actual_near_misses": 5,
+    "capacity": 136
+  },
+  "largest_extra_mask_lower": {
+    "score": 1562,
+    "leaves": 2,
+    "high": 3,
+    "near": 8,
+    "lower": 0,
+    "mask_minimum": 2,
+    "actual_near_misses": 4,
+    "capacity": 143
+  }
+}

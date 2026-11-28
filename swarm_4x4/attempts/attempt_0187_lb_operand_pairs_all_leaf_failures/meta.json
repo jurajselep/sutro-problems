@@ -1,0 +1,8 @@
+{
+  "attempt_id": 187,
+  "lane": "lb_operand_pairs",
+  "slug": "all_leaf_failures",
+  "task": "Double-count the failing inverse pairings of all distinct nonzero-tag physical degree-one endpoints over the shared program tagging, bounding near characters by raw branching and high characters by their count.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:15:51Z"
+}
