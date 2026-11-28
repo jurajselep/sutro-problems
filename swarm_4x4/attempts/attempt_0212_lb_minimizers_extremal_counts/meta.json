@@ -1,0 +1,106 @@
+{
+  "attempt_id": 212,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 180,
+      "source_sha256": "b1f6b3182d9dc66df81637a4dd8efeff0815291590903ff7f601a1d1d4b704e5",
+      "base_snapshot": "snap_0146_adeae94f_3968f706",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/CopyCharge.lean",
+        "Proofs/FourCellHall.lean",
+        "Proofs/HighOperandLog.lean",
+        "Proofs/NearTierCovers.lean",
+        "Proofs/UntouchedRank.lean"
+      ],
+      "report": "attempts/attempt_0180_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    },
+    {
+      "attempt_id": 182,
+      "source_sha256": "df2e6957e189c6951d770163a01528af2c7334a966582f88bfbd0b0e878d1f75",
+      "base_snapshot": "snap_0146_adeae94f_3968f706",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/ComponentLifetime.lean",
+        "Proofs/DependencyPaths.lean",
+        "Proofs/RankLossResult.lean"
+      ],
+      "report": "attempts/attempt_0182_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 179,
+      "source_sha256": "031072e75403c6caeca60ad0cf493f596bb4b1b1e90b8d34d96dfb9c40448208",
+      "base_snapshot": "snap_0146_adeae94f_3968f706",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/DependencyPaths.lean",
+        "Proofs/EvictionCharge.lean",
+        "Proofs/RankLossGates.lean"
+      ],
+      "report": "attempts/attempt_0179_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 188,
+      "source_sha256": "d967e49728d92463ce7dab7d05bb06913cce852801370e8d74525b17a4abee35",
+      "base_snapshot": "snap_0146_adeae94f_3968f706",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/AllLeafFailures.lean",
+        "Proofs/ConnectedLeafBudget.lean",
+        "Proofs/ContractedEndpointBudget.lean",
+        "Proofs/EndpointStarBudget.lean",
+        "Proofs/GlobalEndpointBudget.lean",
+        "Proofs/InversePairingCharacter.lean",
+        "Proofs/LeafEndpointProfile.lean",
+        "Proofs/LocalBranch.lean",
+        "Proofs/MatrixLeafBudget.lean",
+        "Proofs/NullConfinement.lean",
+        "Proofs/PhysicalBranchTotals.lean",
+        "Proofs/PhysicalCharacterBudget.lean",
+        "Proofs/SharedImageLeaf.lean",
+        "Proofs/TaggedAdjacency.lean"
+      ],
+      "report": "attempts/attempt_0188_lb_pair_incidence_global_endpoint_budget/REPORT.md"
+    },
+    {
+      "attempt_id": 178,
+      "source_sha256": "46c02c3f68f5bbd93a6bd5e593dbb88655bb76e165c0aee1b57349a1b1811830",
+      "base_snapshot": "snap_0146_adeae94f_3968f706",
+      "changed_files": [
+        "Proofs/LocalBranch.lean"
+      ],
+      "report": "attempts/attempt_0178_lb_operand_pairs_full_rank_degree_four_capacity/REPORT.md"
+    },
+    {
+      "attempt_id": 171,
+      "source_sha256": "bb16b10d1c97da04d96a1932685a0d71ef83e3f469e1cf826e8dbe2e65b7465c",
+      "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/CharacterCount.lean",
+        "Proofs/FrequentCoverResult.lean",
+        "Proofs/FrequentLeafSurplus.lean",
+        "Proofs/InverseTripleSurplus.lean",
+        "Proofs/LeafCharacterInverses.lean",
+        "Proofs/LeafSurplusBudget.lean",
+        "Proofs/NearTierCovers.lean",
+        "Proofs/SaturatedLeafRows.lean",
+        "Proofs/SmallProductTierCovers.lean",
+        "Proofs/SurplusCounts.lean"
+      ],
+      "report": "attempts/attempt_0171_lb_operand_pairs_small_product_tier_visibility/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 447. Compare their constraints against frozen incumbent snap_0146_adeae94f_3968f706.",
+  "base_snapshot": "snap_0146_adeae94f_3968f706",
+  "created_at": "2026-11-28T01:51:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T015100.870583Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
