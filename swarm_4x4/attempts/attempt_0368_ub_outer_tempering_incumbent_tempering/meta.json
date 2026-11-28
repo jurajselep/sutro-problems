@@ -1,0 +1,16 @@
+{
+  "attempt_id": 368,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0368",
+  "approach_title": "Rank-23 Laderman core with shared signed operand forms",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T08:07:01Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T080701.686861Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "Replace the 27 classical products of a 3-by-3-by-3 sub-tensor with an integer rank-23 Laderman decomposition, then share short signed operand forms across its overlapping output equations. Hypothesis: the four deleted products and shared form captures can pay for the extra reads when the core is interleaved with the untouched fringe."
+}
