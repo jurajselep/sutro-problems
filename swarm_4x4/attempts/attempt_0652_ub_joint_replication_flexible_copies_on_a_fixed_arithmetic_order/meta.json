@@ -1,0 +1,8 @@
+{
+  "attempt_id": 652,
+  "lane": "ub_joint_replication",
+  "slug": "flexible_copies_on_a_fixed_arithmetic_order",
+  "task": "Jointly optimize register placement with optional rematerialization of multiple logical values via read routing. Admit live replicas, include incumbent as a feasible point, and validate concrete improvements with symbolic scoring and exact interval allocation.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T19:03:34Z"
+}
