@@ -351,3 +351,4 @@
 2026-11-28T08:41:15Z | attempt=0372 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T08:41:15Z | attempt=0373 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T08:42:00Z | attempt=0374 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T08:54:16Z | attempt=0380 | lane=lb_minimizers | slug=extremal_counts | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The joined integer model leaves 11 of 21 archived cap-448 rows and 17 row/profile pairs. No strict lower-bound gain is established.
