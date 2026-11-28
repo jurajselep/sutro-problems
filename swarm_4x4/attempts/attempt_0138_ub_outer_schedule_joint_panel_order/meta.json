@@ -1,0 +1,16 @@
+{
+  "attempt_id": 138,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0138",
+  "approach_title": "Output-basis shear with deferred inverse",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:11:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T001138.075338Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Hypothesis: replacing one complete output row or column by its difference with a neighboring output line can improve 665 under the frozen multiply order. Compute A[q,:]\u2212A[p,:] in the row case or B[:,q]\u2212B[:,p] in the column case. Accumulate the four affected dot products in that basis, then recover each output by adding its unchanged partner. This is the integer elementary-matrix identity (EA)B=E(AB) or A(BE)=(AB)E. A difference is shared across four products. The hypothesis is that earlier release of the original target inputs and different output liveness can repay the four differences and four inverse additions."
+}
