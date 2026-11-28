@@ -1,0 +1,5 @@
+'Matmul4x4.Proofs.InverseTripleSurplus.outside_plane' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InverseTripleSurplus.hyperplane_even' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InverseTripleSurplus.fourth_character' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.InverseTripleSurplus.surplus_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.InverseTripleSurplus.surplus_five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+RESULT       The Lean kernel verified that constancy of a rank-one-tag weighted sum on GL(4,2) forces every additive two-by-two rectangle in its 15×15 weight table to vanish.
+CHANGE       OutputTagRigidity.lean uses centered copies of a 56-element binary linear subgroup, whose orbit consists of four copies of each of the other fourteen points. The conditional mean and Walsh orthogonality recover each weight-table rectangle.
+CHECKS       rectangle compiled with pinned Lean 4.36. The checker verifies XOR linearity, injectivity, multiset orbit, signed moments and Gram coefficients inside Lean. work/make_witness.py recreates the finite subgroup tables.
+DID NOT WORK The single rank-one output specialization leaves scope for singular weighted cycles. The subgroup averaging proof avoids specializing the tensor to a single scalar coefficient.
+RISKS       Connecting the generic rigidity theorem to program costs requires a proof that the full-output weight histogram has rank-one factor support and constant GL evaluations.
+NEXT LEVER  Combine the zero rectangles with the span of all output coordinates. Positive support then occupies at least 60 tag pairs. At equality P=36 the 24 singly weighted XOR-only points would have to be a union of complete 15-entry stripes.

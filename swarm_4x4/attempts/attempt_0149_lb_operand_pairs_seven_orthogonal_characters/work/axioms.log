@@ -1,0 +1,2 @@
+'Matmul4x4.Proofs.SevenCharacters.seven_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SevenCharacters.exclude_exception' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,17 @@
+{
+  "D": 43,
+  "c": 2,
+  "P": 40,
+  "upper_active_sum": 482,
+  "nonleaf_count_max": 33,
+  "degree_at_least_three_max": 18,
+  "active_upper_on_orthogonal_characters": 216,
+  "active_lower": 224,
+  "allowed_nonzero_leaf_tag_histogram": {
+    "(0, 0)": 1,
+    "(1, 0)": 15,
+    "(2, 0)": 75,
+    "(2, 1)": 30
+  },
+  "seconds": 0.011688846003380604
+}

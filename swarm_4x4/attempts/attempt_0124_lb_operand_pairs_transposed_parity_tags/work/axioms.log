@@ -1,0 +1,1 @@
+'Matmul4x4.Proofs.OutputTagRigidity.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
