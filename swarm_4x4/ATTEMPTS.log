@@ -433,3 +433,4 @@
 2026-11-28T12:11:26Z | attempt=0452 | lane=ub_outer_tempering | slug=incumbent_tempering | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T12:16:29Z | attempt=0450 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks an ordered rank/residency projection and a tier-one scan. All 21 supplied cost-448 tier skeletons end at two rank units at address 1, which needs fo
 2026-11-28T12:16:30Z | attempt=0456 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T12:16:30Z | attempt=0457 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
