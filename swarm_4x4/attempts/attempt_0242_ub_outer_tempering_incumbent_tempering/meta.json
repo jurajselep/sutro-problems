@@ -1,0 +1,16 @@
+{
+  "attempt_id": 242,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0242",
+  "approach_title": "Output partial-sum sharing via elementary row and column encoding",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T02:57:41Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T025741.498810Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "Encode a donor and receiver row of A by replacing receiver inputs A[r,k] with A[r,k]+A[d,k] on a common nonempty subset K, or apply the column-dual construction on B. Decode each receiver output by subtracting the donor's existing output or existing K-partial. Hypothesis: a donor partial already resident at the receiving reduction can absorb the decoding cost through cheaper operand staging or earlier receiver reductions and yield a score below 665."
+}
