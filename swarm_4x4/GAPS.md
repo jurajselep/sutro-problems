@@ -3,6 +3,12 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 137
+
+At 00:32 UTC on November 28 the independent evaluator accepted **444 ≤ optimum ≤ 665**. The wave's relaxation-audit worker combined the rounded covers with the inverse-character obstruction on the actual multiplication operands. The two cuts together exclude every cost-443 count tuple. [Frozen lower bound](snapshots/snap_0137_adeae94f_9def7e33/lean/Matmul4x4/LowerBound.lean) · [Worker report](attempts/attempt_0137_lb_minimizers_extremal_counts/REPORT.md)
+
+Attempt 146 additionally charges the operand directions that appear frequently. The resulting program-level cost theorem compiles at 447. Its exact integer projection has no survivors through 446 and 32 at 447. Extending the model with the separately proved visibility case for up to 38 products leaves 23 at 447. The two projections agree on the first feasible cost. [Program-level proof](attempts/attempt_0146_lb_minimizers_near_saturation_cost_certificate/candidate/lean/Matmul4x4/LowerBound.lean) · [Exact and extended projections](scripts/joint_reserve_frequent_surplus_benchmark.json)
+
 ## Strict operand incidence at snapshot 100
 
 Lean proves that a list of essential products spanning all sixteen outputs, with more covering operand directions than product slots, requires at least 121 when the number of directions is added to twice the number of slots. Equality at 120 would create a direction used once. For its row tag, the other operand must pair to one with three inverse images. Two of those images add to the third over the binary field, so the three pairings cannot all equal one. This excludes both product-and-direction pairs at cost 443. [Checked theorem](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/candidate/lean/Matmul4x4/Proofs/StrictIncidence.lean) · [Lean axiom audit](attempts/attempt_0128_lb_pair_incidence_inverse_leaf_exclusion/work/strict_audit.log)

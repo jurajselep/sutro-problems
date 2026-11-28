@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-33   Which of the remaining 447-cost count tuples can a real instruction trace realize?
+BOTTLENECK  Lean locally checks 447 using the fifteen invertible character forms, five excess incidences and read-tier costs. The predicate used for this cost proof leaves 32 tuples at 447. A separate model using the additional visibility condition for at most 38 products leaves 23. All 23 require exactly ten reads above address 25.
+MECHANISM   Test the joint budgets for addresses above 16 and above 25 on the same trace. Separately test the 40-product case with seven characters that ignore the leaves. Integrate only the inequalities derived from a valid program.
+EXPECTED    Excluding the full current frontier would prove at least 448. A numerical exclusion awaits its universal proof.
+PROBE       Replay the 32 tuples in the frequent-surplus Rust mode. Derive the 23-tuple subset under the additional character condition, then measure which cases each new inequality removes.
+KILL RULE   Record any valid program contradicting the proposed joint high-read cut. A surviving count tuple leaves that projection open.
+OWNER       attempt/146
+SNAPSHOT    snap_0137_adeae94f_9def7e33
+MEASUREMENT scripts/joint_reserve_frequent_surplus_benchmark.json
+STATUS      open (444 certified, complete 445 and 447 proofs locally checked, independent checks queued)
+
 BET LB-32   What is the lowest remaining cost after the strict operand count?
 BOTTLENECK  Attempt 128 proved that any spanning list of P products covered by D directions with D greater than P has D + 2P at least 121. This rules out both surviving cost-443 counts. Charging that extra unit in each tier leaves zero tuples at cost 444 and 38 at cost 445 in two independent enumerators.
 MECHANISM   Connect the verified operand inequality and the four- and nine-cell read budgets to a kernel-checked integer certificate for the total cost.
