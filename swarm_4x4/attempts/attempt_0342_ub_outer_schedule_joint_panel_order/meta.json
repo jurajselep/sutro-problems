@@ -1,0 +1,15 @@
+{
+  "attempt_id": 342,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Construct a mixed row-, column- or inner-index panel traversal that releases a heavily used input earlier than the incumbent. Keep one panel-boundary change per probe and exactly recolor or score the resulting full trace.",
+  "approach_id": "panel_interchange",
+  "approach_title": "Interchange contraction panels",
+  "pivot_reason": "Attempt 329 used tree_reassociation and ended REJECT_NO_GAIN. Switch to panel_interchange, tried 3 times at ub_score 665 and 3 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T07:00:18Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T070018.443372Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling"
+}
