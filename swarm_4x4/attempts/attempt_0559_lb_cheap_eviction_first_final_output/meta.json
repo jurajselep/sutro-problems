@@ -1,0 +1,16 @@
+{
+  "attempt_id": 559,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_cheap_eviction_0559",
+  "approach_title": "Opposite-panel first-read deadline at the rank-loss multiplication",
+  "pivot_reason": "All 4 registered methods have been tested at lb_score 448. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T15:54:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T155438.371081Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction",
+  "approach_mechanism": "After the last full pure-read boundary, a lost direction annihilates every later multiplication operand. The contraction of every target output is therefore supported on coordinates already read by the end of the pivot. For AB this forces a complete opposite input panel for every active inner index of the separator: a nonzero A[i,k] component forces all four B[k,j] first reads by the pivot, and a nonzero B[k,j] component forces all four A[i,k] first reads. The separator's own support also has to be read by then, since a later first read sees the pure original. Hypothesis: these paired deadlines cut at least one of the four measured LB-36 profiles or force the separator's inner support to con"
+}
