@@ -7,6 +7,17 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-34   Can one common set of operands realize a cost-447 graph?
+BOTTLENECK  All 23 remaining count tuples at cost 447 fall into five families. The Rust graph-capacity test and its independent Python replay exclude all five. The largest missing proof connects every physical program to its actual character adjacency matrices and the size of their singular component.
+MECHANISM   Combine attempt 163's shared-image identity with attempt 167's inverse character functional, a bound on leaves in one connected component, and a kernel replay of the finite count. Apply it to the same product list at both tiers.
+EXPECTED    Acceptance of all bridges and the final cost arithmetic would certify 448. The next projected frontier has 21 rows at cost 448.
+PROBE       Verify the program-to-adjacency identity and near-character leaf budget separately. Replay seven physical groups, including the positive control with 920 surviving configurations.
+KILL RULE   Preserve any concrete program, tagged graph, or checked source that contradicts a necessary condition. A surviving count assignment at 448 keeps that row open.
+OWNER       attempt/165
+SNAPSHOT    snap_0143_adeae94f_1271ba8f
+MEASUREMENT attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/caps.json
+STATUS      open (445 certified, the 447 proof is in the independent gate, the 448 argument is conditional)
+
 BET LB-33   Which of the remaining 447-cost count tuples can a real instruction trace realize?
 BOTTLENECK  Lean locally checks 447 using the fifteen invertible character forms, five excess incidences and read-tier costs. The predicate used for this cost proof leaves 32 tuples at 447. A separate model using the additional visibility condition for at most 38 products leaves 23. All 23 require exactly ten reads above address 25.
 MECHANISM   Test the joint budgets for addresses above 16 and above 25 on the same trace. Separately test the 40-product case with seven characters that ignore the leaves. Integrate only the inequalities derived from a valid program.

@@ -3,6 +3,12 @@
 **Date:** 2026-11-27  
 The [snapshot ledger](SNAPSHOTS.jsonl) records each certified interval. The historical tables profile the 667 witness against the 378 proof. The newest measurements appear first.
 
+## Snapshot 143
+
+At 00:43 UTC the independent verifier accepted **445 ≤ optimum ≤ 665**. The strict physical operand count applies at both the four-cell and nine-cell tiers. Its integer certificate rules out every program of cost 444. [Accepted proof](snapshots/snap_0143_adeae94f_1271ba8f/lean/Matmul4x4/LowerBound.lean)
+
+The latest frontier experiment tests whether all fifteen character graphs can use the same physical operands. At cost 447, 32 tuples satisfy the 447 proof's projection and 23 survive its additional small-product visibility condition. Those 23 fall into five physical count families. Two independent implementations exclude every family under the proposed graph conditions. At 448, 21 of 502 tuples survive. The program-to-graph bridge and the finite count proof are still needed for a certified increase to 448. [Rust experiment](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/frontier.rs) · [Cap sweep](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/caps.json) · [Mathematical argument](attempts/attempt_0165_lb_pair_incidence_near_character_leaf_capacity/work/argument.md)
+
 ## Snapshot 137
 
 At 00:32 UTC on November 28 the independent evaluator accepted **444 ≤ optimum ≤ 665**. The wave's relaxation-audit worker combined the rounded covers with the inverse-character obstruction on the actual multiplication operands. The two cuts together exclude every cost-443 count tuple. [Frozen lower bound](snapshots/snap_0137_adeae94f_9def7e33/lean/Matmul4x4/LowerBound.lean) · [Worker report](attempts/attempt_0137_lb_minimizers_extremal_counts/REPORT.md)

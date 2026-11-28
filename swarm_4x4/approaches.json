@@ -8,7 +8,7 @@
     {
       "id": "quotient_rank",
       "title": "Rank of resident operands",
-      "task": "Project operand directions modulo those already available at a cut. Bound how many linearly independent new directions must enter the four-cell span before its next product group. Check the resulting rank inequality on every current minimum row."
+      "task": "Use the rank of the common physical operand map on a near-full character support. Attempts 163, 165 and 167 give the image lemma, numerical exclusions and exact leaf functional. Connect a missing physical graph or source-list hypothesis, or record a counterexample."
     },
     {
       "id": "disjoint_intervals",
@@ -47,12 +47,12 @@
     {
       "id": "weighted_characters",
       "title": "Weighted character count",
-      "task": "Use exact rational dual multipliers to combine the individual character-rank inequalities with nonuniform weights. Produce a checked integer combination excluding a current minimum or an explicit assignment surviving all multipliers tried."
+      "task": "Test a weighted character rank inequality against the current frontier. Attempt 165 combines the rank demand of characters selecting two eligible leaf tags. Prove one finite certificate or find an aggregate assignment that survives the proposed weights, using the same shared operand map."
     },
     {
       "id": "field_specialization",
       "title": "Extension-field specialization",
-      "task": "Use the tagged expansion in attempt 103 and its work/parity_argument.md. Prove one transfer step for the GF(16) specialization: relate the rank of the weighted operand graph after projection to the exact matrix-multiplication tensor. Apply it to a surviving product count and make the Lean lemma reusable."
+      "task": "Factor the actual GF(16)-tagged product sum as X A_f X-transpose for all nonzero characters on the identical physical directions. Use the checked common inverse lemma in attempt 163 and the recorded prerequisites in attempt 165. If already available, lift one missing active-component inequality."
     },
     {
       "id": "parity_support",
@@ -106,7 +106,7 @@
     {
       "id": "extremal_signature",
       "title": "Exclude a complete minimum signature",
-      "task": "Select one attained minimum signature and propagate all equalities required to hit its cost back to the actual trace events. Test the first incompatible event against valid example traces and check whether the argument excludes every remaining minimum."
+      "task": "Use the complete current integer tuples. Read the latest measured bet and attempt 165 for the conditional graph exclusions at cost 447. Join independently proved premises on one trace, then emit a checked arithmetic certificate or a precise surviving tuple."
     }
   ],
   "ub_outer_tempering": [

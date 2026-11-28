@@ -1,0 +1,8 @@
+{
+  "attempt_id": 165,
+  "lane": "lb_pair_incidence",
+  "slug": "near_character_leaf_capacity",
+  "task": "Measure which cost-447 product and cover counts can satisfy the common inverse functional across all fifteen characters when the dimension excess is at most one. Enumerate the exact leaf constraints and formulate a physical graph lemma for the remaining projection.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:44:40Z"
+}
