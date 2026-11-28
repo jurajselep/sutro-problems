@@ -620,3 +620,4 @@
 2026-11-28T19:17:04Z | attempt=0638 | lane=lb_lattice_projection | slug=integral_elimination_of_endpoint_equalities | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to snap_0607_69f8b429_475e3c7b. Scoring skipped.
 2026-11-28T19:17:05Z | attempt=0639 | lane=lb_endpoint_sat | slug=compact_checkable_refutation_of_36_product_model | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to snap_0607_69f8b429_475e3c7b. Scoring skipped.
 2026-11-28T19:17:05Z | attempt=0642 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T19:17:05Z | attempt=0641 | lane=ub_rank63_insertion | slug=insert_bilinear_block_in_incumbent_dataflow | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
