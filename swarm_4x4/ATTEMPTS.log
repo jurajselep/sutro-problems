@@ -533,3 +533,4 @@
 2026-11-28T15:54:39Z | attempt=0554 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:54:39Z | attempt=0555 | lane=ub_archive_addition | slug=form_partial_sum_at_cut | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T15:55:00Z | attempt=0556 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T15:58:05Z | attempt=0563 | lane=ub_outer_schedule | slug=joint_panel_order | approach=open_ub_outer_schedule_0563 | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
