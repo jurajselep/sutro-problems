@@ -1,0 +1,8 @@
+{
+  "attempt_id": 633,
+  "lane": "lb_modular_frontier",
+  "slug": "common_congruence_on_449_profiles",
+  "task": "Test a uniform modular arithmetic obstruction at cost 449, including the unsolved 36-product H1738 case. Use exact elimination with non-unit pivots over several prime powers, recover checked linear witnesses for exclusions, and measure distinct profile-modulus screens per second.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:18:36Z"
+}

@@ -1,0 +1,63 @@
+{"case": [40, 43, 1, 0, 222, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 396, "parity_substitutions": 30}
+{"case": [40, 43, 1, 0, 462, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 433, "parity_substitutions": 40}
+{"case": [40, 43, 1, 0, 718, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 392, "parity_substitutions": 19}
+{"case": [40, 43, 1, 0, 726, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 376, "parity_substitutions": 26}
+{"case": [40, 43, 1, 0, 486, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 411, "parity_substitutions": 31}
+{"case": [40, 43, 1, 0, 742, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 396, "parity_substitutions": 27}
+{"case": [40, 43, 1, 0, 2406, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 346, "parity_substitutions": 28}
+{"case": [40, 43, 1, 0, 730, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 382, "parity_substitutions": 30}
+{"case": [40, 43, 1, 0, 746, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 404, "parity_substitutions": 33}
+{"case": [40, 43, 1, 0, 1450, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 359, "parity_substitutions": 28}
+{"case": [40, 43, 1, 0, 1482, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 566, "parity_substitutions": 24}
+{"case": [40, 43, 1, 0, 498, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 403, "parity_substitutions": 25}
+{"case": [40, 43, 1, 0, 754, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 393, "parity_substitutions": 27}
+{"case": [40, 43, 1, 0, 1394, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 536, "parity_substitutions": 29}
+{"case": [40, 43, 1, 0, 1650, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 494, "parity_substitutions": 33}
+{"case": [40, 43, 1, 0, 1490, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 556, "parity_substitutions": 29}
+{"case": [40, 43, 1, 0, 1506, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 575, "parity_substitutions": 32}
+{"case": [40, 43, 1, 0, 1890, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 507, "parity_substitutions": 18}
+{"case": [40, 43, 1, 0, 732, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 360, "parity_substitutions": 26}
+{"case": [40, 43, 1, 0, 756, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 366, "parity_substitutions": 28}
+{"case": [40, 43, 1, 0, 2532, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 458, "parity_substitutions": 22}
+{"case": [40, 43, 1, 0, 1000, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 509, "parity_substitutions": 29}
+{"case": [40, 43, 1, 0, 1904, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 358, "parity_substitutions": 24}
+{"case": [40, 43, 1, 0, 254, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 476}
+{"case": [40, 43, 1, 0, 830, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 451}
+{"case": [40, 43, 1, 0, 2462, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 424}
+{"case": [40, 43, 1, 0, 1694, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 465}
+{"case": [40, 43, 1, 0, 2414, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 434}
+{"case": [40, 43, 1, 0, 1454, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 459}
+{"case": [40, 43, 1, 0, 974, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 489}
+{"case": [40, 43, 1, 0, 1010, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 481}
+{"case": [40, 43, 1, 0, 2804, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 452}
+{"case": [40, 43, 1, 2, 1560, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 401, "parity_substitutions": 33}
+{"case": [40, 43, 1, 2, 1672, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 373, "parity_substitutions": 29}
+{"case": [40, 43, 1, 2, 1800, 1, 8, 34, [4]], "outcome": "survives", "rounds": 5, "tightenings": 366, "parity_substitutions": 31}
+{"case": [40, 43, 1, 2, 5640, 1, 8, 34, [4]], "outcome": "survives", "rounds": 6, "tightenings": 377, "parity_substitutions": 28}
+{"case": [40, 43, 1, 2, 6220, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 260}
+{"case": [40, 43, 1, 2, 5260, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 305}
+{"case": [40, 43, 1, 2, 868, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 269}
+{"case": [40, 43, 1, 2, 2500, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 304}
+{"case": [40, 43, 1, 2, 1732, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 297}
+{"case": [40, 43, 1, 2, 14596, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 305}
+{"case": [40, 43, 1, 2, 13828, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 276}
+{"case": [40, 43, 1, 2, 1480, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 319}
+{"case": [40, 43, 1, 2, 2760, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 331}
+{"case": [40, 43, 1, 2, 13576, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 297}
+{"case": [40, 43, 1, 2, 7456, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 286}
+{"case": [40, 43, 1, 2, 10048, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 286}
+{"case": [40, 43, 1, 6, 1544, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 214}
+{"case": [40, 43, 1, 6, 34832, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 217}
+{"case": [40, 43, 1, 12, 194, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 210}
+{"case": [40, 43, 1, 12, 8480, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 212}
+{"case": [40, 43, 1, 12, 33152, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 178}
+{"case": [40, 43, 1, 66, 152, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 205}
+{"case": [40, 43, 1, 66, 1544, 0, 8, 34, [4]], "outcome": "survives", "rounds": 3, "tightenings": 205}
+{"case": [40, 44, 2, 0, 1478, 0, 12, 30, [4, 4]], "outcome": "survives", "rounds": 3, "tightenings": 420}
+{"case": [40, 44, 2, 0, 1738, 0, 12, 30, [4, 4]], "outcome": "survives", "rounds": 3, "tightenings": 417}
+{"case": [40, 44, 2, 0, 2476, 0, 12, 30, [4, 4]], "outcome": "survives", "rounds": 3, "tightenings": 433}
+{"case": [35, 53, 0, 1738, 0, 0, 36, 17, []], "outcome": "excluded", "reason": "row interval", "rounds": 2, "tightenings": 791, "parity_substitutions": 48}
+{"case": [36, 51, 0, 486, 0, 0, 30, 21, []], "outcome": "survives", "rounds": 2, "tightenings": 65, "parity_substitutions": 59}
+{"case": [36, 51, 0, 754, 0, 0, 30, 21, []], "outcome": "survives", "rounds": 2, "tightenings": 55, "parity_substitutions": 56}
+{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "outcome": "survives", "rounds": 2, "tightenings": 186, "parity_substitutions": 48}
+{"case": [36, 51, 0, 2476, 0, 0, 30, 21, []], "outcome": "survives", "rounds": 2, "tightenings": 166, "parity_substitutions": 44}

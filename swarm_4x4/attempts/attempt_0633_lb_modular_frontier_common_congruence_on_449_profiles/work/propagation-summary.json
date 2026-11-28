@@ -1,0 +1,1 @@
+{"profiles": 63, "excluded": 1, "seconds": 2.348397287991247, "profiles_per_second": 26.826806657526173, "hard": [{"case": [36, 51, 0, 1738, 0, 0, 30, 21, []], "outcome": "survives", "rounds": 2, "tightenings": 186, "parity_substitutions": 48}]}
