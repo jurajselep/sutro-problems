@@ -1,0 +1,16 @@
+{
+  "attempt_id": 134,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0134",
+  "approach_title": "Elementary inner-panel shear across the incumbent's staging cuts",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0100_adeae94f_cd402534",
+  "created_at": "2026-11-28T00:11:38Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T001138.075338Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "A local determinant-one change of basis preserves the 64-product count while changing which original operands must survive to late uses. For selected output rows i and columns j, replace the k product by (A[i,k]+A[i,l])*B[k,j] and the l product by A[i,l]*(B[l,j]-B[k,j]). One linear sum is shared across selected columns and one difference across selected rows. Hypothesis: a shared transformed operand can replace a staging replica, with enough read-cost savings to pay for the linear forms."
+}
