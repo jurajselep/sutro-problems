@@ -1,0 +1,26 @@
+{
+  "snapshot": "snap_0617_69f8b429_15edbb36",
+  "lower_proof_sha256": "15edbb360d4b4ab048ca4641fd56a49e0db047cb8b2d9fbfccc0d4e16d71fadd",
+  "caps": [
+    {
+      "cap": 450,
+      "initial_rows": 34678,
+      "status": "row limit",
+      "row_limit": 15000
+    },
+    {
+      "cap": 451,
+      "initial_rows": 174334,
+      "status": "row limit",
+      "row_limit": 15000
+    },
+    {
+      "cap": 452,
+      "initial_rows": 711853,
+      "status": "row limit",
+      "row_limit": 15000
+    }
+  ],
+  "physical_groups_checked": 0,
+  "issue": ""
+}
