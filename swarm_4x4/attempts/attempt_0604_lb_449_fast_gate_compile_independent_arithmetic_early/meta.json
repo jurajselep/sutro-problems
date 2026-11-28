@@ -1,0 +1,9 @@
+{
+  "attempt_id": 604,
+  "lane": "lb_449_fast_gate",
+  "slug": "compile_independent_arithmetic_early",
+  "task": "Bring the compact 449 proof comfortably below the unchanged 120-second clean build window. Move independent finite kernels off the physical proof dependency chain, keep the scored entry point minimal, and test within the same memory ceiling.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:20:00Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
