@@ -184,3 +184,4 @@
 2026-11-28T02:04:04Z | attempt=0196 | lane=lb_minimizers | slug=parallel_character_replay | ctrl=447 | cand=448 | eval=v1.0.0 | decision=KEEP | snapshot=snap_0196_adeae94f_479ce782 | bounds=[448, 665] | note=A clean build of the complete 448 proof and the frozen 665 program finished in 84.77 seconds across 188 jobs. The original build of the 448 supporting modules t
 2026-11-28T02:04:05Z | attempt=0199 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T02:04:05Z | attempt=0202 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T02:04:05Z | attempt=0204 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
