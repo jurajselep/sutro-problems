@@ -1,0 +1,9 @@
+{
+  "attempt_id": 613,
+  "lane": "lb_floor449_closed_component",
+  "slug": "derive_matching_kernel_from_physical_products",
+  "task": "Finish the leafless 40-product exclusion using only the common list of tagged physical rows and its selector occupancies. Prove that the forced label-pair class is nonempty, closed under physical edges and even; connect to its locked 32-dimensional factorization.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:45:57Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}
