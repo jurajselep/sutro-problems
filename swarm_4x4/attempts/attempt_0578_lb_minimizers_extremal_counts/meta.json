@@ -1,0 +1,100 @@
+{
+  "attempt_id": 578,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Integrate complementary proved lemmas from different lower-bound lanes, including equally scored candidates. Use the peer reports and named source diffs in this brief. Compare both parents' complete Matmul4x4/Proofs source trees against their common frozen baseline. Check that the lemmas apply to the same program trace and variable definitions. Test the conjunction in the integer model, then replay the whole candidate in a clean private Lean build from source. Submit a strict gain to the independent harness.",
+  "approach_peer_ties": [
+    {
+      "attempt_id": 560,
+      "source_sha256": "44d5f7b50bfe0a829c5ec1ae36507616dcd5e2ce0f4acab210bf376c6563dcd4",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/UnopenedFlattening.lean"
+      ],
+      "report": "attempts/attempt_0560_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 559,
+      "source_sha256": "444dddc4a1dd36d9dc61ef19c4423e62c193887dee5305f20d127ed83f5fa531",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/OppositePanelDeadline.lean",
+        "Proofs/RankLossGates.lean",
+        "Proofs/RankLossResult.lean"
+      ],
+      "report": "attempts/attempt_0559_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 558,
+      "source_sha256": "dfc8bd5c226b198f403c2fc35bb47b8f518bffa51d3bf82a7ea64ad73bf190b4",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "Proofs/TightCharacterCover.lean"
+      ],
+      "report": "attempts/attempt_0558_lb_pair_incidence_shared_pair_masks/REPORT.md"
+    },
+    {
+      "attempt_id": 557,
+      "source_sha256": "49fca6df671fac9db074a80f18a350e928da18835f28df5f5ecbbe436946bb05",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/SaturatedOperandImage.lean"
+      ],
+      "report": "attempts/attempt_0557_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    },
+    {
+      "attempt_id": 537,
+      "source_sha256": "d6b83d51139829095e07175333667c369821c56e8a482d8bb9a14d396151b367",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/DependencyPaths.lean",
+        "Proofs/NestedLabelSupport.lean",
+        "Proofs/RankLossResult.lean"
+      ],
+      "report": "attempts/attempt_0537_lb_cheap_eviction_first_final_output/REPORT.md"
+    },
+    {
+      "attempt_id": 541,
+      "source_sha256": "0b0e19d1e7948f55cc4a517a9bd1a9984c76c202bff16d2feb5c75ec665be607",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/StaggeredCut.lean"
+      ],
+      "report": "attempts/attempt_0541_lb_quadratic_lifetimes_terminal_span/REPORT.md"
+    },
+    {
+      "attempt_id": 538,
+      "source_sha256": "70c4fb3e7827f50ad123e2c211457e8429b76e75be73a0950687fa56b78f9250",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "Proofs/TaggedFailureCapacity.lean",
+        "Proofs/TaggedFailurePairs.lean"
+      ],
+      "report": "attempts/attempt_0538_lb_pair_incidence_shared_pair_masks/REPORT.md"
+    },
+    {
+      "attempt_id": 539,
+      "source_sha256": "c17d674d3424295ab778693133f30085010d90533e6e610b1cc5c7f83d3b23b2",
+      "base_snapshot": "snap_0196_adeae94f_479ce782",
+      "changed_files": [
+        "LowerBound.lean",
+        "Proofs/LastCopyCharge.lean"
+      ],
+      "report": "attempts/attempt_0539_lb_operand_pairs_four_cell_pairs/REPORT.md"
+    }
+  ],
+  "approach_id": "same_trace_join",
+  "approach_title": "Integrate compatible proved lemmas",
+  "pivot_reason": "Peer proof sources independently tied the current lower bound 448. Compare their constraints against frozen incumbent snap_0196_adeae94f_479ce782.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T16:21:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T162151.701185Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
