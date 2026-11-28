@@ -1,0 +1,16 @@
+{
+  "attempt_id": 336,
+  "lane": "lb_cheap_eviction",
+  "slug": "first_final_output",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_cheap_eviction_0336",
+  "approach_title": "One-touch input derivative rank",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T07:00:18Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T070018.443372Z",
+  "team_parallelism": 8,
+  "role": "Cheap-cell eviction",
+  "approach_mechanism": "Differentiate the output pencil with respect to each original that is first read above address 25. For an input with one original-version read, its only capture must feed at least four independent opposite-matrix linear directions through live multiplication gates. Hypothesis: the exact-cost ordered witnesses fail this rank test even when variable labels are freely assigned to original addresses."
+}
