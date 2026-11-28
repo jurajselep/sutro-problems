@@ -1,0 +1,72 @@
+# Attempt 0224 — Lane `lb_cheap_eviction` (`first_final_output`)
+
+- **Created:** 2026-11-28T02:23:08Z
+- **Base snapshot:** snap_0196_adeae94f_479ce782
+- **Attempt Folder (WRITE ONLY HERE):** `/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0224_lb_cheap_eviction_first_final_output`
+- **Candidate IR:** `/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0224_lb_cheap_eviction_first_final_output/candidate/best_4x4.ir`
+- **Candidate Lean Dir:** `/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0224_lb_cheap_eviction_first_final_output/candidate/lean`
+- **Scratch/Solver Dir:** `/home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0224_lb_cheap_eviction_first_final_output/work`
+
+## Assigned Single-Lever Task
+At one common instruction boundary, count permanent outputs and still-needed operands in cells 1–4 and cells 5–9 separately. Derive a nested-capacity inequality and test it against the current minimum rows.
+
+## Selected approach
+Nested four- and nine-cell residency (`nested_residency`)
+
+Selection reason — Attempt 209 used resident_automaton and ended REJECT_NO_GAIN. Switch to nested_residency, tried 0 times at lb_score 448 and 2 times across decided experiments.
+
+Previous experiment using this method. Change the mathematical case, lemma, or search neighborhood; identify the difference in your report.
+#132 Nested four- and nine-cell residency (REJECT_NO_GAIN) — /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0132_lb_cheap_eviction_first_final_output/REPORT.md
+RESULT Lean checks nested rank-loss residency at one instruction boundary. The exact-band probe retains 23/23 frozen and 18/18 rounded-cover cost-443 rows. The checked bound is 443. At R25=10 the cut has exactly 35 live cells, fills cells 1–25 and contains at most three permanent outputs.
+DID NOT WORK Exact band charges and 32 linear residents exclude zero rows. The tighter probe also bounds prefix input support and completed outputs and charges six prefix product-operand reads, with zero exclusions. All rows permit P=0 in cells 1–9, and every occupancy projection has at most three permanent outputs there.
+NEXT LEVER At R25=10, track where each once-read high original input lands while all 25 cheap cells carry independent joint ports.
+
+The latest native lower-bound experiment for this proof is /home/mnau/Projects/sutro-problems/swarm_4x4/attempts/attempt_0219_lb_native_frontier_character_groups/work/frontier.json. Its surviving direction counts are hypotheses for the next proof.
+
+## Shared Memory Files to Read First
+1. `/home/mnau/Projects/sutro-problems/swarm_4x4/CONTRACT.md`
+2. `/home/mnau/Projects/sutro-problems/swarm_4x4/BRIEF.md`
+3. `/home/mnau/Projects/sutro-problems/swarm_4x4/GAPS.md`
+4. `/home/mnau/Projects/sutro-problems/swarm_4x4/BETS.md`
+5. `/home/mnau/Projects/sutro-problems/swarm_4x4/DEAD_ENDS.md`
+6. `/home/mnau/Projects/sutro-problems/swarm_4x4/PRIOR_ART.md`
+
+## Last 50 Attempts in Lane `lb_cheap_eviction`
+```text
+2026-11-27T19:59:52Z | attempt=0035 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=428 | cand=426 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Candidate Lean lower bound 426, up from attempt 0032’s 425. The private locked gate reports [426, 667] and axioms_ok=true.
+2026-11-27T20:32:44Z | attempt=0049 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=432 | cand=430 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean excludes two of the seven projected count rows at cap 430. Five survive and the private locked gate reports [430, 667] with axioms_ok=true.
+2026-11-27T22:19:49Z | attempt=0059 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=436 | cand=433 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks six possible four-cell count tuples at cost 433 and a new chronology-and-rank cut for their tight one-read cases. The local locked gate reports [433
+2026-11-27T22:36:36Z | attempt=0067 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=437 | cand=436 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean excludes eight of the 43 projected cost-436 rows and certifies five surviving four-cell tuples. The locked gate reports [436, 665] with axioms_ok=true.
+2026-11-27T22:55:57Z | attempt=0072 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=438 | cand=438 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean raises the unconditional lower bound from 437 to 438. The cached locked gate reports [438, 665], gap 227, and axioms_ok=true.
+2026-11-27T23:12:45Z | attempt=0081 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=439 | cand=438 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks a nested-capacity inequality at one instruction boundary. The occupancy model retains all 14 cost-438 rows and the checked lower bound remains 438.
+2026-11-27T23:25:47Z | attempt=0092 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=440 | cand=440 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks the unconditional lower bound 440, up from 439. The two-cut inequality excludes all ten cost-439 projected rows and leaves ten at 440.
+2026-11-27T23:39:50Z | attempt=0101 | lane=lb_cheap_eviction | slug=first_final_output | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to snap_0090_adeae94f_df67752e. Scoring skipped.
+2026-11-28T00:00:01Z | attempt=0112 | lane=lb_cheap_eviction | slug=high_read_counterexample | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T00:07:11Z | attempt=0115 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=443 | cand=443 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=All 23 cost-443 rows survive the four-cell residency automaton. The imported Lean proposal checks at lower bound 443.
+2026-11-28T00:11:38Z | attempt=0125 | lane=lb_cheap_eviction | slug=late_partial_recomputation | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T00:39:58Z | attempt=0132 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=444 | cand=443 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks nested rank-loss residency at one instruction boundary. The exact-band probe retains 23/23 frozen and 18/18 rounded-cover cost-443 rows. The checked
+2026-11-28T01:06:27Z | attempt=0157 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=447 | cand=444 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks N4+M4 ≥ 36 when Q4=3 and an exact two-cut entrance inequality. The integrated bound is 444 and all 31 projected cap-444 rows survive.
+2026-11-28T01:36:52Z | attempt=0179 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=447 | cand=447 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Lean checks a necessary equality case for ten reads above address 25. The rank-loss instruction must be a live multiplication that overwrites one of its own che
+2026-11-28T02:11:06Z | attempt=0209 | lane=lb_cheap_eviction | slug=first_final_output | ctrl=448 | cand=447 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=All 32 minimum cost-447 rows have ordered paths in a four-cell residency relaxation, including all 23 visibility rows. Every path charges exactly 447 and the bo
+```
+
+## Ongoing campaign
+Campaign sutro-20261127T220655Z ends at 2026-11-28T22:06:55+00:00.
+At dispatch the certified interval was [448, 665]. Latest KEEP was attempt 196 in lb_minimizers at frozen snapshot snap_0196_adeae94f_479ce782.
+Read the accepted contribution in attempts/attempt_0196_lb_minimizers_parallel_character_replay/REPORT.md.
+Use 224 as a distinct seed for stochastic probes. For proofs or deterministic enumeration, choose one distinct constraint, structural case or unsupported proof step. Use earlier NEXT LEVER suggestions when they support the assigned method. Run a cheap probe first. Explain how this attempt differs from earlier experiments.
+
+Attempt 0209, harness decision REJECT_NO_GAIN, report attempts/attempt_0209_lb_cheap_eviction_first_final_output/REPORT.md
+RESULT All 32 minimum cost-447 rows have ordered paths in a four-cell residency relaxation, including all 23 visibility rows. Every path charges exactly 447 and the bound remains 447.
+DID NOT WORK The first one-panel witness overwrote its last usable linear operand, and the first full-tag schedule needed ten late high operand reads, exceeding the budget in five unfiltered rows. The final schedule computes the last high partial early and restores address 1 between product pairs.
+NEXT LEVER Track cheap linear operand identities and require repeated reads of the same unchanged pair to generate the same mixed tag.
+
+Attempt 0179, harness decision REJECT_NO_GAIN, report attempts/attempt_0179_lb_cheap_eviction_first_final_output/REPORT.md
+RESULT Lean checks a necessary equality case for ten reads above address 25. The rank-loss instruction must be a live multiplication that overwrites one of its own cheap operands. All 25 cheap addresses are live there, and every expensive address is read exactly once if used. The integrated lower bound remains 447.
+DID NOT WORK Unlike attempt 101's encoded recovery test, this experiment tests equality at the actual rank-loss cut. The incumbent's first support-overlap overwrite at caps 9, 16 and 25 needs zero written high linear reads of cut residents. The new equality condition excludes zero aggregate rows. The 32 frequent-surplus rows and all 23 small-product-visibility rows at 447 have R16=20 and R25=10.
+NEXT LEVER Use the same-cut Lean inequality at threshold 16. At R16=20 the prefix can read above 16 at most once, and can do so only if the displaced operand is at most 16. Track the earliest cheap overwrite under those two prefix cases.
+
+Attempt 0157, harness decision REJECT_NO_GAIN, report attempts/attempt_0157_lb_cheap_eviction_first_final_output/REPORT.md
+RESULT Lean checks N4+M4 ≥ 36 when Q4=3 and an exact two-cut entrance inequality. The integrated bound is 444 and all 31 projected cap-444 rows survive.
+DID NOT WORK Fixed after-write cuts exclude zero cap-444 rows. Rectangle support alone admits a 39-read Q4=2 witness in 255 of 561 placements, as well as witnesses at Q4=0 and Q4=1. The exact entry budgets carry information absent from the aggregate frontier.
+NEXT LEVER Bound duplicated or locally generated high reads in the surviving cap-444 rows by coupling input identities to the two interval entrance budgets.
