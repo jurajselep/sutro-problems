@@ -1,0 +1,8 @@
+{
+  "attempt_id": 168,
+  "lane": "lb_pair_incidence",
+  "slug": "connected_leaf_budget",
+  "task": "Prove the connected undirected multigraph leaf count bound by two plus the sum of branching excess; isolate its role in the 33-active rank-32 character.",
+  "base_snapshot": "snap_0143_adeae94f_1271ba8f",
+  "created_at": "2026-11-28T00:48:46Z"
+}
