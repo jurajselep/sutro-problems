@@ -1,0 +1,14 @@
+'Matmul4x4.Proofs.AnnihilatorLeafBudget.nonleaves_nodup' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.AnnihilatorLeafBudget.visible_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.AnnihilatorLeafBudget.program_annihilator_budget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.same_degree' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.same_nonleaves' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.actual_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.singleton_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.weighted_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.two_from_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalMajorCuts.one_from_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalFrontierCuts.physical_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.PhysicalFrontierCuts.program_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
