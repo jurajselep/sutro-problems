@@ -1,0 +1,1 @@
+{"rows": 205, "clauses": 24673, "total": 124205, "bytes_cnf": 427243, "bytes_lrat": 2796094, "bytes_xz": 968312, "sha256": "e2009e611cf701ef1cd6570b7e14fd6d4056e9dd4a524fd2463a0208713e2d00", "derive_and_replay_seconds": 1.4343458329967689, "replay": "clauses=24673 original_actions=76291 trimmed_actions=76291 check=true trim_and_write_ms=28 check_ms=84"}

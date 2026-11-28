@@ -9,13 +9,13 @@ These questions come from measured limits of a particular proof or program. Each
 ```text
 BET LB-41   Can the cost-449 physical programs be mapped into the already refuted endpoint models?
 BOTTLENECK  The eight low-product integer profiles now have checkable exclusions. The last, 36 products and mask 1738, has an independently replayed LRAT certificate. A finite-model result still needs a Lean implication from physical traces.
-MECHANISM   Attempt 645 proves both tag-inventory equations and the inverse-label stub balance on actual product rows and their common direction cover. Use this same graph for label admissibility, rank and all sixteen checksum rows. Attempt 613 excludes the leafless 40-by-40 case at any cost.
-EXPECTED    A single general physical-to-model theorem that can reuse finite certificates across several product profiles. The next score requires coverage of every cost-449 profile.
-PROBE       Compare each row constructor in 624/work/low.py with the checked statements in 645. For the hard certificate run 639/work/reproduce.py. Use the row subset in 639/work/reduced-rows.json to identify constraints actually sufficient for contradiction.
+MECHANISM   For the hard 36-product H1738 case, attempt 649 replayed a 163-row contradiction using no selector ranks, no tag checksums and no global edge total. Attempt 645 proves two tag-inventory equations and the inverse-label stub balance on the same physical product graph. Derive the degree-one/two shape, selector spectrum and admissible physical labels needed by these rows.
+EXPECTED    A physical-to-model theorem that reuses the finite refutation. Certifying 450 requires coverage of every cost-449 profile, including the profiles outside this hard case.
+PROBE       Run 649/work/replay_subset.py to rebuild and check the 163 selected rows. Match each remaining row family to a physical theorem and track other profiles separately. For the smaller 205-row certificate, run 649/work/replay_package.py. Its 961,492-byte XZ proof reuses and renumbers the original proof dependencies.
 KILL RULE   Record any physical graph violating a proposed row. Repeat a solved arithmetic search only when testing a substantially smaller proof or faster verification.
-OWNER       attempt/645
+OWNER       attempt/649
 SNAPSHOT    snap_0607_69f8b429_475e3c7b
-MEASUREMENT attempts/attempt_0639_lb_endpoint_sat_compact_checkable_refutation_of_36_product_model/work/certificates.json
+MEASUREMENT attempts/attempt_0649_lb_structural_core_remove_rank_and_checksum_obligations_from_h1738/work/row-families.json
 STATUS      open
 ```
 
