@@ -1,0 +1,16 @@
+{
+  "attempt_id": 275,
+  "lane": "lb_pair_incidence",
+  "slug": "shared_pair_masks",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_lb_pair_incidence_0275",
+  "approach_title": "Inverse-zero triples on common adjacency images",
+  "pivot_reason": "All 4 methods returned unsuccessful results at lb_score 448. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T04:26:28Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T042628.653264Z",
+  "team_parallelism": 8,
+  "role": "Character incidence",
+  "approach_mechanism": "For three binary characters with rank-32 physical adjacencies and inverse codes summing to zero, hypothesize that the sum of the three graph inverse pairings on the entire common image must vanish and that this condition rejects all three archived rank-feasible controls. The common direction map pulls all three target inverse forms back to that same image."
+}
