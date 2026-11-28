@@ -1,0 +1,8 @@
+{
+  "attempt_id": 630,
+  "lane": "lb_shared_arithmetic",
+  "slug": "share_weighted_cuts_across_proof_modules",
+  "task": "Compile repeated arithmetic contradiction leaves into shared parametric theorems. Time the complete locked 449 theorem on the new upper program and measure the full import closure. Compare cost, lines, compressed bytes and clean execution time to attempts 604 and 627.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:15:42Z"
+}
