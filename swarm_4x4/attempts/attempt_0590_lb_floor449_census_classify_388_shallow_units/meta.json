@@ -1,0 +1,9 @@
+{
+  "attempt_id": 590,
+  "lane": "lb_floor449_census",
+  "slug": "classify_388_shallow_units",
+  "task": "Enumerate the 449 arithmetic and graph profiles from the proved shallow budget 388, starting without restrictions on product count or number of exceptional selectors. Test rigorous parity obstructions on the resulting families. Save the full frontier and replay, then formally lift any feasible part to the all-program reduction.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T16:59:02Z",
+  "campaign_id": "sutro-20261127T220655Z"
+}

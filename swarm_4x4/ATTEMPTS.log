@@ -569,3 +569,4 @@
 2026-11-28T17:21:04Z | attempt=0587 | lane=lb_pivot_overwrite | slug=one_shot_high_addresses | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
 2026-11-28T17:21:04Z | attempt=0589 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T17:21:05Z | attempt=0591 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T17:24:47Z | attempt=0590 | lane=lb_floor449_census | slug=classify_388_shallow_units | decision=EVALUATOR_LIMIT | reason=evaluator exceeded its 11G memory limit. systemd recorded oom-kill.
