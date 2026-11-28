@@ -335,12 +335,33 @@ def workfile_page(workdir: Path, after: str, limit: int) -> dict:
     return {"files": names[:limit], "next_after": names[limit - 1] if len(names) > limit else None}
 
 
+def supervisor_is_live(campaign: dict, now: float) -> bool:
+    heartbeat = campaign.get("heartbeat_epoch")
+    # Active dispatches write a heartbeat every 15 seconds, including while draining.
+    return (campaign.get("status") in {"running", "retrying", "draining"}
+            and isinstance(heartbeat, (float, int)) and 0 <= now - heartbeat <= 90)
+
+
+def in_active_dispatch(campaign: dict, meta: dict, aid: int) -> bool:
+    first = campaign.get("active_first_id")
+    if first is None or aid < first or not campaign.get("id") or meta.get("campaign_id") != campaign["id"]:
+        return False
+    kind = campaign.get("active_kind")
+    if kind == "team":
+        return bool(meta.get("team_run"))
+    if kind == "native":
+        return meta.get("lane") == "ub_native_fallback"
+    return kind == "probe" and meta.get("lane") == "lb_minimizers" and meta.get("slug") == "extremal_counts"
+
+
 def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: int | None = None) -> list[dict[str, Any]]:
     try:
         campaign = json.loads(read_text_safe(campaign_state_path()) or "{}")
     except ValueError:
         campaign = {}
-    recovering = (campaign.get("phase") or "").startswith("Recovering previous wave")
+    now = time.time()
+    live = supervisor_is_live(campaign, now)
+    recovering = live and (campaign.get("phase") or "").startswith("Recovering previous wave")
     recovery = campaign.get("recovery") or {}
     credits = json.loads(read_text_safe(SWARM_DIR / "worker_credits.json") or "{}")
     log_text = read_text_safe(SWARM_DIR / "ATTEMPTS.log")
@@ -426,18 +447,27 @@ def parse_attempts_and_folders(workspaces: set[int] | None = None, attempt_id: i
                     key = ("live", int(time.monotonic() // 30))
                 inventory = workspace_inventory(workdir, key)
             events.sort(key=lambda e: e.get("at") or "")
-            if stage in ("WORKING", "EVALUATING", "PREPARED") and updated and (
-                dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))
-            ).total_seconds() > 900:
+            supervised = live and in_active_dispatch(campaign, meta, aid)
+            # Only the promoted report is a submission. work/REPORT.md may still be
+            # changing. The harness writes the comparison event after acquiring the lock.
+            gate_started = activity.get("detail") == "Independent evaluator is comparing the candidate with the current snapshot."
+            if report_txt and stage in {"PREPARED", "EVALUATING"} and not gate_started:
+                stage = "PENDING_EVAL"
+            waiting_or_checking = report_txt and stage in {"PENDING_EVAL", "EVALUATING"}
+            if (stage in {"WORKING", "PENDING_EVAL", "EVALUATING", "PREPARED"} and updated
+                    and not (supervised and waiting_or_checking)
+                    and now - dt.datetime.fromisoformat(updated.replace("Z", "+00:00")).timestamp() > 900):
                 stage = "STALE"
-            decision = latest.get("decision") or ("PENDING_EVAL" if stage == "PREPARED" and report_txt else stage)
+            decision = latest.get("decision") or stage
             display_status = decision
             if (recovering and not logs and campaign.get("active_first_id") is not None
                     and aid >= campaign["active_first_id"] and meta.get("campaign_id") == campaign.get("id")
                     and (aid in recovery.get("attempt_ids", []) or
                          not recovery and campaign.get("active_kind") == "team" and meta.get("team_run"))):
-                display_status = ("EVALUATING" if recovery.get("current_attempt_id") == aid else
-                                  "RECOVERY_PENDING" if worker_report else "INTERRUPTED")
+                display_status = "RECOVERY_PENDING" if worker_report else "INTERRUPTED"
+                if recovery.get("current_attempt_id") == aid and report_txt:
+                    stamp = dt.datetime.fromisoformat(updated.replace("Z", "+00:00")).timestamp() if updated else 0
+                    display_status = "EVALUATING" if gate_started and stamp >= recovery.get("started_epoch", 0) else "PENDING_EVAL"
             attempts_out.append({
                 "attempt_id": aid,
                 "folder": folder.name,
@@ -643,8 +673,11 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
                    and starts_at <= (a["created_at"] or "") <= deadline]
     member_ids = {a["attempt_id"] for a in members}
     kept = [s for s in snapshots if s["attempt_id"] in member_ids]
-    lb = kept[-1]["lb_score"] if kept else baseline_lb
-    ub = kept[-1]["ub_score"] if kept else baseline_ub
+    # The interval belongs to one shared artifact. A supplemental worker can
+    # improve it during the window without belonging to a dispatched team.
+    certified = next((s for s in reversed(snapshots) if starts_at <= s["ts"] < deadline), None)
+    lb = certified["lb_score"] if certified else baseline_lb
+    ub = certified["ub_score"] if certified else baseline_ub
     now = dt.datetime.now(dt.timezone.utc).timestamp()
     heartbeat = campaign.get("heartbeat_epoch")
     service_issue = None
@@ -663,7 +696,7 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
                         decisions=sum(bool(a["eval_history_count"]) for a in affected),
                         latest_decision_at=max((a["eval_ts"] for a in affected if a["eval_ts"]), default=None))
     elif campaign["status"] == "running" and active_first is not None:
-        current = [a["decision"] for a in members if a["attempt_id"] >= active_first]
+        current = [a["display_status"] for a in members if in_active_dispatch(campaign, a, a["attempt_id"])]
         checking = sum(s in {"EVALUATING", "PENDING_EVAL"} for s in current)
         if checking and "WORKING" not in current:
             phase = f"Verifying submitted proposals ({checking} pending). The next wave starts when the queue clears."
@@ -707,6 +740,7 @@ def campaign_progress(attempts: list[dict], snapshots: list[dict]) -> dict | Non
         "latest_team_run": next((a["team_run"] for a in members if a["team_run"]), None),
         "kept_attempts": len({s["attempt_id"] for s in kept}),
         "baseline_lb": baseline_lb, "baseline_ub": baseline_ub, "certified_lb": lb, "certified_ub": ub,
+        "certified_snapshot": certified["snapshot_id"] if certified else None,
         "lower_bound_gain": lb - baseline_lb, "upper_bound_gain": baseline_ub - ub,
         "reported_blockers": campaign_blockers(members, campaign, snapshots), "service_issue": service_issue,
     }
@@ -808,7 +842,8 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
         for i, a in enumerate(attempts) if i < 8 or a["attempt_id"] in ids or a["decision"] in ("WORKING", "EVALUATING", "PENDING_EVAL")
     ]
     working = sum(a["display_status"] == "WORKING" for a in team)
-    checking = sum(a["display_status"] in ("EVALUATING", "PENDING_EVAL", "RECOVERY_PENDING") for a in team)
+    queued = sum(a["display_status"] in ("PENDING_EVAL", "RECOVERY_PENDING") for a in team)
+    evaluating = sum(a["display_status"] == "EVALUATING" for a in team)
     roster = json.loads((SWARM_DIR / "team.json").read_text())
     last_run = next((a for a in attempts if a["team_run"] and
                      (campaign is None or a["team_run"] == campaign["latest_team_run"])), None)
@@ -875,7 +910,9 @@ def gather_state(workspaces: set[int] | None = None, *, progress_only: bool = Fa
         "gap": ub_score - lb_score,
         "campaign": campaign,
         "series": series,
-        "progress": {"campaign": campaign, "series": series, "working_lanes": working, "verification_queue": checking, "team": team,
+        "progress": {"campaign": campaign, "series": series, "working_lanes": working,
+                     "verification_queue": queued + evaluating, "queued_for_verification": queued,
+                     "in_evaluator": evaluating, "team": team,
                      "role_count": len(roles), "team_run": run_id, "roles": roles, "other_active": other_active,
                      "experiment_timing": timings, "batch_throughput": throughput,
                      "team_parallelism": last_run["team_parallelism"] if last_run else len(roles),
@@ -1493,7 +1530,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       renderConvergenceChart(S);
       renderCampaign(S.progress.campaign, S.progress.series, S.lb, S.ub);
       const roles = S.progress.roles;
-      document.getElementById('team-summary').textContent = `${roles.filter(r => r.side === 'lower').length} lower-bound roles · ${roles.filter(r => r.side === 'upper').length} upper-bound roles · ${S.progress.working_lanes} working · ${S.progress.verification_queue} awaiting verification · Parallel worker limit ${S.progress.team_parallelism}`;
+      document.getElementById('team-summary').textContent = `${roles.filter(r => r.side === 'lower').length} lower-bound roles · ${roles.filter(r => r.side === 'upper').length} upper-bound roles · ${S.progress.working_lanes} working · ${S.progress.queued_for_verification} queued for verification · ${S.progress.in_evaluator} verifying · Parallel worker limit ${S.progress.team_parallelism}`;
       const byId = new Map(S.attempts.map(a => [a.attempt_id, a]));
       const teamRows = roles.map(r => {
         const a = byId.get(r.attempt_id);
@@ -1853,7 +1890,7 @@ HTML_TEMPLATE = r"""<!doctype html>
       const status = String(raw || 'UNKNOWN');
       const states = {KEEP:['keep','Kept'], WORKING:['live','Working'], EVALUATING:['live','Verifying'],
         RECOVERY_PENDING:['pending','Saved report awaiting recovery'], INTERRUPTED:['pending','Interrupted'],
-        PENDING_EVAL:['pending','Awaiting verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
+        PENDING_EVAL:['pending','Queued for verification'], QUEUED:['pending','Queued'], READY:['pending','Ready'],
         PREPARED:['pending','Prepared'], STALE:['pending','Stale'], BLOCKED:['reject','Blocked'],
         WORKER_FAILED:['reject','Worker failed'], REJECT_NO_GAIN:['reject','No gain'], REJECT_UNCHANGED:['pending','Unchanged'],
         REJECT_GATE:['reject','Failed verification'], EVALUATOR_LIMIT:['pending','Verifier memory limit'], REJECT_REPORT:['reject','Incomplete report'],
