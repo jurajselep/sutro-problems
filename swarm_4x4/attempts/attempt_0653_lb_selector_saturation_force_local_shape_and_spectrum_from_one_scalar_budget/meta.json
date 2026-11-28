@@ -1,0 +1,8 @@
+{
+  "attempt_id": 653,
+  "lane": "lb_selector_saturation",
+  "slug": "force_local_shape_and_spectrum_from_one_scalar_budget",
+  "task": "Use equality in total four-bit selector occupancy to derive the 36-product H1738 local star shape, independent doubleton tags and exact spectrum on real physical rows. Replace pointwise shape/spectrum assumptions by the branch totals and high-selector lower bounds. Connect ordinary-selector matching to admissible physical labels.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T19:05:50Z"
+}
