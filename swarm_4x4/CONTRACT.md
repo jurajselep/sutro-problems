@@ -10,8 +10,10 @@ GOAL        1) Upper Bound (UB): Find a valid 4x4 matmul v0 IR with score_4x4(ir
             2) Lower Bound (LB): Prove the largest possible unconditional lower bound
                `∀ p : Program, ValidMatmul4x4 p → p.cost ≥ LB` in Lean 4 with pure kernel
                axioms only.
-            The ongoing campaign prioritizes the lower bound and searches until the certified
-            bounds agree. The original upper-bound target is its first construction milestone.
+            The ongoing campaign improves both bounds until they agree. Compare lower proofs
+            at equal strength by transitive source lines, compressed bytes and clean verification
+            time. Seek structural arguments that cover many cases in one theorem. Measure
+            distinct candidate screens and complete independent checks per wall second on both sides. The original upper-bound target is its first construction milestone.
             Check the certified interval from the current immutable snapshot:
               tail -n 1 swarm_4x4/SNAPSHOTS.jsonl | python3 -c 'import json,sys; s=json.load(sys.stdin); l,u=s["lb_score"],s["ub_score"]; print("CLOSED" if l==u else "OPEN", l, u)'
             Reproduce the current artifacts from source:

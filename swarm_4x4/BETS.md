@@ -7,6 +7,41 @@ Ranked by `(Expected Gain × Probability) / Cost`. Every funded bet has an expli
 These questions come from measured limits of a particular proof or program. Each card names its source attempt and snapshot. The dashboard retires a card when the corresponding proof or program changes. The attempt ledger records formal decisions.
 
 ```text
+BET LB-40   Can a shared affine arithmetic interpreter certify both 449 and the next cost in less source and less kernel time?
+BOTTLENECK  Attempt 627 has 1,646 weighted contradiction leaves but only 641 distinct normalized certificates. The clean proof is smaller, while the measured gate time increased relative to 604.
+MECHANISM   Prove the soundness of one interpreter for weighted integer inequalities, share normalized certificates across contexts, and finish each arithmetic contradiction by checking coefficient vectors.
+EXPECTED    A clean certified bound of at least 449 with fewer transitive lines and compressed bytes and a shorter clean runtime. A new bound still requires every physical case.
+PROBE       Start from the checked proof in attempt 627. Compare the transitive source and clean gates against 604 and 627. Screen structural changes on distinct certificates before running the complete locked gate.
+KILL RULE   Discard any certificate whose integer coefficients or import closure cannot be checked independently. Retain verified tradeoffs with their measurements.
+OWNER       attempt/627
+SNAPSHOT    snap_0607_69f8b429_475e3c7b
+MEASUREMENT attempts/attempt_0627_lb_short_proof_structural_certificate_interpreter/work/footprints.jsonl
+STATUS      open
+
+BET UB-21   Can a mixed tensor schedule preserve the cheap accesses that a whole-tensor permutation loses?
+BOTTLENECK  Across 1,572,864 whole-program candidates from 626 the best direct cost was 799 and the polished cost was 678. The certified incumbent costs 664.
+MECHANISM   Search independently permuted blocks or bilinear decompositions, then eliminate dominated replica placements with tier-aware allocation.
+EXPECTED    A complete independent symbolic check and a Lean upper certificate for any candidate below 664.
+PROBE       Compare matched budgets across different global seeds. Record unique generated schedules, elapsed time, complete symbolic checks, and native trajectory steps separately.
+KILL RULE   A family whose rigorously optimistic read cost already exceeds the incumbent needs no additional layout search.
+OWNER       attempt/626
+SNAPSHOT    snap_0607_69f8b429_475e3c7b
+MEASUREMENT attempts/attempt_0626_ub_tensor_duals_cyclic_duality_whole_program_batch/work/full.txt
+STATUS      open
+```
+
+```text
+BET LB-39   Can the cost-449 arithmetic and physical exclusions be replayed in Lean to prove 450?
+BOTTLENECK  The unmodified evaluator accepted 449 in attempt 602. The external scan for cost 449 has no surviving configuration. Its physical reductions and solver proofs still need an end-to-end Lean proof from a valid program.
+MECHANISM   Attempt 590 gives the arithmetic frontier. Attempt 601 crosses it with degree partitions and selector masks. Attempt 606 inverts the local occupancies. Attempt 609 supplies 118 integer separating inequalities and 58 infeasible paired branch models. Attempt 613 proves the leafless exclusion from each valid program and raises the universal incidence floor to 121. Attempt 615 supplies independently checkable sparse bounds and integer splits for the branch models.
+EXPECTED    A kernel-checked proof that no valid cost-449 program exists would certify 450.
+PROBE       Use 613 for the leafless graph and its cost-independent read-tier cuts. Build the cap-449 physical endpoint census for the other 85 profiles. Connect its rows to the inequalities in 615/work/integer-models.jsonl.gz. Use 615/work/verified.json to identify any remaining integer proof gaps, and handle the eight low-product models separately.
+KILL RULE   A valid physical counterexample refutes the numerical exclusion. An integral witness to a relaxation requires refining that model. A timeout leaves a case open.
+OWNER       attempt/609
+SNAPSHOT    snap_0602_adeae94f_475e3c7b
+MEASUREMENT attempts/attempt_0609_lb_floor449_basis_endpoints_pair_the_two_39_product_bases/work/summary.json
+STATUS      open
+
 BET LB-38   Can a finite Lean checker exclude the endpoint lists that any cost-448 program must supply?
 BOTTLENECK  In attempt 570, PhysicalEndpointCensus.of_program proves the entire reduction to lists of pairs of four-bit labels from one physical trace. Its proof uses the existing four profiles and counts both ends of each product. The remaining obstruction contains no program, graph or matrix variables.
 MECHANISM   Use Admissible.shape, leaf_count, floor, local_bits and even_ends to replay the 627 integer inequalities and 31 binary parity certificates from attempt 567. SaturatedLeafCoverage.necessary gives an inexpensive leaf test that rejects 22,800 of 38,220 assignments in independent enumeration.
@@ -16,7 +51,7 @@ KILL RULE   If an admissible endpoint list survives despite the certificates, sa
 OWNER       attempt/570
 SNAPSHOT    snap_0196_adeae94f_479ce782
 MEASUREMENT attempts/attempt_0570_lb_incident_matching_physical_matching_parity/candidate/lean/Matmul4x4/Proofs/PhysicalEndpointCensus.lean
-STATUS      submitted (attempt 582 discharged all four profiles in Lean and its local locked gate reports 449, 665 and gap 216. Independent verification is pending.)
+STATUS      verifying (the proof in 582 discharged all four profiles. Independent evaluation exceeded its 11 GiB ceiling. Attempt 602 sorted the quadruples and fit in memory. The final 604 candidate passed the unchanged clean evaluator in 99.50 seconds at 8.9 GiB. Its replicated promotion is pending.)
 
 BET LB-37   Can the exact endpoint exclusions in attempt 567 be replayed on every physical cost-448 program in Lean?
 BOTTLENECK  Exact arithmetic excludes every assignment in the four profiles of attempt 540. The scorer needs an unconditional Lean theorem connecting a valid physical trace to the checked counts.

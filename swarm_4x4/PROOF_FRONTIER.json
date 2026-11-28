@@ -1,0 +1,44 @@
+{
+  "measurement": "Complete local imports including locked Spec, fixed Lean 4.36.0 standard library, sorted module text compressed with XZ preset 6. Clean wall times are single locked-evaluator runs.",
+  "proofs": [
+    {
+      "attempt": 604,
+      "proof": "attempts/attempt_0604_lb_449_fast_gate_compile_independent_arithmetic_early/candidate/lean",
+      "clean_check": "attempts/attempt_0604_lb_449_fast_gate_compile_independent_arithmetic_early/work/clean-check.json",
+      "lower_bound": 449,
+      "upper_control": 665,
+      "wall_seconds": 99.5,
+      "modules": 132,
+      "lines": 40769,
+      "source_bytes": 2773214,
+      "xz_bytes": 255128,
+      "on_frontier": true
+    },
+    {
+      "attempt": 627,
+      "proof": "attempts/attempt_0627_lb_short_proof_structural_certificate_interpreter/candidate/lean",
+      "clean_check": "attempts/attempt_0627_lb_short_proof_structural_certificate_interpreter/work/clean-check.json",
+      "lower_bound": 449,
+      "upper_control": 665,
+      "wall_seconds": 107.71,
+      "modules": 133,
+      "lines": 34905,
+      "source_bytes": 1959223,
+      "xz_bytes": 239452,
+      "on_frontier": true
+    },
+    {
+      "attempt": 630,
+      "proof": "attempts/attempt_0630_lb_shared_arithmetic_share_weighted_cuts_across_proof_modules/candidate/lean",
+      "clean_check": "attempts/attempt_0630_lb_shared_arithmetic_share_weighted_cuts_across_proof_modules/work/clean-check.json",
+      "lower_bound": 449,
+      "upper_control": 664,
+      "wall_seconds": 109.04,
+      "modules": 139,
+      "lines": 35208,
+      "source_bytes": 1961572,
+      "xz_bytes": 241412,
+      "on_frontier": false
+    }
+  ]
+}

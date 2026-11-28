@@ -1,0 +1,1 @@
+originals 641 exact 641 distinct_single_weight_changes 39735 surviving 0 seconds 0.000409297 screens_per_second 9.70811e+07

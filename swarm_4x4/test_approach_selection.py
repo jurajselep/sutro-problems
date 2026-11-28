@@ -52,9 +52,9 @@ class ApproachSelectionTest(unittest.TestCase):
         harness.record_attempt(f"time | attempt={aid:04d} | lane={meta['lane']} | "
                                f"ctrl={score} | cand={score} | decision={decision}", folder)
 
-    def four_methods(self, *, other_side_change=False):
+    def exhaust_registered_methods(self, *, other_side_change=False):
         issued = []
-        for i in range(4):
+        for i in range(len(self.cards[self.lane])):
             folder, meta = self.dispatch()
             issued.append(meta)
             self.decide(folder, meta)
@@ -93,7 +93,7 @@ class ApproachSelectionTest(unittest.TestCase):
                 self.assertIn("decision=" + decision, harness.ATTEMPTS_LOG.read_text().splitlines()[-1])
 
     def test_open_bet_across_opposite_side_change_and_failed_open(self):
-        ids = self.four_methods(other_side_change=True)
+        ids = self.exhaust_registered_methods(other_side_change=True)
         folder, meta = self.dispatch()
         self.assertTrue(meta["approach_id"].startswith("open_"))
         brief = (folder / "TASK_CONTEXT.md").read_text()
@@ -136,7 +136,7 @@ class ApproachSelectionTest(unittest.TestCase):
         self.assertEqual(self.dispatch(self.integrator)[1]["approach_peer_ties"][0]["attempt_id"], detail["attempt_id"])
 
     def test_accepted_open_followup_and_new_incumbent(self):
-        self.four_methods()
+        self.exhaust_registered_methods()
         folder, meta = self.dispatch()
         (folder / "work/APPROACH.md").write_text("TITLE Flow cover\nMECHANISM Prove a cut deficit.\n")
         self.decide(folder, meta, "KEEP")
@@ -148,7 +148,7 @@ class ApproachSelectionTest(unittest.TestCase):
         self.decide(followup, next_meta)
         self.decide(*self.dispatch())
         self.publish(435, 665)
-        self.four_methods()  # One earlier failed method was on a different lower bound.
+        self.exhaust_registered_methods()  # One earlier failed method was on a different lower bound.
         self.assertTrue(self.dispatch()[1]["approach_id"].startswith("open_"))
 
     def test_explicit_jobs_and_legacy_rows(self):
@@ -156,7 +156,7 @@ class ApproachSelectionTest(unittest.TestCase):
         self.assertEqual((meta["task"], meta["slug"]), ("One named theorem", "specific_probe"))
         self.assertNotIn("approach_id", meta)
         self.decide(folder, meta)
-        self.four_methods()
+        self.exhaust_registered_methods()
 
     def test_early_integration_consumes_only_unique_gate_scored_current_peer_sources(self):
         self.decide(*self.dispatch(self.integrator))

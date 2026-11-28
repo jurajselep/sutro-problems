@@ -1,6 +1,11 @@
 {
   "lb_operand_pairs": [
     {
+      "id": "global_rank_charge",
+      "title": "Global rank charge for all cuts",
+      "task": "Look for one rank or dimension inequality simultaneously controlling operand availability on all address tiers. Quantify the valid minimum and test the inequality on actual schedules and residual rows before emitting a kernel proof."
+    },
+    {
       "id": "hall_matching",
       "title": "Operand matching",
       "task": "Build a bipartite graph between required exact-product operand uses and events capable of supplying them from four cheap cells. Test Hall deficits on the current minimum rows. To claim an unconditional deficit, prove every valid trace yields a matching in the proposed relaxation."
@@ -23,6 +28,11 @@
   ],
   "lb_cheap_eviction": [
     {
+      "id": "address_layer_dual",
+      "title": "Dual certificate across memory tiers",
+      "task": "Use a single dual weighting of address-layer capacity constraints valid for every trace. Search distinct weight vectors and prove a compact all-tier inequality, measuring the complete proof and clean replay."
+    },
+    {
       "id": "nested_residency",
       "title": "Nested four- and nine-cell residency",
       "task": "At one common instruction boundary, count permanent outputs and still-needed operands in cells 1–4 and cells 5–9 separately. Derive a nested-capacity inequality and test it against the current minimum rows."
@@ -44,6 +54,11 @@
     }
   ],
   "lb_pair_incidence": [
+    {
+      "id": "degree_spectrum_invariant",
+      "title": "Character spectrum invariant",
+      "task": "Seek a dimension-independent parity or Fourier constraint shared across masks and products, starting from attempt 624. Eliminate an entire class with a short theorem and quantify the survivors at the present floor."
+    },
     {
       "id": "floor449_pivot_address_charge",
       "title": "Count first reads around the forced operand overwrite",
@@ -72,6 +87,11 @@
   ],
   "lb_quadratic_lifetimes": [
     {
+      "id": "single_potential_bound",
+      "title": "A single lifetime potential",
+      "task": "Look for a state potential that charges product formation, live quadratic rank and final output reads in one proof over instructions. Screen distinct potential vectors in batches, then prove the surviving universal inequalities."
+    },
+    {
       "id": "quotient_output_span",
       "title": "Quadratic output quotient",
       "task": "At an instruction cut, quotient the target output span by quadratics that can still be produced from the suffix operands. Bound the prefix quadratic information that must survive the cut and test whether it forces an expensive read."
@@ -94,9 +114,14 @@
   ],
   "lb_minimizers": [
     {
+      "id": "reflected_cost_certificate",
+      "title": "Verified arithmetic certificate interpreter",
+      "task": "Replace a large family of generated linear contradiction proofs with a small sound interpreter in Lean. Use the compact proof from attempt 627 if it passed. Verify an unchanged or improved lower bound and compare transitive lines, compressed bytes and clean wall time."
+    },
+    {
       "id": "floor449_minimizer_census",
       "title": "Classify the product and address counts at 449",
-      "task": "Attempt 582 supplies the complete 449 proof. In 584, Floor449Tiers.at_floor proves shallow=388 and total reads above 16, 25 and 36 are exactly 20, 10 and 0. Enumerate the full cost-449 physical counter census using the proved joint constraints, including every possible product count. Preserve witnesses, exact multiplicities and a replay script. A strict increase requires a Lean proof covering every valid program at that cost. If the certified floor has moved above 449, use its tight counters instead."
+      "task": "Attempt 590 already enumerates the cost-449 arithmetic census. Attempts 601, 606 and 609 computationally exclude the entire cost-449 frontier. Attempt 613 formally excludes the leafless graph from every valid program, proves D+2P>=121, and supplies the revised 30-family tier projection. Attempt 615 archives portable integer model certificates and kernel replay for the final branched graphs. Build the physical endpoint census for the 85 other cost-449 profiles, translate the integer inequalities back to the actual endpoint counts, or certify the eight low-product cases from 601/606. Consult 615/work/verified.json for remaining certificate gaps. Use the sorted 449 certificate from 604 for clean verification. If 449 is already excluded, switch to the latest certified floor."
     },
     {
       "id": "same_trace_join",
@@ -121,6 +146,11 @@
   ],
   "ub_outer_tempering": [
     {
+      "id": "dual_seed_tempering",
+      "title": "Native search across distinct global seeds",
+      "task": "Run compound schedule search on distinct construction families close to the incumbent. Compare best canonical score and throughput per family. Use matched fixed durations and log the seed, sector, attempted moves and repeated states separately."
+    },
+    {
       "id": "rank_seven_tile",
       "title": "Replace a classical tile",
       "task": "Replace a closed 2×2×2 classical subproduct in the incumbent by a seven-product bilinear identity. Optimize the placement of the additional linear operations in the surrounding live context and score the entire resulting program. Start with one tile and record the net read cost."
@@ -143,6 +173,11 @@
   ],
   "ub_paired_routes": [
     {
+      "id": "mixed_bilinear_block",
+      "title": "Bilinear block decomposition",
+      "task": "Synthesize a hybrid block where addition reuse and multiplier sharing enter the same address-cost objective. Use an optimistic physical read bound to prune whole decompositions, score surviving IR symbolically and record the number of distinct decompositions."
+    },
+    {
       "id": "fork_columns",
       "title": "Column generation for replica routes",
       "task": "Treat each feasible forked route for a single frequently read value as a column in a joint capacity model. Price new columns using shortest paths through use times, select compatible integral routes, and emit a physically allocated program for verification."
@@ -164,6 +199,11 @@
     }
   ],
   "ub_outer_schedule": [
+    {
+      "id": "adjoint_schedule_compiler",
+      "title": "Trilinear adjoint schedules",
+      "task": "Change the arithmetic graph or global execution order of the three matrix roles. Use attempt 626 as a measured baseline. Assign tier-aware replicas or preserve the dual lifetimes and run the canonical scorer on the best complete programs."
+    },
     {
       "id": "frontier_dp",
       "title": "Dynamic programming over ready operations",

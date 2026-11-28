@@ -411,6 +411,17 @@ def campaign_brief(lane: str, snapshot: dict | None, campaign: dict, attempt_id:
                  "enumeration, choose one distinct constraint, structural case or unsupported proof step. "
                  "Use earlier NEXT LEVER suggestions when they support the assigned method. "
                  "Run a cheap probe first. Explain how this attempt differs from earlier experiments.")
+    lines.append("Report unique candidate screens per elapsed second, full checks and elapsed time "
+                 "separately. Identify repeated trajectory steps, cache hits and setup costs when measured.")
+    if lane.startswith("lb_"):
+        lines.append("Prefer a compact theorem or shared certificate interpreter that excludes a class at once. "
+                     "For an equally strong or stronger verified proof, measure transitive lines and XZ bytes "
+                     "with scripts/proof_footprint.py, and time the clean locked check. Compare with the measured "
+                     "proofs in PROOF_FRONTIER.json when applicable. Preserve verified "
+                     "equal-bound alternatives in the attempt so they can be reused independently of score promotion.")
+    else:
+        lines.append("Prioritize construction families that change the complete program. A fast neighborhood "
+                     "search can optimize their physical layouts. Check finalists with the canonical symbolic scorer.")
     history = tail_lane_attempts(lane).splitlines()
     reports = 0
     for entry in reversed(history):
