@@ -450,3 +450,4 @@
 2026-11-28T12:47:48Z | attempt=0471 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T12:47:48Z | attempt=0472 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T12:57:18Z | attempt=0476 | lane=lb_pair_incidence | slug=shared_pair_masks | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The punctured four-major inequality with a unit off-cut correction passes all 967,680 cases. The universal bound remains 448.
+2026-11-28T12:57:18Z | attempt=0473 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
