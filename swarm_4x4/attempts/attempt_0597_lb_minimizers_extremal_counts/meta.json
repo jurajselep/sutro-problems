@@ -1,0 +1,15 @@
+{
+  "attempt_id": 597,
+  "lane": "lb_minimizers",
+  "slug": "extremal_counts",
+  "task": "Attempt 582 supplies the complete 449 proof. In 584, Floor449Tiers.at_floor proves shallow=388 and total reads above 16, 25 and 36 are exactly 20, 10 and 0. Enumerate the full cost-449 physical counter census using the proved joint constraints, including every possible product count. Preserve witnesses, exact multiplicities and a replay script. A strict increase requires a Lean proof covering every valid program at that cost. If the certified floor has moved above 449, use its tight counters instead.",
+  "approach_id": "floor449_minimizer_census",
+  "approach_title": "Classify the product and address counts at 449",
+  "pivot_reason": "Attempt 578 used same_trace_join and ended REJECT_NO_GAIN. Switch to floor449_minimizer_census, tried 0 times at lb_score 448 and 0 times across decided experiments.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:08:29Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T170829.318756Z",
+  "team_parallelism": 8,
+  "role": "Relaxation audit"
+}
