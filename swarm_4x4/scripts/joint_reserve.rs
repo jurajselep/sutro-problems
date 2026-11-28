@@ -15,6 +15,7 @@ enum Frontier {
     RoundedCovers,
     StrictIncidence,
     FrequentSurplus,
+    SmallProductVisibility,
 }
 
 fn finalization_floor(q4: Num) -> Num {
@@ -39,8 +40,10 @@ fn cover_floor(frequent: Num, products: Num, frontier: Frontier) -> Num {
     } else {
         rounded
     };
-    if frontier == Frontier::FrequentSurplus && 4 * products < 152 + 3 * frequent + quarters {
-        // NearTierCovers.incidence applies the five-unit surplus to this cover.
+    let threshold = 4 * products < 152 + 3 * frequent + quarters;
+    let small_products = frontier >= Frontier::SmallProductVisibility && products <= 38;
+    if frontier >= Frontier::FrequentSurplus && (threshold || small_products) {
+        // #171 additionally proves visibility when there are at most 38 products.
         strict.max(122 + frequent + frequent / 4)
     } else {
         strict
@@ -237,8 +240,16 @@ fn scan(
 
 fn run() -> Result<(), String> {
     const USAGE: &str =
-        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers|--strict-incidence|--frequent-surplus]";
+        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers|--strict-incidence|--frequent-surplus|--small-product-visibility]";
     let args: Vec<_> = env::args().skip(1).collect();
+    if let [name, flag] = args.as_slice() {
+        if name == "joint-reserve" && matches!(flag.as_str(), "-h" | "--help") {
+            println!(
+                "{USAGE}\n--small-product-visibility includes the five-unit surplus for P <= 38."
+            );
+            return Ok(());
+        }
+    }
     let (args, frontier) = match args.as_slice() {
         [args @ .., flag] if flag.starts_with("--") => {
             let frontier = match flag.as_str() {
@@ -248,6 +259,7 @@ fn run() -> Result<(), String> {
                 "--rounded-covers" => Frontier::RoundedCovers,
                 "--strict-incidence" => Frontier::StrictIncidence,
                 "--frequent-surplus" => Frontier::FrequentSurplus,
+                "--small-product-visibility" => Frontier::SmallProductVisibility,
                 _ => return Err(USAGE.to_owned()),
             };
             (args, frontier)
@@ -329,6 +341,39 @@ mod tests {
                 expected
             );
             assert_eq!(rows, expected);
+        }
+    }
+
+    #[test]
+    fn small_product_visibility_changes_only_the_38_product_zero_frequency_boundary() {
+        for c in 0..=64 {
+            for p in 0..=128 {
+                let previous = cover_floor(c, p, Frontier::FrequentSurplus);
+                let difference = Num::from(c == 0 && p == 38);
+                assert_eq!(
+                    cover_floor(c, p, Frontier::SmallProductVisibility),
+                    previous + difference
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn small_product_count_matches_cases() {
+        for (cap, expected) in [(445, 0), (446, 0), (447, 23), (448, 502)] {
+            let mut rows = 0;
+            let emitted = scan(
+                cap,
+                Frontier::SmallProductVisibility,
+                Some(&mut |_| rows += 1),
+            )
+            .unwrap();
+            assert_eq!(emitted, rows);
+            assert_eq!(rows, expected);
+            assert_eq!(
+                scan(cap, Frontier::SmallProductVisibility, None).unwrap(),
+                expected
+            );
         }
     }
 

@@ -1,0 +1,7 @@
+'Matmul4x4.Proofs.SmallProductTierCovers.small_product_floor' depends on axioms: [propext]
+'Matmul4x4.Proofs.SmallProductTierCovers.frozen_comparison' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.SmallProductTierCovers.growth' depends on axioms: [propext, Quot.sound]
+'Matmul4x4.Proofs.SmallProductTierCovers.stronger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SmallProductTierCovers.at_tier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.Proofs.SmallProductTierCovers.creation_reserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Matmul4x4.LowerBound.matmul_4x4_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,6 +13,8 @@ import sys
 import tempfile
 import time
 
+from operand_groups import strict_groups
+
 import ortools
 from ortools.sat.python import cp_model
 
@@ -20,6 +22,11 @@ HERE = Path(__file__).resolve().parent
 REFERENCE = HERE.parent / "attempts/attempt_0080_lb_minimizers_joint_reserve_cancellations/work/joint_439.py"
 sys.path.insert(0, str(REFERENCE.parent))
 from joint_439 import NAMES, enumerate_rows
+
+SURPLUS_MODES = ("frequent-surplus", "small-product-visibility")
+STRICT_MODES = ("strict-incidence", *SURPLUS_MODES)
+ROUNDED_MODES = ("rounded-covers", *STRICT_MODES)
+FINAL_MODES = ("two-final", "rank-loss", *ROUNDED_MODES)
 
 
 def measured(fn):
@@ -87,8 +94,8 @@ def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False,
             model.add(4*p >= 152+3*c+quarters).only_enforce_if(~threshold)
             visible = threshold
             if small_product_visibility:
-                # The stronger physical witness in #144 is intentionally a
-                # separate reference projection from the frozen #147 theorem.
+                # SmallProductTierCovers in #171 transfers this #144 physical
+                # witness to the same four- and nine-cell program inequalities.
                 small = model.new_bool_var("at_most_38_products")
                 model.add(p <= 38).only_enforce_if(small)
                 model.add(p > 38).only_enforce_if(~small)
@@ -136,37 +143,18 @@ def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False,
 
 
 def reference_rows(cap, mode):
-    if mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
+    if mode in FINAL_MODES:
         return frontier_rows(
             cap, rank_loss=mode != "two-final",
-            rounded_covers=mode in ("rounded-covers", "strict-incidence", "frequent-surplus"),
-            strict_incidence=mode in ("strict-incidence", "frequent-surplus"),
-            frequent_surplus=mode == "frequent-surplus",
+            rounded_covers=mode in ROUNDED_MODES,
+            strict_incidence=mode in STRICT_MODES,
+            frequent_surplus=mode in SURPLUS_MODES,
+            small_product_visibility=mode == "small-product-visibility",
         )
     rows = enumerate_rows(cap, True)
     if mode == "hall-cover":
         return {row for row in rows if 2 * (row[1] + row[4] + row[13]) + 4 * row[7] >= 264}
     return rows
-
-
-def strict_groups(rows, frequent_surplus=False):
-    """Bound the distinct endpoint count D from simultaneous plain covers."""
-    groups = Counter()
-    for c, n0, n1, _, m4, _, _, p, _, _, r9, _, _, d in rows:
-        floor = max(120+c+(c+3)//4, 121 if p < 40 else 120)
-        if frequent_surplus and 4*p < 152+3*c+(c+3)//4:
-            floor = max(floor, (488+5*c)//4)
-        budgets = (4+m4, r9+c-22)
-        upper = min(min((n0+b+32+2*d)//2, b+n1+d) for b in budgets)
-        if frequent_surplus:
-            groups[c, p, floor-2*p, upper] += 1
-        else:
-            groups[p, floor-2*p, upper] += 1
-    if frequent_surplus:
-        return [dict(frequent=c, products=p, distinct_min=low, distinct_max=high, rows=n)
-                for (c, p, low, high), n in sorted(groups.items())]
-    return [dict(products=p, distinct_min=low, distinct_max=high, rows=n)
-            for (p, low, high), n in sorted(groups.items())]
 
 
 def row_hash(rows):
@@ -177,7 +165,7 @@ def row_hash(rows):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_mutually_exclusive_group()
-    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
+    for mode in ("hall-cover", *FINAL_MODES):
         modes.add_argument("--" + mode, action="store_const", dest="mode", const=mode)
     cli.add_argument("--caps", type=int, nargs="+", help="Override the frontier's default score caps")
     options = cli.parse_args()
@@ -197,11 +185,11 @@ def main():
                   "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), "caps": {}}
         flags = ("--" + options.mode,) if options.mode else ()
         report["mode"] = options.mode or "joint-reserve"
-        if options.mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence", "frequent-surplus"):
+        if options.mode in FINAL_MODES:
             report["reference_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444),
                         "rounded-covers": (442, 443, 444, 445), "strict-incidence": (443, 444, 445),
-                        "frequent-surplus": (445, 446, 447, 448)}
+                        "frequent-surplus": (445, 446, 447, 448), "small-product-visibility": (445, 446, 447, 448)}
         report["reference_method"] = ("CP-SAT enumeration followed by the independent Hall predicate" if flags
                                       else "CP-SAT enumeration")
         if options.mode in ("two-final", "rank-loss"):
@@ -217,6 +205,11 @@ def main():
             report["floor"] = "NearTierCovers.incidence(c,P) in attempts 146 and 147"
             report["reference_method"] = "Independent CP-SAT reifies the strict visibility threshold and rounds the physical inequality 485+5c <= 4(D+2P) before applying all ten cover constraints."
             report["command"] = "swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py --frequent-surplus"
+        if options.mode == "small-product-visibility":
+            report["columns"] = NAMES
+            report["floor"] = "SmallProductTierCovers.incidence(c,P) in attempt 171"
+            report["reference_method"] = "CP-SAT reifies P<=38 or the strict visibility threshold, rounds 485+5c <= 4(D+2P), and enforces the four- and nine-cell constraints."
+            report["command"] = "swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py --small-product-visibility"
         for cap in options.caps or default_caps.get(options.mode, (437, 438, 439, 440, 441)):
             args = ("joint-reserve", "cases", str(cap), *flags)
             expected = None
@@ -242,7 +235,7 @@ def main():
                                        r25=dict(sorted(Counter(row[12] for row in expected).items())),
                                        r16_plus_r25=dict(sorted(Counter(row[11] + row[12] for row in expected).items())),
                                        **{k + "_median_ms": statistics.median(v) for k, v in timings.items()})
-            if options.mode in ("rounded-covers", "strict-incidence", "frequent-surplus"):
+            if options.mode in ROUNDED_MODES:
                 report["caps"][cap]["native_rows_sha256"] = row_hash(rows)
                 assert report["caps"][cap]["rows_sha256"] == report["caps"][cap]["native_rows_sha256"]
             if options.mode == "strict-incidence":
@@ -278,6 +271,21 @@ def main():
                     launcher_scans_per_second=round(1000/summary["launcher_median_ms"], 1),
                     reference_scans_per_second=round(1000/summary["reference_median_ms"], 1),
                 )
+            if options.mode == "small-product-visibility":
+                previous = reference_rows(cap, "frequent-surplus")
+                assert expected <= previous
+                excluded = previous - expected
+                assert all(row[0] == 0 and row[7] == 38 for row in excluded)
+                summary = report["caps"][cap]
+                summary.update(
+                    frequent_surplus_rows=len(previous), excluded=len(excluded),
+                    operand_groups=strict_groups(expected, frequent_surplus=True, small_product_visibility=True),
+                    native_scans_per_second=round(1000/summary["binary_median_ms"], 1),
+                    launcher_scans_per_second=round(1000/summary["launcher_median_ms"], 1),
+                    reference_scans_per_second=round(1000/summary["reference_median_ms"], 1),
+                )
+                if cap == 447:
+                    summary["excluded_rows"] = sorted(excluded)
     print(json.dumps(report, indent=2))
 
 

@@ -1,0 +1,465 @@
+{
+  "cpu": 23,
+  "rustc": "rustc 1.101.0-nightly (c36f14571 2026-10-01)",
+  "ortools": "9.15.6755",
+  "cold_compile_and_resolve_ms": 424.745007,
+  "native_runs": 15,
+  "reference_runs": 3,
+  "source_sha256": "a02ee5c3971361aae2b42c0df15841d5a157f9e50429f0bb113aa241c83d49f1",
+  "reference_sha256": "f550ae917917ed36d06cac534d19197e14137fff595b603161267a357909e199",
+  "caps": {
+    "445": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 14.224203,
+      "binary_median_ms": 1.223155,
+      "launcher_median_ms": 16.00173,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frequent_surplus_rows": 0,
+      "excluded": 0,
+      "operand_groups": [],
+      "native_scans_per_second": 817.6,
+      "launcher_scans_per_second": 62.5,
+      "reference_scans_per_second": 70.3
+    },
+    "446": {
+      "rows": 0,
+      "rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "first_row": null,
+      "products": {},
+      "r25": {},
+      "r16_plus_r25": {},
+      "reference_median_ms": 19.503329,
+      "binary_median_ms": 1.327487,
+      "launcher_median_ms": 16.120086,
+      "native_rows_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "frequent_surplus_rows": 0,
+      "excluded": 0,
+      "operand_groups": [],
+      "native_scans_per_second": 753.3,
+      "launcher_scans_per_second": 62.0,
+      "reference_scans_per_second": 51.3
+    },
+    "447": {
+      "rows": 23,
+      "rows_sha256": "1ae104ecfd15806739ddad54c2841770d41aa3a9d6f1d843498639773e0da362",
+      "first_row": [
+        0,
+        46,
+        31,
+        28,
+        14,
+        1,
+        188,
+        36,
+        36,
+        12,
+        40,
+        20,
+        10,
+        2
+      ],
+      "products": {
+        "36": 20,
+        "37": 1,
+        "38": 1,
+        "40": 1
+      },
+      "r25": {
+        "10": 23
+      },
+      "r16_plus_r25": {
+        "30": 23
+      },
+      "reference_median_ms": 68.590595,
+      "binary_median_ms": 1.601107,
+      "launcher_median_ms": 16.750073,
+      "native_rows_sha256": "1ae104ecfd15806739ddad54c2841770d41aa3a9d6f1d843498639773e0da362",
+      "frequent_surplus_rows": 32,
+      "excluded": 9,
+      "operand_groups": [
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 10
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 10
+        },
+        {
+          "frequent": 2,
+          "products": 37,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 1
+        },
+        {
+          "frequent": 2,
+          "products": 38,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 1
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 1
+        }
+      ],
+      "native_scans_per_second": 624.6,
+      "launcher_scans_per_second": 59.7,
+      "reference_scans_per_second": 14.6,
+      "excluded_rows": [
+        [
+          0,
+          46,
+          31,
+          28,
+          11,
+          2,
+          192,
+          38,
+          35,
+          12,
+          37,
+          20,
+          10,
+          0
+        ],
+        [
+          0,
+          47,
+          31,
+          28,
+          8,
+          3,
+          195,
+          38,
+          37,
+          12,
+          34,
+          20,
+          10,
+          2
+        ],
+        [
+          0,
+          47,
+          31,
+          28,
+          9,
+          3,
+          194,
+          38,
+          36,
+          12,
+          35,
+          20,
+          10,
+          1
+        ],
+        [
+          0,
+          47,
+          31,
+          28,
+          10,
+          3,
+          193,
+          38,
+          35,
+          12,
+          36,
+          20,
+          10,
+          0
+        ],
+        [
+          0,
+          47,
+          31,
+          28,
+          11,
+          2,
+          193,
+          38,
+          35,
+          12,
+          36,
+          20,
+          10,
+          0
+        ],
+        [
+          0,
+          47,
+          31,
+          29,
+          10,
+          2,
+          193,
+          38,
+          35,
+          12,
+          36,
+          20,
+          10,
+          0
+        ],
+        [
+          0,
+          48,
+          32,
+          28,
+          8,
+          3,
+          195,
+          38,
+          36,
+          12,
+          34,
+          20,
+          10,
+          1
+        ],
+        [
+          0,
+          48,
+          32,
+          28,
+          9,
+          3,
+          194,
+          38,
+          35,
+          12,
+          35,
+          20,
+          10,
+          0
+        ],
+        [
+          0,
+          49,
+          33,
+          28,
+          8,
+          3,
+          195,
+          38,
+          35,
+          12,
+          34,
+          20,
+          10,
+          0
+        ]
+      ]
+    },
+    "448": {
+      "rows": 502,
+      "rows_sha256": "78791028cf83921f6a69b3a36e4e875cd0067b07e4e1fbfd05aedcbd135def57",
+      "first_row": [
+        0,
+        45,
+        31,
+        28,
+        14,
+        1,
+        188,
+        36,
+        37,
+        12,
+        40,
+        20,
+        10,
+        3
+      ],
+      "products": {
+        "35": 5,
+        "36": 340,
+        "37": 73,
+        "38": 64,
+        "39": 4,
+        "40": 16
+      },
+      "r25": {
+        "10": 479,
+        "11": 23
+      },
+      "r16_plus_r25": {
+        "30": 456,
+        "31": 46
+      },
+      "reference_median_ms": 425.615213,
+      "binary_median_ms": 2.233849,
+      "launcher_median_ms": 17.330202,
+      "native_rows_sha256": "78791028cf83921f6a69b3a36e4e875cd0067b07e4e1fbfd05aedcbd135def57",
+      "frequent_surplus_rows": 622,
+      "excluded": 120,
+      "operand_groups": [
+        {
+          "frequent": 0,
+          "products": 35,
+          "distinct_min": 52,
+          "distinct_max": 52,
+          "rows": 5
+        },
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 159
+        },
+        {
+          "frequent": 0,
+          "products": 36,
+          "distinct_min": 50,
+          "distinct_max": 51,
+          "rows": 2
+        },
+        {
+          "frequent": 0,
+          "products": 37,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 9
+        },
+        {
+          "frequent": 0,
+          "products": 38,
+          "distinct_min": 46,
+          "distinct_max": 46,
+          "rows": 1
+        },
+        {
+          "frequent": 0,
+          "products": 39,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 1
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 159
+        },
+        {
+          "frequent": 1,
+          "products": 36,
+          "distinct_min": 51,
+          "distinct_max": 52,
+          "rows": 2
+        },
+        {
+          "frequent": 1,
+          "products": 37,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 10
+        },
+        {
+          "frequent": 1,
+          "products": 38,
+          "distinct_min": 47,
+          "distinct_max": 47,
+          "rows": 3
+        },
+        {
+          "frequent": 1,
+          "products": 39,
+          "distinct_min": 44,
+          "distinct_max": 44,
+          "rows": 3
+        },
+        {
+          "frequent": 2,
+          "products": 36,
+          "distinct_min": 52,
+          "distinct_max": 52,
+          "rows": 18
+        },
+        {
+          "frequent": 2,
+          "products": 37,
+          "distinct_min": 50,
+          "distinct_max": 50,
+          "rows": 38
+        },
+        {
+          "frequent": 2,
+          "products": 38,
+          "distinct_min": 48,
+          "distinct_max": 48,
+          "rows": 41
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 43,
+          "rows": 13
+        },
+        {
+          "frequent": 2,
+          "products": 40,
+          "distinct_min": 43,
+          "distinct_max": 44,
+          "rows": 3
+        },
+        {
+          "frequent": 3,
+          "products": 37,
+          "distinct_min": 51,
+          "distinct_max": 51,
+          "rows": 16
+        },
+        {
+          "frequent": 3,
+          "products": 38,
+          "distinct_min": 49,
+          "distinct_max": 49,
+          "rows": 19
+        }
+      ],
+      "native_scans_per_second": 447.7,
+      "launcher_scans_per_second": 57.7,
+      "reference_scans_per_second": 2.3
+    }
+  },
+  "mode": "small-product-visibility",
+  "reference_method": "CP-SAT reifies P<=38 or the strict visibility threshold, rounds 485+5c <= 4(D+2P), and enforces the four- and nine-cell constraints.",
+  "columns": [
+    "c",
+    "n0",
+    "n1",
+    "n4",
+    "m4",
+    "q4",
+    "t0",
+    "p",
+    "q1",
+    "e4",
+    "r9",
+    "r16",
+    "r25",
+    "d"
+  ],
+  "floor": "SmallProductTierCovers.incidence(c,P) in attempt 171",
+  "command": "swarm_4x4/.venv/bin/python swarm_4x4/scripts/benchmark_joint_reserve.py --small-product-visibility"
+}
