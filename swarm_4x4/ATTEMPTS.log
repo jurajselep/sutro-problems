@@ -465,3 +465,4 @@
 2026-11-28T13:23:41Z | attempt=0491 | lane=ub_outer_tempering | slug=incumbent_tempering | approach=open_ub_outer_tempering_0491 | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T13:27:31Z | attempt=0493 | lane=lb_minimizers | slug=extremal_counts | decision=REJECT_GATE | reason=Evaluator failed
 2026-11-28T13:27:31Z | attempt=0492 | lane=ub_outer_schedule | slug=joint_panel_order | approach=open_ub_outer_schedule_0492 | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T13:27:32Z | attempt=0489 | lane=ub_paired_routes | slug=joint_copy_slots | ctrl=665 | cand=665 | eval=v1.0.0 | approach=open_ub_paired_routes_0489 | decision=REJECT_NO_GAIN | note=candidate/best_4x4.ir scores exactly 665, tying the frozen control with a changed product order. The completed pilot excludes 664 on all 291 distinct traces.
