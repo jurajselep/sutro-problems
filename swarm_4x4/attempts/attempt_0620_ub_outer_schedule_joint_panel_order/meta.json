@@ -1,0 +1,16 @@
+{
+  "attempt_id": 620,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0620",
+  "approach_title": "Shared rank-one inner-index update with a dual correction",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0602_adeae94f_475e3c7b",
+  "created_at": "2026-11-28T17:52:40Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T175240.206250Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "Hypothesis: one preparation with two different transformed consumers on each side can amortize a rank-preserving change of operands at the BET UB-16 addition seam and reach cost 664. On any output rectangle assign the four inner coordinates to roles 0,1,2,3. Let s=a0+a1, t=b2+b3 and compute a0*(b0-t)+a1*(b1-t)+(a2+s)*b2+(a3+s)*b3. The two tie terms sum to -st and +st, so each output equals its original dot product. The nilpotent rank-one update and its dual share the same preparatory SSA value across two distinct channels on each side. The two role pairs are disjoint, and the preparations can use the currently staged pure inputs."
+}
