@@ -1,0 +1,16 @@
+{
+  "attempt_id": 598,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0598",
+  "approach_title": "Paid reduction edges on the output-partition quotient",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T17:08:29Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T170829.318756Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "Hypothesis: a synthesized ADD can join two archived cuts at total cost 664 even when the prefix's merged inner-index masks differ from the suffix's expected masks. For each output, every live partial sum contributes once, so match the destination cut by the multiset of its accumulator tiers and by the exact built-product mask and input-replica tiers. Allow the result to overwrite a consumed cell or use a free cell. Insert admissible paid edges and propagate shortest paths, allowing distinct seams to cooperate."
+}
