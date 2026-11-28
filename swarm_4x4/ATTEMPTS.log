@@ -273,3 +273,4 @@
 2026-11-28T05:22:36Z | attempt=0294 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T05:22:36Z | attempt=0295 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T05:24:00Z | attempt=0296 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T05:32:07Z | attempt=0299 | lane=lb_pair_incidence | slug=shared_pair_masks | ctrl=448 | cand=448 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=Exact positive-integer visibility cuts exclude all 3,003 major masks of the five-major (36,52) family in the independent-star relaxation. The certified cost rem
