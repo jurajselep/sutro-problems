@@ -28,7 +28,7 @@ def measured(fn):
     return result, (time.perf_counter_ns() - begin) / 1e6
 
 
-def frontier_rows(cap, rank_loss, rounded_covers=False):
+def frontier_rows(cap, rank_loss, rounded_covers=False, strict_incidence=False):
     """Submit the literal Lean count inequalities to CP-SAT without native loop bounds."""
     model = cp_model.CpModel()
     variables = [model.new_int_var(0, cap, name) for name in NAMES]
@@ -71,6 +71,15 @@ def frontier_rows(cap, rank_loss, rounded_covers=False):
         model.add(c <= 4*quarters)
         model.add(4*quarters <= c+3)
         h = 120+c+quarters
+        if strict_incidence:
+            # On the only boundary that can fail the strict cut, physical D
+            # equals 120-2P. Reify the literal D>P test on that boundary.
+            leaf_required = model.new_bool_var("degree_one_required_at_equality")
+            model.add(120-2*p > p).only_enforce_if(leaf_required)
+            model.add(120-2*p <= p).only_enforce_if(~leaf_required)
+            required = model.new_int_var(120, 121+cap+(cap+3)//4, "strict_cover_floor")
+            model.add_max_equality(required, [h, 120+leaf_required])
+            h = required
         for constraint in (
             2*h <= n0+m4+36+2*d+4*p,
             2*h <= n0+r9+c+10+2*d+4*p,
@@ -103,12 +112,25 @@ def frontier_rows(cap, rank_loss, rounded_covers=False):
 
 
 def reference_rows(cap, mode):
-    if mode in ("two-final", "rank-loss", "rounded-covers"):
-        return frontier_rows(cap, mode != "two-final", mode == "rounded-covers")
+    if mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence"):
+        return frontier_rows(cap, mode != "two-final", mode in ("rounded-covers", "strict-incidence"),
+                             mode == "strict-incidence")
     rows = enumerate_rows(cap, True)
     if mode == "hall-cover":
         return {row for row in rows if 2 * (row[1] + row[4] + row[13]) + 4 * row[7] >= 264}
     return rows
+
+
+def strict_groups(rows):
+    """Bound the distinct endpoint count D from simultaneous plain covers."""
+    groups = Counter()
+    for c, n0, n1, _, m4, _, _, p, _, _, r9, _, _, d in rows:
+        floor = max(120+c+(c+3)//4, 121 if p < 40 else 120)
+        budgets = (4+m4, r9+c-22)
+        upper = min(min((n0+b+32+2*d)//2, b+n1+d) for b in budgets)
+        groups[p, floor-2*p, upper] += 1
+    return [dict(products=p, distinct_min=low, distinct_max=high, rows=n)
+            for (p, low, high), n in sorted(groups.items())]
 
 
 def row_hash(rows):
@@ -119,7 +141,7 @@ def row_hash(rows):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     modes = cli.add_mutually_exclusive_group()
-    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers"):
+    for mode in ("hall-cover", "two-final", "rank-loss", "rounded-covers", "strict-incidence"):
         modes.add_argument("--" + mode, action="store_const", dest="mode", const=mode)
     cli.add_argument("--caps", type=int, nargs="+", help="Override the frontier's default score caps")
     options = cli.parse_args()
@@ -139,16 +161,19 @@ def main():
                   "reference_sha256": hashlib.sha256(REFERENCE.read_bytes()).hexdigest(), "caps": {}}
         flags = ("--" + options.mode,) if options.mode else ()
         report["mode"] = options.mode or "joint-reserve"
-        if options.mode in ("two-final", "rank-loss", "rounded-covers"):
+        if options.mode in ("two-final", "rank-loss", "rounded-covers", "strict-incidence"):
             report["reference_sha256"] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         default_caps = {"two-final": (440, 441, 442), "rank-loss": (440, 441, 442, 443, 444),
-                        "rounded-covers": (442, 443, 444, 445)}
+                        "rounded-covers": (442, 443, 444, 445), "strict-incidence": (443, 444, 445)}
         report["reference_method"] = ("CP-SAT enumeration followed by the independent Hall predicate" if flags
                                       else "CP-SAT enumeration")
         if options.mode in ("two-final", "rank-loss"):
             report["reference_method"] = "CP-SAT enumeration with literal joint constraints and finalization floors"
         if options.mode == "rounded-covers":
             report["reference_method"] = "CP-SAT enumeration with literal rank-loss, rounded operand-cover and creation-reserve constraints at four and nine cells"
+        if options.mode == "strict-incidence":
+            report["scope"] = "Conditional strict-incidence projection; the benchmark does not certify a bound."
+            report["reference_method"] = "CP-SAT encodes D>P at D+2P=120 and feeds the required cover floor into every rounded four- and nine-cell inequality."
         for cap in options.caps or default_caps.get(options.mode, (437, 438, 439, 440, 441)):
             args = ("joint-reserve", "cases", str(cap), *flags)
             expected = None
@@ -174,9 +199,19 @@ def main():
                                        r25=dict(sorted(Counter(row[12] for row in expected).items())),
                                        r16_plus_r25=dict(sorted(Counter(row[11] + row[12] for row in expected).items())),
                                        **{k + "_median_ms": statistics.median(v) for k, v in timings.items()})
-            if options.mode == "rounded-covers":
+            if options.mode in ("rounded-covers", "strict-incidence"):
                 report["caps"][cap]["native_rows_sha256"] = row_hash(rows)
                 assert report["caps"][cap]["rows_sha256"] == report["caps"][cap]["native_rows_sha256"]
+            if options.mode == "strict-incidence":
+                previous = reference_rows(cap, "rounded-covers")
+                assert expected <= previous
+                report["caps"][cap].update(
+                    rounded_rows=len(previous), excluded=len(previous - expected),
+                    frequent_directions=dict(sorted(Counter(row[0] for row in expected).items())),
+                    cancellations=dict(sorted(Counter(row[13] for row in expected).items())),
+                    exit_reads_above_four=dict(sorted(Counter(row[9] for row in expected).items())),
+                    operand_groups=strict_groups(expected),
+                )
     print(json.dumps(report, indent=2))
 
 

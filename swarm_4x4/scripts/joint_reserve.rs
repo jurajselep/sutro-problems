@@ -13,6 +13,7 @@ enum Frontier {
     TwoFinal,
     RankLoss,
     RoundedCovers,
+    StrictIncidence,
 }
 
 fn finalization_floor(q4: Num) -> Num {
@@ -26,6 +27,15 @@ fn finalization_floor(q4: Num) -> Num {
 
 fn ceil_div(x: Num, k: Num) -> Num {
     -(-x).div_euclid(k)
+}
+
+fn cover_floor(rounded_incidence: Num, products: Num, frontier: Frontier) -> Num {
+    // At equality D + 2P = 120, D > P exactly when P < 40.
+    if frontier == Frontier::StrictIncidence && products < 40 {
+        rounded_incidence.max(121)
+    } else {
+        rounded_incidence
+    }
 }
 
 // R16, R25, R9 and E4 distribute the final slack. In count mode
@@ -45,11 +55,12 @@ fn scan(
     };
     let free = cap - 97 - r25_min;
     for c in 0..=cap {
-        let incidence = 120 + c + ceil_div(c, 4);
+        let rounded_incidence = 120 + c + ceil_div(c, 4);
         let n0_min = (32 - c).max(0);
         let n1_min = (31 - c).max(0);
         let n4_min = (28 - c).max(0);
         for p in 0..=free - 196 {
+            let incidence = cover_floor(rounded_incidence, p, frontier);
             let q1_base = ceil_div(p + 32, 2);
             let y_budget = free - p - q1_base - n1_min - n4_min;
             let mut y_min = 196
@@ -57,7 +68,7 @@ fn scan(
                 .max(n0_min + (2 * p + 64).max(3 * p + 32));
             // The four-cell creation reserve bounds Y = T0 + M4.
             let creation_y = 28 + 2 * incidence - 2 * p;
-            if frontier == Frontier::RoundedCovers {
+            if frontier >= Frontier::RoundedCovers {
                 y_min = y_min.max(creation_y);
             }
             for y in y_min..=y_budget {
@@ -77,7 +88,7 @@ fn scan(
                     if frontier >= Frontier::HallCover {
                         z_min = z_min.max(132 - d - 2 * p);
                     }
-                    if frontier == Frontier::RoundedCovers {
+                    if frontier >= Frontier::RoundedCovers {
                         // The four-cell combined, Hall and copy-charge bounds on Z.
                         z_min = z_min
                             .max(2 * cover_need - 36)
@@ -105,7 +116,7 @@ fn scan(
                         for q1 in q1_min..=q1_budget {
                             let slack4 = free - y - p - n1 - q1 - (r9_min - 34);
                             let mut m4_min = 0.max(m4_need - n1 - q1);
-                            if frontier == Frontier::RoundedCovers {
+                            if frontier >= Frontier::RoundedCovers {
                                 // Paired cover at four cells.
                                 m4_min = m4_min.max(cover_need - 4 - n1);
                             }
@@ -132,7 +143,7 @@ fn scan(
                                         // Hall at nine cells uses N0 = Z - M4.
                                         r9_lo = r9_lo.max(158 - c - (z - m4) - d - 2 * p);
                                     }
-                                    if frontier == Frontier::RoundedCovers {
+                                    if frontier >= Frontier::RoundedCovers {
                                         // All nine-cell covers bound R9. At the creation
                                         // floor itself, the disjunction requires the cover.
                                         let n0 = z - m4;
@@ -218,7 +229,7 @@ fn scan(
 
 fn run() -> Result<(), String> {
     const USAGE: &str =
-        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers]";
+        "usage: joint-reserve {count|cases} CAP [--hall-cover|--two-final|--rank-loss|--rounded-covers|--strict-incidence]";
     let args: Vec<_> = env::args().skip(1).collect();
     let (args, frontier) = match args.as_slice() {
         [args @ .., flag] if flag.starts_with("--") => {
@@ -227,6 +238,7 @@ fn run() -> Result<(), String> {
                 "--two-final" => Frontier::TwoFinal,
                 "--rank-loss" => Frontier::RankLoss,
                 "--rounded-covers" => Frontier::RoundedCovers,
+                "--strict-incidence" => Frontier::StrictIncidence,
                 _ => return Err(USAGE.to_owned()),
             };
             (args, frontier)
@@ -273,5 +285,29 @@ fn main() {
     if let Err(message) = run() {
         eprintln!("{message}");
         std::process::exit(2);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn strict_equality_requires_more_directions_than_products() {
+        assert_eq!(cover_floor(120, 39, Frontier::StrictIncidence), 121);
+        assert_eq!(cover_floor(120, 40, Frontier::StrictIncidence), 120);
+        assert_eq!(cover_floor(122, 39, Frontier::StrictIncidence), 122);
+        assert_eq!(cover_floor(120, 39, Frontier::RoundedCovers), 120);
+    }
+
+    #[test]
+    fn strict_count_matches_cases_and_preserves_rounded_frontier() {
+        for (cap, expected, rounded) in [(443, 0, 18), (444, 0, 305), (445, 38, 2635)] {
+            let mut rows = 0;
+            scan(cap, Frontier::StrictIncidence, Some(&mut |_| rows += 1)).unwrap();
+            assert_eq!(scan(cap, Frontier::StrictIncidence, None).unwrap(), rows);
+            assert_eq!(rows, expected);
+            assert_eq!(scan(cap, Frontier::RoundedCovers, None).unwrap(), rounded);
+        }
     }
 }
