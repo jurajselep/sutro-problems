@@ -1,0 +1,16 @@
+{
+  "attempt_id": 429,
+  "lane": "ub_outer_schedule",
+  "slug": "joint_panel_order",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_schedule_0429",
+  "approach_title": "Cross-output product sharing by operand aggregation",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T10:43:12Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T104312.568026Z",
+  "team_parallelism": 8,
+  "role": "Outer-product scheduling",
+  "approach_mechanism": "At a fixed k, two outputs sharing operand x can use p=x*y and r=x*(y+z), recovering the target output by subtracting p from its accumulating result. A cheap staged p may serve twice while z is released as soon as y+z is formed. Hypothesis: this can remove enough expensive live-range overlap to score 664. The test changes the operands and cross-output fanout of multiplication itself. Attempt 382 reorders a fixed DAG, 395 reassociates same-output additions, 408 interchanges classical panels, and 418 moves connected packets without changing their polynomials. Attempt 138 shears existing quadratic partials and then undoes the shear. Here the forward shear factors through a linear operand and rep"
+}
