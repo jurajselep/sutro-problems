@@ -191,6 +191,37 @@ theorem distinct_cover : ∃ ks : List α, ks.length = distinctCount rows u v �
   · apply (keys_mem _ _).mpr; exact List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
   · apply (keys_mem _ _).mpr; exact List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩)
 
+/-- An exact cover has each distinct operand direction once, with a witnessing product. -/
+theorem exact_cover : ∃ ks : List α, ks.Nodup ∧ ks.length = distinctCount rows u v ∧
+    (∀ r ∈ rows, u r ∈ ks ∧ v r ∈ ks) ∧
+    (∀ k ∈ ks, ∃ r ∈ rows, u r = k ∨ v r = k) := by
+  refine ⟨keys (ends rows u v), keys_nodup _, rfl, ?_, ?_⟩
+  · intro r hr
+    exact ⟨(keys_mem _ _).mpr (List.mem_append_left _ (List.mem_map.mpr ⟨r,hr,rfl⟩)),
+      (keys_mem _ _).mpr (List.mem_append_right _ (List.mem_map.mpr ⟨r,hr,rfl⟩))⟩
+  · intro k hk
+    rcases List.mem_append.mp ((keys_mem _ _).mp hk) with h | h
+    · obtain ⟨r,hr,hu⟩ := List.mem_map.mp h
+      exact ⟨r,hr,Or.inl hu⟩
+    · obtain ⟨r,hr,hv⟩ := List.mem_map.mp h
+      exact ⟨r,hr,Or.inr hv⟩
+
+/-- Every cover of all physical endpoints has at least the distinct count. -/
+theorem distinct_le_cover (ys : List α) (h : ∀ r ∈ rows, u r ∈ ys ∧ v r ∈ ys) :
+    distinctCount rows u v ≤ ys.length := by
+  apply (keys_nodup (ends rows u v)).length_le_of_subset
+  intro k hk
+  have hm := (keys_mem k _).mp hk
+  rcases List.mem_append.mp hm with hu|hv
+  · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hu
+    exact (h r hr).1
+  · obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hv
+    exact (h r hr).2
+
+theorem distinct_map_pairs : distinctCount (rows.map (fun r => (u r,v r))) Prod.fst Prod.snd =
+    distinctCount rows u v := by
+  simp [distinctCount,ends,List.map_map,Function.comp_def]
+
 private theorem shared_weight (bag xs : List α) (hmem : ∀ t ∈ xs, t ∈ bag) :
     xs.length + (xs.filter (fun t => decide (2 ≤ bag.count t))).length ≤
       sumList (fun t => bag.count t) xs := by
