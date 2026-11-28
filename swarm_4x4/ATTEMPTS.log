@@ -590,3 +590,4 @@
 2026-11-28T18:13:34Z | attempt=0611 | lane=lb_native_frontier | slug=character_groups | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T18:13:34Z | attempt=0610 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0196_adeae94f_479ce782. Scoring skipped.
 2026-11-28T18:19:53Z | attempt=0609 | lane=lb_floor449_basis_endpoints | slug=pair_the_two_39_product_bases | ctrl=449 | cand=449 | eval=v1.0.0 | decision=REJECT_NO_GAIN | note=The external cost-449 search has no remaining configurations. Of the 177 after attempt 606, 118 fail exact integer inequalities, 58 fail the paired-end integer 
+2026-11-28T18:19:54Z | attempt=0612 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to snap_0602_adeae94f_475e3c7b. Scoring skipped.
