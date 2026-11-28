@@ -45,9 +45,9 @@
   ],
   "lb_pair_incidence": [
     {
-      "id": "saturated_endpoint_pairing",
-      "title": "Recover the shared inverse label at both ends of each product",
-      "task": "Start from attempt 567 SaturatedIncidence.diagonal and attempt 565 JointDualCycle.inverse_columns. On the physical row list of attempt 540 physical_profiles, expand the diagonal at each of the 32 occupied directions as parity over the selected incident product ends. Prove that each physical product has a single four-bit inverse label valid at both ends for every selector. Treat parallel products and double-counted loop ends explicitly. Produce reusable Lean lemmas, then combine with the endpoint certificates if available."
+      "id": "floor449_pivot_address_charge",
+      "title": "Count first reads around the forced operand overwrite",
+      "task": "Start from attempt 587's LowerBound.cap449_pivot_tier_tradeoff and 584's exact footprint. At this pivot all 35 addresses are live and its destination, a current operand in 1–25, is read again before replacement. A destination in 17–25 leaves zero prefix reads above 16. Join the two destination cases to untouched original input addresses and their necessary first physical reads. Avoid charging a shared multiplication twice. Save a feasible physical order or a universal strengthened bound. If cost 449 is already excluded, apply the same dead-store replay and tier method at the new floor."
     },
     {
       "id": "weighted_characters",
@@ -94,9 +94,9 @@
   ],
   "lb_minimizers": [
     {
-      "id": "saturated_endpoint_certificate",
-      "title": "Certify the four endpoint-count contradictions in Lean",
-      "task": "Start from attempt 570's complete candidate. PhysicalEndpointCensus.of_program proves the physical reduction, and cost_ge_449_of_exclusion takes the remaining finite theorem. Use attempt 567 work/replay.py, separators.json and parity.json to prove there is no PhysicalEndpointCensus.Admissible list. Build a sound finite certificate checker with matching vertex and selector conventions. Begin with one complete profile. SaturatedLeafCoverage.exclude_mask supplies a fast preliminary exclusion. The external exact replay covered all 38,220 assignments."
+      "id": "floor449_minimizer_census",
+      "title": "Classify the product and address counts at 449",
+      "task": "Attempt 582 supplies the complete 449 proof. In 584, Floor449Tiers.at_floor proves shallow=388 and total reads above 16, 25 and 36 are exactly 20, 10 and 0. Enumerate the full cost-449 physical counter census using the proved joint constraints, including every possible product count. Preserve witnesses, exact multiplicities and a replay script. A strict increase requires a Lean proof covering every valid program at that cost. If the certified floor has moved above 449, use its tight counters instead."
     },
     {
       "id": "same_trace_join",

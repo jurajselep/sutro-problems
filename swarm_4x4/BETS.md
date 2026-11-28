@@ -16,7 +16,7 @@ KILL RULE   If an admissible endpoint list survives despite the certificates, sa
 OWNER       attempt/570
 SNAPSHOT    snap_0196_adeae94f_479ce782
 MEASUREMENT attempts/attempt_0570_lb_incident_matching_physical_matching_parity/candidate/lean/Matmul4x4/Proofs/PhysicalEndpointCensus.lean
-STATUS      open (physical reduction and one explicit exception mask proved in Lean)
+STATUS      submitted (attempt 582 discharged all four profiles in Lean and its local locked gate reports 449, 665 and gap 216. Independent verification is pending.)
 
 BET LB-37   Can the exact endpoint exclusions in attempt 567 be replayed on every physical cost-448 program in Lean?
 BOTTLENECK  Exact arithmetic excludes every assignment in the four profiles of attempt 540. The scorer needs an unconditional Lean theorem connecting a valid physical trace to the checked counts.
