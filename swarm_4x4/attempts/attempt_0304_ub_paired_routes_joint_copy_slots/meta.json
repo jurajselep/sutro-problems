@@ -1,0 +1,16 @@
+{
+  "attempt_id": 304,
+  "lane": "ub_paired_routes",
+  "slug": "joint_copy_slots",
+  "task": "Propose and test one mathematical mechanism outside this lane's four registered methods. Read the four completed experiments and previous open proposals below. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_paired_routes_0304",
+  "approach_title": "Output shear with shared partial-sum cancellation",
+  "pivot_reason": "All 4 methods returned unsuccessful results at ub_score 665. Fund one new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T05:22:36Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T052236.714144Z",
+  "team_parallelism": 8,
+  "role": "Paired product routing",
+  "approach_mechanism": "Replace a target row's A[i,k] reads on a selected contraction support K with A[i,k] \u00b1 A[h,k], and recover each affected output by cancelling the already-computed matching partial dot product from donor row h. Also test the column-dual construction. Hypothesis is that consuming a target input earlier into a shared form and reusing a donor partial can buy enough cheap-slot capacity and input-read savings to reach 664. Attempt 255 generated replica-route columns, 268 placed forks in bounded slots, 280 relayed unchanged values, and 292 coalesced unchanged replica branches. Here the staged values and the output reduction DAG both change. Attempt 139 transposed a restricted map. Attempt 244 paired"
+}
