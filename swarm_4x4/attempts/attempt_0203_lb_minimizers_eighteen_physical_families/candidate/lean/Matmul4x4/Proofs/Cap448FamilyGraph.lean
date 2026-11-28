@@ -29,19 +29,17 @@ private theorem rows_positive (rs : List Row) (x : LinVec) (used : ∃ r ∈ rs,
   exact List.length_pos_of_mem (List.mem_filter.mpr
     ⟨List.mem_map.mpr ⟨r,hr,rfl⟩,decide_eq_true hor⟩)
 
-/-- Every program of cost at most 448 realizes one of the five families on
-the same tagged products that represent all fifteen multiplication matrices. -/
-theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤448) :
-    ∃ (rs : List Row) (ks : List LinVec) (c : Nat),
-      ks.Nodup ∧ (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
+/-- The read-tier classification applies to any tagging of the original physical operands. -/
+theorem graph_on_rows (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤448) (rs : List Row)
+    (hp : rs.map (fun r => (r.u,r.v)) = FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs) :
+    ∃ (ks : List LinVec) (c : Nat),
+      ks.Nodup ∧
       (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
       (∀ k∈ks, 0<ContractedEndpointBudget.degree rs k) ∧
       c≤ContractedEndpointBudget.C rs ks ∧ Cap448FamilyCounts.Family rs.length c ks.length := by
   obtain ⟨freq,nd,degree,family⟩ := Cap448FamilyProgram.program_families p hv cost
-  obtain ⟨_,_,_,m,n,run,col⟩ := TierDecomp.unpack_valid p hv
-  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p run col)
   obtain ⟨ks,unique,len,cover,used⟩ := SaturatedLeafRows.exact_cover rs Row.u Row.v
-  refine ⟨rs,ks,freq.length,unique,he,cover,fun k hk => rows_positive rs k (used k hk),?_,?_⟩
+  refine ⟨ks,freq.length,unique,cover,fun k hk => rows_positive rs k (used k hk),?_,?_⟩
   · apply nd.length_le_of_subset
     intro k hk
     have hit := degree k hk
@@ -58,5 +56,18 @@ theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤448
     · exact right ▸ (cover r hr).2
   · rw [←hp,SaturatedLeafRows.distinct_map_pairs,List.length_map,←len] at family
     exact family
+
+/-- All valid programs at cost at most 448 have an exact endpoint cover in an admitted family. -/
+theorem program_graph (p : Program) (hv : ValidMatmul4x4 p) (cost : p.cost≤448) :
+    ∃ (rs : List Row) (ks : List LinVec) (c : Nat),
+      rs.map (fun r => (r.u,r.v)) = FourUse.collectEssMulWedgesExact (List.zip p.inputs (symbolicInputs 4)) p.ops p.outputs ∧
+      ks.Nodup ∧ (∀ f, selected f rs=omegaMat4 (f16Mat f)) ∧
+      (∀ r∈rs, r.u∈ks ∧ r.v∈ks) ∧
+      (∀ k∈ks, 0<ContractedEndpointBudget.degree rs k) ∧
+      c≤ContractedEndpointBudget.C rs ks ∧ Cap448FamilyCounts.Family rs.length c ks.length := by
+  obtain ⟨_,_,_,m,n,run,col⟩ := TierDecomp.unpack_valid p hv
+  obtain ⟨rs,hp,he⟩ := expansion_exists _ (ExactProducts.spans_outputs p run col)
+  obtain ⟨ks,c,nd,cover,used,hc,family⟩ := graph_on_rows p hv cost rs hp
+  exact ⟨rs,ks,c,hp,nd,he,cover,used,hc,family⟩
 
 end Matmul4x4.Proofs.Cap448FamilyGraph
