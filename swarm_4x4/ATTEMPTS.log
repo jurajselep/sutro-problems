@@ -627,3 +627,4 @@
 2026-11-28T19:26:29Z | attempt=0646 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T19:26:29Z | attempt=0648 | lane=ub_native_verification | slug=compound_moves | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
 2026-11-28T19:26:29Z | attempt=0647 | lane=ub_joint_interval_layout | slug=exact_tier_allocation_over_incumbent_reorderings | decision=REJECT_UNCHANGED | reason=Frozen ub proposal is byte-identical to current control. Scoring skipped.
+2026-11-28T19:26:30Z | attempt=0649 | lane=lb_structural_core | slug=remove_rank_and_checksum_obligations_from_h1738 | decision=REJECT_UNCHANGED | reason=Frozen lb proposal is byte-identical to snap_0607_69f8b429_475e3c7b. Scoring skipped.

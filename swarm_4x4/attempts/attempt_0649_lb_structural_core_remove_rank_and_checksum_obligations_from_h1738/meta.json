@@ -1,0 +1,8 @@
+{
+  "attempt_id": 649,
+  "lane": "lb_structural_core",
+  "slug": "remove_rank_and_checksum_obligations_from_h1738",
+  "task": "Determine exactly which physical constraint families the hard endpoint refutation needs. Prove unsatisfiability of the simplified model without unused selector ranks or global checksums, and minimize witness size and replay time against the complete model.",
+  "base_snapshot": "snap_0607_69f8b429_475e3c7b",
+  "created_at": "2026-11-28T18:53:12Z"
+}
