@@ -1,0 +1,16 @@
+{
+  "attempt_id": 575,
+  "lane": "ub_outer_tempering",
+  "slug": "incumbent_tempering",
+  "task": "Propose and test one mathematical mechanism outside this lane's exhausted methods. Check the current snapshot's questions in BETS.md and the experimental evidence below. Use a measured open case that fits your lane, or identify a different one. Consult PRIOR_ART.md if a related result could supply the mechanism. Before the probe, write work/APPROACH.md with TITLE and MECHANISM lines identifying a specific hypothesis and how it differs from each relevant prior approach. State a cheap test that can refute it, run it, and report a concrete result and NEXT LEVER. A seed or parameter change alone repeats the same mechanism.",
+  "approach_id": "open_ub_outer_tempering_0575",
+  "approach_title": "Archive joins modulo the partition of accumulated output terms",
+  "pivot_reason": "All 4 registered methods have been tested at ub_score 665. Try a new hypothesis.",
+  "base_snapshot": "snap_0196_adeae94f_479ce782",
+  "created_at": "2026-11-28T16:21:51Z",
+  "campaign_id": "sutro-20261127T220655Z",
+  "team_run": "20261128T162151.701185Z",
+  "team_parallelism": 8,
+  "role": "Native schedule search",
+  "approach_mechanism": "Hypothesis: at cost 664, a cheap archived prefix can hand off to a cheap suffix with the same unfinished products and the same tiers of partial accumulators for each output, even when the prefix and suffix group the completed products differently. For positive classical reductions without quadratic fan-out, each seam accumulator enters its own output once. Any bijection of same-output seam accumulators preserves the sum. The quotient forgets each accumulator's particular inner-index subset, while retaining the full set of products already built, all linear replica tiers, and the multiset of accumulator tiers per output."
+}
